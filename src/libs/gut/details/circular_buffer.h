@@ -57,6 +57,22 @@ public:
 
     constexpr size_type capacity() const noexcept { return N; }
 
+    void clear() noexcept
+    {
+        while (! empty()) {
+            pop_front();
+        }
+    }
+
+    template <typename... Args>
+    void emplace_back(Args&&... args)
+    {
+        assert(! full());
+        T* ptr = ::new (static_cast<void*>(ptr_at(m_tail))) T(std::forward<Args>(args)...);
+        m_tail = (m_tail + 1) % N;
+        ++m_size;
+    }
+
     bool empty() const noexcept { return m_size == 0; }
 
     const T& front() const
