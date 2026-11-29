@@ -63,7 +63,7 @@ public:
 
     void unmap();
 
-    ssize_t write(const char* p_data, const ssize_t size, const off64_t offset);
+    ssize_t write(const off64_t offset, const char* p_data, const ssize_t size);
 
 private:
     friend filequeue;

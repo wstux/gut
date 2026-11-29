@@ -165,9 +165,9 @@ void stageitem::unmap()
     m_entry.unmap();
 }
 
-ssize_t stageitem::write(const char* p_data, const ssize_t size, const off64_t offset)
+ssize_t stageitem::write(const off64_t offset, const char* p_data, const ssize_t size)
 {
-    return m_entry.write(p_data, size, offset);
+    return m_entry.write(offset, p_data, size);
 }
 
 } // namespace gut

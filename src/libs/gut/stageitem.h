@@ -134,11 +134,11 @@ public:
     void unmap();
 
     /// \brief  Writes size bytes from p_data into the item's file starting at offset.
+    /// \param  offset - byte offset in the file at which to begin writing.
     /// \param  p_data - the source data buffer (must not be nullptr).
     /// \param  size - number of bytes to write.
-    /// \param  offset - byte offset in the file at which to begin writing.
     /// \return Number of bytes actually written on success, or -1 on error.
-    ssize_t write(const char* p_data, const ssize_t size, const off64_t offset);
+    ssize_t write(const off64_t offset, const char* p_data, const ssize_t size);
 
 private:
     friend class stagequeue;

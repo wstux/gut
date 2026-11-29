@@ -62,7 +62,6 @@ public:
         gut::stagequeue::ptr p_queue = gut::stagequeue::create_queue(queue_path.string(), []() { return false; });
         ASSERT_TRUE(p_queue);
 
-        // 1. Генерируем сообщения и отправляем в input целевой очереди
         for (size_t i = 0; i < count; ++i) {
             gut::stagequeue::item::ptr p_item = p_queue->create();
             ASSERT_TRUE(p_item);

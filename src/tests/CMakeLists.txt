@@ -82,3 +82,12 @@ TestTarget(ut_gut_queue
     DEPENDS
         googletest
 )
+
+TestTarget(ut_gut_stageitem
+    SOURCES
+        ut_gut_stageitem.cpp
+    LIBRARIES
+        gut
+    DEPENDS
+        googletest
+)
