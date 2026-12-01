@@ -1,5 +1,14 @@
 # Performance tests
 
+PerfTestTarget(perf_gut_filequeue_tail
+    SOURCES
+        perf_gut_filequeue_tail.cpp
+    LIBRARIES
+        gut
+    DEPENDS
+        googlebenchmark
+)
+
 PerfTestTarget(perf_gut_queue
     SOURCES
         perf_gut_queue.cpp
