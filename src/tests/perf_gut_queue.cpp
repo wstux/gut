@@ -88,39 +88,6 @@ private:
     gut::stagequeue::ptr m_iq;
 };
 
-/*void perf_queue_create(benchmark::State& state)
-{
-    static std::filesystem::path root_dir;
-    static gut::stagequeue::ptr wq;
-
-    if (state.thread_index() == 0) {
-        root_dir = make_tmp_dir("perf_queue_create");
-        if (root_dir.empty()) {
-            state.SkipWithError("Failed to create queue root dir");
-        }
-        wq = gut::stagequeue::create_queue(root_dir.string(), []() { return false; });
-        if (! wq) {
-            state.SkipWithError("Failed to create write queue");
-            return;
-        }
-    }
-
-    for (auto _ : state) {
-        gut::stageitem::ptr item = wq->create();
-        if (! item || ! item->commit()) {
-            state.SkipWithError("Failed to create or commit item");
-            break;
-        }
-    }
-
-    state.SetItemsProcessed(state.iterations());
-
-    if (state.thread_index() == 0) {
-        wq.reset();
-        std::error_code ec;
-        std::filesystem::remove_all(root_dir, ec);
-    }
-}*/
 BENCHMARK_DEFINE_F(queue_fixture, perf_queue_create)(benchmark::State& state)
 {
     gut::stagequeue::ptr& wq = input_queue();
@@ -134,58 +101,6 @@ BENCHMARK_DEFINE_F(queue_fixture, perf_queue_create)(benchmark::State& state)
     state.SetItemsProcessed(state.iterations());
 }
 
-/*void perf_queue_move(benchmark::State& state)
-{
-    static std::filesystem::path root_dir;
-    static std::atomic_size_t moved_count{0};
-    static gut::stagequeue::ptr iq;
-    static gut::stagequeue::ptr pq;
-    static gut::stagequeue::ptr oq;
-
-    if (state.thread_index() == 0) {
-        root_dir = make_tmp_dir("perf_queue_move");
-        if (root_dir.empty()) {
-            state.SkipWithError("Failed to create queue root dir");
-        }
-
-        oq = gut::stagequeue::create_queue((root_dir / "output").string(), []() { return false; });
-        pq = gut::stagequeue::create_queue((root_dir / "proc").string(), oq->path(), []() { return false; });
-        iq = gut::stagequeue::create_queue((root_dir / "input").string(), pq->path(), []() { return false; });
-        if (! iq || ! pq || ! oq) {
-            state.SkipWithError("Failed to create queues");
-            return;
-        }
-
-        for (size_t i = 0; i < 20000; ++i) {
-            gut::stageitem::ptr item = iq->create();
-            if (item) {
-                item->commit();
-            }
-        }
-        moved_count.store(0, std::memory_order_relaxed);
-    }
-
-    for (auto _ : state) {
-        while (true) {
-            gut::stageitem::ptr item = pq->pop(0);
-            if (!item) {
-                break;
-            }
-            if (item->commit()) {
-                moved_count.fetch_add(1, std::memory_order_relaxed);
-            }
-        }
-    }
-
-    if (state.thread_index() == 0) {
-        state.SetItemsProcessed(moved_count.load(std::memory_order_relaxed));
-        iq.reset();
-        pq.reset();
-        oq.reset();
-        std::error_code ec;
-        std::filesystem::remove_all(root_dir, ec);
-    }
-}*/
 BENCHMARK_DEFINE_F(queue_fixture, perf_queue_move)(benchmark::State& state)
 {
     gut::stagequeue::ptr& iq = input_queue();
@@ -222,65 +137,6 @@ BENCHMARK_DEFINE_F(queue_fixture, perf_queue_move)(benchmark::State& state)
     state.SetItemsProcessed(processed_count);
 }
 
-/*void perf_queue_process_gut(benchmark::State& state)
-{
-    static std::filesystem::path root_dir;
-    static gut::stagequeue::ptr iq;
-    static gut::stagequeue::ptr oq;
-    static std::atomic_size_t active_writers{0};
-    static std::atomic_size_t total_completed{0};
-
-    const size_t total_threads = static_cast<size_t>(state.threads());
-    const size_t writers_count = total_threads / 2;
-
-    if (state.thread_index() == 0) {
-        root_dir = make_tmp_dir("perf_queue_process_gut");
-        if (root_dir.empty()) {
-            state.SkipWithError("Failed to create queue root dir");
-        }
-        oq = gut::stagequeue::create_queue((root_dir / "output").string(), []() { return false; });
-        iq = gut::stagequeue::create_queue((root_dir / "input").string(), oq->path(), []() { return false; });
-        active_writers.store(writers_count, std::memory_order_relaxed);
-        total_completed.store(0, std::memory_order_relaxed);
-    }
-
-    if (state.thread_index() % 2 == 0) {
-        for (auto _ : state) {
-            if (gut::stageitem::ptr p_item = iq->create()) {
-                p_item->commit();
-            }
-        }
-        active_writers.fetch_sub(1, std::memory_order_acq_rel);
-    } else {
-        for (auto _ : state) {
-            while (true) {
-                if (gut::stageitem::ptr p_item = oq->pop(1)) {
-                    if (p_item->commit()) {
-                        total_completed.fetch_add(1, std::memory_order_relaxed);
-                    }
-                    break;
-                }
-                if (active_writers.load(std::memory_order_acquire) == 0) {
-                    if (gut::stageitem::ptr p_item = oq->pop(0)) {
-                        if (p_item->commit()) {
-                            total_completed.fetch_add(1, std::memory_order_relaxed);
-                        }
-                    }
-                    break;
-                }
-                std::this_thread::yield();
-            }
-        }
-    }
-
-    if (state.thread_index() == 0) {
-        state.SetItemsProcessed(total_completed.load(std::memory_order_relaxed));
-        iq.reset();
-        oq.reset();
-        std::error_code ec;
-        std::filesystem::remove_all(root_dir, ec);
-    }
-}*/
 BENCHMARK_DEFINE_F(queue_fixture, perf_queue_process_gut)(benchmark::State& state)
 {
     gut::stagequeue::ptr& iq = input_queue();
@@ -323,13 +179,10 @@ void perf_queue_empty_pop(benchmark::State& state)
 
 } // <anonymous> namespace
 
-//BENCHMARK(perf_queue_create)->Threads(1)->Threads(2)->Threads(4)->Threads(8)->UseRealTime();
 BENCHMARK_REGISTER_F(queue_fixture, perf_queue_create)->Threads(2)->Threads(4)->Threads(8)->UseRealTime();
 
-//BENCHMARK(perf_queue_move)->Threads(1)->Threads(2)->Threads(4)->Threads(8)->Iterations(1)->UseRealTime();
 BENCHMARK_REGISTER_F(queue_fixture, perf_queue_move)->Threads(1)->Threads(2)->Threads(4)->Threads(8)->UseRealTime();
 
-//BENCHMARK(perf_queue_process_gut)->Threads(2)->Threads(4)->Threads(8)->UseRealTime();
 BENCHMARK_REGISTER_F(queue_fixture, perf_queue_process_gut)->Threads(2)->Threads(4)->Threads(8)->UseRealTime();
 
 BENCHMARK(perf_queue_empty_pop)->UseRealTime();
