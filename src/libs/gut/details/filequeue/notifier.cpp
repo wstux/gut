@@ -83,7 +83,7 @@ bool notifier::fetch()
                 continue;
             }
             skip_all();
-            return true;
+            return false;
         }
 
         if (length == 0) {
@@ -94,12 +94,12 @@ bool notifier::fetch()
             struct ::inotify_event* p_event = reinterpret_cast<struct inotify_event*>(i);
             if (p_event->mask & IN_Q_OVERFLOW) {
                 skip_all();
-                return true;
+                return false;
             }
 
             if (p_event->wd != -1) {
                 std::map<int, callback_fn_t>::iterator it = m_wd_to_callback.find(p_event->wd);
-                if (it != m_wd_to_callback.end() && it->second) {
+                if (it != m_wd_to_callback.end() && it->second && p_event->len > 0) {
                     it->second(p_event->mask, std::string_view(p_event->name));
                 }
             } else {
@@ -152,19 +152,19 @@ bool notifier::fetch(const size_t wait_ms)
                 continue;
             }
             skip_all();
-            return true;
+            return false;
         }
 
         for (char* i = events_buffer.data(); i < events_buffer.data() + length; ) {
             struct ::inotify_event* p_event = reinterpret_cast<struct inotify_event*>(i);
             if (p_event->mask & IN_Q_OVERFLOW) {
                 skip_all();
-                return true;
+                return false;
             }
 
             if (p_event->wd != -1) {
                 std::map<int, callback_fn_t>::iterator it = m_wd_to_callback.find(p_event->wd);
-                if (it != m_wd_to_callback.end() && it->second) {
+                if (it != m_wd_to_callback.end() && it->second && p_event->len > 0) {
                     it->second(p_event->mask, std::string_view(p_event->name));
                 }
             } else {

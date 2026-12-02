@@ -28,6 +28,7 @@
 #include "gut/filequeue.h"
 #include "gut/details/logging.h"
 #include "gut/details/filequeue/cleaner.h"
+#include "gut/details/filequeue/queue.h"
 
 namespace wstux {
 namespace gut {
@@ -61,20 +62,27 @@ sink_filequeue::sink_filequeue(const std::string_view& path, const std::function
     : m_path(path)
     , m_is_stop_fn(is_stop_fn)
     , m_p_logger(std::move(p_logger))
-    , m_queue(path, m_p_logger, m_is_stop_fn)
 {
-    static_assert(std::is_same<details::fq::cleaner_ptr_t, details::fq::cleaner::ptr>::value);
+    static_assert(sizeof(details::fq::sink_queue) == k_queue_size, "Size mismatch");
+    static_assert(alignof(details::fq::sink_queue) <= alignof(std::max_align_t), "Over-aligned type!");
+
+    ::new (m_queue) details::fq::sink_queue(path, m_p_logger, m_is_stop_fn);
+}
+
+sink_filequeue::~sink_filequeue()
+{
+    queue().~sink_queue();
 }
 
 sink_filequeue::item::ptr sink_filequeue::create()
 {
     item::ptr p_item = std::make_unique<item>(m_p_logger);
 
-    if (! m_queue.create_item(p_item->m_entry)) {
-        assert(! p_item->m_entry.is_alive());
+    if (! queue().create_item(p_item->entry())) {
+        assert(! p_item->entry().is_alive());
         p_item.reset();
     } else {
-        assert(p_item->m_entry.is_alive());
+        assert(p_item->entry().is_alive());
     }
     return p_item;
 }
@@ -102,7 +110,7 @@ sink_filequeue::ptr sink_filequeue::create_queue(const std::string_view& path, c
 
 bool sink_filequeue::open()
 {
-    if (! m_queue.open()) {
+    if (! queue().open()) {
         GUT_LOG_ERROR(m_p_logger, "Failed to open queue directory");
         return false;
     }
@@ -113,11 +121,20 @@ bool sink_filequeue::push(const item::ptr& p_item)
 {
     assert(p_item);
 
-    const bool rc = m_queue.push_item(p_item->m_entry);
+    const bool rc = queue().push_item(p_item->entry());
     if (rc) {
-        assert(p_item->m_entry.is_alive());
+        assert(p_item->entry().is_alive());
     }
     return rc;
+}
+details::fq::sink_queue& sink_filequeue::queue() noexcept
+{
+    return *std::launder(reinterpret_cast<details::fq::sink_queue*>(m_queue));
+}
+
+const details::fq::sink_queue& sink_filequeue::queue() const noexcept
+{
+    return *std::launder(reinterpret_cast<const details::fq::sink_queue*>(m_queue));
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -128,9 +145,18 @@ filequeue::filequeue(const std::string_view& path, const std::function<bool()>& 
     , m_is_stop_fn(is_stop_fn)
     , m_p_logger(std::move(p_logger))
     , m_p_cleaner(std::make_shared<details::fq::cleaner>(m_is_stop_fn))
-    , m_queue(path, m_p_cleaner, m_p_logger, m_is_stop_fn)
 {
-    static_assert(std::is_same<details::fq::cleaner_ptr_t, details::fq::cleaner::ptr>::value);
+    static_assert(std::is_same<cleaner_ptr_t, details::fq::cleaner::ptr>::value);
+
+    static_assert(sizeof(details::fq::queue) == k_queue_size, "Size mismatch");
+    static_assert(alignof(details::fq::queue) <= alignof(std::max_align_t), "Over-aligned type!");
+
+    ::new (m_queue) details::fq::queue(path, m_p_cleaner, m_p_logger, m_is_stop_fn);
+}
+
+filequeue::~filequeue()
+{
+    queue().~queue();
 }
 
 bool filequeue::cleanup_garbage(int secs_offset, const std::string_view& path, const std::function<bool()>& is_stop_fn, bool remove_files)
@@ -142,11 +168,11 @@ filequeue::item::ptr filequeue::create()
 {
     item::ptr p_item = std::make_unique<item>(m_p_logger);
 
-    if (! m_queue.create_item(p_item->m_entry)) {
-        assert(! p_item->m_entry.is_alive());
+    if (! queue().create_item(p_item->entry())) {
+        assert(! p_item->entry().is_alive());
         p_item.reset();
     } else {
-        assert(p_item->m_entry.is_alive());
+        assert(p_item->entry().is_alive());
     }
     return p_item;
 }
@@ -174,7 +200,7 @@ filequeue::ptr filequeue::create_queue(const std::string_view& path, const std::
 
 bool filequeue::open()
 {
-    if (! m_queue.open()) {
+    if (! queue().open()) {
         GUT_LOG_ERROR(m_p_logger, "Failed to open queue directory");
         return false;
     }
@@ -185,11 +211,11 @@ filequeue::item::ptr filequeue::pop(filequeue& queue, size_t wait_ms)
 {
     item::ptr p_item = std::make_unique<item>(m_p_logger);
 
-    if (! m_queue.pop_item(p_item->m_entry, queue.m_queue, wait_ms)) {
-        assert(! p_item->m_entry.is_alive());
+    if (! this->queue().pop_item(p_item->entry(), queue.m_queue, wait_ms)) {
+        assert(! p_item->entry().is_alive());
         p_item.reset();
     } else {
-        assert(p_item->m_entry.is_alive());
+        assert(p_item->entry().is_alive());
     }
     return p_item;
 }
@@ -198,11 +224,11 @@ filequeue::item::ptr filequeue::pop(sink_filequeue& queue, size_t wait_ms)
 {
     item::ptr p_item = std::make_unique<item>(m_p_logger);
 
-    if (! m_queue.pop_item(p_item->m_entry, queue.m_queue, wait_ms)) {
-        assert(! p_item->m_entry.is_alive());
+    if (! this->queue().pop_item(p_item->entry(), queue.m_queue, wait_ms)) {
+        assert(! p_item->entry().is_alive());
         p_item.reset();
     } else {
-        assert(p_item->m_entry.is_alive());
+        assert(p_item->entry().is_alive());
     }
     return p_item;
 }
@@ -211,11 +237,21 @@ bool filequeue::push(const item::ptr& p_item)
 {
     assert(p_item);
 
-    const bool rc = m_queue.push_item(p_item->m_entry);
+    const bool rc = queue().push_item(p_item->entry());
     if (rc) {
-        assert(p_item->m_entry.is_alive());
+        assert(p_item->entry().is_alive());
     }
     return rc;
+}
+
+details::fq::queue& filequeue::queue() noexcept
+{
+    return *std::launder(reinterpret_cast<details::fq::queue*>(m_queue));
+}
+
+const details::fq::queue& filequeue::queue() const noexcept
+{
+    return *std::launder(reinterpret_cast<const details::fq::queue*>(m_queue));
 }
 
 } // namespace gut

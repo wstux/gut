@@ -32,8 +32,6 @@
 
 #include "gut/logging_handler.h"
 #include "gut/stageitem.h"
-#include "gut/details/fwd.h"
-#include "gut/details/filequeue/queue.h"
 
 namespace wstux {
 namespace gut {
@@ -114,6 +112,14 @@ public:
     using ptr = std::unique_ptr<stagequeue>;
 
 public:
+    ~stagequeue();
+
+    stagequeue(const stagequeue& other) = delete;
+    stagequeue& operator=(const stagequeue& other) = delete;
+
+    stagequeue(stagequeue&& other) noexcept = delete;
+    stagequeue& operator=(stagequeue&& other) noexcept = delete;
+
     /// \brief  Creates a new, empty item in the queue's working directory ('proc').
     /// \return A pointer to the created element, or nullptr in the event of a file
     ///     system error or if the stop flag is triggered.
@@ -165,6 +171,15 @@ public:
                          const logging_handler::ptr& p_logger, const std::function<bool()>& is_stop_fn);
 
 private:
+    struct private_data;
+
+#if defined(GUT_QUEUE_STAGEQUEUE_SIZE)
+    static constexpr std::size_t k_private_data_size = GUT_QUEUE_STAGEQUEUE_SIZE;
+#else
+    static constexpr std::size_t k_private_data_size = 856;
+#endif
+
+private:
     friend ptr std::make_unique<stagequeue>(const std::string_view&,
         const std::function<bool()>&, ::wstux::gut::logging_handler::ptr&&);
     friend ptr std::make_unique<stagequeue>(const std::string_view&,
@@ -178,17 +193,17 @@ private:
 
     bool open();
 
+    private_data& impl() noexcept;
+
+    const private_data& impl() const noexcept;
+
 private:
     const std::string m_path;
     const std::function<bool()> m_is_stop_fn;
 
     logging_handler::ptr m_p_logger;
 
-    details::fq::cleaner_ptr_t m_p_cleaner;
-
-    details::fq::queue m_input;
-    details::fq::sink_queue m_proc;
-    details::fq::sink_queue m_output;
+    alignas(std::max_align_t) std::byte m_private_data[k_private_data_size];
 };
 
 } // namespace gut

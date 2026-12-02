@@ -62,7 +62,6 @@ public:
         gut::stagequeue::ptr p_queue = gut::stagequeue::create_queue(queue_path.string(), []() { return false; });
         ASSERT_TRUE(p_queue);
 
-        // 1. Генерируем сообщения и отправляем в input целевой очереди
         for (size_t i = 0; i < count; ++i) {
             gut::stagequeue::item::ptr p_item = p_queue->create();
             ASSERT_TRUE(p_item);
@@ -163,20 +162,10 @@ TEST_F(queue_fixture, create_item_multithreaded)
 
     std::atomic<size_t> total_written{0};
     std::atomic<size_t> total_read{0};
-    std::atomic<bool> writers_done{false};
 
-    const std::function<void()> read_fn = [&rq, &total_read, &writers_done]() {
-            while (! writers_done.load(std::memory_order_acquire)) {
-                if (gut::stageitem::ptr item = rq->pop(10)) {
-                    if (item->commit()) {
-                        total_read.fetch_add(1, std::memory_order_relaxed);
-                    }
-                } else {
-                    std::this_thread::sleep_for(std::chrono::milliseconds(1));
-                }
-            }
-            while (gut::stageitem::ptr item = rq->pop(0)) {
-                if (item->commit()) {
+    const std::function<void()> read_fn = [&rq, &total_read]() {
+            while (gut::stageitem::ptr r_item = rq->pop(100)) {
+                if (r_item->commit()) {
                     total_read.fetch_add(1, std::memory_order_relaxed);
                 }
             }
@@ -196,7 +185,6 @@ TEST_F(queue_fixture, create_item_multithreaded)
     start_read_workers(read_fn);
 
     join_write_workers();
-    writers_done.store(true, std::memory_order_release);
     join_read_workers();
 
     const size_t expected = k_write_threads * k_items_per_writer;

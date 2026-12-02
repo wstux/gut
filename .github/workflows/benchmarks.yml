@@ -30,7 +30,9 @@ jobs:
 
     - name: Run google benchmarks
       run: |
-        ./build_release/test/perf_gut_queue --benchmark_format=json > perf_common.json
+        ./build_release/test/perf_gut_queue --benchmark_format=json > perf_queue.json
+        ./build_release/test/perf_gut_filequeue_tail --benchmark_format=json > perf_tail.json
+        jq -s '.[0] * {benchmarks: (.[0].benchmarks + .[1].benchmarks)}' perf_queue.json perf_tail.json > perf_common.json
 
     - name: Disable commit-msg hooks for bot
       run: rm -rf .git/hooks/commit-msg

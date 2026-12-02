@@ -32,11 +32,10 @@
 
 #include "gut/fileitem.h"
 #include "gut/logging_handler.h"
-#include "gut/details/fwd.h"
-#include "gut/details/filequeue/queue.h"
 
 namespace wstux {
 namespace gut {
+namespace details { namespace fq { class cleaner; class queue; class sink_queue; }}
 
 class sink_filequeue final
 {
@@ -45,6 +44,14 @@ public:
     using ptr = std::unique_ptr<sink_filequeue>;
 
 public:
+    ~sink_filequeue();
+
+    sink_filequeue(const sink_filequeue& other) = delete;
+    sink_filequeue& operator=(const sink_filequeue& other) = delete;
+
+    sink_filequeue(sink_filequeue&& other) noexcept = delete;
+    sink_filequeue& operator=(sink_filequeue&& other) noexcept = delete;
+
     /// \brief  Creates a new, empty item in the queue's working directory (`proc`).
     /// \return a pointer to the created element, or nullptr in the event of a file
     ///     system error or if the stop flag is triggered.
@@ -70,6 +77,13 @@ public:
                             logging_handler::ptr p_logger = logging_handler::ptr());
 
 private:
+#if defined(GUT_QUEUE_SINK_FILEQUEUE_SIZE)
+    static constexpr std::size_t k_queue_size = GUT_QUEUE_SINK_FILEQUEUE_SIZE;
+#else
+    static constexpr std::size_t k_queue_size = 168;
+#endif
+
+private:
     friend filequeue;
     friend ptr std::make_unique<sink_filequeue>(const std::string_view&, const std::function<bool()>&,
         ::wstux::gut::logging_handler::ptr&&);
@@ -78,13 +92,17 @@ private:
 
     bool open();
 
+    details::fq::sink_queue& queue() noexcept;
+
+    const details::fq::sink_queue& queue() const noexcept;
+
 private:
     const std::string m_path;
     const std::function<bool()> m_is_stop_fn;
 
     logging_handler::ptr m_p_logger;
 
-    details::fq::sink_queue m_queue;
+    alignas(std::max_align_t) std::byte m_queue[k_queue_size];
 };
 
 class filequeue final
@@ -94,6 +112,14 @@ public:
     using ptr = std::unique_ptr<filequeue>;
 
 public:
+    ~filequeue();
+
+    filequeue(const filequeue& other) = delete;
+    filequeue& operator=(const filequeue& other) = delete;
+
+    filequeue(filequeue&& other) noexcept = delete;
+    filequeue& operator=(filequeue&& other) noexcept = delete;
+
     /// \brief  Creates a new, empty item in the queue's working directory (`proc`).
     /// \return a pointer to the created element, or nullptr in the event of a file
     ///     system error or if the stop flag is triggered.
@@ -143,6 +169,15 @@ public:
                             logging_handler::ptr p_logger = logging_handler::ptr());
 
 private:
+    using cleaner_ptr_t = std::shared_ptr<details::fq::cleaner>;
+
+#if defined(GUT_QUEUE_FILEQUEUE_SIZE)
+    static constexpr std::size_t k_queue_size = GUT_QUEUE_FILEQUEUE_SIZE;
+#else
+    static constexpr std::size_t k_queue_size = 504;
+#endif
+
+private:
     friend ptr std::make_unique<filequeue>(const std::string_view&, const std::function<bool()>&,
         ::wstux::gut::logging_handler::ptr&&);
 
@@ -150,15 +185,19 @@ private:
 
     bool open();
 
+    details::fq::queue& queue() noexcept;
+
+    const details::fq::queue& queue() const noexcept;
+
 private:
     const std::string m_path;
     const std::function<bool()> m_is_stop_fn;
 
     logging_handler::ptr m_p_logger;
 
-    details::fq::cleaner_ptr_t m_p_cleaner;
+    cleaner_ptr_t m_p_cleaner;
 
-    details::fq::queue m_queue;
+    alignas(std::max_align_t) std::byte m_queue[k_queue_size];
 };
 
 } // namespace gut

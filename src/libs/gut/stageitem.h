@@ -25,21 +25,22 @@
 #ifndef _LIBS_GUT_STAGEITEM_H_
 #define _LIBS_GUT_STAGEITEM_H_
 
+#include <sys/types.h>
+
+#include <cstddef>
 #include <memory>
 #include <string_view>
 
 #include "gut/logging_handler.h"
-#include "gut/details/entry.h"
 
 namespace wstux {
 namespace gut {
 namespace details {
-namespace fq {
 
-class queue;
-class sink_queue;
+class entry;
 
-} // namespace fw
+namespace fq { class queue; class sink_queue; } // namespace fw
+
 } // namespace details
 
 class stagequeue;
@@ -82,6 +83,12 @@ public:
 
 public:
     ~stageitem();
+
+    stageitem(const stageitem& other) = delete;
+    stageitem& operator=(const stageitem& other) = delete;
+
+    stageitem(stageitem&& other) noexcept = delete;
+    stageitem& operator=(stageitem&& other) noexcept = delete;
 
     /// \brief  Commits the item and moves it to the target output stage.
     /// \return true if the element was successfully committed, otherwise false.
@@ -134,11 +141,18 @@ public:
     void unmap();
 
     /// \brief  Writes size bytes from p_data into the item's file starting at offset.
+    /// \param  offset - byte offset in the file at which to begin writing.
     /// \param  p_data - the source data buffer (must not be nullptr).
     /// \param  size - number of bytes to write.
-    /// \param  offset - byte offset in the file at which to begin writing.
     /// \return Number of bytes actually written on success, or -1 on error.
-    ssize_t write(const char* p_data, const ssize_t size, const off64_t offset);
+    ssize_t write(const off64_t offset, const char* p_data, const ssize_t size);
+
+private:
+#if defined(GUT_QUEUE_ITEM_SIZE)
+    static constexpr std::size_t k_entry_size = GUT_QUEUE_ITEM_SIZE;
+#else
+    static constexpr std::size_t k_entry_size = 72;
+#endif
 
 private:
     friend class stagequeue;
@@ -147,9 +161,13 @@ private:
 
     stageitem(details::fq::sink_queue& commit_queue, details::fq::queue& rollback_queue, const logging_handler::ptr& p_logger);
 
+    details::entry& entry() noexcept;
+
+    const details::entry& entry() const noexcept;
+
 private:
     const logging_handler::ptr& m_p_logger;
-    details::entry m_entry;
+    alignas(std::max_align_t) std::byte m_entry[k_entry_size];
 
     details::fq::sink_queue& m_commit_queue;
     details::fq::queue& m_rollback_queue;

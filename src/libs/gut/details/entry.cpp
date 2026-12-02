@@ -280,7 +280,7 @@ void entry::unmap()
     }
 }
 
-ssize_t entry::write(const char* p_data, const ssize_t size, const off64_t offset)
+ssize_t entry::write(const off64_t offset, const char* p_data, const ssize_t size)
 {
     ssize_t total = 0;
 

@@ -29,6 +29,7 @@
 #include "gut/stagequeue.h"
 #include "gut/details/logging.h"
 #include "gut/details/filequeue/cleaner.h"
+#include "gut/details/filequeue/queue.h"
 
 namespace wstux {
 namespace gut {
@@ -64,16 +65,45 @@ std::string make_queue_path(const std::string_view& root_path, const std::string
 
 } // <anonymous> namespace
 
+////////////////////////////////////////////////////////////////////////////////
+// struct stagequeue::private_data
+
+struct stagequeue::private_data final
+{
+    private_data(const std::string_view& path, const std::function<bool()>& is_stop_fn, const logging_handler::ptr& p_logger)
+        : p_cleaner(std::make_shared<details::fq::cleaner>(is_stop_fn))
+        , input(make_queue_path(path, "input"), p_cleaner, p_logger, is_stop_fn)
+        , proc(make_queue_path(path, "proc"), p_logger, is_stop_fn)
+        , output(make_queue_path(path, "output"), p_logger, is_stop_fn)
+    {}
+
+    private_data(const std::string_view& path, const std::string_view& out_path,
+                 const std::function<bool()>& is_stop_fn, const logging_handler::ptr& p_logger)
+        : p_cleaner(std::make_shared<details::fq::cleaner>(is_stop_fn))
+        , input(make_queue_path(path, "input"), p_cleaner, p_logger, is_stop_fn)
+        , proc(make_queue_path(path, "proc"), p_logger, is_stop_fn)
+        , output(make_queue_path(out_path, "input"), p_logger, is_stop_fn)
+    {}
+
+    details::fq::cleaner_ptr_t p_cleaner;
+
+    details::fq::queue input;
+    details::fq::sink_queue proc;
+    details::fq::sink_queue output;
+};
+
+////////////////////////////////////////////////////////////////////////////////
+// class stagequeue
+
 stagequeue::stagequeue(const std::string_view& path, const std::function<bool()>& is_stop_fn, logging_handler::ptr&& p_logger)
     : m_path(path)
     , m_is_stop_fn(is_stop_fn)
     , m_p_logger(std::move(p_logger))
-    , m_p_cleaner(std::make_shared<details::fq::cleaner>(m_is_stop_fn))
-    , m_input(make_queue_path(path, "input"), m_p_cleaner, m_p_logger, m_is_stop_fn)
-    , m_proc(make_queue_path(path, "proc"), m_p_logger, m_is_stop_fn)
-    , m_output(make_queue_path(path, "output"), m_p_logger, m_is_stop_fn)
 {
-    static_assert(std::is_same<details::fq::cleaner_ptr_t, details::fq::cleaner::ptr>::value);
+    static_assert(sizeof(private_data) == k_private_data_size, "Size mismatch");
+    static_assert(alignof(private_data) <= alignof(std::max_align_t), "Over-aligned type!");
+
+    ::new (m_private_data) private_data(path, m_is_stop_fn, m_p_logger);
 }
 
 stagequeue::stagequeue(const std::string_view& path, const std::string_view& out_path,
@@ -81,12 +111,16 @@ stagequeue::stagequeue(const std::string_view& path, const std::string_view& out
     : m_path(path)
     , m_is_stop_fn(is_stop_fn)
     , m_p_logger(std::move(p_logger))
-    , m_p_cleaner(std::make_shared<details::fq::cleaner>(m_is_stop_fn))
-    , m_input(make_queue_path(path, "input"), m_p_cleaner, m_p_logger, m_is_stop_fn)
-    , m_proc(make_queue_path(path, "proc"), m_p_logger, m_is_stop_fn)
-    , m_output(make_queue_path(out_path, "input"), m_p_logger, m_is_stop_fn)
 {
-    static_assert(std::is_same<details::fq::cleaner_ptr_t, details::fq::cleaner::ptr>::value);
+    static_assert(sizeof(private_data) == k_private_data_size, "Size mismatch");
+    static_assert(alignof(private_data) <= alignof(std::max_align_t), "Over-aligned type!");
+
+    ::new (m_private_data) private_data(path, out_path, m_is_stop_fn, m_p_logger);
+}
+
+stagequeue::~stagequeue()
+{
+    impl().~private_data();
 }
 
 /**
@@ -116,13 +150,13 @@ bool stagequeue::cleanup_garbage(int secs_offset, const std::string_view& path,
  */
 stagequeue::item::ptr stagequeue::create()
 {
-    item::ptr p_item = std::make_unique<item>(m_output, m_input, std::as_const(m_p_logger));
+    item::ptr p_item = std::make_unique<item>(impl().output, impl().input, std::as_const(m_p_logger));
 
-    if (! m_proc.create_item(p_item->m_entry)) {
-        assert(! p_item->m_entry.is_alive());
+    if (! impl().proc.create_item(p_item->entry())) {
+        assert(! p_item->entry().is_alive());
         p_item.reset();
     } else {
-        assert(p_item->m_entry.is_alive());
+        assert(p_item->entry().is_alive());
     }
     return p_item;
 }
@@ -192,17 +226,27 @@ stagequeue::ptr stagequeue::create_queue(const std::string_view& path, const std
     return p_queue;
 }
 
+stagequeue::private_data& stagequeue::impl() noexcept
+{
+    return *std::launder(reinterpret_cast<private_data*>(m_private_data));
+}
+
+const stagequeue::private_data& stagequeue::impl() const noexcept
+{
+    return *std::launder(reinterpret_cast<const private_data*>(m_private_data));
+}
+
 bool stagequeue::open()
 {
-    if (! m_input.open()) {
+    if (! impl().input.open()) {
         GUT_LOG_ERROR(m_p_logger, "Failed to open input directory");
         return false;
     }
-    if (! m_proc.open()) {
+    if (! impl().proc.open()) {
         GUT_LOG_ERROR(m_p_logger, "Failed to open processing directory");
         return false;
     }
-    if (! m_output.open()) {
+    if (! impl().output.open()) {
         GUT_LOG_ERROR(m_p_logger, "Failed to open output directory");
         return false;
     }
@@ -220,13 +264,13 @@ bool stagequeue::open()
  */
 stagequeue::item::ptr stagequeue::pop(size_t wait_ms)
 {
-    item::ptr p_item = std::make_unique<item>(m_output, m_input, std::as_const(m_p_logger));
+    item::ptr p_item = std::make_unique<item>(impl().output, impl().input, std::as_const(m_p_logger));
 
-    if (! m_input.pop_item(p_item->m_entry, m_proc, wait_ms)) {
-        assert(! p_item->m_entry.is_alive());
+    if (! impl().input.pop_item(p_item->entry(), impl().proc, wait_ms)) {
+        assert(! p_item->entry().is_alive());
         p_item.reset();
     } else {
-        assert(p_item->m_entry.is_alive());
+        assert(p_item->entry().is_alive());
     }
     return p_item;
 }
@@ -261,18 +305,18 @@ bool stagequeue::rollback(const std::string_view& path, const std::function<bool
     while (! is_stop_fn()) {
         item::ptr p_item = std::make_unique<item>(dead, input, p_logger);
 
-        if (! proc.pop_item(p_item->m_entry, proc, 0)) {
+        if (! proc.pop_item(p_item->entry(), proc, 0)) {
             break;
         }
 
         if (rollback_fn(p_item)) {
             if (! p_item->rollback()) {
-                GUT_LOG_ERROR(p_logger, "Failed to move item %s to input directory", p_item->m_entry.name().data());
+                GUT_LOG_ERROR(p_logger, "Failed to move item %s to input directory", p_item->entry().name().data());
                 all_rolled_back = false;
             }
         } else {
             if (! p_item->commit()) {
-                GUT_LOG_ERROR(p_logger, "Failed to move item %s to dead directory", p_item->m_entry.name().data());
+                GUT_LOG_ERROR(p_logger, "Failed to move item %s to dead directory", p_item->entry().name().data());
             }
             all_rolled_back = false;
         }
