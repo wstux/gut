@@ -55,22 +55,91 @@ public:
     circular_buffer(const circular_buffer&) = delete;
     circular_buffer& operator=(const circular_buffer&) = delete;
 
+    T& back()
+    {
+        assert(! empty());
+        return *ptr_at((m_tail + N - 1) % N);
+    }
+
+    const T& back() const
+    {
+        assert(! empty());
+        return *ptr_at((m_tail + N - 1) % N);
+    }
+
     constexpr size_type capacity() const noexcept { return N; }
 
     void clear() noexcept
     {
-        while (! empty()) {
-            pop_front();
+        if constexpr (! std::is_trivially_destructible_v<T>) {
+            size_type idx = m_head;
+            for (size_type i = 0; i < m_size; ++i) {
+                ptr_at(idx)->~T();
+                idx = (idx + 1 == N) ? 0 : idx + 1;
+            }
         }
+        m_head = 0;
+        m_tail = 0;
+        m_size = 0;
     }
 
     template <typename... Args>
     void emplace_back(Args&&... args)
     {
         assert(! full());
-        T* ptr = ::new (static_cast<void*>(ptr_at(m_tail))) T(std::forward<Args>(args)...);
+        ::new (static_cast<void*>(ptr_at(m_tail))) T(std::forward<Args>(args)...);
         m_tail = (m_tail + 1) % N;
         ++m_size;
+    }
+
+    template <typename... Args>
+    bool emplace_ordered(Args&&... args)
+    {
+        T value(std::forward<Args>(args)...);
+
+        if (empty() || back() < value) {
+            if (full()) {
+                return false;
+            }
+            emplace_back(std::move(value));
+            return true;
+        }
+
+        assert(! full());
+
+        size_type pos = m_size;
+        while (pos > 0) {
+            const size_type prev_idx = (m_head + pos - 1) % N;
+            const T& elem = *ptr_at(prev_idx);
+            if (elem == value) {
+                return false;
+            }
+            if (elem < value) {
+                break;
+            }
+            --pos;
+        }
+
+            for (size_type i = m_size; i > pos; --i) {
+                const size_type dst_idx = (m_head + i) % N;
+                const size_type src_idx = (m_head + i - 1) % N;
+                if (i == m_size) {
+                    ::new (static_cast<void*>(ptr_at(dst_idx))) T(std::move(*ptr_at(src_idx)));
+                } else {
+                    *ptr_at(dst_idx) = std::move(*ptr_at(src_idx));
+                }
+            }
+
+            const size_type insert_idx = (m_head + pos) % N;
+            if (pos == m_size) {
+                ::new (static_cast<void*>(ptr_at(insert_idx))) T(std::move(value));
+            } else {
+                *ptr_at(insert_idx) = std::move(value);
+            }
+
+            m_tail = (m_tail + 1) % N;
+            ++m_size;
+            return true;
     }
 
     bool empty() const noexcept { return m_size == 0; }
@@ -89,9 +158,18 @@ public:
 
     bool full() const noexcept { return m_size == N; }
 
+    void pop_back() noexcept
+    {
+        if (! empty()) {
+            m_tail = (m_tail + N - 1) % N;
+            ptr_at(m_tail)->~T();
+            --m_size;
+        }
+    }
+
     void pop_front() noexcept
     {
-        if (!empty()) {
+        if (! empty()) {
             ptr_at(m_head)->~T();
             m_head = (m_head + 1) % N;
             m_size--;
@@ -114,6 +192,94 @@ public:
         ++m_size;
     }
 
+    bool push_ordered(const T& value)
+    {
+        assert(! full());
+
+        if (empty() || back() < value) {
+            emplace_back(value);
+            return true;
+        }
+
+        size_type pos = m_size;
+        while (pos > 0) {
+            const size_type prev_idx = (m_head + pos - 1) % N;
+            const T& elem = *ptr_at(prev_idx);
+            if (elem == value) {
+                return false;
+            }
+            if (elem < value) {
+                break;
+            }
+            --pos;
+        }
+
+        for (size_type i = m_size; i > pos; --i) {
+            const size_type dst_idx = (m_head + i) % N;
+            const size_type src_idx = (m_head + i - 1) % N;
+            if (i == m_size) {
+                ::new (static_cast<void*>(ptr_at(dst_idx))) T(std::move(*ptr_at(src_idx)));
+            } else {
+                *ptr_at(dst_idx) = std::move(*ptr_at(src_idx));
+            }
+        }
+
+        const size_type insert_idx = (m_head + pos) % N;
+        if (pos == m_size) {
+            ::new (static_cast<void*>(ptr_at(insert_idx))) T(value);
+        } else {
+            *ptr_at(insert_idx) = value;
+        }
+
+        m_tail = (m_tail + 1) % N;
+        ++m_size;
+        return true;
+    }
+
+    bool push_ordered(T&& value)
+    {
+        assert(! full());
+
+        if (empty() || back() < value) {
+            emplace_back(value);
+            return true;
+        }
+
+        size_type pos = m_size;
+        while (pos > 0) {
+            const size_type prev_idx = (m_head + pos - 1) % N;
+            const T& elem = *ptr_at(prev_idx);
+            if (elem == value) {
+                return false;
+            }
+            if (elem < value) {
+                break;
+            }
+            --pos;
+        }
+
+        for (size_type i = m_size; i > pos; --i) {
+            const size_type dst_idx = (m_head + i) % N;
+            const size_type src_idx = (m_head + i - 1) % N;
+            if (i == m_size) {
+                ::new (static_cast<void*>(ptr_at(dst_idx))) T(std::move(*ptr_at(src_idx)));
+            } else {
+                *ptr_at(dst_idx) = std::move(*ptr_at(src_idx));
+            }
+        }
+
+        const size_type insert_idx = (m_head + pos) % N;
+        if (pos == m_size) {
+            ::new (static_cast<void*>(ptr_at(insert_idx))) T(std::move(value));
+        } else {
+            *ptr_at(insert_idx) = std::move(value);
+        }
+
+        m_tail = (m_tail + 1) % N;
+        ++m_size;
+        return true;
+    }
+
     size_type size() const noexcept { return m_size; }
 
 private:
@@ -123,15 +289,9 @@ private:
     };
 
 private:
-    T* ptr_at(size_type index) noexcept
-    {
-        return reinterpret_cast<T*>(m_storage[index].data.data());
-    }
+    T* ptr_at(size_type index) noexcept { return reinterpret_cast<T*>(m_storage[index].data.data()); }
 
-    const T* ptr_at(size_type index) const noexcept
-    {
-        return reinterpret_cast<const T*>(m_storage[index].data.data());
-    }
+    const T* ptr_at(size_type index) const noexcept { return reinterpret_cast<const T*>(m_storage[index].data.data()); }
 
 private:
     std::array<value_storage, N> m_storage;
