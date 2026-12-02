@@ -25,14 +25,17 @@
 #ifndef _LIBS_GUT_FILEITEM_H_
 #define _LIBS_GUT_FILEITEM_H_
 
+#include <sys/types.h>
+
+#include <cstddef>
 #include <memory>
 #include <string_view>
 
 #include "gut/logging_handler.h"
-#include "gut/details/entry.h"
 
 namespace wstux {
 namespace gut {
+namespace details { class entry; } // namespace details
 
 class filequeue;
 class sink_filequeue;
@@ -66,15 +69,26 @@ public:
     ssize_t write(const off64_t offset, const char* p_data, const ssize_t size);
 
 private:
+#if defined(GUT_QUEUE_ITEM_SIZE)
+    static constexpr std::size_t k_entry_size = GUT_QUEUE_ITEM_SIZE;
+#else
+    static constexpr std::size_t k_entry_size = 72;
+#endif
+
+private:
     friend filequeue;
     friend sink_filequeue;
     friend ptr std::make_unique<fileitem>(::wstux::gut::logging_handler::ptr&);
 
     explicit fileitem(logging_handler::ptr& p_logger);
 
+    details::entry& entry() noexcept;
+
+    const details::entry& entry() const noexcept;
+
 private:
     const logging_handler::ptr& m_p_logger;
-    details::entry m_entry;
+    alignas(std::max_align_t) std::byte m_entry[k_entry_size];
 };
 
 } // namespace gut

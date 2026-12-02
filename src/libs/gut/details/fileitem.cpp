@@ -25,35 +25,51 @@
 #include <cassert>
 
 #include "gut/fileitem.h"
+#include "gut/details/entry.h"
 
 namespace wstux {
 namespace gut {
 
 fileitem::fileitem(logging_handler::ptr& p_logger)
     : m_p_logger(p_logger)
-    , m_entry(m_p_logger)
-{}
+{
+    static_assert(sizeof(details::entry) == k_entry_size, "Size mismatch");
+    static_assert(alignof(details::entry) <= alignof(std::max_align_t), "Over-aligned type!");
+
+    ::new (m_entry) details::entry(m_p_logger);
+}
 
 fileitem::~fileitem()
 {
-    m_entry.close();
+    entry().close();
+    entry().~entry();
+}
+
+details::entry& fileitem::entry() noexcept
+{
+    return *std::launder(reinterpret_cast<details::entry*>(m_entry));
+}
+
+const details::entry& fileitem::entry() const noexcept
+{
+    return *std::launder(reinterpret_cast<const details::entry*>(m_entry));
 }
 
 bool fileitem::is_alive() const
 {
-    return m_entry.is_alive();
+    return entry().is_alive();
 }
 
 bool fileitem::is_mapped() const
 {
-    return m_entry.is_mapped();
+    return entry().is_mapped();
 }
 
 const void* fileitem::map()
 {
     const off64_t file_size = size();
     if (file_size > 0) {
-        return m_entry.map(0, file_size);
+        return entry().map(0, file_size);
     }
     return nullptr;
 }
@@ -61,14 +77,14 @@ const void* fileitem::map()
 const void* fileitem::map(const off64_t offset, const size_t size)
 {
     if (size > 0 && ((off64_t)(offset + size) > 0) && (fileitem::size() >= (off64_t)(offset + size))) {
-        return m_entry.map(offset, size);
+        return entry().map(offset, size);
     }
     return nullptr;
 }
 
 ssize_t fileitem::read(const off64_t offset, char* p_buffer, const size_t size)
 {
-    return m_entry.read(offset, p_buffer, size);
+    return entry().read(offset, p_buffer, size);
 }
 
 bool fileitem::remove()
@@ -76,27 +92,27 @@ bool fileitem::remove()
     if (is_mapped()) {
         return false;
     }
-    return m_entry.remove();
+    return entry().remove();
 }
 
 ssize_t fileitem::size() const
 {
-    return m_entry.size();
+    return entry().size();
 }
 
 bool fileitem::truncate(const size_t size)
 {
-    return m_entry.truncate(size);
+    return entry().truncate(size);
 }
 
 void fileitem::unmap()
 {
-    m_entry.unmap();
+    entry().unmap();
 }
 
 ssize_t fileitem::write(const off64_t offset, const char* p_data, const ssize_t size)
 {
-    return m_entry.write(offset, p_data, size);
+    return entry().write(offset, p_data, size);
 }
 
 } // namespace gut

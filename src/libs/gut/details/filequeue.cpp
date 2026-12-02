@@ -70,11 +70,11 @@ sink_filequeue::item::ptr sink_filequeue::create()
 {
     item::ptr p_item = std::make_unique<item>(m_p_logger);
 
-    if (! m_queue.create_item(p_item->m_entry)) {
-        assert(! p_item->m_entry.is_alive());
+    if (! m_queue.create_item(p_item->entry())) {
+        assert(! p_item->entry().is_alive());
         p_item.reset();
     } else {
-        assert(p_item->m_entry.is_alive());
+        assert(p_item->entry().is_alive());
     }
     return p_item;
 }
@@ -113,9 +113,9 @@ bool sink_filequeue::push(const item::ptr& p_item)
 {
     assert(p_item);
 
-    const bool rc = m_queue.push_item(p_item->m_entry);
+    const bool rc = m_queue.push_item(p_item->entry());
     if (rc) {
-        assert(p_item->m_entry.is_alive());
+        assert(p_item->entry().is_alive());
     }
     return rc;
 }
@@ -142,11 +142,11 @@ filequeue::item::ptr filequeue::create()
 {
     item::ptr p_item = std::make_unique<item>(m_p_logger);
 
-    if (! m_queue.create_item(p_item->m_entry)) {
-        assert(! p_item->m_entry.is_alive());
+    if (! m_queue.create_item(p_item->entry())) {
+        assert(! p_item->entry().is_alive());
         p_item.reset();
     } else {
-        assert(p_item->m_entry.is_alive());
+        assert(p_item->entry().is_alive());
     }
     return p_item;
 }
@@ -185,11 +185,11 @@ filequeue::item::ptr filequeue::pop(filequeue& queue, size_t wait_ms)
 {
     item::ptr p_item = std::make_unique<item>(m_p_logger);
 
-    if (! m_queue.pop_item(p_item->m_entry, queue.m_queue, wait_ms)) {
-        assert(! p_item->m_entry.is_alive());
+    if (! m_queue.pop_item(p_item->entry(), queue.m_queue, wait_ms)) {
+        assert(! p_item->entry().is_alive());
         p_item.reset();
     } else {
-        assert(p_item->m_entry.is_alive());
+        assert(p_item->entry().is_alive());
     }
     return p_item;
 }
@@ -198,11 +198,11 @@ filequeue::item::ptr filequeue::pop(sink_filequeue& queue, size_t wait_ms)
 {
     item::ptr p_item = std::make_unique<item>(m_p_logger);
 
-    if (! m_queue.pop_item(p_item->m_entry, queue.m_queue, wait_ms)) {
-        assert(! p_item->m_entry.is_alive());
+    if (! m_queue.pop_item(p_item->entry(), queue.m_queue, wait_ms)) {
+        assert(! p_item->entry().is_alive());
         p_item.reset();
     } else {
-        assert(p_item->m_entry.is_alive());
+        assert(p_item->entry().is_alive());
     }
     return p_item;
 }
@@ -211,9 +211,9 @@ bool filequeue::push(const item::ptr& p_item)
 {
     assert(p_item);
 
-    const bool rc = m_queue.push_item(p_item->m_entry);
+    const bool rc = m_queue.push_item(p_item->entry());
     if (rc) {
-        assert(p_item->m_entry.is_alive());
+        assert(p_item->entry().is_alive());
     }
     return rc;
 }
