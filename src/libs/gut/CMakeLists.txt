@@ -20,6 +20,12 @@ if (GUT_QUEUE_STAGEQUEUE_SIZE)
 endif()
 
 LibTarget(gut STATIC
+    HEADERS
+        fileitem.h
+        filequeue.h
+        logging_handler.h
+        stageitem.h
+        stagequeue.h
     SOURCES
         details/directory.cpp
         details/entry.cpp
