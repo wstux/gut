@@ -25,6 +25,7 @@
 #include <cassert>
 
 #include "gut/stageitem.h"
+#include "gut/details/entry.h"
 #include "gut/details/logging.h"
 #include "gut/details/filequeue/queue.h"
 
@@ -33,14 +34,19 @@ namespace gut {
 
 stageitem::stageitem(details::fq::sink_queue& commit_queue, details::fq::queue& rollback_queue, const logging_handler::ptr& p_logger)
     : m_p_logger(p_logger)
-    , m_entry(m_p_logger)
     , m_commit_queue(commit_queue)
     , m_rollback_queue(rollback_queue)
-{}
+{
+    static_assert(sizeof(details::entry) == k_entry_size, "Size mismatch");
+    static_assert(alignof(details::entry) <= alignof(std::max_align_t), "Over-aligned type!");
+
+    ::new (m_entry) details::entry(m_p_logger);
+}
 
 stageitem::~stageitem()
 {
-    m_entry.close();
+    entry().close();
+    entry().~entry();
 }
 
 /**
@@ -50,32 +56,42 @@ stageitem::~stageitem()
  */
 bool stageitem::commit()
 {
-    assert(m_entry.is_alive());
+    assert(entry().is_alive());
     assert(! m_is_moved);
 
     if (m_is_moved) {
-        GUT_LOG_ERROR(m_p_logger, "Item '%s' already has been commited", m_entry.name().data());
+        GUT_LOG_ERROR(m_p_logger, "Item '%s' already has been commited", entry().name().data());
         return false;
     }
 
-    const bool rc = m_commit_queue.push_item(m_entry);
+    const bool rc = m_commit_queue.push_item(entry());
     if (rc) {
         m_is_moved = true;
-        m_entry.close();
+        entry().close();
         return true;
     }
 
     return false;
 }
 
+details::entry& stageitem::entry() noexcept
+{
+    return *std::launder(reinterpret_cast<details::entry*>(m_entry));
+}
+
+const details::entry& stageitem::entry() const noexcept
+{
+    return *std::launder(reinterpret_cast<const details::entry*>(m_entry));
+}
+
 bool stageitem::is_alive() const
 {
-    return m_entry.is_alive();
+    return entry().is_alive();
 }
 
 bool stageitem::is_mapped() const
 {
-    return m_entry.is_mapped();
+    return entry().is_mapped();
 }
 
 /**
@@ -89,7 +105,7 @@ const void* stageitem::map()
 {
     const off64_t file_size = size();
     if (file_size > 0) {
-        return m_entry.map(0, file_size);
+        return entry().map(0, file_size);
     }
     return nullptr;
 }
@@ -97,14 +113,14 @@ const void* stageitem::map()
 const void* stageitem::map(const off64_t offset, const size_t size)
 {
     if (size > 0 && ((off64_t)(offset + size) > 0) && (stageitem::size() >= (off64_t)(offset + size))) {
-        return m_entry.map(offset, size);
+        return entry().map(offset, size);
     }
     return nullptr;
 }
 
 ssize_t stageitem::read(const off64_t offset, char* p_buffer, const size_t size)
 {
-    return m_entry.read(offset, p_buffer, size);
+    return entry().read(offset, p_buffer, size);
 }
 
 /**
@@ -116,7 +132,7 @@ bool stageitem::remove()
     if (is_mapped()) {
         return false;
     }
-    return m_entry.remove();
+    return entry().remove();
 }
 
 /**
@@ -125,17 +141,17 @@ bool stageitem::remove()
  */
 bool stageitem::rollback()
 {
-    assert(m_entry.is_alive());
+    assert(entry().is_alive());
     assert(! m_is_moved);
 
     if (m_is_moved) {
-        GUT_LOG_ERROR(m_p_logger, "Item '%s' already has been rollbacked", m_entry.name().data());
+        GUT_LOG_ERROR(m_p_logger, "Item '%s' already has been rollbacked", entry().name().data());
         return false;
     }
 
-    if (m_rollback_queue.push_item(m_entry)) {
+    if (m_rollback_queue.push_item(entry())) {
         m_is_moved = true;
-        m_entry.close();
+        entry().close();
         return true;
     }
 
@@ -144,7 +160,7 @@ bool stageitem::rollback()
 
 ssize_t stageitem::size() const
 {
-    return m_entry.size();
+    return entry().size();
 }
 
 /**
@@ -154,7 +170,7 @@ ssize_t stageitem::size() const
  */
 bool stageitem::truncate(const size_t size)
 {
-    return m_entry.truncate(size);
+    return entry().truncate(size);
 }
 
 /**
@@ -162,12 +178,12 @@ bool stageitem::truncate(const size_t size)
  */
 void stageitem::unmap()
 {
-    m_entry.unmap();
+    entry().unmap();
 }
 
 ssize_t stageitem::write(const off64_t offset, const char* p_data, const ssize_t size)
 {
-    return m_entry.write(offset, p_data, size);
+    return entry().write(offset, p_data, size);
 }
 
 } // namespace gut

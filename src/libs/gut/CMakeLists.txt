@@ -1,3 +1,9 @@
+set(GUT_QUEUE_ITEM_SIZE "" CACHE STRING "Size of internal queue item buffer in bytes")
+
+if (GUT_QUEUE_ITEM_SIZE)
+    set(GUT_QUEUE_ITEM_SIZE_COMPILE_DEFINITION "GUT_QUEUE_ITEM_SIZE=${GUT_QUEUE_ITEM_SIZE}")
+endif()
+
 LibTarget(gut STATIC
     SOURCES
         details/directory.cpp
@@ -15,4 +21,6 @@ LibTarget(gut STATIC
         details/utils/tmp_dir.cpp
     INCLUDE_DIR
         src/libs
+    COMPILE_DEFINITIONS
+        ${GUT_QUEUE_ITEM_SIZE_COMPILE_DEFINITION}
 )

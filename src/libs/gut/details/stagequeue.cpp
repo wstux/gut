@@ -118,11 +118,11 @@ stagequeue::item::ptr stagequeue::create()
 {
     item::ptr p_item = std::make_unique<item>(m_output, m_input, std::as_const(m_p_logger));
 
-    if (! m_proc.create_item(p_item->m_entry)) {
-        assert(! p_item->m_entry.is_alive());
+    if (! m_proc.create_item(p_item->entry())) {
+        assert(! p_item->entry().is_alive());
         p_item.reset();
     } else {
-        assert(p_item->m_entry.is_alive());
+        assert(p_item->entry().is_alive());
     }
     return p_item;
 }
@@ -222,11 +222,11 @@ stagequeue::item::ptr stagequeue::pop(size_t wait_ms)
 {
     item::ptr p_item = std::make_unique<item>(m_output, m_input, std::as_const(m_p_logger));
 
-    if (! m_input.pop_item(p_item->m_entry, m_proc, wait_ms)) {
-        assert(! p_item->m_entry.is_alive());
+    if (! m_input.pop_item(p_item->entry(), m_proc, wait_ms)) {
+        assert(! p_item->entry().is_alive());
         p_item.reset();
     } else {
-        assert(p_item->m_entry.is_alive());
+        assert(p_item->entry().is_alive());
     }
     return p_item;
 }
@@ -261,18 +261,18 @@ bool stagequeue::rollback(const std::string_view& path, const std::function<bool
     while (! is_stop_fn()) {
         item::ptr p_item = std::make_unique<item>(dead, input, p_logger);
 
-        if (! proc.pop_item(p_item->m_entry, proc, 0)) {
+        if (! proc.pop_item(p_item->entry(), proc, 0)) {
             break;
         }
 
         if (rollback_fn(p_item)) {
             if (! p_item->rollback()) {
-                GUT_LOG_ERROR(p_logger, "Failed to move item %s to input directory", p_item->m_entry.name().data());
+                GUT_LOG_ERROR(p_logger, "Failed to move item %s to input directory", p_item->entry().name().data());
                 all_rolled_back = false;
             }
         } else {
             if (! p_item->commit()) {
-                GUT_LOG_ERROR(p_logger, "Failed to move item %s to dead directory", p_item->m_entry.name().data());
+                GUT_LOG_ERROR(p_logger, "Failed to move item %s to dead directory", p_item->entry().name().data());
             }
             all_rolled_back = false;
         }
