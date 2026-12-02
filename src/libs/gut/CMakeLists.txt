@@ -1,7 +1,12 @@
-set(GUT_QUEUE_ITEM_SIZE "" CACHE STRING "Size of internal queue item buffer in bytes")
+set(GUT_QUEUE_ITEM_SIZE       "" CACHE STRING "Size of internal queue item buffer in bytes")
+set(GUT_QUEUE_STAGEQUEUE_SIZE "" CACHE STRING "Size of internal stage queue buffer in bytes")
 
 if (GUT_QUEUE_ITEM_SIZE)
     set(GUT_QUEUE_ITEM_SIZE_COMPILE_DEFINITION "GUT_QUEUE_ITEM_SIZE=${GUT_QUEUE_ITEM_SIZE}")
+endif()
+
+if (GUT_QUEUE_STAGEQUEUE_SIZE)
+    set(GUT_QUEUE_STAGEQUEUE_SIZE_COMPILE_DEFINITION "GUT_QUEUE_STAGEQUEUE_SIZE=${GUT_QUEUE_STAGEQUEUE_SIZE}")
 endif()
 
 LibTarget(gut STATIC
@@ -23,4 +28,5 @@ LibTarget(gut STATIC
         src/libs
     COMPILE_DEFINITIONS
         ${GUT_QUEUE_ITEM_SIZE_COMPILE_DEFINITION}
+        ${GUT_QUEUE_STAGEQUEUE_SIZE_COMPILE_DEFINITION}
 )
