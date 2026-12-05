@@ -85,6 +85,8 @@ private:
     using primary_tier_ptr_t = std::shared_ptr<primary_tier>;
 
 private:
+    void on_inotify_event(uint32_t mask, const std::string_view& name);
+
     /// \brief Rescans nook directory to recover from ::inotify queue overflows (IN_Q_OVERFLOW)
     ///     and refills the sliding window of active primary tiers.
     bool reload();

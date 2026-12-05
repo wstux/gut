@@ -79,14 +79,9 @@ public:
             static_cast<int>(m_p_dir->name().size()), m_p_dir->name().data());
         assert(len > 0 && len < static_cast<int>(sizeof(path)));
 
-        m_wd = m_notifier.add_watch(path, IN_CREATE | IN_MOVED_TO,
-            [this](uint32_t mask, const std::string_view& name) {
-                if (name.empty()) {
-                    m_files.clear();
-                    reload();
-                } else if (mask & (IN_CREATE | IN_MOVED_TO)) {
-                    m_files.emplace(name);
-                }
+        m_wd = m_notifier.add_watch(path, IN_CREATE | IN_MOVED_TO, this,
+            [](void* p_this, uint32_t mask, std::string_view name) -> void {
+                static_cast<active_tier*>(p_this)->on_inotify_event(mask, name);
             });
         if (m_wd < 0) {
             GUT_LOG_WARN(m_p_logger, "Failed to add notify to active directory '%s'. Errno %d", path, errno);
@@ -129,6 +124,16 @@ public:
     const std::string& top() const { return *m_files.begin(); }
 
 private:
+    void on_inotify_event(uint32_t mask, const std::string_view& name)
+    {
+        if (name.empty()) {
+            m_files.clear();
+            reload();
+        } else if (mask & (IN_CREATE | IN_MOVED_TO)) {
+            m_files.emplace(name);
+        }
+    }
+
     /// \brief Scans active directory and populates in-memory cache with all regular filenames.
     void reload()
     {
@@ -205,14 +210,9 @@ public:
             static_cast<int>(m_p_dir->name().size()), m_p_dir->name().data());
         assert(len > 0 && len < static_cast<int>(sizeof(path)));
 
-        m_wd = m_notifier.add_watch(path, IN_CREATE | IN_MOVED_TO,
-            [this](uint32_t mask, const std::string_view& name) {
-                if (name.empty()) {
-                    m_active_pool.clear();
-                    reload();
-                } else if (mask & (IN_CREATE | IN_MOVED_TO)) {
-                    m_active_pool.emplace(name);
-                }
+        m_wd = m_notifier.add_watch(path, IN_CREATE | IN_MOVED_TO, this,
+            [](void* p_this, uint32_t mask, std::string_view name) -> void {
+                static_cast<primary_tier*>(p_this)->on_inotify_event(mask, name);
             });
         if (m_wd < 0) {
             GUT_LOG_WARN(m_p_logger, "Failed to add notify to primary directory '%s'. Errno %d", path, errno);
@@ -296,6 +296,16 @@ public:
     }
 
 private:
+    void on_inotify_event(uint32_t mask, const std::string_view& name)
+    {
+        if (name.empty()) {
+            m_active_pool.clear();
+            reload();
+        } else if (mask & (IN_CREATE | IN_MOVED_TO)) {
+            m_active_pool.emplace(name);
+        }
+    }
+
     /// \brief  Scans current primary directory and populates in-memory cache with all subdirectory names.
     void reload()
     {
@@ -410,6 +420,16 @@ bool tail::get(std::string& filename, tmp_dir::ptr& p_dir, size_t wait_ms)
     return false;
 }
 
+void tail::on_inotify_event(uint32_t mask, const std::string_view& name)
+{
+    if (name.empty()) {
+        m_primary_pool.clear();
+        reload();
+    } else if (mask & (IN_CREATE | IN_MOVED_TO)) {
+        m_primary_pool.emplace(name);
+    }
+}
+
 bool tail::reload()
 {
     dir_reader scanner;
@@ -439,14 +459,9 @@ bool tail::start()
 {
     assert(m_root_wd == -1);
 
-    m_root_wd = m_notifier.add_watch(m_nook_dir.path(), IN_CREATE | IN_MOVED_TO,
-        [this](uint32_t mask, const std::string_view& name) {
-            if (name.empty()) {
-                m_primary_pool.clear();
-                reload();
-            } else if (mask & (IN_CREATE | IN_MOVED_TO)) {
-                m_primary_pool.emplace(name);
-            }
+    m_root_wd = m_notifier.add_watch(m_nook_dir.path(), IN_CREATE | IN_MOVED_TO, this,
+        [](void* p_this, uint32_t mask, std::string_view name) -> void {
+            static_cast<tail*>(p_this)->on_inotify_event(mask, name);
         });
     if (m_root_wd < 0) {
         GUT_LOG_WARN(m_p_logger, "Failed to add notify to directory '%s'. Errno %d", m_nook_dir.path().data(), errno);

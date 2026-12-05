@@ -69,7 +69,7 @@ private:
 TEST_F(notifier_fixture, add_remove_watch)
 {
     details::notifier n;
-    const int wd = n.add_watch(test_dir(), IN_CREATE | IN_MOVED_TO, [](uint32_t, const std::string_view&) {});
+    const int wd = n.add_watch(test_dir(), IN_CREATE | IN_MOVED_TO, nullptr, [](void*, uint32_t, std::string_view) {});
     ASSERT_TRUE(wd > 0) << "Failed to add watch, errno: " << errno << " (path: " << test_dir() << ")";
     EXPECT_NO_THROW(n.remove_watch(wd));
 }
@@ -77,7 +77,7 @@ TEST_F(notifier_fixture, add_remove_watch)
 TEST_F(notifier_fixture, add_watch_empty_path)
 {
     details::notifier n;
-    const int wd = n.add_watch("", IN_CREATE | IN_MOVED_TO, [](uint32_t, const std::string_view&) {});
+    const int wd = n.add_watch("", IN_CREATE | IN_MOVED_TO, nullptr, [](void*, uint32_t, std::string_view) {});
     ASSERT_TRUE(wd == -1);
 }
 
@@ -87,7 +87,7 @@ TEST_F(notifier_fixture, non_existent_path)
     std::filesystem::path path = test_dir();
     path /= "non_existent_dir";
 
-    int wd = n.add_watch(path.c_str(), IN_CREATE, [](uint32_t, const std::string_view&) {});
+    int wd = n.add_watch(path.c_str(), IN_CREATE, nullptr, [](void*, uint32_t, std::string_view) {});
     EXPECT_TRUE(wd == -1);
     EXPECT_TRUE(errno == ENOENT);
 }
@@ -96,16 +96,20 @@ TEST_F(notifier_fixture, file_creation)
 {
     details::notifier n;
 
-    std::string captured_name;
-    uint32_t captured_mask = 0;
-    bool callback_triggered = false;
+    struct сontext
+    {
+        std::string captured_name;
+        uint32_t captured_mask = 0;
+        bool callback_triggered = false;
+    } ctx;
 
-    int wd = n.add_watch(test_dir(), IN_CREATE,
-        [&](uint32_t mask, const std::string_view& name) {
+    int wd = n.add_watch(test_dir(), IN_CREATE, &ctx,
+        [](void* p_this, uint32_t mask, std::string_view name) {
             if (! name.empty()) {
-                callback_triggered = true;
-                captured_mask = mask;
-                captured_name = name;
+                сontext* p_ctx = static_cast<сontext*>(p_this);
+                p_ctx->callback_triggered = true;
+                p_ctx->captured_mask = mask;
+                p_ctx->captured_name = name;
             }
         });
     ASSERT_TRUE(wd > 0);
@@ -119,9 +123,9 @@ TEST_F(notifier_fixture, file_creation)
 
     EXPECT_TRUE(n.fetch(200));
 
-    EXPECT_TRUE(callback_triggered) << "Notifier failed to capture file creation event within timeout";
-    EXPECT_TRUE(captured_name == target_filename);
-    EXPECT_TRUE(captured_mask & IN_CREATE);
+    EXPECT_TRUE(ctx.callback_triggered) << "Notifier failed to capture file creation event within timeout";
+    EXPECT_TRUE(ctx.captured_name == target_filename);
+    EXPECT_TRUE(ctx.captured_mask & IN_CREATE);
 
     n.remove_watch(wd);
 }
@@ -130,16 +134,20 @@ TEST_F(notifier_fixture, file_creation_fetch)
 {
     details::notifier n;
 
-    std::string captured_name;
-    uint32_t captured_mask = 0;
-    bool callback_triggered = false;
+    struct сontext
+    {
+        std::string captured_name;
+        uint32_t captured_mask = 0;
+        bool callback_triggered = false;
+    } ctx;
 
-    int wd = n.add_watch(test_dir(), IN_CREATE,
-        [&](uint32_t mask, const std::string_view& name) {
+    int wd = n.add_watch(test_dir(), IN_CREATE, &ctx,
+        [](void* p_this, uint32_t mask, std::string_view name) {
             if (! name.empty()) {
-                callback_triggered = true;
-                captured_mask = mask;
-                captured_name = name;
+                сontext* p_ctx = static_cast<сontext*>(p_this);
+                p_ctx->callback_triggered = true;
+                p_ctx->captured_mask = mask;
+                p_ctx->captured_name = name;
             }
         });
     ASSERT_TRUE(wd > 0);
@@ -153,9 +161,9 @@ TEST_F(notifier_fixture, file_creation_fetch)
 
     EXPECT_TRUE(n.fetch());
 
-    EXPECT_TRUE(callback_triggered) << "Notifier failed to capture file creation event within timeout";
-    EXPECT_TRUE(captured_name == target_filename);
-    EXPECT_TRUE(captured_mask & IN_CREATE);
+    EXPECT_TRUE(ctx.callback_triggered) << "Notifier failed to capture file creation event within timeout";
+    EXPECT_TRUE(ctx.captured_name == target_filename);
+    EXPECT_TRUE(ctx.captured_mask & IN_CREATE);
 
     n.remove_watch(wd);
 }
@@ -163,7 +171,7 @@ TEST_F(notifier_fixture, file_creation_fetch)
 TEST_F(notifier_fixture, events_timeout)
 {
     details::notifier n;
-    const int wd = n.add_watch(test_dir(), IN_CREATE, [](uint32_t, const std::string_view&) {});
+    const int wd = n.add_watch(test_dir(), IN_CREATE, nullptr, [](void*, uint32_t, std::string_view) {});
     ASSERT_TRUE(wd > 0);
 
     std::chrono::steady_clock::time_point start_time = std::chrono::steady_clock::now();
@@ -179,7 +187,7 @@ TEST_F(notifier_fixture, events_timeout)
 TEST_F(notifier_fixture, wait)
 {
     details::notifier n;
-    const int wd = n.add_watch(test_dir(), IN_CREATE, [](uint32_t, const std::string_view&) {});
+    const int wd = n.add_watch(test_dir(), IN_CREATE, nullptr, [](void*, uint32_t, std::string_view) {});
     ASSERT_TRUE(wd > 0);
 
     std::chrono::steady_clock::time_point start_time = std::chrono::steady_clock::now();
