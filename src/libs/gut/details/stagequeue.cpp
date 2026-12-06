@@ -167,6 +167,10 @@ stagequeue::item::ptr stagequeue::create()
  */
 stagequeue::ptr stagequeue::create_queue(const std::string_view& path, const std::function<bool()>& is_stop_fn, logging_handler::ptr p_logger)
 {
+    if (p_logger && (! p_logger->can_log_fn || ! p_logger->log_fn)) {
+        p_logger.release();
+    }
+
     if (path.empty()) {
         GUT_LOG_ERROR(p_logger, "Stage queue directory path is empty");
         return nullptr;
@@ -196,6 +200,10 @@ stagequeue::ptr stagequeue::create_queue(const std::string_view& path, const std
                                          const std::function<bool()>& is_stop_fn, logging_handler::ptr p_logger)
 {
     namespace fs = std::filesystem;
+
+    if (p_logger && (! p_logger->can_log_fn || ! p_logger->log_fn)) {
+        p_logger.release();
+    }
 
     if (path.empty() || out_path.empty()) {
         GUT_LOG_ERROR(p_logger, "Stage queue directory path or output directory path is empty");
