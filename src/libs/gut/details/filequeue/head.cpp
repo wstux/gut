@@ -83,9 +83,7 @@ head::head(const directory& nook_dir, const logging_handler::ptr& p_logger, cons
     : m_nook_dir(nook_dir)
     , m_p_logger(p_logger)
     , m_is_stop_fn(is_stop_fn)
-{
-    static_assert(std::is_same<tmp_dir_ptr_t, tmp_dir::ptr>::value);
-}
+{}
 
 /**
  *  \details    Checks if m_p_active_dir is initialized, valid, and below the metadata

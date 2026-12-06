@@ -85,7 +85,7 @@ struct stagequeue::private_data final
         , output(make_queue_path(out_path, "input"), p_logger, is_stop_fn)
     {}
 
-    details::fq::cleaner_ptr_t p_cleaner;
+    details::fq::cleaner::ptr p_cleaner;
 
     details::fq::queue input;
     details::fq::sink_queue proc;

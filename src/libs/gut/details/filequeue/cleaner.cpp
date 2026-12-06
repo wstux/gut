@@ -216,9 +216,7 @@ bool cleanup_primary_dir(cleaner& clnr, const tmp_dir::ptr& p_parent, bool remov
 
 cleaner::cleaner(std::function<bool()> is_stop_fn)
     : m_is_stop_fn(std::move(is_stop_fn))
-{
-    static_assert(std::is_same<tmp_dir_ptr_t, tmp_dir::ptr>::value);
-}
+{}
 
 /**
  *  \details    Iterates up to the initial queue size, invoking step() on each entry

@@ -24,7 +24,7 @@
 
 #include <gtest/gtest.h>
 
-#include "gut/details/fwd.h"
+#include "gut/details/constants.h"
 #include "gut/details/utils/generator.h"
 
 TEST(generator, invalid_buffer_len)

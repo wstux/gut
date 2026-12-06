@@ -22,28 +22,14 @@
  * THE SOFTWARE.
  */
 
-#ifndef _LIBS_GUT_DETAILS_FWD_H_
-#define _LIBS_GUT_DETAILS_FWD_H_
+#ifndef _LIBS_GUT_DETAILS_CONSTANTS_H_
+#define _LIBS_GUT_DETAILS_CONSTANTS_H_
 
-#include <sys/types.h>
-
-#include <memory>
+#include <cstddef>
 
 namespace wstux {
 namespace gut {
 namespace details {
-namespace fq {
-
-class cleaner;
-
-using cleaner_ptr_t = std::shared_ptr<cleaner>;
-
-} // namespace fq
-
-class dir_reader;
-class tmp_dir;
-
-using tmp_dir_ptr_t = std::shared_ptr<tmp_dir>;
 
 constexpr size_t gk_name_length = 9;
 constexpr size_t gk_name_buffer_size = gk_name_length + 1;
@@ -56,4 +42,4 @@ constexpr size_t gk_filename_buffer_size = gk_filename_length + 1;
 } // namespace gut
 } // namespace wstux
 
-#endif /* _LIBS_GUT_DETAILS_FWD_H_ */
+#endif /* _LIBS_GUT_DETAILS_CONSTANTS_H_ */

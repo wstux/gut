@@ -29,9 +29,7 @@
 #include <thread>
 
 #include "gut/details/logging.h"
-#include "gut/details/filequeue/cleaner.h"
 #include "gut/details/filequeue/queue.h"
-#include "gut/details/utils/tmp_dir.h"
 
 namespace wstux {
 namespace gut {
@@ -141,9 +139,7 @@ queue::queue(const std::string_view& nook_dir, const cleaner::ptr& p_cleaner,
     , m_p_cleaner(p_cleaner)
     , m_queue_head(m_nook_dir, m_p_logger, m_is_stop_fn)
     , m_queue_tail(m_nook_dir, m_p_cleaner, m_p_logger, m_is_stop_fn)
-{
-    static_assert(std::is_same<cleaner_ptr_t, cleaner::ptr>::value);
-}
+{}
 
 queue::~queue()
 {

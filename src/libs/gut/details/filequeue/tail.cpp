@@ -30,9 +30,7 @@
 #include <type_traits>
 
 #include "gut/details/logging.h"
-#include "gut/details/filequeue/cleaner.h"
 #include "gut/details/filequeue/tail.h"
-#include "gut/details/utils/tmp_dir.h"
 
 namespace wstux {
 namespace gut {
@@ -344,10 +342,7 @@ tail::tail(const directory& nook_dir, const cleaner::ptr& p_cleaner, const loggi
     , m_p_logger(p_logger)
     , m_is_stop_fn(is_stop_fn)
     , m_p_cleaner(p_cleaner)
-{
-    static_assert(std::is_same<cleaner_ptr_t, cleaner::ptr>::value);
-    static_assert(std::is_same<tmp_dir_ptr_t, tmp_dir::ptr>::value);
-}
+{}
 
 tail::~tail()
 {

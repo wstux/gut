@@ -28,7 +28,7 @@
 #include <atomic>
 #include <string_view>
 
-#include "gut/details/fwd.h"
+#include "gut/details/constants.h"
 #include "gut/details/utils/generator.h"
 
 namespace wstux {

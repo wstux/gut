@@ -31,8 +31,9 @@
 
 #include "gut/logging_handler.h"
 #include "gut/details/directory.h"
-#include "gut/details/fwd.h"
+#include "gut/details/filequeue/cleaner.h"
 #include "gut/details/filequeue/notifier.h"
+#include "gut/details/utils/tmp_dir.h"
 
 namespace wstux {
 namespace gut {
@@ -55,15 +56,12 @@ namespace fq {
 class tail final
 {
 public:
-    using cleaner_ptr_t = std::shared_ptr<cleaner>;
-
-public:
     /// \brief  Constructs a reading tail bound to the stage nook directory.
     /// \param  nook_dir - absolute path to the target stage directory.
     /// \param  p_cleaner - shared cleaner instance for removing exhausted rotation directories.
     /// \param  p_logger - the logging handler pointer.
     /// \param  is_stop_fn - a functor for interrupting operations when an application shuts down.
-    tail(const directory& nook_dir, const cleaner_ptr_t& p_cleaner, const logging_handler::ptr& p_logger,
+    tail(const directory& nook_dir, const cleaner::ptr& p_cleaner, const logging_handler::ptr& p_logger,
          const std::function<bool()>& is_stop_fn);
 
     /// \brief  Unregisters filesystem watches and releases all held directory handles.
@@ -74,7 +72,7 @@ public:
     /// \param  p_dir - output pointer populated with the open directory handle containing file.
     /// \param  wait_ms - maximum time to wait for a new item in milliseconds (0 for non-blocking poll).
     /// \return true if an item was successfully retrieved; false otherwise.
-    bool get(std::string& filename, tmp_dir_ptr_t& p_dir, size_t wait_ms);
+    bool get(std::string& filename, tmp_dir::ptr& p_dir, size_t wait_ms);
 
     /// \brief  Initializes ::inotify monitoring on the root directory and loads existing tiers.
     /// \return true if the watch was registered and initial state loaded; false on error.
@@ -96,9 +94,9 @@ private:
     const logging_handler::ptr& m_p_logger;
     const std::function<bool()> m_is_stop_fn;
 
-    cleaner_ptr_t m_p_cleaner;
+    cleaner::ptr m_p_cleaner;
 
-    tmp_dir_ptr_t m_p_active_dir;
+    tmp_dir::ptr m_p_active_dir;
 
     std::mutex m_tail_mutex;
     notifier m_notifier;

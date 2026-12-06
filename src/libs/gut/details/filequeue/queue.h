@@ -31,6 +31,7 @@
 #include "gut/details/directory.h"
 #include "gut/details/entry.h"
 #include "gut/logging_handler.h"
+#include "gut/details/filequeue/cleaner.h"
 #include "gut/details/filequeue/head.h"
 #include "gut/details/filequeue/tail.h"
 
@@ -101,7 +102,7 @@ public:
     /// \param  p_cleaner - shared cleaner instance for removing exhausted rotation directories.
     /// \param  p_logger - the logging handler pointer.
     /// \param  is_stop_fn - a functor for interrupting operations when an application shuts down.
-    queue(const std::string_view& nook_dir, const cleaner_ptr_t& p_cleaner,
+    queue(const std::string_view& nook_dir, const cleaner::ptr& p_cleaner,
           const logging_handler::ptr& p_logger, const std::function<bool()>& is_stop_fn);
 
     /// \brief  Shuts down the reading tail and closes the underlying stage directory.
@@ -137,7 +138,7 @@ private:
     directory m_nook_dir;
     const logging_handler::ptr& m_p_logger;
 
-    cleaner_ptr_t m_p_cleaner;
+    cleaner::ptr m_p_cleaner;
     std::atomic_size_t m_cleaner_ts = 0;
 
     head m_queue_head;

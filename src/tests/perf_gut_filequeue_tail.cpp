@@ -35,7 +35,7 @@
 #include <benchmark/benchmark.h>
 
 #include "gut/logging_handler.h"
-#include "gut/details/fwd.h"
+#include "gut/details/constants.h"
 #include "gut/details/filequeue/cleaner.h"
 #include "gut/details/filequeue/tail.h"
 #include "gut/details/utils/generator.h"

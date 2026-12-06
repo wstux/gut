@@ -30,7 +30,7 @@
 
 #include "gut/logging_handler.h"
 #include "gut/details/directory.h"
-#include "gut/details/fwd.h"
+#include "gut/details/utils/tmp_dir.h"
 
 namespace wstux {
 namespace gut {
@@ -63,11 +63,11 @@ public:
     /// \brief  Returns the currently active subdirectory for writing, rotating if necessary.
     /// \param  force_rotation - if true, forces immediate creation of a new active directory.
     /// \return An opened and shared-locked active directory, or nullptr if directory creation failed.
-    tmp_dir_ptr_t get_active_dir(bool force_rotation = false);
+    tmp_dir::ptr get_active_dir(bool force_rotation = false);
 
 private:
     /// \brief  Performs thread-safe rotation of m_p_active_dir and, if full, m_p_primary_dir.
-    tmp_dir_ptr_t rotate(bool force_rotation);
+    tmp_dir::ptr rotate(bool force_rotation);
 
 private:
     const directory& m_nook_dir;
@@ -75,8 +75,8 @@ private:
     const std::function<bool()> m_is_stop_fn;
 
     std::mutex m_dir_mutex;
-    tmp_dir_ptr_t m_p_primary_dir;
-    tmp_dir_ptr_t m_p_active_dir;
+    tmp_dir::ptr m_p_primary_dir;
+    tmp_dir::ptr m_p_active_dir;
 };
 
 } // namespace fq
