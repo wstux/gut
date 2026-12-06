@@ -28,6 +28,7 @@
 #include <sys/ioctl.h>
 
 #include <cassert>
+#include <algorithm>
 #include <array>
 
 #include "gut/details/retry_eintr.h"
