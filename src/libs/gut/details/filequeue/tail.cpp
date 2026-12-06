@@ -91,7 +91,7 @@ void tail::active_tier::on_inotify_event(uint32_t mask, const std::string_view& 
     if (name.empty()) {
         m_files.clear();
         reload();
-    } else if (mask & (IN_CREATE | IN_MOVED_TO)) {
+    } else if (mask & (IN_CREATE | IN_MOVED_TO) && name.size() == gk_filename_length) {
         m_files.emplace(name);
     }
 }
@@ -110,7 +110,7 @@ void tail::active_tier::reload()
         while (struct ::dirent* p_ent = scanner.readdir()) {
             if (p_ent->d_type == DT_REG) {
                 std::string_view name = p_ent->d_name;
-                if (name != "." && name != "..") {
+                if (name.size() == gk_filename_length) {
                     m_files.emplace(name);
                 }
             } else {
@@ -211,7 +211,7 @@ void tail::primary_tier::on_inotify_event(uint32_t mask, const std::string_view&
     if (name.empty()) {
         m_active_pool.clear();
         reload();
-    } else if (mask & (IN_CREATE | IN_MOVED_TO)) {
+    } else if (mask & (IN_CREATE | IN_MOVED_TO) && name.size() == gk_name_length) {
         m_active_pool.emplace(name);
     }
 }
@@ -223,7 +223,7 @@ void tail::primary_tier::reload()
         while (struct ::dirent* p_ent = scanner.readdir()) {
             if (p_ent->d_type == DT_DIR) {
                 std::string_view name = p_ent->d_name;
-                if (name != "." && name != "..") {
+                if (name.size() == gk_name_length) {
                     m_active_pool.emplace(name);
                 }
             } else {
@@ -233,7 +233,6 @@ void tail::primary_tier::reload()
         scanner.close();
     }
 }
-
 
 ////////////////////////////////////////////////////////////////////////////////
 // class tail
@@ -322,7 +321,7 @@ void tail::on_inotify_event(uint32_t mask, const std::string_view& name)
     if (name.empty()) {
         m_primary_pool.clear();
         reload();
-    } else if (mask & (IN_CREATE | IN_MOVED_TO)) {
+    } else if (mask & (IN_CREATE | IN_MOVED_TO) && name.size() == gk_name_length) {
         m_primary_pool.emplace(name);
     }
 }
@@ -334,7 +333,7 @@ bool tail::reload()
         while (struct ::dirent* p_ent = scanner.readdir()) {
             if (p_ent->d_type == DT_DIR) {
                 std::string_view name = p_ent->d_name;
-                if (name != "." && name != "..") {
+                if (name.size() == gk_name_length) {
                     m_primary_pool.emplace(name);
                 }
             } else {
