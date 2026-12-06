@@ -194,7 +194,8 @@ bool cleanup_primary_dir(cleaner& clnr, const tmp_dir::ptr& p_parent, bool remov
             if (entry_name.size() != gk_name_length) {
                 can_cleanup &= remove_dir(p_parent->fd(), entry_name, is_stop_fn);
             } else {
-                tmp_dir::ptr p_dir = std::make_shared<tmp_dir>(entry_name, p_parent);
+                //tmp_dir::ptr p_dir = std::make_shared<tmp_dir>(entry_name, p_parent);
+                tmp_dir::ptr p_dir = make_intrusive<tmp_dir>(entry_name, p_parent);
                 if (p_dir->open() && p_dir->lock(true)) {
                     if (cleanup_active_dir(p_dir, remove_files, file_gap_seconds, is_stop_fn)) {
                         clnr.push(p_dir);
@@ -217,7 +218,7 @@ bool cleanup_primary_dir(cleaner& clnr, const tmp_dir::ptr& p_parent, bool remov
 cleaner::cleaner(std::function<bool()> is_stop_fn)
     : m_is_stop_fn(std::move(is_stop_fn))
 {
-    static_assert(std::is_same<tmp_dir_ptr_t, tmp_dir::ptr>::value);
+    //static_assert(std::is_same<tmp_dir_ptr_t, tmp_dir::ptr>::value);
 }
 
 /**
@@ -275,7 +276,8 @@ bool cleaner::cleanup(const std::string_view& nook_path, int dir_gap_seconds, in
             if (entry_name.size() != gk_name_length) {
                 is_cleaned &= remove_dir(root_dir.fd(), entry_name, is_stop_fn);
             } else {
-                tmp_dir::ptr p_dir = std::make_shared<tmp_dir>(entry_name, root_dir.fd());
+                //tmp_dir::ptr p_dir = std::make_shared<tmp_dir>(entry_name, root_dir.fd());
+                tmp_dir::ptr p_dir = make_intrusive<tmp_dir>(entry_name, root_dir.fd());
                 if (p_dir->open() && p_dir->lock(true)) {
                     if (cleanup_primary_dir(clnr, p_dir, remove_files, file_gap_seconds, is_stop_fn)) {
                         clnr.push(p_dir);
@@ -322,7 +324,8 @@ bool cleaner::perform(const tmp_dir::ptr& p_dir, int file_gap_seconds)
                 continue;
             }
 
-            tmp_dir::ptr p_child_dir = std::make_shared<tmp_dir>(p_ent->d_name, p_dir);
+            //tmp_dir::ptr p_child_dir = std::make_shared<tmp_dir>(p_ent->d_name, p_dir);
+            tmp_dir::ptr p_child_dir = make_intrusive<tmp_dir>(p_ent->d_name, p_dir);
             if (p_child_dir->open()) {
                 push(p_child_dir);
             }

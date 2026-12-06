@@ -257,7 +257,8 @@ public:
             const std::string active_dir_name = *m_active_pool.begin();
             m_active_pool.erase(m_active_pool.begin());
 
-            tmp_dir::ptr p_active_dir = std::make_shared<tmp_dir>(active_dir_name, m_p_dir);
+            //tmp_dir::ptr p_active_dir = std::make_shared<tmp_dir>(active_dir_name, m_p_dir);
+            tmp_dir::ptr p_active_dir = make_intrusive<tmp_dir>(active_dir_name, m_p_dir);
             if (p_active_dir->open() && p_active_dir->lock(false)) {
                 active_tier::ptr p_child = std::make_unique<active_tier>(m_parent_dir, m_p_dir, p_active_dir, m_notifier, m_p_logger);
                 if (! p_child->empty() || ! p_active_dir->lock(true)) {
@@ -336,7 +337,7 @@ tail::tail(const directory& nook_dir, const cleaner::ptr& p_cleaner, const loggi
     , m_p_cleaner(p_cleaner)
 {
     static_assert(std::is_same<cleaner_ptr_t, cleaner::ptr>::value);
-    static_assert(std::is_same<tmp_dir_ptr_t, tmp_dir::ptr>::value);
+    //static_assert(std::is_same<tmp_dir_ptr_t, tmp_dir::ptr>::value);
 }
 
 tail::~tail()
@@ -367,7 +368,8 @@ bool tail::get(std::string& filename, tmp_dir::ptr& p_dir, size_t wait_ms)
             std::string primary_name = *m_primary_pool.begin();
             m_primary_pool.erase(m_primary_pool.begin());
 
-            tmp_dir::ptr p_primary_dir = std::make_shared<tmp_dir>(primary_name, m_nook_dir.fd());
+            //tmp_dir::ptr p_primary_dir = std::make_shared<tmp_dir>(primary_name, m_nook_dir.fd());
+            tmp_dir::ptr p_primary_dir = make_intrusive<tmp_dir>(primary_name, m_nook_dir.fd());
             if (p_primary_dir->open() && p_primary_dir->lock(false)) {
                 m_primary_tiers.emplace(primary_name, std::make_shared<primary_tier>(m_nook_dir, p_primary_dir, m_notifier, m_p_logger));
             }

@@ -27,10 +27,12 @@
 
 #include <dirent.h>
 
-#include <memory>
+//#include <memory>
 #include <string_view>
 
 #include "gut/details/fwd.h"
+#include "gut/details/intrusive_ptr.h"
+#include "gut/details/object_pool.h"
 
 namespace wstux {
 namespace gut {
@@ -49,7 +51,8 @@ namespace details {
 class tmp_dir final
 {
 public:
-    using ptr = std::shared_ptr<tmp_dir>;
+    //using ptr = std::shared_ptr<tmp_dir>;
+    using ptr = intrusive_ptr<tmp_dir>;
 
 public:
     /// \brief  Creates a new temporary directory descriptor relative to a parent directory descriptor.
@@ -105,6 +108,8 @@ public:
     /// \return true if opened successfully; false on error.
     bool open() noexcept;
 
+    //const intrusive_pool_ref_counter<object_pool<tmp_dir, std::allocator<void>>>& ref_counter() const { return m_counter; }
+
     /// \brief  Unlinks the empty directory from its parent via ::unlinkat.
     /// \return true if removed or already absent (ENOENT); false on error.
     bool remove() noexcept;
@@ -113,12 +118,21 @@ public:
     /// \return Directory size in bytes, or 0 on error.
     size_t size() const noexcept;
 
+    unsigned int use_count() const noexcept { return m_counter.use_count(); }
+
+private:
+    friend void intrusive_ptr_add_ref(const tmp_dir* p) noexcept { p->m_counter.add_ref(); }
+    friend void intrusive_ptr_release(const tmp_dir* p) noexcept { p->m_counter.release(p); }
+
 private:
     const ptr m_p_parent;
     const int m_parent_fd = -1;
 
-    int m_fd = -1;
     char m_name[gk_name_buffer_size];
+    int m_fd = -1;
+
+    intrusive_ref_counter<std::allocator<void>> m_counter;
+    //intrusive_pool_ref_counter<object_pool<tmp_dir, std::allocator<void>>> m_counter;
 };
 
 /**

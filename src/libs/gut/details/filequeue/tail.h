@@ -33,6 +33,7 @@
 #include "gut/details/directory.h"
 #include "gut/details/fwd.h"
 #include "gut/details/filequeue/notifier.h"
+#include "gut/details/utils/tmp_dir.h"
 
 namespace wstux {
 namespace gut {
@@ -74,7 +75,7 @@ public:
     /// \param  p_dir - output pointer populated with the open directory handle containing file.
     /// \param  wait_ms - maximum time to wait for a new item in milliseconds (0 for non-blocking poll).
     /// \return true if an item was successfully retrieved; false otherwise.
-    bool get(std::string& filename, tmp_dir_ptr_t& p_dir, size_t wait_ms);
+    bool get(std::string& filename, tmp_dir::ptr& p_dir, size_t wait_ms);
 
     /// \brief  Initializes ::inotify monitoring on the root directory and loads existing tiers.
     /// \return true if the watch was registered and initial state loaded; false on error.
@@ -96,7 +97,7 @@ private:
 
     cleaner_ptr_t m_p_cleaner;
 
-    tmp_dir_ptr_t m_p_active_dir;
+    tmp_dir::ptr m_p_active_dir;
 
     std::mutex m_tail_mutex;
     notifier m_notifier;
