@@ -18,6 +18,17 @@ PerfTestTarget(perf_gut_queue
         googlebenchmark
 )
 
+PerfTestTarget(perf_gut_queue_alloc
+    SOURCES
+        perf_gut_queue.cpp
+    COMPILE_DEFINITIONS
+        PERF_GUT_ALLOC_CHECK
+    LIBRARIES
+        gut
+    DEPENDS
+        googlebenchmark
+)
+
 # Unit tests
 
 TestTarget(ut_gut_circular_buffer

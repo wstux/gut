@@ -50,7 +50,8 @@ public:
     /// \brief  Callback signature invoked for each received ::inotify event.
     /// \param  mask - bitmask of ::inotify event flags (e.g., IN_MOVED_TO, IN_CREATE).
     /// \param  name - relative filename associated with the event (may be empty for directory-level events).
-    using callback_fn_t = std::function<void(uint32_t mask, const std::string_view& name)>;
+    using callback_fn_t = void (*)(void* p_this, uint32_t mask, std::string_view name);
+    //using callback_fn_t = std::function<void(uint32_t mask, const std::string_view& name)>;
 
 public:
     /// \brief  Initializes a new non-blocking, close-on-exec ::inotify instance.
@@ -65,9 +66,10 @@ public:
     /// \brief  Registers a filesystem watch on path for events specified in mask.
     /// \param  path - directory path to monitor.
     /// \param  mask - bitmask of ::inotify flags (e.g., IN_MOVED_TO, IN_CREATE).
+    /// \param  p_this - pointer to context for callback.
     /// \param  cb - callback invoked when matching events occur on this watch descriptor.
     /// \return A non-negative watch descriptor on success, or -1 on error.
-    int add_watch(const std::string_view& path, uint32_t mask, callback_fn_t cb);
+    int add_watch(const std::string_view& path, uint32_t mask, void* p_this, callback_fn_t cb);
 
     /// \brief  Reads and dispatches all currently pending ::inotify events without blocking.
     /// \return true if at least one event was processed; false if no events were available or on error.
@@ -88,12 +90,33 @@ public:
     bool wait(const size_t wait_ms);
 
 private:
+    struct watch_callback final
+    {
+        watch_callback(int wd, void* p_this, callback_fn_t p_cb_fn)
+            : wd(wd)
+            , p_this(p_this)
+            , p_cb_fn(p_cb_fn)
+        {}
+
+        void operator()(uint32_t mask, std::string_view name) const { p_cb_fn(p_this, mask, name); }
+
+        int wd = -1;
+        void* p_this = nullptr;
+        callback_fn_t p_cb_fn = nullptr;
+    };
+
+    using handlers_list = std::vector<watch_callback>;
+
+private:
+    handlers_list::iterator find_wd(int wd);
+
     /// \brief  Drains and discards all unread events from the ::inotify buffer.
     void skip_all();
 
 private:
     int m_inotify_fd = -1;
-    std::map<int, callback_fn_t> m_wd_to_callback;
+    //std::map<int, callback_fn_t> m_wd_to_callback;
+    handlers_list m_handlers;
 };
 
 } // namespace fq

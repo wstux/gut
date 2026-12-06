@@ -45,8 +45,6 @@ namespace details {
 entry::entry(const logging_handler::ptr& p_logger)
     : m_p_logger(p_logger)
 {
-    static_assert(std::is_same<tmp_dir_ptr_t, tmp_dir::ptr>::value);
-
     m_name[0] = '\0';
 }
 

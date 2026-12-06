@@ -39,7 +39,7 @@ namespace details {
 
 class entry;
 
-namespace fq { class queue; class sink_queue; } // namespace fw
+namespace fq { class queue; class sink_queue; } // namespace fq
 
 } // namespace details
 

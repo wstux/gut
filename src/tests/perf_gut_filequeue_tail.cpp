@@ -35,7 +35,7 @@
 #include <benchmark/benchmark.h>
 
 #include "gut/logging_handler.h"
-#include "gut/details/fwd.h"
+#include "gut/details/constants.h"
 #include "gut/details/filequeue/cleaner.h"
 #include "gut/details/filequeue/tail.h"
 #include "gut/details/utils/generator.h"
@@ -48,12 +48,18 @@ void* operator new(size_t size)
 {
     ++g_alloc_count;
     g_alloc_bytes += size;
-    if (void* p = std::malloc(size)) return p;
+    if (void* p = std::malloc(size)) {
+        return p;
+    }
     throw std::bad_alloc();
 }
 
+void* operator new[](size_t size) { return ::operator new(size); }
+
 void operator delete(void* p) noexcept { std::free(p); }
 void operator delete(void* p, size_t) noexcept { std::free(p); }
+void operator delete[](void* p) noexcept { std::free(p); }
+void operator delete[](void* p, size_t) noexcept { std::free(p); }
 
 class memory_manager : public benchmark::MemoryManager
 {

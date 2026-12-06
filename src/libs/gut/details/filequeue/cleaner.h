@@ -30,6 +30,7 @@
 #include <mutex>
 #include <set>
 
+#include "gut/details/constants.h"
 #include "gut/details/utils/tmp_dir.h"
 
 namespace wstux {

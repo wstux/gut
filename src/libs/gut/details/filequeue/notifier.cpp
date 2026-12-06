@@ -28,6 +28,7 @@
 #include <sys/ioctl.h>
 
 #include <cassert>
+#include <algorithm>
 #include <array>
 
 #include "gut/details/retry_eintr.h"
@@ -42,6 +43,7 @@ notifier::notifier()
 {
     m_inotify_fd = RETRY_EINTR(::inotify_init1(IN_CLOEXEC | IN_NONBLOCK));
     assert(m_inotify_fd >= 0);
+    m_handlers.reserve(1 + 4 * 16);
 }
 
 notifier::~notifier()
@@ -52,15 +54,19 @@ notifier::~notifier()
     }
 }
 
-int notifier::add_watch(const std::string_view& path, uint32_t mask, callback_fn_t cb)
+int notifier::add_watch(const std::string_view& path, uint32_t mask, void* p_this, callback_fn_t cb)
 {
     if (m_inotify_fd < 0 || path.empty()) {
+        return -1;
+    }
+    if (cb == nullptr) {
         return -1;
     }
 
     const int wd = RETRY_EINTR(::inotify_add_watch(m_inotify_fd, path.data(), mask));
     if (wd >= 0) {
-        m_wd_to_callback.emplace(wd, std::move(cb));
+        m_handlers.emplace_back(wd, p_this, cb);
+        //m_wd_to_callback.emplace(wd, std::move(cb));
     }
     return wd;
 }
@@ -98,9 +104,13 @@ bool notifier::fetch()
             }
 
             if (p_event->wd != -1) {
-                std::map<int, callback_fn_t>::iterator it = m_wd_to_callback.find(p_event->wd);
-                if (it != m_wd_to_callback.end() && it->second && p_event->len > 0) {
-                    it->second(p_event->mask, std::string_view(p_event->name));
+                //std::map<int, callback_fn_t>::iterator it = m_wd_to_callback.find(p_event->wd);
+                //if (it != m_wd_to_callback.end() && it->second && p_event->len > 0) {
+                //    it->second(p_event->mask, std::string_view(p_event->name));
+                //}
+                handlers_list::iterator it = find_wd(p_event->wd);
+                if (it != m_handlers.end() && p_event->len > 0) {
+                    it->p_cb_fn(it->p_this, p_event->mask, std::string_view(p_event->name));
                 }
             } else {
                 skip_all();
@@ -163,9 +173,13 @@ bool notifier::fetch(const size_t wait_ms)
             }
 
             if (p_event->wd != -1) {
-                std::map<int, callback_fn_t>::iterator it = m_wd_to_callback.find(p_event->wd);
-                if (it != m_wd_to_callback.end() && it->second && p_event->len > 0) {
-                    it->second(p_event->mask, std::string_view(p_event->name));
+                //std::map<int, callback_fn_t>::iterator it = m_wd_to_callback.find(p_event->wd);
+                //if (it != m_wd_to_callback.end() && it->second && p_event->len > 0) {
+                //    it->second(p_event->mask, std::string_view(p_event->name));
+                //}
+                handlers_list::iterator it = find_wd(p_event->wd);
+                if (it != m_handlers.end() && p_event->len > 0) {
+                    it->p_cb_fn(it->p_this, p_event->mask, std::string_view(p_event->name));
                 }
             } else {
                 skip_all();
@@ -176,6 +190,19 @@ bool notifier::fetch(const size_t wait_ms)
     return true;
 }
 
+notifier::handlers_list::iterator notifier::find_wd(int wd)
+{
+    if (wd < 0) {
+        return m_handlers.end();
+    }
+    for (handlers_list::iterator it = m_handlers.begin(); it != m_handlers.end(); ++it) {
+        if (it->wd == wd) {
+            return it;
+        }
+    }
+    return m_handlers.end();
+}
+
 void notifier::remove_watch(int wd)
 {
     if (m_inotify_fd < 0 || wd < 0) {
@@ -184,14 +211,24 @@ void notifier::remove_watch(int wd)
 
     const int rc = RETRY_EINTR(::inotify_rm_watch(m_inotify_fd, wd));
     if (rc == 0) {
-        m_wd_to_callback.erase(wd);
+        //m_wd_to_callback.erase(wd);
+        m_handlers.erase(std::remove_if(m_handlers.begin(), m_handlers.end(),
+                                        [&wd](const handlers_list::value_type& w) -> bool { return w.wd == wd; }),
+                         m_handlers.end());
+        ////handlers_list::iterator it = find_wd(wd);
+        ////if (it != m_handlers.end()) {
+        ////    m_handlers.erase(it);
+        //}
     }
 }
 
 void notifier::skip_all()
 {
-    for (std::map<int, callback_fn_t>::value_type& p : m_wd_to_callback) {
-        p.second(0, std::string_view());
+    //for (std::map<int, callback_fn_t>::value_type& p : m_wd_to_callback) {
+    //    p.second(0, std::string_view());
+    //}
+    for (const handlers_list::value_type& w : m_handlers) {
+        w.p_cb_fn(w.p_this, 0, std::string_view());
     }
 }
 

@@ -30,7 +30,7 @@
 #include <memory>
 #include <string_view>
 
-#include "gut/details/fwd.h"
+#include "gut/details/constants.h"
 
 namespace wstux {
 namespace gut {
