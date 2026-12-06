@@ -29,6 +29,7 @@
 #include <cassert>
 #include <type_traits>
 
+#include "gut/details/circular_buffer.h"
 #include "gut/details/logging.h"
 #include "gut/details/filequeue/cleaner.h"
 #include "gut/details/filequeue/tail.h"
@@ -57,6 +58,8 @@ class active_tier final
 public:
     using ptr = std::unique_ptr<active_tier>;
 
+    static constexpr size_t k_files_capacity = 1024;
+
 public:
     /// \brief  Constructs an active tier watcher and loads all existing files from nook directory.
     /// \param  nook_dir - the nook directory.
@@ -80,14 +83,7 @@ public:
         assert(len > 0 && len < static_cast<int>(sizeof(path)));
 
         m_wd = m_notifier.add_watch(path, IN_CREATE | IN_MOVED_TO,
-            [this](uint32_t mask, const std::string_view& name) {
-                if (name.empty()) {
-                    m_files.clear();
-                    reload();
-                } else if (mask & (IN_CREATE | IN_MOVED_TO)) {
-                    m_files.emplace(name);
-                }
-            });
+            [this](uint32_t mask, const std::string_view& name) { on_inotify_event(mask, name); });
         if (m_wd < 0) {
             GUT_LOG_WARN(m_p_logger, "Failed to add notify to active directory '%s'. Errno %d", path, errno);
         }
@@ -114,37 +110,102 @@ public:
 
     /// \brief  Checks whether any unconsumed filenames remain in the in-memory cache.
     /// \return true if the in-memory cache is empty; false otherwise.
-    bool empty() const { return m_files.empty(); }
+    bool empty()
+    {
+        if (m_files.empty() && m_has_more) {
+            reload();
+        }
+        return m_files.empty();
+    }
 
     /// \brief  Removes the oldest (lexicographically smallest) filename from the cache.
-    void pop()
-    {
-        if (! m_files.empty()) {
-            m_files.erase(m_files.begin());
-        }
-    }
+    void pop() { m_files.pop_front(); }
 
     /// \brief  Returns the oldest available filename in this directory without removing it.
     /// \return Reference to the first filename in the in-memory cache.
-    const std::string& top() const { return *m_files.begin(); }
+    //const std::string& top() const { return *m_files.begin(); }
+    const std::string& top() const { return m_files.front(); }
 
 private:
+    void on_inotify_event(uint32_t mask, std::string_view name)
+    {
+        if (name.empty()) {
+            reload();
+            return;
+        }
+
+        if ((mask & IN_ISDIR) || ! (mask & (IN_CREATE | IN_MOVED_TO))) {
+            return;
+        }
+
+        assert(name.size() <= gk_filename_length);
+        if (! m_files.empty() && name <= m_files.back()) {
+            if (m_files.full()) {
+                m_files.pop_back();
+                m_has_more = true;
+            }
+            m_files.emplace_ordered(name);
+            return;
+        }
+
+        if (m_has_more || m_files.full()) {
+            m_has_more = true;
+            return;
+        }
+        m_files.emplace_back(name);
+    }
+
     /// \brief Scans active directory and populates in-memory cache with all regular filenames.
     void reload()
     {
+        m_files.clear();
+        m_has_more = false;
+
         dir_reader scanner;
-        if (scanner.opendir(m_p_dir->fd())) {
-            while (struct ::dirent* p_ent = scanner.readdir()) {
-                if (p_ent->d_type == DT_REG) {
-                    std::string_view name = p_ent->d_name;
-                    if (name != "." && name != "..") {
-                        m_files.emplace(name);
-                    }
-                } else {
-                    GUT_LOG_WARN(m_p_logger, "Unexpected file '%s' in active directory '%s'", p_ent->d_name, m_p_dir->name().data());
+        if (! scanner.opendir(m_p_dir->fd())) {
+            return;
+        }
+
+        std::array<std::string, k_files_capacity> temp;
+        size_t count = 0;
+
+        while (struct ::dirent* p_ent = scanner.readdir()) {
+            std::string_view name = p_ent->d_name;
+            if (name == "." || name == "..") {
+                continue;
+            }
+
+            if (p_ent->d_type != DT_REG && p_ent->d_type != DT_UNKNOWN) {
+                GUT_LOG_WARN(m_p_logger, "Unexpected entry '%s' in active directory '%s'", p_ent->d_name, m_p_dir->name().data());
+                continue;
+            }
+
+            assert(name.size() <= gk_filename_length);
+
+            if (count < k_files_capacity) {
+                temp[count++] = name;
+                if (count == k_files_capacity) {
+                    std::make_heap(temp.begin(), temp.end());
+                }
+            } else {
+                m_has_more = true;
+                if (name < temp[0]) {
+                    std::pop_heap(temp.begin(), temp.end());
+                    temp[k_files_capacity - 1] = name;
+                    std::push_heap(temp.begin(), temp.end());
                 }
             }
-            scanner.close();
+        }
+        scanner.close();
+
+        if (count < k_files_capacity) {
+            std::sort(temp.begin(), temp.begin() + count);
+        } else {
+            std::sort_heap(temp.begin(), temp.end());
+        }
+
+        for (size_t i = 0; i < count; ++i) {
+            m_files.push_back(std::move(temp[i]));
         }
     }
 
@@ -153,7 +214,8 @@ private:
     const logging_handler::ptr& m_p_logger;
     notifier& m_notifier;
     int m_wd = -1;
-    std::set<std::string> m_files;
+    circular_buffer<std::string, k_files_capacity> m_files;
+    bool m_has_more = false;
 };
 
 /*size_t monotime_ms()
