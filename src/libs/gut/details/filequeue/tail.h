@@ -79,8 +79,126 @@ public:
     bool start();
 
 private:
-    class primary_tier;
-    using primary_tier_ptr_t = std::shared_ptr<primary_tier>;
+    /**
+     *  \brief  Leaf-level directory watcher and sorted file cache for a single active subdirectory.
+     *
+     *  \details    Represents the lowest directory level (active directories) in the two-tier
+     *      rotation hierarchy. Monitors incoming regular files via ::inotify (IN_CREATE | IN_MOVED_TO)
+     *      and maintains an in-memory lexicographically sorted set of available item filenames,
+     *      eliminating repeated directory scans during consumption.
+     *
+     *  \warning    Class instances are **not thread-safe** and are synchronized externally
+     *      by mutex. Also note that move operations are deleted/unsafe if watch desctriptor
+     *      opened because the ::inotify callback captures this.
+     */
+    class active_tier final
+    {
+    public:
+        using ptr = std::unique_ptr<active_tier>;
+
+    public:
+        /// \brief  Constructs an active tier watcher and loads all existing files from nook directory.
+        /// \param  nook_dir - the nook directory.
+        /// \param  p_parent_dir - the enclosing primary directory.
+        /// \param  p_dir - the opened active directory to monitor.
+        /// \param  notifier - the shared ::inotify dispatcher.
+        /// \param  p_logger - a pointer to a logging handler.
+        active_tier(const directory& nook_dir, const tmp_dir::ptr& p_parent_dir, const tmp_dir::ptr& p_dir,
+                    notifier& notifier, const logging_handler::ptr& p_logger);
+
+        /// \brief  Unregisters the ::inotify watch descriptor if active.
+        ~active_tier();
+
+        /// \brief  Returns the underlying opened directory handle.
+        /// \return Current active directory.
+        const tmp_dir::ptr& dir() const { return m_p_dir; }
+
+        /// \brief  Checks whether any unconsumed filenames remain in the in-memory cache.
+        /// \return true if the in-memory cache is empty; false otherwise.
+        bool empty() const { return m_files.empty(); }
+
+        /// \brief  Removes the oldest (lexicographically smallest) filename from the cache.
+        void pop();
+
+        /// \brief  Returns the oldest available filename in this directory without removing it.
+        /// \return Reference to the first filename in the in-memory cache.
+        const std::string& top() const { return *m_files.begin(); }
+
+    private:
+        void on_inotify_event(uint32_t mask, const std::string_view& name);
+
+        /// \brief Scans active directory and populates in-memory cache with all regular filenames.
+        void reload();
+
+    private:
+        tmp_dir::ptr m_p_dir;
+        const logging_handler::ptr& m_p_logger;
+        notifier& m_notifier;
+        int m_wd = -1;
+        std::set<std::string> m_files;
+    };
+
+    /**
+     *  \brief  Mid-level directory manager performing K-way merge across bounded active
+     *      subdirectories.
+     *
+     *  \details    Represents a first-level rotation directory. Watches for newly created
+     *      active subdirectories via ::inotify, stores all discovered subdirectory names in
+     *      the in-memory cache, and keeps at most limit (16) active instances open
+     *      simultaneously in a sliding window to conserve file descriptors.
+     *
+     *      On each get() call, merges the heads of all open active tier instances in
+     *      chronological order and evicts exhausted directories to cleaner.
+     */
+    class primary_tier final
+    {
+    public:
+        using ptr = std::unique_ptr<primary_tier>;
+
+    public:
+        /// \brief  Constructs a primary tier manager and scans existing active subdirectories.
+        /// \param  parent_dir - reference to the parent directory.
+        /// \param  p_dir - the opened primary directory.
+        /// \param  notifier - the shared ::inotify dispatcher.
+        /// \param  p_logger - a pointer to a logging handler.
+        primary_tier(const directory& parent_dir, const tmp_dir::ptr& p_dir, notifier& notifier, const logging_handler::ptr& p_logger);
+
+        /// \brief  Unregisters the ::inotify watch descriptor and destroys all managed active instances.
+        ~primary_tier();
+
+        /// \brief  Returns the underlying opened primary directory handle.
+        /// \return Current primary directory.
+        const tmp_dir::ptr& dir() const { return m_p_dir; }
+
+        /// \brief  Checks whether both the pending subdirectory pool and all active tiers are empty.
+        /// \return true if no subdirectories or files remain in this primary tier; false otherwise.
+        bool empty() const { return m_active_pool.empty() && m_active_tiers.empty(); }
+
+        /// \brief  Retrieves the oldest available item across all managed active subdirectories.
+        /// \param  filename - output string populated with the selected item filename.
+        /// \param  p_dir - output pointer populated with the open active directory containing file.
+        /// \param  p_cleaner - shared cleaner instance for removing exhausted rotation directories.
+        /// \return true if an item was retrieved; false if all active tiers are currently empty.
+        bool get(std::string& filename, tmp_dir::ptr& p_dir, const cleaner::ptr& p_cleaner);
+
+    private:
+        void on_inotify_event(uint32_t mask, const std::string_view& name);
+
+        /// \brief  Scans current primary directory and populates in-memory cache with all subdirectory names.
+        void reload();
+
+    private:
+        const directory& m_parent_dir;
+        const logging_handler::ptr& m_p_logger;
+        tmp_dir::ptr m_p_dir;
+        notifier& m_notifier;
+        int m_wd = -1;
+        std::set<std::string> m_active_pool;
+        std::map<std::string, active_tier::ptr> m_active_tiers;
+    };
+
+    static constexpr size_t k_active_dirs_limit = 16;
+    static constexpr size_t k_primary_dirs_limit = 4;
 
 private:
     void on_inotify_event(uint32_t mask, const std::string_view& name);
@@ -102,7 +220,7 @@ private:
     notifier m_notifier;
     int m_root_wd = -1;
     std::set<std::string> m_primary_pool;
-    std::map<std::string, primary_tier_ptr_t> m_primary_tiers;
+    std::map<std::string, primary_tier::ptr> m_primary_tiers;
 };
 
 } // namespace fq
