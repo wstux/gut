@@ -22,11 +22,7 @@
  * THE SOFTWARE.
  */
 
-//#include <gmock/gmock.h>
-//#include <memory>
 #include <string>
-//#include <vector>
-//#include <cassert>
 
 #include <gtest/gtest.h>
 
