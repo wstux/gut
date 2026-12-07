@@ -37,6 +37,22 @@ template<typename T, typename TAllocator = std::allocator<T>>
 class object_pool final
 {
 public:
+    struct deleter final
+    {
+        object_pool* pool = nullptr;
+
+        void operator()(T* ptr) const noexcept
+        {
+            if (pool && ptr) {
+                pool->release_object(ptr);
+            }
+        }
+    };
+
+    using unique_ptr = std::unique_ptr<T, deleter>;
+    using shared_ptr = std::shared_ptr<T>;
+
+public:
     explicit object_pool(size_t capacity, const TAllocator& alloc = TAllocator())
         : m_alloc(alloc)
         , m_buffer(capacity, node_allocator(alloc))
@@ -60,30 +76,13 @@ public:
     template<typename TSmartPtr, typename... Args>
     TSmartPtr acquire(Args&&... args)
     {
-        node* p_node = nullptr;
-        {
-            std::lock_guard<std::mutex> lock(m_mutex);
-            if (! m_available_list) {
-                return TSmartPtr();
-            }
-            p_node = m_available_list;
-            m_available_list = p_node->p_next;
-            ++m_active_count;
+        if constexpr (std::is_same_v<TSmartPtr, unique_ptr>) {
+            return acquire_unique(std::forward<Args>(args)...);
+        } else if constexpr (is_shared_ptr<TSmartPtr>::value) {
+            return acquire_shared(std::forward<Args>(args)...);
+        } else {
+            return acquire_intrusive<TSmartPtr>(std::forward<Args>(args)...);
         }
-
-        T* obj = reinterpret_cast<T*>(&p_node->storage);
-        try {
-            obj_traits::construct(m_alloc, obj, std::forward<Args>(args)...);
-            obj->ref_counter().bind_pool(this);
-        } catch (...) {
-            std::lock_guard<std::mutex> lock(m_mutex);
-            p_node->p_next = m_available_list;
-            m_available_list = p_node;
-            --m_active_count;
-            throw;
-        }
-
-        return TSmartPtr(obj);
     }
 
     void release_object(T* ptr) noexcept
@@ -123,6 +122,77 @@ private:
     using allocator_type = TAllocator;
     using node_allocator = typename std::allocator_traits<allocator_type>::template rebind_alloc<node>;
     using obj_traits = std::allocator_traits<allocator_type>;
+
+    template<typename U, typename = void> struct has_ref_counter : std::false_type {};
+    template<typename U> struct has_ref_counter<U, std::void_t<decltype(std::declval<U&>().ref_counter())>> : std::true_type {};
+
+    template<typename U> struct is_shared_ptr : std::false_type {};
+    template<typename U> struct is_shared_ptr<std::shared_ptr<U>> : std::true_type {};
+
+private:
+    template<typename... Args>
+    unique_ptr acquire_unique(Args&&... args)
+    {
+        T* obj = create_object(std::forward<Args>(args)...);
+        return unique_ptr(obj, deleter{obj ? this : nullptr});
+    }
+
+    template<typename... Args>
+    shared_ptr acquire_shared(Args&&... args)
+    {
+        T* obj = create_object(std::forward<Args>(args)...);
+        if (!obj) {
+            return nullptr;
+        }
+
+        try {
+            return shared_ptr(obj, deleter{this}, m_alloc);
+        } catch (...) {
+            release_object(obj);
+            throw;
+        }
+    }
+
+    template<typename TIntrusivePtr, typename... Args>
+    TIntrusivePtr acquire_intrusive(Args&&... args)
+    {
+        static_assert(has_ref_counter<T>::value, "Type T must implement ref_counter() to be used with intrusive_ptr");
+
+        T* obj = create_object(std::forward<Args>(args)...);
+        return TIntrusivePtr(obj);
+    }
+
+    template<typename... Args>
+    T* create_object(Args&&... args)
+    {
+        node* p_node = nullptr;
+        {
+            std::lock_guard<std::mutex> lock(m_mutex);
+            if (!m_available_list) {
+                return nullptr;
+            }
+            p_node = m_available_list;
+            m_available_list = p_node->p_next;
+            ++m_active_count;
+        }
+
+        T* obj = reinterpret_cast<T*>(&p_node->storage);
+        try {
+            obj_traits::construct(m_alloc, obj, std::forward<Args>(args)...);
+
+            if constexpr (has_ref_counter<T>::value) {
+                obj->ref_counter().bind_pool(this);
+            }
+        } catch (...) {
+            std::lock_guard<std::mutex> lock(m_mutex);
+            p_node->p_next = m_available_list;
+            m_available_list = p_node;
+            --m_active_count;
+            throw;
+        }
+
+        return obj;
+    }
 
 private:
     mutable std::mutex m_mutex;

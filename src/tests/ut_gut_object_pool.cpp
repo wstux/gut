@@ -99,6 +99,23 @@ private:
     ref_counter_type m_counter;
 };
 
+struct plain_object
+{
+    static inline std::atomic<int> alive_instances{0};
+
+    int id;
+    std::string name;
+
+    plain_object(int i, std::string n)
+        : id(i)
+        , name(std::move(n))
+    {
+        alive_instances.fetch_add(1, std::memory_order_relaxed);
+    }
+
+    ~plain_object() { alive_instances.fetch_sub(1, std::memory_order_relaxed); }
+};
+
 class object_pool_fixture : public ::testing::Test
 {
 protected:
@@ -266,6 +283,85 @@ TEST_F(object_pool_fixture, multithreading)
 
     EXPECT_TRUE(pool.active_count() == 0);
     EXPECT_TRUE(object::alive_instances == 0);
+}
+
+TEST_F(object_pool_fixture, unique_ptr)
+{
+    gut::object_pool<plain_object> pool(2);
+
+    {
+        gut::object_pool<plain_object>::unique_ptr u1 = pool.acquire<gut::object_pool<plain_object>::unique_ptr>(1, "alpha");
+        gut::object_pool<plain_object>::unique_ptr u2 = pool.acquire<gut::object_pool<plain_object>::unique_ptr>(2, "beta");
+        gut::object_pool<plain_object>::unique_ptr u3 = pool.acquire<gut::object_pool<plain_object>::unique_ptr>(3, "gamma");
+
+        ASSERT_TRUE(u1);
+        ASSERT_TRUE(u2);
+        EXPECT_FALSE(u3);
+
+        EXPECT_TRUE(u1->id == 1);
+        EXPECT_TRUE(u1->name == "alpha");
+        EXPECT_TRUE(u2->id == 2);
+        EXPECT_TRUE(u2->name == "beta");
+        EXPECT_TRUE(pool.active_count() == 2);
+        EXPECT_TRUE(plain_object::alive_instances == 2);
+
+        gut::object_pool<plain_object>::unique_ptr u1_moved = std::move(u1);
+        EXPECT_FALSE(u1);
+        ASSERT_TRUE(u1_moved);
+        EXPECT_TRUE(pool.active_count() == 2);
+    }
+
+    EXPECT_TRUE(pool.active_count() == 0);
+    EXPECT_TRUE(plain_object::alive_instances == 0);
+}
+
+TEST_F(object_pool_fixture, shared_ptr)
+{
+    gut::object_pool<plain_object> pool(2);
+    std::weak_ptr<plain_object> weak;
+
+    {
+        gut::object_pool<plain_object>::shared_ptr s1 = pool.acquire<gut::object_pool<plain_object>::shared_ptr>(10, "shared_item");
+        ASSERT_TRUE(s1);
+        EXPECT_TRUE(s1.use_count() == 1);
+        EXPECT_TRUE(pool.active_count() == 1);
+
+        weak = s1;
+        EXPECT_FALSE(weak.expired());
+
+        {
+            std::shared_ptr<const plain_object> s2 = s1;
+            EXPECT_TRUE(s1.use_count() == 2);
+            EXPECT_TRUE(s2->name == "shared_item");
+            EXPECT_TRUE(pool.active_count() == 1);
+        }
+
+        EXPECT_TRUE(s1.use_count() == 1);
+        EXPECT_TRUE(pool.active_count() == 1);
+    }
+
+    EXPECT_TRUE(weak.expired());
+    EXPECT_TRUE(pool.active_count() == 0);
+    EXPECT_TRUE(plain_object::alive_instances == 0);
+}
+
+TEST_F(object_pool_fixture, unique_and_shared)
+{
+    gut::object_pool<plain_object> pool(2);
+
+    gut::object_pool<plain_object>::unique_ptr u_ptr = pool.acquire<gut::object_pool<plain_object>::unique_ptr>(1, "unique");
+    gut::object_pool<plain_object>::shared_ptr s_ptr = pool.acquire<gut::object_pool<plain_object>::shared_ptr>(2, "shared");
+
+    ASSERT_TRUE(u_ptr);
+    ASSERT_TRUE(s_ptr);
+    EXPECT_TRUE(pool.active_count() == 2);
+
+    u_ptr.reset();
+    EXPECT_TRUE(pool.active_count() == 1);
+
+    gut::object_pool<plain_object>::shared_ptr s_ptr2 = pool.acquire<gut::object_pool<plain_object>::shared_ptr>(3, "reused_as_shared");
+    ASSERT_TRUE(s_ptr2);
+    EXPECT_TRUE(pool.active_count() == 2);
 }
 
 int main(int argc, char** argv)
