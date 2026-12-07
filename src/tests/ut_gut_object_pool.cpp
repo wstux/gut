@@ -131,6 +131,57 @@ protected:
 
 } // <anonymous> namespace
 
+TEST(memory_resource_storage, rounds)
+{
+    gut::memory_resource_storage<> pool(1, 1, 4);
+
+    EXPECT_TRUE(pool.block_size() >= sizeof(void*));
+    EXPECT_TRUE(pool.alignment() >= alignof(void*));
+    EXPECT_TRUE(pool.capacity() == 4);
+    EXPECT_TRUE(pool.active_count() == 0);
+}
+
+TEST(memory_resource_storage, contains)
+{
+    gut::memory_resource_storage<> pool(32, 16, 2);
+
+    int stack_var = 42;
+    EXPECT_FALSE(pool.contains(&stack_var));
+    EXPECT_FALSE(pool.contains(nullptr));
+
+    void* p1 = pool.allocate();
+    void* p2 = pool.allocate();
+    ASSERT_TRUE(p1 != nullptr);
+    ASSERT_TRUE(p2 != nullptr);
+
+    EXPECT_TRUE(pool.contains(p1));
+    EXPECT_TRUE(pool.contains(p2));
+
+    std::byte* past_end = static_cast<std::byte*>(p2) + pool.block_size();
+    EXPECT_FALSE(pool.contains(past_end));
+
+    pool.deallocate(p1);
+    pool.deallocate(p2);
+}
+
+TEST(memory_resource_storage, strict_alignment)
+{
+    constexpr size_t align = 128;
+    gut::memory_resource_storage<> pool(64, align, 8);
+
+    std::vector<void*> blocks;
+    for (size_t i = 0; i < 8; ++i) {
+        void* ptr = pool.allocate();
+        ASSERT_TRUE(ptr != nullptr);
+        EXPECT_TRUE(reinterpret_cast<std::uintptr_t>(ptr) % align == 0);
+        blocks.push_back(ptr);
+    }
+
+    for (void* ptr : blocks) {
+        pool.deallocate(ptr);
+    }
+}
+
 TEST_F(object_pool_fixture, use_count_and_release)
 {
     gut::object_pool<object> pool(2);

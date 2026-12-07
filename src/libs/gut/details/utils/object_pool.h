@@ -33,10 +33,221 @@ namespace wstux {
 namespace gut {
 namespace details {
 
+/**
+ *  \brief  A thread-safe storage of fixed-size raw memory blocks.
+ *  \tparam TAllocator  The type of the base allocator used for allocating the primary buffer.
+ *
+ *  \details    This class pre-allocates a single contiguous memory buffer to store
+ *      a specified number of blocks of a given size and alignment. Free blocks are
+ *      managed using an intrusive singly linked list (embedded free-list): while a
+ *      block is free, the first sizeof(void*) bytes of its memory are used to store
+ *      a pointer to the next free block. This ensures that both allocation and
+ *      deallocation operations have O(1) complexity, with no additional overhead
+ *      for auxiliary management structures.
+ *
+ *      Implementation details:
+ *      1. Support for over-alignment in C++. The standard 'std::allocator<std::byte>'
+ *         does not guarantee alignment beyond 'alignof(std::max_align_t)' (typically 8 or 16 bytes).
+ *         To support types with 'alignas(64)' or greater, the pool allocates a buffer
+ *         with an extra '(alignment - 1)' bytes and aligns the start of the usable
+ *         area using 'std::align'.
+ *      2. Minimum block size and alignment step. The block size is rounded up to the
+ *         nearest multiple of the alignment and is forced to be at least 'sizeof(void*)'
+ *         to ensure that the free-list pointer can be stored correctly and that the
+ *         required alignment is maintained for every element in an array.
+ *      3. Pool lifetime. The pool does not track which specific objects have been
+ *         constructed within the blocks; however, its destructor uses an 'assert' to
+ *         verify that all allocated blocks have been returned.
+ */
+template<typename TAllocator = std::allocator<std::byte>>
+class memory_resource_storage final
+{
+public:
+    /// \brief  Constructs the pool and initializes the intrusive list of free blocks.
+    /// \param  block_size - the required size of a single block in bytes.
+    /// \param  alignment - the required alignment for a block in bytes (must be a power of two).
+    /// \param  capacity - the maximum number of blocks in the pool (must be greater than 0).
+    /// \param  alloc - an instance of an allocator used to allocate the primary buffer.
+    memory_resource_storage(size_t block_size, size_t alignment, size_t capacity, const TAllocator& alloc = TAllocator())
+        : m_alloc(alloc)
+        , m_capacity(capacity)
+    {
+        assert(capacity > 0 && "Pool capacity must be greater than zero");
+        assert((alignment & (alignment - 1)) == 0 && "Alignment must be a power of two");
+
+        // The alignment cannot be less than the alignment of a pointer, since a void*
+        // is stored within a free block.
+        m_alignment = std::max(alignment, alignof(void*));
+        const size_t min_size = std::max(block_size, sizeof(void*));
+
+        // Round the block size up to a multiple of m_alignment, so that each subsequent block
+        // in a contiguous array also maintains the required alignment.
+        m_block_size = (min_size + m_alignment - 1) & ~(m_alignment - 1);
+
+        // Allocate a buffer with some extra space for manual alignment via std::align
+        const size_t payload_bytes = m_block_size * m_capacity;
+        m_raw_allocated_bytes = payload_bytes + m_alignment - 1;
+        m_raw_buffer = byte_traits::allocate(m_alloc, m_raw_allocated_bytes);
+
+        void* aligned_ptr = m_raw_buffer;
+        size_t space = m_raw_allocated_bytes;
+        void* res = std::align(m_alignment, payload_bytes, aligned_ptr, space);
+        assert(res != nullptr && "Failed to align pool buffer");
+        (void)res;
+
+        m_buffer = static_cast<std::byte*>(aligned_ptr);
+
+        // Treat the contiguous buffer as a singly linked list of free blocks
+        for (size_t i = 0; i < m_capacity - 1; ++i) {
+            std::byte* current = m_buffer + i * m_block_size;
+            std::byte* next = m_buffer + (i + 1) * m_block_size;
+            *reinterpret_cast<void**>(current) = next;
+        }
+        std::byte* last = m_buffer + (m_capacity - 1) * m_block_size;
+        *reinterpret_cast<void**>(last) = nullptr;
+
+        m_available_list = m_buffer;
+    }
+
+    /// \brief  Destructor. Frees the pool's main memory buffer.
+    /// \warning    Before destroying the pool, all allocated blocks must be returned via deallocate().
+    ~memory_resource_storage()
+    {
+        assert(m_active_count == 0 && "memory_resource_storage destroyed while blocks are still allocated");
+        if (m_raw_buffer) {
+            byte_traits::deallocate(m_alloc, m_raw_buffer, m_raw_allocated_bytes);
+        }
+    }
+
+    memory_resource_storage(const memory_resource_storage&) = delete;
+    memory_resource_storage& operator=(const memory_resource_storage&) = delete;
+    memory_resource_storage(memory_resource_storage&&) = delete;
+    memory_resource_storage& operator=(memory_resource_storage&&) = delete;
+
+    /// \brief  Request of the number of issued blocks.
+    /// \return Current number of issued (unreturned) blocks.
+    size_t active_count() const noexcept
+    {
+        std::lock_guard<std::mutex> lock(m_mutex);
+        return m_active_count;
+    }
+
+    /// \brief  Request of the actual alignment.
+    /// \return The actual alignment of blocks in pool in bytes.
+    size_t alignment() const noexcept { return m_alignment; }
+
+    /// \brief  Allocates one free memory block from the pool.
+    /// \return A pointer to an aligned memory block of size block_size() bytes,
+    ///     or nullptr if all blocks in the pool are currently in use.
+    /// \details    This operation is thread-safe and executes in O(1) time by
+    ///     removing the head from an intrusive list of free blocks.
+    void* allocate() noexcept
+    {
+        std::lock_guard<std::mutex> lock(m_mutex);
+        if (!m_available_list) {
+            return nullptr;
+        }
+
+        void* block = m_available_list;
+        m_available_list = *reinterpret_cast<void**>(block);
+        ++m_active_count;
+        return block;
+    }
+
+    /// \brief  Request of the actual size of a single block in bytes.
+    /// \return The actual size of a single block in bytes (including rounding for alignment).
+    size_t block_size() const noexcept { return m_block_size; }
+
+    /// \brief  Checks whether an arbitrary address belongs to the memory range of this pool.
+    /// \param  ptr - the pointer to be checked.
+    /// \return true if the address falls within the aligned working area of ​​the pool's buffer; otherwise, false.
+    /// \details    Used for debugging checks and for integration with std::pmr::memory_resource
+    ///     to distinguish blocks belonging to the pool from memory allocated via an upstream resource.
+    bool contains(const void* ptr) const noexcept
+    {
+        const auto addr = reinterpret_cast<std::uintptr_t>(ptr);
+        const auto begin = reinterpret_cast<std::uintptr_t>(m_buffer);
+        const auto end = begin + m_block_size * m_capacity;
+        return addr >= begin && addr < end;
+    }
+
+    /// \brief  Request of the pool capacity.
+    /// \return Maximum pool capacity (number of blocks).
+    size_t capacity() const noexcept { return m_capacity; }
+
+    /// \brief  Returns a previously allocated memory block to the pool.
+    /// \param  ptr - a pointer to a memory block previously obtained via allocate().
+    /// \details    This operation is thread-safe and executes in O(1) time by adding
+    ///     the block to the head of the free list. Passing `nullptr` is safely ignored.
+    void deallocate(void* ptr) noexcept
+    {
+        if (!ptr) {
+            return;
+        }
+        assert(contains(ptr) && "Pointer does not belong to this fixed_block_pool");
+
+        std::lock_guard<std::mutex> lock(m_mutex);
+        *reinterpret_cast<void**>(ptr) = m_available_list;
+        m_available_list = ptr;
+        --m_active_count;
+    }
+
+private:
+    using byte_allocator = typename std::allocator_traits<TAllocator>::template rebind_alloc<std::byte>;
+    using byte_traits = std::allocator_traits<byte_allocator>;
+
+    mutable std::mutex m_mutex;
+    byte_allocator m_alloc;
+    size_t m_capacity = 0;
+    size_t m_block_size = 0;
+    size_t m_alignment = 0;
+
+    std::byte* m_raw_buffer = nullptr;
+    size_t m_raw_allocated_bytes = 0;
+    std::byte* m_buffer = nullptr;
+
+    void* m_available_list = nullptr;
+    size_t m_active_count = 0;
+};
+
+/**
+ *  \brief  A thread-safe, typed object pool with support for smart pointers.
+ *  \tparam T - the type of objects stored in the pool.
+ *  \tparam TAllocator - the type of allocator used for pool memory allocation, object construction.
+ *
+ *  \details    This class combines raw memory management with the lifecycle management
+ *      of objects of type T (invoking constructors and destructors via 'std::allocator_traits').
+ *      When a smart pointer is destroyed, the object is automatically destroyed, and
+ *      its memory slot is returned to the pool without invoking the system memory manager.
+ *
+ *      Supported ownership models:
+ *      - 'object_pool::unique_ptr' (std::unique_ptr<T, deleter>) - exclusive ownership
+ *        with zero overhead (the deleter size is equal to the size of a single pointer).
+ *      - 'std::shared_ptr<T>' - shared ownership. The 'shared_ptr' control block is
+ *        allocated using the provided allocator TAllocator, avoiding the global 'operator new'.
+ *      - 'intrusive_ptr<T>' - intrusive ownership for classes that contain an
+ *        'intrusive_pool_ref_counter'.
+ *
+ *      Implementation details:
+ *      1. Construction outside the critical section. The mutex is held only while
+ *         retrieving a raw memory block from the 'memory_resource_storage'. The constructor
+ *         for T is invoked without holding the lock, ensuring that a lengthy object
+ *         initialization does not block other threads.
+ *      2. Strong exception safety guarantee. If the constructor for T or the allocation
+ *         of a 'std::shared_ptr' control block throws an exception, the acquired memory
+ *         slot is guaranteed to be returned to the pool, preventing any loss of capacity.
+ *      3. Decoupling from an intrusive reference counter. The binding 'obj->ref_counter().bind_pool(this)'
+ *         is performed conditionally via constexpr condition (detail::has_ref_counter<T>::value).
+ */
 template<typename T, typename TAllocator = std::allocator<T>>
 class object_pool final
 {
 public:
+    /**
+     *  \brief  A deleter functor for 'std::unique_ptr' and 'std::shared_ptr'.
+     *  \details    Replaces 'std::function<void(T*)>', avoiding dynamic allocations
+     *      and virtual calls when returning an object to the pool.
+     */
     struct deleter final
     {
         object_pool* pool = nullptr;
@@ -53,60 +264,53 @@ public:
     using shared_ptr = std::shared_ptr<T>;
 
 public:
+    /// \brief Constructor. Creates an object pool with a specified capacity.
+    /// \param capacity - the maximum number of objects that can exist in the pool simultaneously.
+    /// \param alloc - an instance of the allocator.
     explicit object_pool(size_t capacity, const TAllocator& alloc = TAllocator())
         : m_alloc(alloc)
-        , m_buffer(capacity, node_allocator(alloc))
-    {
-        assert(capacity > 0 && "Pool capacity must be greater than zero");
+        , m_pool(sizeof(T), alignof(T), capacity, alloc)
+    {}
 
-        for (size_t i = 0; i < capacity - 1; ++i) {
-            m_buffer[i].p_next = &m_buffer[i + 1];
-        }
-        m_buffer[capacity - 1].p_next = nullptr;
-        m_available_list = &m_buffer[0];
-    }
-
-    ~object_pool() { assert(m_active_count == 0 && "object_pool destroyed while objects are still alive"); }
+    ~object_pool() = default;
 
     object_pool(const object_pool&) = delete;
     object_pool& operator=(const object_pool&) = delete;
     object_pool(object_pool&&) = delete;
     object_pool& operator=(object_pool&&) = delete;
 
-    template<typename TSmartPtr, typename... Args>
-    TSmartPtr acquire(Args&&... args)
+    /// \brief  A universal factory method that selects an ownership strategy based on the type TSmartPtr.
+    /// \param  args - arguments to be passed to the constructor of T.
+    /// \tparam TSmartPtr - the requested smart pointer type (unique_ptr, shared_ptr, or intrusive_ptr).
+    /// \tparam TArgs - the argument types for the constructor of T.
+    /// \return An instance of the requested smart pointer.
+    /// \details    Dispatches the call at compile time to either acquire_unique(), acquire_shared(),
+    ///     or acquire_intrusive(), depending on the provided template parameter.
+    template<typename TSmartPtr, typename... TArgs>
+    TSmartPtr acquire(TArgs&&... args)
     {
         if constexpr (std::is_same_v<TSmartPtr, unique_ptr>) {
-            return acquire_unique(std::forward<Args>(args)...);
+            return acquire_unique(std::forward<TArgs>(args)...);
         } else if constexpr (is_shared_ptr<TSmartPtr>::value) {
-            return acquire_shared(std::forward<Args>(args)...);
+            return acquire_shared(std::forward<TArgs>(args)...);
         } else {
-            return acquire_intrusive<TSmartPtr>(std::forward<Args>(args)...);
+            return acquire_intrusive<TSmartPtr>(std::forward<TArgs>(args)...);
         }
     }
 
+    size_t active_count() const noexcept { return m_pool.active_count(); }
+
+    size_t capacity() const noexcept { return m_pool.capacity(); }
+
+    /// \brief  Invokes the object's destructor and returns the memory block it occupied to the pool.
+    /// \param  ptr - a pointer to an object belonging to this pool. Ignored if it is nullptr.
+    /// \note   Typically called automatically by a smart pointer's deleter or an intrusive reference counter.
     void release_object(T* ptr) noexcept
     {
-        if (!ptr) {
-            return;
+        if (ptr) {
+            obj_traits::destroy(m_alloc, ptr);
+            m_pool.deallocate(ptr);
         }
-
-        obj_traits::destroy(m_alloc, ptr);
-
-        node* p_node = reinterpret_cast<node*>(ptr);
-
-        std::lock_guard<std::mutex> lock(m_mutex);
-        p_node->p_next = m_available_list;
-        m_available_list = p_node;
-        --m_active_count;
-    }
-
-    size_t capacity() const noexcept { return m_buffer.size(); }
-
-    size_t active_count() const noexcept
-    {
-        std::lock_guard<std::mutex> lock(m_mutex);
-        return m_active_count;
     }
 
 private:
@@ -123,6 +327,13 @@ private:
     using node_allocator = typename std::allocator_traits<allocator_type>::template rebind_alloc<node>;
     using obj_traits = std::allocator_traits<allocator_type>;
 
+    /**
+     *  \brief  Trait for checking whether type U has a ref_counter() method.
+     *  \details    Allows the pool to determine, at compile time, whether an object
+     *      supports intrusive reference counting (intrusive_pool_ref_counter),
+     *      without imposing this requirement on ordinary types used with std::unique_ptr
+     *      or std::shared_ptr.
+     */
     template<typename U, typename = void> struct has_ref_counter : std::false_type {};
     template<typename U> struct has_ref_counter<U, std::void_t<decltype(std::declval<U&>().ref_counter())>> : std::true_type {};
 
@@ -130,17 +341,27 @@ private:
     template<typename U> struct is_shared_ptr<std::shared_ptr<U>> : std::true_type {};
 
 private:
-    template<typename... Args>
-    unique_ptr acquire_unique(Args&&... args)
+    /// \brief  Creates an object in the pool and returns it as an unique_ptr.
+    /// \param  args - the arguments to be passed to the constructor of T.
+    /// \return A unique_ptr to the created object, or an empty pointer if the pool is exhausted.
+    /// \tparam TArgs - The types of the arguments for the constructor of T.
+    template<typename... TArgs>
+    unique_ptr acquire_unique(TArgs&&... args)
     {
-        T* obj = create_object(std::forward<Args>(args)...);
+        T* obj = create_object(std::forward<TArgs>(args)...);
         return unique_ptr(obj, deleter{obj ? this : nullptr});
     }
 
-    template<typename... Args>
-    shared_ptr acquire_shared(Args&&... args)
+    /// \brief  Creates an object within the pool and returns it as a std::shared_ptr<T>.
+    /// \param  args - the arguments to be passed to the constructor of T.
+    /// \tparam TArgs - the types of the arguments for the constructor of T.
+    /// \return A std::shared_ptr<T> pointer, or nullptr if the pool is exhausted.
+    /// \details    Uses a custom deleter to return the object to the pool, and employs
+    ///     the provided allocator to allocate the std::shared_ptr control block.
+    template<typename... TArgs>
+    shared_ptr acquire_shared(TArgs&&... args)
     {
-        T* obj = create_object(std::forward<Args>(args)...);
+        T* obj = create_object(std::forward<TArgs>(args)...);
         if (!obj) {
             return nullptr;
         }
@@ -153,41 +374,41 @@ private:
         }
     }
 
-    template<typename TIntrusivePtr, typename... Args>
-    TIntrusivePtr acquire_intrusive(Args&&... args)
+    /// \brief  Creates an object in the pool and wraps it in an intrusive smart pointer.
+    /// \param  args - the arguments to be passed to the constructor of T.
+    /// \tparam TIntrusivePtr The type of the intrusive pointer.
+    /// \tparam TArgs - the types of the constructor arguments for T.
+    /// \return An instance of TIntrusivePtr, or an empty pointer if the pool is exhausted.
+    template<typename TIntrusivePtr, typename... TArgs>
+    TIntrusivePtr acquire_intrusive(TArgs&&... args)
     {
         static_assert(has_ref_counter<T>::value, "Type T must implement ref_counter() to be used with intrusive_ptr");
 
-        T* obj = create_object(std::forward<Args>(args)...);
+        T* obj = create_object(std::forward<TArgs>(args)...);
         return TIntrusivePtr(obj);
     }
 
-    template<typename... Args>
-    T* create_object(Args&&... args)
+    /// \brief  Allocates a block of memory from the underlying pool and constructs an object of type T within it.
+    /// \param  args - the constructor arguments.
+    /// \tparam TArgs - the types of the constructor arguments for T.
+    /// \return A raw pointer to the constructed object, or nullptr if there is no space available in the pool.
+    template<typename... TArgs>
+    T* create_object(TArgs&&... args)
     {
-        node* p_node = nullptr;
-        {
-            std::lock_guard<std::mutex> lock(m_mutex);
-            if (!m_available_list) {
-                return nullptr;
-            }
-            p_node = m_available_list;
-            m_available_list = p_node->p_next;
-            ++m_active_count;
+        void* raw_mem = m_pool.allocate();
+        if (! raw_mem) {
+            return nullptr;
         }
 
-        T* obj = reinterpret_cast<T*>(&p_node->storage);
+        T* obj = static_cast<T*>(raw_mem);
         try {
-            obj_traits::construct(m_alloc, obj, std::forward<Args>(args)...);
+            obj_traits::construct(m_alloc, obj, std::forward<TArgs>(args)...);
 
             if constexpr (has_ref_counter<T>::value) {
                 obj->ref_counter().bind_pool(this);
             }
         } catch (...) {
-            std::lock_guard<std::mutex> lock(m_mutex);
-            p_node->p_next = m_available_list;
-            m_available_list = p_node;
-            --m_active_count;
+            m_pool.deallocate(raw_mem);
             throw;
         }
 
@@ -195,11 +416,8 @@ private:
     }
 
 private:
-    mutable std::mutex m_mutex;
-    allocator_type m_alloc;
-    std::vector<node, node_allocator> m_buffer;
-    node* m_available_list = nullptr;
-    size_t m_active_count = 0;
+    allocator_type m_alloc; ///< Allocator for constructing/destroying T and control blocks.
+    memory_resource_storage<allocator_type> m_pool; ///< Basic thread-safe raw memory pool.
 };
 
 template<typename TPool>
