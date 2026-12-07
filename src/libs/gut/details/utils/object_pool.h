@@ -33,6 +33,7 @@
 namespace wstux {
 namespace gut {
 namespace details {
+namespace pmr {
 
 /**
  *  \brief  A thread-safe storage of fixed-size raw memory blocks.
@@ -567,6 +568,7 @@ private:
     mutable TPool* m_p_pool = nullptr;
 };
 
+} // namespace pmr
 } // namespace details
 } // namespace gut
 } // namespace wstux

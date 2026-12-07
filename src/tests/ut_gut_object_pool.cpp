@@ -37,6 +37,7 @@
 namespace {
 
 namespace gut = ::wstux::gut::details;
+namespace pmr = gut::pmr;
 
 class tracking_mem_resource final : public std::pmr::memory_resource
 {
@@ -66,8 +67,8 @@ public:
 class object
 {
 public:
-    using pool_type = gut::object_pool<object>;
-    using ref_counter_type = gut::intrusive_pool_ref_counter<pool_type>;
+    using pool_type = pmr::object_pool<object>;
+    using ref_counter_type = pmr::intrusive_pool_ref_counter<pool_type>;
 
     static inline std::atomic<int> alive_instances{0};
     static inline std::atomic<int> total_constructed{0};
@@ -107,8 +108,8 @@ private:
 class alignas(64) aligned_object
 {
 public:
-    using pool_type = gut::object_pool<aligned_object>;
-    using ref_counter_type = gut::intrusive_pool_ref_counter<pool_type>;
+    using pool_type = pmr::object_pool<aligned_object>;
+    using ref_counter_type = pmr::intrusive_pool_ref_counter<pool_type>;
 
     uint64_t data[8]{};
 
@@ -159,7 +160,7 @@ protected:
 
 TEST(memory_resource_storage, rounds)
 {
-    gut::memory_resource_storage<> pool(1, 1, 4);
+    pmr::memory_resource_storage<> pool(1, 1, 4);
 
     EXPECT_TRUE(pool.block_size() >= sizeof(void*));
     EXPECT_TRUE(pool.alignment() >= alignof(void*));
@@ -169,7 +170,7 @@ TEST(memory_resource_storage, rounds)
 
 TEST(memory_resource_storage, contains)
 {
-    gut::memory_resource_storage<> pool(32, 16, 2);
+    pmr::memory_resource_storage<> pool(32, 16, 2);
 
     int stack_var = 42;
     EXPECT_FALSE(pool.contains(&stack_var));
@@ -193,7 +194,7 @@ TEST(memory_resource_storage, contains)
 TEST(memory_resource_storage, strict_alignment)
 {
     constexpr size_t align = 128;
-    gut::memory_resource_storage<> pool(64, align, 8);
+    pmr::memory_resource_storage<> pool(64, align, 8);
 
     std::vector<void*> blocks;
     for (size_t i = 0; i < 8; ++i) {
@@ -210,7 +211,7 @@ TEST(memory_resource_storage, strict_alignment)
 
 TEST_F(object_pool_fixture, use_count_and_release)
 {
-    gut::object_pool<object> pool(2);
+    pmr::object_pool<object> pool(2);
     EXPECT_TRUE(pool.capacity() == 2);
     EXPECT_TRUE(pool.active_count() == 0);
 
@@ -246,7 +247,7 @@ TEST_F(object_pool_fixture, use_count_and_release)
 
 TEST_F(object_pool_fixture, move)
 {
-    gut::object_pool<object> pool(1);
+    pmr::object_pool<object> pool(1);
 
     gut::intrusive_ptr<object> p1 = pool.acquire<gut::intrusive_ptr<object>>(42);
     ASSERT_TRUE(p1);
@@ -265,7 +266,7 @@ TEST_F(object_pool_fixture, move)
 
 TEST_F(object_pool_fixture, exhausted)
 {
-    gut::object_pool<object> pool(2);
+    pmr::object_pool<object> pool(2);
 
     gut::intrusive_ptr<object> p1 = pool.acquire<gut::intrusive_ptr<object>>(1);
     gut::intrusive_ptr<object> p2 = pool.acquire<gut::intrusive_ptr<object>>(2);
@@ -279,7 +280,7 @@ TEST_F(object_pool_fixture, exhausted)
 
 TEST_F(object_pool_fixture, reuse)
 {
-    gut::object_pool<object> pool(1);
+    pmr::object_pool<object> pool(1);
 
     object* p_raw = nullptr;
     {
@@ -301,7 +302,7 @@ TEST_F(object_pool_fixture, reuse)
 
 TEST_F(object_pool_fixture, exception_safety)
 {
-    gut::object_pool<object> pool(1);
+    pmr::object_pool<object> pool(1);
 
     EXPECT_THROW(gut::intrusive_ptr<object> p = pool.acquire<gut::intrusive_ptr<object>>(42, true), std::runtime_error);
 
@@ -316,7 +317,7 @@ TEST_F(object_pool_fixture, exception_safety)
 
 TEST_F(object_pool_fixture, alignment)
 {
-    gut::object_pool<aligned_object> pool(4);
+    pmr::object_pool<aligned_object> pool(4);
     std::vector<gut::intrusive_ptr<aligned_object>> items;
 
     for (int i = 0; i < 4; ++i) {
@@ -334,7 +335,7 @@ TEST_F(object_pool_fixture, multithreading)
     constexpr int num_threads = 8;
     constexpr int iterations_per_thread = 5000;
 
-    gut::object_pool<object> pool(pool_capacity);
+    pmr::object_pool<object> pool(pool_capacity);
     std::vector<std::thread> workers;
     workers.reserve(num_threads);
 
@@ -364,12 +365,12 @@ TEST_F(object_pool_fixture, multithreading)
 
 TEST_F(object_pool_fixture, unique_ptr)
 {
-    gut::object_pool<plain_object> pool(2);
+    pmr::object_pool<plain_object> pool(2);
 
     {
-        gut::object_pool<plain_object>::unique_ptr u1 = pool.acquire<gut::object_pool<plain_object>::unique_ptr>(1, "alpha");
-        gut::object_pool<plain_object>::unique_ptr u2 = pool.acquire<gut::object_pool<plain_object>::unique_ptr>(2, "beta");
-        gut::object_pool<plain_object>::unique_ptr u3 = pool.acquire<gut::object_pool<plain_object>::unique_ptr>(3, "gamma");
+        pmr::object_pool<plain_object>::unique_ptr u1 = pool.acquire<pmr::object_pool<plain_object>::unique_ptr>(1, "alpha");
+        pmr::object_pool<plain_object>::unique_ptr u2 = pool.acquire<pmr::object_pool<plain_object>::unique_ptr>(2, "beta");
+        pmr::object_pool<plain_object>::unique_ptr u3 = pool.acquire<pmr::object_pool<plain_object>::unique_ptr>(3, "gamma");
 
         ASSERT_TRUE(u1);
         ASSERT_TRUE(u2);
@@ -382,7 +383,7 @@ TEST_F(object_pool_fixture, unique_ptr)
         EXPECT_TRUE(pool.active_count() == 2);
         EXPECT_TRUE(plain_object::alive_instances == 2);
 
-        gut::object_pool<plain_object>::unique_ptr u1_moved = std::move(u1);
+        pmr::object_pool<plain_object>::unique_ptr u1_moved = std::move(u1);
         EXPECT_FALSE(u1);
         ASSERT_TRUE(u1_moved);
         EXPECT_TRUE(pool.active_count() == 2);
@@ -394,11 +395,11 @@ TEST_F(object_pool_fixture, unique_ptr)
 
 TEST_F(object_pool_fixture, shared_ptr)
 {
-    gut::object_pool<plain_object> pool(2);
+    pmr::object_pool<plain_object> pool(2);
     std::weak_ptr<plain_object> weak;
 
     {
-        gut::object_pool<plain_object>::shared_ptr s1 = pool.acquire<gut::object_pool<plain_object>::shared_ptr>(10, "shared_item");
+        pmr::object_pool<plain_object>::shared_ptr s1 = pool.acquire<pmr::object_pool<plain_object>::shared_ptr>(10, "shared_item");
         ASSERT_TRUE(s1);
         EXPECT_TRUE(s1.use_count() == 1);
         EXPECT_TRUE(pool.active_count() == 1);
@@ -424,10 +425,10 @@ TEST_F(object_pool_fixture, shared_ptr)
 
 TEST_F(object_pool_fixture, unique_and_shared)
 {
-    gut::object_pool<plain_object> pool(2);
+    pmr::object_pool<plain_object> pool(2);
 
-    gut::object_pool<plain_object>::unique_ptr u_ptr = pool.acquire<gut::object_pool<plain_object>::unique_ptr>(1, "unique");
-    gut::object_pool<plain_object>::shared_ptr s_ptr = pool.acquire<gut::object_pool<plain_object>::shared_ptr>(2, "shared");
+    pmr::object_pool<plain_object>::unique_ptr u_ptr = pool.acquire<pmr::object_pool<plain_object>::unique_ptr>(1, "unique");
+    pmr::object_pool<plain_object>::shared_ptr s_ptr = pool.acquire<pmr::object_pool<plain_object>::shared_ptr>(2, "shared");
 
     ASSERT_TRUE(u_ptr);
     ASSERT_TRUE(s_ptr);
@@ -436,7 +437,7 @@ TEST_F(object_pool_fixture, unique_and_shared)
     u_ptr.reset();
     EXPECT_TRUE(pool.active_count() == 1);
 
-    gut::object_pool<plain_object>::shared_ptr s_ptr2 = pool.acquire<gut::object_pool<plain_object>::shared_ptr>(3, "reused_as_shared");
+    pmr::object_pool<plain_object>::shared_ptr s_ptr2 = pool.acquire<pmr::object_pool<plain_object>::shared_ptr>(3, "reused_as_shared");
     ASSERT_TRUE(s_ptr2);
     EXPECT_TRUE(pool.active_count() == 2);
 }
@@ -445,7 +446,7 @@ TEST(pool_memory_resource, pmr_list)
 {
     tracking_mem_resource upstream;
 
-    gut::pool_memory_resource pool(64, alignof(std::max_align_t), 10, &upstream);
+    pmr::pool_memory_resource pool(64, alignof(std::max_align_t), 10, &upstream);
 
     EXPECT_TRUE(upstream.alloc_calls == 1);
 
@@ -471,7 +472,7 @@ TEST(pool_memory_resource, pmr_list)
 TEST(pool_memory_resource, falls_back)
 {
     tracking_mem_resource upstream;
-    gut::pool_memory_resource pool(64, alignof(std::max_align_t), 2, &upstream);
+    pmr::pool_memory_resource pool(64, alignof(std::max_align_t), 2, &upstream);
     EXPECT_TRUE(upstream.alloc_calls == 1);
 
     {
@@ -493,7 +494,7 @@ TEST(pool_memory_resource, falls_back)
 TEST(pool_memory_resource, falls_back_oversized)
 {
     tracking_mem_resource upstream;
-    gut::pool_memory_resource pool(32, alignof(std::max_align_t), 4, &upstream);
+    pmr::pool_memory_resource pool(32, alignof(std::max_align_t), 4, &upstream);
 
     {
         std::pmr::vector<int> vec(&pool);
@@ -508,7 +509,7 @@ TEST(pool_memory_resource, falls_back_oversized)
 TEST(pool_memory_resource, pmr_map)
 {
     tracking_mem_resource upstream;
-    gut::pool_memory_resource pool(128, alignof(std::max_align_t), 16, &upstream);
+    pmr::pool_memory_resource pool(128, alignof(std::max_align_t), 16, &upstream);
 
     {
         std::pmr::map<int, double> map(&pool);
@@ -529,7 +530,7 @@ TEST(pool_memory_resource, pmr_map)
 
 TEST(pool_memory_resource, multithreading)
 {
-    gut::pool_memory_resource pool(64, alignof(std::max_align_t), 128);
+    pmr::pool_memory_resource pool(64, alignof(std::max_align_t), 128);
     constexpr int num_threads = 4;
 
     std::vector<std::thread> workers;
