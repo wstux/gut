@@ -64,6 +64,53 @@ public:
     size_t allocated_bytes = 0;
 };
 
+struct base_node
+{
+    virtual ~base_node() = default;
+    virtual int code() const = 0;
+};
+
+struct derived_node final : public base_node
+{
+    static inline int alive_count = 0;
+    int value;
+
+    explicit derived_node(int v, bool should_throw = false)
+        : value(v)
+    {
+        if (should_throw) {
+            throw std::runtime_error("Constructor error");
+        }
+        ++alive_count;
+    }
+
+    ~derived_node() override { --alive_count; }
+
+    int code() const override { return value; }
+};
+
+class pmr_intrusive_obj
+{
+public:
+    using alloc_type = std::pmr::polymorphic_allocator<void>;
+
+    pmr_intrusive_obj(const alloc_type& alloc, std::string text)
+        : m_counter(alloc)
+        , m_text(std::move(text))
+    {}
+
+    const std::string& text() const noexcept { return m_text; }
+    unsigned int use_count() const noexcept { return m_counter.use_count(); }
+
+private:
+    friend void intrusive_ptr_add_ref(const pmr_intrusive_obj* p) noexcept { p->m_counter.add_ref(); }
+    friend void intrusive_ptr_release(const pmr_intrusive_obj* p) noexcept { p->m_counter.release(p); }
+
+private:
+    gut::intrusive_ref_counter<alloc_type> m_counter;
+    std::string m_text;
+};
+
 class object
 {
 public:
@@ -549,6 +596,59 @@ TEST(pool_memory_resource, multithreading)
 
     for (std::thread& w : workers) {
         w.join();
+    }
+
+    EXPECT_TRUE(pool.active_count() == 0);
+}
+
+TEST(pmr_unique_ptr, allocate)
+{
+    derived_node::alive_count = 0;
+    pmr::pool_memory_resource pool(sizeof(derived_node), alignof(derived_node), 4);
+
+    {
+        pmr::unique_ptr<derived_node> derived = pmr::allocate_unique<derived_node>(&pool, 77);
+        ASSERT_TRUE(derived);
+        EXPECT_TRUE(derived->code() == 77);
+        EXPECT_TRUE(pool.active_count() == 1);
+        EXPECT_TRUE(derived_node::alive_count == 1);
+
+        pmr::unique_ptr<base_node> base = std::move(derived);
+        EXPECT_FALSE(derived);
+        ASSERT_TRUE(base);
+        EXPECT_TRUE(base->code() == 77);
+        EXPECT_TRUE(pool.active_count() == 1);
+    }
+
+    EXPECT_TRUE(derived_node::alive_count == 0);
+    EXPECT_TRUE(pool.active_count() == 0);
+}
+
+TEST(pmr_unique_ptr, exception_safety)
+{
+    pmr::pool_memory_resource pool(sizeof(derived_node), alignof(derived_node), 2);
+
+    EXPECT_THROW(pmr::unique_ptr<derived_node> ptr = pmr::allocate_unique<derived_node>(&pool, 10, true), std::runtime_error);
+
+    EXPECT_TRUE(pool.active_count() == 0);
+    EXPECT_TRUE(derived_node::alive_count == 0);
+}
+
+TEST(pmr_unique_ptr, existing_intrusive)
+{
+    pmr::pool_memory_resource pool(sizeof(pmr_intrusive_obj), alignof(pmr_intrusive_obj), 4);
+    std::pmr::polymorphic_allocator<pmr_intrusive_obj> alloc(&pool);
+
+    {
+        gut::intrusive_ptr<pmr_intrusive_obj> ptr = gut::allocate_intrusive<pmr_intrusive_obj>(alloc, alloc, "hello_pmr");
+        ASSERT_TRUE(ptr);
+        EXPECT_TRUE(ptr->text() == "hello_pmr");
+        EXPECT_TRUE(ptr.use_count() == 1);
+        EXPECT_TRUE(pool.active_count() == 1);
+
+        pmr::unique_ptr<derived_node> u_ptr = pmr::allocate_unique<derived_node>(alloc, 123);
+        ASSERT_TRUE(u_ptr);
+        EXPECT_TRUE(pool.active_count() == 2);
     }
 
     EXPECT_TRUE(pool.active_count() == 0);

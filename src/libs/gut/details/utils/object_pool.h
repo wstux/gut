@@ -568,6 +568,112 @@ private:
     mutable TPool* m_p_pool = nullptr;
 };
 
+
+/**
+ *  \brief  A deleter for 'std::unique_ptr' that deallocates memory via 'std::pmr::memory_resource'.
+ *
+ *  \details    When the 'std::unique_ptr' is destroyed, the deleter invokes the destructor
+ *      of the object of type T and returns the raw memory-with a size of 'sizeof(T)' and
+ *      an alignment of 'alignof(T)' - to the specified polymorphic memory resource.
+ *
+ *      Implementation details:
+ *      1. Conversion to a base class ('Derived*' -> 'Base*'). The deleter’s template
+ *         constructor allows for the safe conversion of 'unique_ptr<Derived>' to
+ *         'unique_ptr<Base>' (provided that 'Base' has a virtual destructor).
+ *      2. 'nullptr' safety. If 'resource == nullptr' (for instance, in the case of
+ *         an empty 'unique_ptr'), the deleter correctly skips the memory deallocation step.
+ */
+template<typename T>
+class unique_deleter final
+{
+public:
+    /// \brief Default constructor.
+    constexpr unique_deleter() noexcept = default;
+
+    /// \brief  Constructs a deleter bound to a polymorphic memory resource.
+    /// \param  resource - a pointer to the resource from which memory was allocated.
+    explicit constexpr unique_deleter(std::pmr::memory_resource* resource) noexcept
+        : m_resource(resource)
+    {}
+
+    /// \brief  Converting constructor to support polymorphic pointer conversion.
+    /// \details    Allows assigning a 'unique_ptr<Derived>' to a 'unique_ptr<Base>'.
+    template<typename U, typename = std::enable_if_t<std::is_convertible_v<U*, T*>>>
+    constexpr unique_deleter(const unique_deleter<U>& other) noexcept
+        : m_resource(other.resource())
+    {}
+
+    /// \brief  Destroys the object and returns its memory to the 'std::pmr::memory_resource'.
+    /// \param  ptr - pointer to the object being destroyed.
+    void operator()(T* ptr) const noexcept
+    {
+        if (!ptr) {
+            return;
+        }
+        assert(m_resource != nullptr && "unique_deleter has null memory_resource for non-null pointer");
+
+        using element_t = std::remove_const_t<T>;
+        element_t* non_const_ptr = const_cast<element_t*>(ptr);
+
+        non_const_ptr->~element_t();
+        m_resource->deallocate(non_const_ptr, sizeof(element_t), alignof(element_t));
+    }
+
+    /// \brief  Request a pointer to the associated memory_resource.
+    /// \return A pointer to the associated 'std::pmr::memory_resource'.
+    constexpr std::pmr::memory_resource* resource() const noexcept { return m_resource; }
+
+private:
+    std::pmr::memory_resource* m_resource = nullptr; ///< Memory resource
+};
+
+/// Alias ​​for 'std::unique_ptr' managed via 'std::pmr::memory_resource'
+template<typename T>
+using unique_ptr = std::unique_ptr<T, unique_deleter<T>>;
+
+/**
+ *  \brief  Allocates memory from a 'std::pmr::memory_resource', constructs an object
+ *      of type T, and returns it as a 'unique_ptr<T>'.
+ *  \param  resource - a pointer to the memory resource.
+ *  \param  args - arguments to be passed to the constructor of T.
+ *  \return A 'unique_ptr<T>' smart pointer that owns the created object.
+ *  \tparam T - the type of the object to be created (arrays are not supported).
+ *  \tparam TArgs - the types of the arguments for the constructor of T.
+ *
+ *  \details    This is a PMR-based equivalent of 'std::make_unique'. It provides a
+ *      strong exception safety guarantee: if the constructor of T throws an exception,
+ *      the allocated raw memory is immediately returned to the resource.
+ */
+template<typename T, typename... TArgs>
+[[nodiscard]] unique_ptr<T> allocate_unique(std::pmr::memory_resource* resource, TArgs&&... args)
+{
+    static_assert(!std::is_array_v<T>, "allocate_unique does not support array types");
+    assert(resource != nullptr && "allocate_unique requires a non-null memory_resource");
+
+    using element_t = std::remove_const_t<T>;
+
+    void* raw_mem = resource->allocate(sizeof(element_t), alignof(element_t));
+    try {
+        element_t* obj = ::new (raw_mem) element_t(std::forward<TArgs>(args)...);
+        return unique_ptr<T>(obj, unique_deleter<T>(resource));
+    } catch (...) {
+        resource->deallocate(raw_mem, sizeof(element_t), alignof(element_t));
+        throw;
+    }
+}
+
+/**
+ *  \brief  Overload of 'allocate_unique' that accepts a 'std::pmr::polymorphic_allocator'.
+ *
+ *  \details    Allows passing an already constructed 'std::pmr::polymorphic_allocator',
+ *      consistent with the style used for 'std::allocate_shared' and 'allocate_intrusive'.
+ */
+template<typename T, typename U, typename... TArgs>
+[[nodiscard]] unique_ptr<T> allocate_unique(const std::pmr::polymorphic_allocator<U>& alloc, TArgs&&... args)
+{
+    return allocate_unique<T>(alloc.resource(), std::forward<TArgs>(args)...);
+}
+
 } // namespace pmr
 } // namespace details
 } // namespace gut
