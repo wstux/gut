@@ -27,6 +27,7 @@
 
 #include <cassert>
 #include <mutex>
+#include <memory_resource>
 #include <vector>
 
 namespace wstux {
@@ -418,6 +419,115 @@ private:
 private:
     allocator_type m_alloc; ///< Allocator for constructing/destroying T and control blocks.
     memory_resource_storage<allocator_type> m_pool; ///< Basic thread-safe raw memory pool.
+};
+
+/**
+ *  \brief  A polymorphic memory resource based on a pool of fixed-size blocks.
+ *
+ *  \details    This class adapts a 'memory_resource_storage' to the standard 'std::pmr::memory_resource'
+ *      interface. This allows the pool to be used with any PMR-based containers from
+ *      the standard library (such as 'std::pmr::list', 'std::pmr::map', etc.) as well
+ *      as with factory functions like 'std::allocate_shared'.
+ *
+ *      Memory allocation and deallocation strategy:
+ *      - Fast-Path: if the requested size 'bytes' does not exceed the pool's block size
+ *        the required 'alignment' is compatible with the pool, and there are free slots
+ *        available, memory is allocated from the 'memory_resource_storage' in O(1) time.
+ *      - Fallback to upstream: if the pool is exhausted, or if a container requests a
+ *        large buffer (for example, a bucket table for 'std::pmr::unordered_map' or a
+ *        reallocation for 'std::pmr::vector'), the request is transparently forwarded to
+ *        the parent ('upstream') resource.
+ *      - Safe deallocation: when 'do_deallocate' is called, the system checks whether the
+ *        pointer belongs to the pool using 'memory_resource_storage::contains()'. Blocks
+ *        belonging to the pool are returned to its internal free list, while all others
+ *        are returned to the 'upstream' resource.
+ *
+ *      Implementation details:
+ *      1. Allocation of the primary buffer: еhe 'memory_resource_storage' array of blocks
+ *         itself is also allocated via an 'upstream' resource (using 'std::pmr::polymorphic_allocator'),
+ *         which enables the construction of resource hierarchies (for example, on top
+ *         of 'std::pmr::monotonic_buffer_resource').
+ *      2. Usage with 'std::allocate_shared': The standard library allocates both the
+ *         object T and the 'std::shared_ptr' control block as a single contiguous chunk
+ *         of memory. Ensure that 'block_size' includes some extra space (typically
+ *         'sizeof(T) + 32' bytes) so that such allocations can be accommodated by the pool.
+ */
+class pool_memory_resource final : public std::pmr::memory_resource
+{
+public:
+    /// \brief  Constructs a PMR resource backed by a pool of fixed-size blocks.
+    /// \param  block_size - the maximum size of a single block managed by the pool (in bytes).
+    /// \param  alignment - the maximum alignment for the pool's blocks (must be a power of two).
+    /// \param  capacity - the maximum number of blocks in the pool (must be greater than 0).
+    /// \param  upstream - the fallback memory resource used to allocate the pool's buffer
+    ///     and to handle requests that do not fit the block size or occur when the pool is exhausted.
+    pool_memory_resource(size_t block_size, size_t alignment, size_t capacity,
+                         std::pmr::memory_resource* upstream = std::pmr::get_default_resource())
+        : m_upstream(upstream)
+        , m_pool(block_size, alignment, capacity, std::pmr::polymorphic_allocator<std::byte>(upstream))
+    {
+        assert(m_upstream != nullptr && "Upstream memory_resource must not be null");
+    }
+
+    /// \brief  Destroys the memory resource.
+    /// \warning    All containers and objects that use this resource must be destroyed
+    ///     before the 'pool_memory_resource' destructor is called.
+    ~pool_memory_resource() override = default;
+
+    pool_memory_resource(const pool_memory_resource&) = delete;
+    pool_memory_resource& operator=(const pool_memory_resource&) = delete;
+    pool_memory_resource(pool_memory_resource&&) = delete;
+    pool_memory_resource& operator=(pool_memory_resource&&) = delete;
+
+    size_t active_count() const noexcept { return m_pool.active_count(); }
+
+    size_t alignment() const noexcept { return m_pool.alignment(); }
+
+    size_t block_size() const noexcept { return m_pool.block_size(); }
+
+    size_t capacity() const noexcept { return m_pool.capacity(); }
+
+    std::pmr::memory_resource* upstream_resource() const noexcept { return m_upstream; }
+
+protected:
+    /// \brief  Allocates a block of memory of a specified size and alignment.
+    /// \param  bytes - the required memory size in bytes.
+    /// \param  alignment - the required alignment in bytes.
+    /// \return A pointer to the allocated memory block.
+    void* do_allocate(size_t bytes, size_t alignment) override
+    {
+        if (bytes <= m_pool.block_size() && alignment <= m_pool.alignment()) {
+            if (void* ptr = m_pool.allocate()) {
+                return ptr;
+            }
+        }
+        return m_upstream->allocate(bytes, alignment);
+    }
+
+    /// \brief  Frees a previously allocated block of memory.
+    /// \param  p - pointer to the memory to be freed.
+    /// \param  bytes - size of the memory block to be freed, in bytes.
+    /// \param  alignment - alignment of the memory block to be freed, in bytes.
+    void do_deallocate(void* p, size_t bytes, size_t alignment) override
+    {
+        if (m_pool.contains(p)) {
+            m_pool.deallocate(p);
+            return;
+        }
+        m_upstream->deallocate(p, bytes, alignment);
+    }
+
+    /// \brief  Compares two memory resources for equivalence.
+    /// \param  other - another 'std::pmr::memory_resource' instance.
+    /// \return true if this == other; otherwise, false.
+    /// \details    Two 'pool_memory_resource' instances are considered equal only if
+    ///     they are the same object (identity comparison), since each pool owns its
+    ///     own isolated memory buffer.
+    bool do_is_equal(const std::pmr::memory_resource& other) const noexcept override { return this == &other; }
+
+private:
+    std::pmr::memory_resource* m_upstream;  ///< Backup memory resource
+    memory_resource_storage<std::pmr::polymorphic_allocator<std::byte>> m_pool; ///< Base pool
 };
 
 template<typename TPool>

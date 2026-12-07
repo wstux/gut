@@ -24,6 +24,7 @@
 
 #include <cstdint>
 #include <atomic>
+#include <list>
 #include <stdexcept>
 #include <thread>
 #include <vector>
@@ -36,6 +37,31 @@
 namespace {
 
 namespace gut = ::wstux::gut::details;
+
+class tracking_mem_resource final : public std::pmr::memory_resource
+{
+protected:
+    void* do_allocate(size_t bytes, size_t alignment) override
+    {
+        ++alloc_calls;
+        allocated_bytes += bytes;
+        return std::pmr::new_delete_resource()->allocate(bytes, alignment);
+    }
+
+    void do_deallocate(void* p, size_t bytes, size_t alignment) override
+    {
+        ++dealloc_calls;
+        allocated_bytes -= bytes;
+        std::pmr::new_delete_resource()->deallocate(p, bytes, alignment);
+    }
+
+    bool do_is_equal(const std::pmr::memory_resource& other) const noexcept override { return this == &other; }
+
+public:
+    size_t alloc_calls = 0;
+    size_t dealloc_calls = 0;
+    size_t allocated_bytes = 0;
+};
 
 class object
 {
@@ -413,6 +439,118 @@ TEST_F(object_pool_fixture, unique_and_shared)
     gut::object_pool<plain_object>::shared_ptr s_ptr2 = pool.acquire<gut::object_pool<plain_object>::shared_ptr>(3, "reused_as_shared");
     ASSERT_TRUE(s_ptr2);
     EXPECT_TRUE(pool.active_count() == 2);
+}
+
+TEST(pool_memory_resource, pmr_list)
+{
+    tracking_mem_resource upstream;
+
+    gut::pool_memory_resource pool(64, alignof(std::max_align_t), 10, &upstream);
+
+    EXPECT_TRUE(upstream.alloc_calls == 1);
+
+    {
+        std::pmr::list<int> list(&pool);
+
+        for (int i = 0; i < 10; ++i) {
+            list.push_back(i * 10);
+        }
+
+        EXPECT_TRUE(upstream.alloc_calls == 1);
+        EXPECT_TRUE(pool.active_count() == 10);
+
+        list.pop_front();
+        list.pop_back();
+        EXPECT_TRUE(pool.active_count() == 8);
+    }
+
+    EXPECT_TRUE(pool.active_count() == 0);
+    EXPECT_TRUE(upstream.dealloc_calls == 0);
+}
+
+TEST(pool_memory_resource, falls_back)
+{
+    tracking_mem_resource upstream;
+    gut::pool_memory_resource pool(64, alignof(std::max_align_t), 2, &upstream);
+    EXPECT_TRUE(upstream.alloc_calls == 1);
+
+    {
+        std::pmr::list<int> list(&pool);
+        list.push_back(1); // In pool (1/2)
+        list.push_back(2); // In pool (2/2)
+        EXPECT_TRUE(pool.active_count() == 2);
+        EXPECT_TRUE(upstream.alloc_calls == 1);
+
+        list.push_back(3);
+        EXPECT_TRUE(pool.active_count() == 2);
+        EXPECT_TRUE(upstream.alloc_calls == 2);
+    }
+
+    EXPECT_TRUE(pool.active_count() == 0);
+    EXPECT_TRUE(upstream.dealloc_calls == 1);
+}
+
+TEST(pool_memory_resource, falls_back_oversized)
+{
+    tracking_mem_resource upstream;
+    gut::pool_memory_resource pool(32, alignof(std::max_align_t), 4, &upstream);
+
+    {
+        std::pmr::vector<int> vec(&pool);
+        vec.reserve(100);
+        EXPECT_TRUE(pool.active_count() == 0);
+        EXPECT_TRUE(upstream.alloc_calls == 2);
+    }
+
+    EXPECT_TRUE(upstream.dealloc_calls == 1);
+}
+
+TEST(pool_memory_resource, pmr_map)
+{
+    tracking_mem_resource upstream;
+    gut::pool_memory_resource pool(128, alignof(std::max_align_t), 16, &upstream);
+
+    {
+        std::pmr::map<int, double> map(&pool);
+        map.emplace(1, 1.5);
+        map.emplace(2, 2.5);
+        map.emplace(3, 3.5);
+        EXPECT_TRUE(pool.active_count() == 3);
+
+        std::pmr::polymorphic_allocator<int> alloc(&pool);
+        std::shared_ptr<int> shared_val = std::allocate_shared<int>(alloc, 999);
+        EXPECT_TRUE(*shared_val == 999);
+        EXPECT_TRUE(pool.active_count() == 4);
+        EXPECT_TRUE(upstream.alloc_calls == 1);
+    }
+
+    EXPECT_TRUE(pool.active_count() == 0);
+}
+
+TEST(pool_memory_resource, multithreading)
+{
+    gut::pool_memory_resource pool(64, alignof(std::max_align_t), 128);
+    constexpr int num_threads = 4;
+
+    std::vector<std::thread> workers;
+    for (int t = 0; t < num_threads; ++t) {
+        workers.emplace_back([&pool, t]() {
+            for (int iter = 0; iter < 500; ++iter) {
+                std::pmr::list<int> local_list(&pool);
+                for (int i = 0; i < 16; ++i) {
+                    local_list.push_back(t * 100 + i);
+                }
+                EXPECT_TRUE(local_list.size() == 16);
+                EXPECT_TRUE(pool.active_count() > 0);
+            }
+        });
+    }
+
+    for (std::thread& w : workers) {
+        w.join();
+    }
+
+    EXPECT_TRUE(pool.active_count() == 0);
 }
 
 int main(int argc, char** argv)
