@@ -1,0 +1,275 @@
+/*
+ * The MIT License
+ *
+ * Copyright 2026 Chistyakov Alexander.
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * THE SOFTWARE.
+ */
+
+#include <cstdint>
+#include <atomic>
+#include <stdexcept>
+#include <thread>
+#include <vector>
+
+#include <gtest/gtest.h>
+
+#include "gut/details/utils/intrusive_ptr.h"
+#include "gut/details/utils/object_pool.h"
+
+namespace {
+
+namespace gut = ::wstux::gut::details;
+
+class object
+{
+public:
+    using pool_type = gut::object_pool<object>;
+    using ref_counter_type = gut::intrusive_pool_ref_counter<pool_type>;
+
+    static inline std::atomic<int> alive_instances{0};
+    static inline std::atomic<int> total_constructed{0};
+    static inline std::atomic<int> total_destroyed{0};
+
+    int value;
+
+    explicit object(int v, bool should_throw = false)
+        : value(v)
+    {
+        if (should_throw) {
+            throw std::runtime_error("Simulated constructor failure");
+        }
+        alive_instances.fetch_add(1, std::memory_order_relaxed);
+        total_constructed.fetch_add(1, std::memory_order_relaxed);
+    }
+
+    ~object()
+    {
+        alive_instances.fetch_sub(1, std::memory_order_relaxed);
+        total_destroyed.fetch_add(1, std::memory_order_relaxed);
+    }
+
+    ref_counter_type& ref_counter() noexcept { return m_counter; }
+    const ref_counter_type& ref_counter() const noexcept { return m_counter; }
+
+    unsigned int use_count() const noexcept { return m_counter.use_count(); }
+
+private:
+    friend void intrusive_ptr_add_ref(const object* ptr) noexcept { ptr->ref_counter().add_ref(); }
+    friend void intrusive_ptr_release(const object* ptr) noexcept { ptr->ref_counter().release(ptr); }
+
+private:
+    ref_counter_type m_counter;
+};
+
+class alignas(64) aligned_object
+{
+public:
+    using pool_type = gut::object_pool<aligned_object>;
+    using ref_counter_type = gut::intrusive_pool_ref_counter<pool_type>;
+
+    uint64_t data[8]{};
+
+    ref_counter_type& ref_counter() noexcept { return m_counter; }
+    const ref_counter_type& ref_counter() const noexcept { return m_counter; }
+
+    unsigned int use_count() const noexcept { return m_counter.use_count(); }
+
+private:
+    friend void intrusive_ptr_add_ref(const aligned_object* ptr) noexcept { ptr->ref_counter().add_ref(); }
+    friend void intrusive_ptr_release(const aligned_object* ptr) noexcept { ptr->ref_counter().release(ptr); }
+
+private:
+    ref_counter_type m_counter;
+};
+
+class object_pool_fixture : public ::testing::Test
+{
+protected:
+    void SetUp() override
+    {
+        object::alive_instances = 0;
+        object::total_constructed = 0;
+        object::total_destroyed = 0;
+    }
+
+    void TearDown() override { EXPECT_TRUE(object::alive_instances == 0); }
+};
+
+} // <anonymous> namespace
+
+TEST_F(object_pool_fixture, use_count_and_release)
+{
+    gut::object_pool<object> pool(2);
+    EXPECT_TRUE(pool.capacity() == 2);
+    EXPECT_TRUE(pool.active_count() == 0);
+
+    {
+        gut::intrusive_ptr<object> p1 = pool.acquire<gut::intrusive_ptr<object>>(10);
+        gut::intrusive_ptr<object> p2 = pool.acquire<gut::intrusive_ptr<object>>(20);
+
+        ASSERT_TRUE(p1);
+        ASSERT_TRUE(p2);
+        ASSERT_TRUE(p1.use_count() == 1);
+        ASSERT_TRUE(p2.use_count() == 1);
+        ASSERT_TRUE(p1->value == 10);
+        ASSERT_TRUE(p2->value == 20);
+        ASSERT_TRUE(pool.active_count() == 2);
+        ASSERT_TRUE(object::alive_instances == 2);
+
+        {
+            gut::intrusive_ptr<const object> p1_const = p1;
+            ASSERT_TRUE(p1.use_count() == 2);
+            ASSERT_TRUE(p1_const.use_count() == 2);
+            ASSERT_TRUE(p1_const->value == 10);
+        }
+
+        ASSERT_TRUE(p1.use_count() == 1);
+        ASSERT_TRUE(pool.active_count() == 2);
+    }
+
+    ASSERT_TRUE(pool.active_count() == 0);
+    ASSERT_TRUE(object::alive_instances == 0);
+    ASSERT_TRUE(object::total_constructed == 2);
+    ASSERT_TRUE(object::total_destroyed == 2);
+}
+
+TEST_F(object_pool_fixture, move)
+{
+    gut::object_pool<object> pool(1);
+
+    gut::intrusive_ptr<object> p1 = pool.acquire<gut::intrusive_ptr<object>>(42);
+    ASSERT_TRUE(p1);
+    ASSERT_TRUE(p1.use_count() == 1);
+
+    gut::intrusive_ptr<object> p2 = std::move(p1);
+    EXPECT_FALSE(p1);
+    ASSERT_TRUE(p2);
+    ASSERT_TRUE(p2.use_count() == 1);
+    ASSERT_TRUE(pool.active_count() == 1);
+
+    p2.reset();
+    EXPECT_FALSE(p2);
+    ASSERT_TRUE(pool.active_count() == 0);
+}
+
+TEST_F(object_pool_fixture, exhausted)
+{
+    gut::object_pool<object> pool(2);
+
+    gut::intrusive_ptr<object> p1 = pool.acquire<gut::intrusive_ptr<object>>(1);
+    gut::intrusive_ptr<object> p2 = pool.acquire<gut::intrusive_ptr<object>>(2);
+    gut::intrusive_ptr<object> p3 = pool.acquire<gut::intrusive_ptr<object>>(3);
+
+    EXPECT_TRUE(p1);
+    EXPECT_TRUE(p2);
+    EXPECT_FALSE(p3);
+    EXPECT_TRUE(pool.active_count() == 2);
+}
+
+TEST_F(object_pool_fixture, reuse)
+{
+    gut::object_pool<object> pool(1);
+
+    object* p_raw = nullptr;
+    {
+        gut::intrusive_ptr<object> p1 = pool.acquire<gut::intrusive_ptr<object>>(100);
+        ASSERT_TRUE(p1);
+        p_raw = p1.get();
+    }
+
+    {
+        gut::intrusive_ptr<object> p2 = pool.acquire<gut::intrusive_ptr<object>>(200);
+        ASSERT_TRUE(p2);
+        EXPECT_TRUE(p2->value == 200);
+        EXPECT_TRUE(p2.get() == p_raw);
+    }
+
+    EXPECT_TRUE(object::total_constructed == 2);
+    EXPECT_TRUE(object::total_destroyed == 2);
+}
+
+TEST_F(object_pool_fixture, exception_safety)
+{
+    gut::object_pool<object> pool(1);
+
+    EXPECT_THROW(gut::intrusive_ptr<object> p = pool.acquire<gut::intrusive_ptr<object>>(42, true), std::runtime_error);
+
+    EXPECT_TRUE(pool.active_count() == 0);
+    EXPECT_TRUE(object::alive_instances == 0);
+
+    gut::intrusive_ptr<object> valid_ptr = pool.acquire<gut::intrusive_ptr<object>>(77, false);
+    ASSERT_TRUE(valid_ptr);
+    EXPECT_TRUE(valid_ptr->value == 77);
+    EXPECT_TRUE(pool.active_count() == 1);
+}
+
+TEST_F(object_pool_fixture, alignment)
+{
+    gut::object_pool<aligned_object> pool(4);
+    std::vector<gut::intrusive_ptr<aligned_object>> items;
+
+    for (int i = 0; i < 4; ++i) {
+        gut::intrusive_ptr<aligned_object> ptr = pool.acquire<gut::intrusive_ptr<aligned_object>>();
+        ASSERT_TRUE(ptr);
+        const std::uintptr_t addr = reinterpret_cast<std::uintptr_t>(ptr.get());
+        EXPECT_TRUE(addr % alignof(aligned_object) == 0) << "Object at index " << i << " is misaligned";
+        items.push_back(std::move(ptr));
+    }
+}
+
+TEST_F(object_pool_fixture, multithreading)
+{
+    constexpr size_t pool_capacity = 32;
+    constexpr int num_threads = 8;
+    constexpr int iterations_per_thread = 5000;
+
+    gut::object_pool<object> pool(pool_capacity);
+    std::vector<std::thread> workers;
+    workers.reserve(num_threads);
+
+    for (int t = 0; t < num_threads; ++t) {
+        workers.emplace_back([&pool, t]() {
+            for (int i = 0; i < iterations_per_thread; ++i) {
+                const int expected_val = t * 10000 + i;
+                gut::intrusive_ptr<object> ptr = pool.acquire<gut::intrusive_ptr<object>>(expected_val);
+                if (ptr) {
+                    EXPECT_TRUE(ptr->value == expected_val);
+                    gut::intrusive_ptr<object> copy1 = ptr;
+                    gut::intrusive_ptr<const object> copy2 = copy1;
+                    EXPECT_TRUE(copy2->value == expected_val);
+                    EXPECT_TRUE(copy2.use_count() >= 3);
+                }
+            }
+        });
+    }
+
+    for (std::thread& w : workers) {
+        w.join();
+    }
+
+    EXPECT_TRUE(pool.active_count() == 0);
+    EXPECT_TRUE(object::alive_instances == 0);
+}
+
+int main(int argc, char** argv)
+{
+    testing::InitGoogleTest(&argc, argv);
+    return RUN_ALL_TESTS();
+}
