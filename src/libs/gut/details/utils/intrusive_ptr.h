@@ -215,8 +215,22 @@ public:
     template<typename T>
     void release(const T* p_owner) const noexcept
     {
+#if defined(__has_feature)
+    #define _GUT_HAS_FEATURE(x) __has_feature(x)
+#else
+    #define _GUT_HAS_FEATURE(x) 0
+#endif
+
+#if _GUT_HAS_FEATURE(thread_sanitizer) || defined(__SANITIZE_THREAD__)
+        if (m_ref_count.fetch_sub(1, std::memory_order_acq_rel) == 1) {
+#else
         if (m_ref_count.fetch_sub(1, std::memory_order_release) == 1) {
             std::atomic_thread_fence(std::memory_order_acquire);
+#endif
+        //if (m_ref_count.fetch_sub(1, std::memory_order_release) == 1) {
+            //std::atomic_thread_fence(std::memory_order_acquire);
+
+#undef _GUT_HAS_FEATURE
 
             using element_t = typename std::remove_const<T>::type;
             using rebound_alloc_t = typename std::allocator_traits<TAllocator>::template rebind_alloc<element_t>;
