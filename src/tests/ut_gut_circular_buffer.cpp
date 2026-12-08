@@ -26,7 +26,7 @@
 
 #include <gtest/gtest.h>
 
-#include "gut/details/circular_buffer.h"
+#include "gut/details/utils/circular_buffer.h"
 
 namespace {
 

@@ -22,8 +22,8 @@
  * THE SOFTWARE.
  */
 
-#ifndef _LIBS_GUT_DETAILS_CIRCULAR_BUFFER_H_
-#define _LIBS_GUT_DETAILS_CIRCULAR_BUFFER_H_
+#ifndef _LIBS_GUT_DETAILS_UTILS_CIRCULAR_BUFFER_H_
+#define _LIBS_GUT_DETAILS_UTILS_CIRCULAR_BUFFER_H_
 
 #include <cassert>
 #include <cstddef>
@@ -305,4 +305,4 @@ private:
 } // namespace gut
 } // namespace wstux
 
-#endif /* _LIBS_GUT_DETAILS_CIRCULAR_BUFFER_H_ */
+#endif /* _LIBS_GUT_DETAILS_UTILS_CIRCULAR_BUFFER_H_ */
