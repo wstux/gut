@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796586900107,
+  "lastUpdate": 1796767154245,
   "repoUrl": "https://github.com/wstux/gut",
   "entries": {
     "Benchmark": [
@@ -1086,6 +1086,132 @@ window.BENCHMARK_DATA = {
             "value": 620.5937707623995,
             "unit": "us/iter",
             "extra": "iterations: 1156\ncpu: 617.2502577852666 us\nthreads: 1"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "wstux1@gmail.com",
+            "name": "wstux",
+            "username": "wstux"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "0cadbc4c95d28fcc3bd61aed0085cf24d292b67d",
+          "message": "Merge pull request #16 from wstux/feature/object_pool\n\n* all: #16 Merge remote-tracking branch 'wstux/feature/object_pool' into master;",
+          "timestamp": "2026-12-09T00:51:31+03:00",
+          "tree_id": "07aff52bbc49922d737e2672dd48bf3800cea8be",
+          "url": "https://github.com/wstux/gut/commit/0cadbc4c95d28fcc3bd61aed0085cf24d292b67d"
+        },
+        "date": 1796767153620,
+        "tool": "googlecpp",
+        "benches": [
+          {
+            "name": "queue_fixture/perf_queue_create/real_time/threads:2",
+            "value": 60781.363943895296,
+            "unit": "ns/iter",
+            "extra": "iterations: 12120\ncpu: 60646.654290429055 ns\nthreads: 2"
+          },
+          {
+            "name": "queue_fixture/perf_queue_create/real_time/threads:4",
+            "value": 134451.91118421193,
+            "unit": "ns/iter",
+            "extra": "iterations: 5472\ncpu: 133871.8629385965 ns\nthreads: 4"
+          },
+          {
+            "name": "queue_fixture/perf_queue_create/real_time/threads:8",
+            "value": 257918.02629780996,
+            "unit": "ns/iter",
+            "extra": "iterations: 2928\ncpu: 136148.26639344264 ns\nthreads: 8"
+          },
+          {
+            "name": "queue_fixture/perf_queue_move/real_time/threads:1",
+            "value": 37871.00630072684,
+            "unit": "ns/iter",
+            "extra": "iterations: 18728\ncpu: 37798.14363519863 ns\nthreads: 1"
+          },
+          {
+            "name": "queue_fixture/perf_queue_move/real_time/threads:2",
+            "value": 59471.51779962886,
+            "unit": "ns/iter",
+            "extra": "iterations: 11798\ncpu: 59337.87480928978 ns\nthreads: 2"
+          },
+          {
+            "name": "queue_fixture/perf_queue_move/real_time/threads:4",
+            "value": 139242.42265506502,
+            "unit": "ns/iter",
+            "extra": "iterations: 5288\ncpu: 137730.67662632393 ns\nthreads: 4"
+          },
+          {
+            "name": "queue_fixture/perf_queue_move/real_time/threads:8",
+            "value": 182852.02368103308,
+            "unit": "ns/iter",
+            "extra": "iterations: 3336\ncpu: 120624.54196642677 ns\nthreads: 8"
+          },
+          {
+            "name": "queue_fixture/perf_queue_process_gut/real_time/threads:2",
+            "value": 84782.46983786309,
+            "unit": "ns/iter",
+            "extra": "iterations: 8388\ncpu: 82924.23056747738 ns\nthreads: 2"
+          },
+          {
+            "name": "queue_fixture/perf_queue_process_gut/real_time/threads:4",
+            "value": 195669.32777232747,
+            "unit": "ns/iter",
+            "extra": "iterations: 4076\ncpu: 157887.35843964666 ns\nthreads: 4"
+          },
+          {
+            "name": "queue_fixture/perf_queue_process_gut/real_time/threads:8",
+            "value": 686444.6812500091,
+            "unit": "ns/iter",
+            "extra": "iterations: 800\ncpu: 158118.6587499983 ns\nthreads: 8"
+          },
+          {
+            "name": "perf_queue_empty_pop/real_time",
+            "value": 404.68957581016093,
+            "unit": "ns/iter",
+            "extra": "iterations: 1731041\ncpu: 404.45271140313923 ns\nthreads: 1"
+          },
+          {
+            "name": "filequeue_tail_fixture/reading_all_in_one",
+            "value": 2.800726037037574,
+            "unit": "ms/iter",
+            "extra": "iterations: 810\ncpu: 0.8791463308642402 ms\nthreads: 1"
+          },
+          {
+            "name": "filequeue_tail_fixture/reading_kway_merge",
+            "value": 11.154655393941406,
+            "unit": "ms/iter",
+            "extra": "iterations: 99\ncpu: 7.33287885858546 ms\nthreads: 1"
+          },
+          {
+            "name": "filequeue_tail_fixture/reading_sliding_window",
+            "value": 11.104145474744751,
+            "unit": "ms/iter",
+            "extra": "iterations: 99\ncpu: 7.140010030302235 ms\nthreads: 1"
+          },
+          {
+            "name": "filequeue_tail_fixture/inotify/10",
+            "value": 8.641555996594542,
+            "unit": "us/iter",
+            "extra": "iterations: 82853\ncpu: 8.613605916488838 us\nthreads: 1"
+          },
+          {
+            "name": "filequeue_tail_fixture/inotify/100",
+            "value": 71.08827316055209,
+            "unit": "us/iter",
+            "extra": "iterations: 10481\ncpu: 70.82303988185285 us\nthreads: 1"
+          },
+          {
+            "name": "filequeue_tail_fixture/inotify/1000",
+            "value": 708.7283472228949,
+            "unit": "us/iter",
+            "extra": "iterations: 1008\ncpu: 707.1385039685437 us\nthreads: 1"
           }
         ]
       }
