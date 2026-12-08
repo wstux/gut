@@ -94,6 +94,24 @@ TestTarget(ut_gut_generator
         googletest
 )
 
+TestTarget(ut_gut_intrusive_ptr
+    SOURCES
+        ut_gut_intrusive_ptr.cpp
+    LIBRARIES
+        gut
+    DEPENDS
+        googletest
+)
+
+TestTarget(ut_gut_object_pool
+    SOURCES
+        ut_gut_object_pool.cpp
+    LIBRARIES
+        gut
+    DEPENDS
+        googletest
+)
+
 TestTarget(ut_gut_queue
     SOURCES
         ut_gut_queue.cpp

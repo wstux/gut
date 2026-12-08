@@ -32,15 +32,35 @@
 
 #include "gut/stagequeue.h"
 
-#if defined(PERF_GUT_ALLOC_CHECK)
+struct alloc_stats final
+{
+    void account(size_t size)
+    {
+        if (enabled) {
+            ++alloc_count;
+            alloc_bytes += size;
+        }
+    }
 
-static std::atomic_size_t g_alloc_count = 0;
-static std::atomic_size_t g_alloc_bytes = 0;
+    void reset(bool is_enabled = false)
+    {
+        alloc_count = 0;
+        alloc_bytes = 0;
+        enabled = is_enabled;
+    }
+
+    size_t alloc_count = 0;
+    size_t alloc_bytes = 0;
+    bool enabled = false;
+};
+
+static thread_local alloc_stats tl_stats;
+
+#if defined(PERF_GUT_ALLOC_CHECK)
 
 void* operator new(size_t size)
 {
-    ++g_alloc_count;
-    g_alloc_bytes += size;
+    tl_stats.account(size);
     if (void* p = std::malloc(size)) {
         return p;
     }
@@ -48,28 +68,30 @@ void* operator new(size_t size)
 }
 
 void* operator new[](size_t size) { return ::operator new(size); }
-
 void operator delete(void* p) noexcept { std::free(p); }
 void operator delete(void* p, size_t) noexcept { std::free(p); }
 void operator delete[](void* p) noexcept { std::free(p); }
 void operator delete[](void* p, size_t) noexcept { std::free(p); }
 
-class memory_manager : public benchmark::MemoryManager
-{
-public:
-    void Start() override
+    #if __cpp_aligned_new >= 201606L
+
+    void* operator new(size_t size, std::align_val_t al)
     {
-        g_alloc_count = 0;
-        g_alloc_bytes = 0;
+        tl_stats.account(size);
+        size_t padded_size = (size + static_cast<size_t>(al) - 1) & ~(static_cast<size_t>(al) - 1);
+        if (void* p = std::aligned_alloc(static_cast<size_t>(al), padded_size)) {
+            return p;
+        }
+        throw std::bad_alloc();
     }
 
-    void Stop(Result& result) override
-    {
-        result.num_allocs = g_alloc_count;
-        result.max_bytes_used = g_alloc_bytes;
-    }
-};
+    void* operator new[](size_t size, std::align_val_t al) { return ::operator new(size, al); }
+    void operator delete(void* p, std::align_val_t) noexcept { std::free(p); }
+    void operator delete(void* p, size_t, std::align_val_t) noexcept { std::free(p); }
+    void operator delete[](void* p, std::align_val_t) noexcept { std::free(p); }
+    void operator delete[](void* p, size_t, std::align_val_t) noexcept { std::free(p); }
 
+    #endif
 #endif
 
 namespace {
@@ -89,10 +111,12 @@ public:
             m_pq = gut::stagequeue::create_queue((m_root_dir / "proc").string(), m_oq->path(), []() { return false; });
             m_iq = gut::stagequeue::create_queue((m_root_dir / "input").string(), m_pq->path(), []() { return false; });
         }
+        tl_stats.reset(true);
     }
 
     void TearDown(const benchmark::State& state) override
     {
+        tl_stats.enabled = false;
         if (state.thread_index() == 0) {
             m_oq.reset();
             m_pq.reset();
@@ -141,8 +165,8 @@ BENCHMARK_DEFINE_F(queue_fixture, perf_queue_create)(benchmark::State& state)
     }
     state.SetItemsProcessed(state.iterations());
 #if defined(PERF_GUT_ALLOC_CHECK)
-    state.counters["allocs/iter"] = benchmark::Counter(static_cast<double>(g_alloc_count.load()), benchmark::Counter::kAvgIterations);
-    state.counters["bytes/iter"] = benchmark::Counter(static_cast<double>(g_alloc_bytes.load()), benchmark::Counter::kAvgIterations);
+    state.counters["allocs/iter"] = benchmark::Counter(static_cast<double>(tl_stats.alloc_count), benchmark::Counter::kAvgIterations);
+    state.counters["bytes/iter"] = benchmark::Counter(static_cast<double>(tl_stats.alloc_bytes), benchmark::Counter::kAvgIterations);
 #endif
 }
 
@@ -181,8 +205,8 @@ BENCHMARK_DEFINE_F(queue_fixture, perf_queue_move)(benchmark::State& state)
 
     state.SetItemsProcessed(processed_count);
 #if defined(PERF_GUT_ALLOC_CHECK)
-    state.counters["allocs/iter"] = benchmark::Counter(static_cast<double>(g_alloc_count.load()), benchmark::Counter::kAvgIterations);
-    state.counters["bytes/iter"] = benchmark::Counter(static_cast<double>(g_alloc_bytes.load()), benchmark::Counter::kAvgIterations);
+    state.counters["allocs/iter"] = benchmark::Counter(static_cast<double>(tl_stats.alloc_count), benchmark::Counter::kAvgIterations);
+    state.counters["bytes/iter"] = benchmark::Counter(static_cast<double>(tl_stats.alloc_bytes), benchmark::Counter::kAvgIterations);
 #endif
 }
 
@@ -208,8 +232,8 @@ BENCHMARK_DEFINE_F(queue_fixture, perf_queue_process_gut)(benchmark::State& stat
     }
     state.SetItemsProcessed(processed_count);
 #if defined(PERF_GUT_ALLOC_CHECK)
-    state.counters["allocs/iter"] = benchmark::Counter(static_cast<double>(g_alloc_count.load()), benchmark::Counter::kAvgIterations);
-    state.counters["bytes/iter"] = benchmark::Counter(static_cast<double>(g_alloc_bytes.load()), benchmark::Counter::kAvgIterations);
+    state.counters["allocs/iter"] = benchmark::Counter(static_cast<double>(tl_stats.alloc_count), benchmark::Counter::kAvgIterations);
+    state.counters["bytes/iter"] = benchmark::Counter(static_cast<double>(tl_stats.alloc_bytes), benchmark::Counter::kAvgIterations);
 #endif
 }
 
@@ -218,6 +242,7 @@ void perf_queue_empty_pop(benchmark::State& state)
     std::filesystem::path root_dir = queue_fixture::make_tmp_dir("perf_queue_empty_pop");
     gut::stagequeue::ptr q = gut::stagequeue::create_queue(root_dir.string(), []() { return false; });
 
+    tl_stats.reset(true);
     for (auto _ : state) {
         gut::stageitem::ptr item = q->pop(0);
         benchmark::DoNotOptimize(item);
@@ -225,8 +250,8 @@ void perf_queue_empty_pop(benchmark::State& state)
 
     state.SetItemsProcessed(state.iterations());
 #if defined(PERF_GUT_ALLOC_CHECK)
-    state.counters["allocs/iter"] = benchmark::Counter(static_cast<double>(g_alloc_count.load()), benchmark::Counter::kAvgIterations);
-    state.counters["bytes/iter"] = benchmark::Counter(static_cast<double>(g_alloc_bytes.load()), benchmark::Counter::kAvgIterations);
+    state.counters["allocs/iter"] = benchmark::Counter(static_cast<double>(tl_stats.alloc_count), benchmark::Counter::kAvgIterations);
+    state.counters["bytes/iter"] = benchmark::Counter(static_cast<double>(tl_stats.alloc_bytes), benchmark::Counter::kAvgIterations);
 #endif
 
     q.reset();
@@ -244,18 +269,4 @@ BENCHMARK_REGISTER_F(queue_fixture, perf_queue_process_gut)->Threads(2)->Threads
 
 BENCHMARK(perf_queue_empty_pop)->UseRealTime();
 
-//BENCHMARK_MAIN();
-int main(int argc, char** argv)
-{
-#if defined(PERF_GUT_ALLOC_CHECK)
-    memory_manager mm;
-    benchmark::RegisterMemoryManager(&mm);
-    benchmark::Initialize(&argc, argv);
-    benchmark::RunSpecifiedBenchmarks();
-    benchmark::RegisterMemoryManager(nullptr);
-#else
-    benchmark::Initialize(&argc, argv);
-    benchmark::RunSpecifiedBenchmarks();
-#endif
-    return 0;
-}
+BENCHMARK_MAIN();
