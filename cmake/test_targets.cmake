@@ -33,9 +33,22 @@ function(_generate_perf_tests_runner_script)
     set(SCRIPT_CONTENT "# Generated automatically by CMake\n")
     string(APPEND SCRIPT_CONTENT "set(_failed_tests \"\")\n\n")
 
+    string(APPEND SCRIPT_CONTENT
+        "if(DEFINED ENV{PERF_REPORT_DIR} AND NOT \"\$ENV{PERF_REPORT_DIR}\" STREQUAL \"\")\n"
+        "    file(MAKE_DIRECTORY \"\$ENV{PERF_REPORT_DIR}\")\n"
+        "endif()\n\n"
+    )
+
     foreach(_target_name ${_all_perfs})
         string(APPEND SCRIPT_CONTENT
-            "execute_process(COMMAND \"$<TARGET_FILE:${_target_name}>\"\n"
+            "set(_args \"\")\n"
+            "if(DEFINED ENV{PERF_TEST_ARGS} AND NOT \"\$ENV{PERF_TEST_ARGS}\" STREQUAL \"\")\n"
+            "    set(_raw_args \"\$ENV{PERF_TEST_ARGS}\")\n"
+            "    string(REPLACE \"@TARGET@\" \"${_target_name}\" _raw_args \"\${_raw_args}\")\n"
+            "    separate_arguments(_args NATIVE_COMMAND \"\${_raw_args}\")\n"
+            "endif()\n\n"
+            "execute_process(\n"
+            "    COMMAND \"$<TARGET_FILE:${_target_name}>\" \${_args}\n"
             "    RESULT_VARIABLE _res\n"
             ")\n"
             "if(NOT _res EQUAL 0)\n"
