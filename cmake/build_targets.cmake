@@ -198,6 +198,10 @@ function(TestTarget TARGET_NAME)
     _set_target_linker_language(${TARGET_NAME})
     _configure_target(${TARGET_NAME})
 
+    set_target_properties(${TARGET_NAME} PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY "${_target_dir}"
+    )
+
     if (${_enable_autorun})
         add_test(NAME ${TARGET_NAME}
             COMMAND $<TARGET_FILE:${TARGET_NAME}>
@@ -205,12 +209,8 @@ function(TestTarget TARGET_NAME)
     endif()
 
     CustomTarget(${TARGET_NAME}_run
-        COMMAND "${_target_dir}/${TARGET_NAME}"
+        COMMAND $<TARGET_FILE:${TARGET_NAME}>
         DEPENDS ${TARGET_NAME}
         VERBATIM
-    )
-
-    set_target_properties(${TARGET_NAME} PROPERTIES
-        RUNTIME_OUTPUT_DIRECTORY "${_target_dir}"
     )
 endfunction()
