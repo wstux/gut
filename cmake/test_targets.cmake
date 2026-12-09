@@ -28,12 +28,28 @@ include(utils/target_utils)
 ################################################################################
 
 function(_generate_perf_tests_runner_script)
-    get_property(ALL_PERFS GLOBAL PROPERTY PERF_TEST_TARGETS)
+    get_property(_all_perfs GLOBAL PROPERTY PERF_TEST_TARGETS)
 
     set(SCRIPT_CONTENT "# Generated automatically by CMake\n")
-    foreach(TARGET_NAME ${ALL_PERFS})
-        string(APPEND SCRIPT_CONTENT "execute_process(COMMAND \"$<TARGET_FILE:${TARGET_NAME}>\")\n")
+    string(APPEND SCRIPT_CONTENT "set(_failed_tests \"\")\n\n")
+
+    foreach(_target_name ${_all_perfs})
+        string(APPEND SCRIPT_CONTENT
+            "execute_process(COMMAND \"$<TARGET_FILE:${_target_name}>\"\n"
+            "    RESULT_VARIABLE _res\n"
+            ")\n"
+            "if(NOT _res EQUAL 0)\n"
+            "    list(APPEND _failed_tests \"${_target_name} (exit code \${_res})\")\n"
+            "endif()\n\n"
+        )
     endforeach()
+
+    string(APPEND SCRIPT_CONTENT
+        "if(_failed_tests)\n"
+        "    string(REPLACE \";\" \", \" _failed_msg \"\${_failed_tests}\")\n"
+        "    message(FATAL_ERROR \"Some performance tests failed: \${_failed_msg}\")\n"
+        "endif()\n"
+    )
 
     file(GENERATE
         OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/run_all_perf_tests.cmake"
