@@ -117,11 +117,17 @@ function(PerfTestTarget TARGET_NAME)
         return()
     endif()
 
+    set(_flags_kw   DISABLE)
+    set(_values_kw  COMMENT INCLUDE_DIR LINKER_LANGUAGE)
+    set(_lists_kw   HEADERS SOURCES LIBRARIES DEPENDS COMPILE_DEFINITIONS)
+    cmake_parse_arguments(_${TARGET_NAME}_tmp "${_flags_kw}" "${_values_kw}" "${_lists_kw}" ${ARGN})
+
     TestTarget(${TARGET_NAME} ${ARGN} DISABLE)
 
-    set_property(GLOBAL APPEND PROPERTY PERF_TEST_TARGETS ${TARGET_NAME})
-
-    add_dependencies(PerfTestsAllRun ${TARGET_NAME})
+    if (NOT _${TARGET_NAME}_tmp_DISABLE)
+        set_property(GLOBAL APPEND PROPERTY PERF_TEST_TARGETS ${TARGET_NAME})
+        add_dependencies(PerfTestsAllRun ${TARGET_NAME})
+    endif()
 endfunction()
 
 CustomTarget(PerfTestsAllRun
