@@ -44,7 +44,7 @@ include(utils/target_utils)
 #   performed.
 # LINKER_LANGUAGE
 # COMPILE_DEFINITIONS
-macro(LibTarget TARGET_NAME)
+function(LibTarget TARGET_NAME)
     set(_flags_kw   MODULE SHARED STATIC INTERFACE)
     set(_values_kw  COMMENT INCLUDE_DIR LINKER_LANGUAGE)
     set(_lists_kw   HEADERS SOURCES LIBRARIES DEPENDS COMPILE_DEFINITIONS)
@@ -52,15 +52,7 @@ macro(LibTarget TARGET_NAME)
         _flags_kw _values_kw _lists_kw ${ARGN}
     )
 
-    set(_include_dir "")
-    if (${TARGET_NAME}_INCLUDE_DIR)
-        set(_include_dir "${${TARGET_NAME}_INCLUDE_DIR}")
-        if (NOT IS_ABSOLUTE "${_include_dir}")
-            set(_include_dir "${PROJECT_SOURCE_DIR}/${_include_dir}")
-        endif()
-    else()
-        _get_default_include_dirs(${TARGET_NAME} _include_dir)
-    endif()
+    _resolve_include_dir(${TARGET_NAME} _include_dir)
 
     set(_qualifier PUBLIC)
     if (${TARGET_NAME}_INTERFACE)
@@ -106,12 +98,7 @@ macro(LibTarget TARGET_NAME)
 
     set_property(DIRECTORY PROPERTY ${TARGET_NAME}_INCLUDE_DIR  ${_include_dir})
 
-    if ("${${TARGET_NAME}_LINKER_LANGUAGE}" STREQUAL "C" OR "${${TARGET_NAME}_LINKER_LANGUAGE}" STREQUAL "CXX")
-        set_target_properties(${TARGET_NAME} PROPERTIES
-            LINKER_LANGUAGE ${${TARGET_NAME}_LINKER_LANGUAGE}
-        )
-    endif()
-
+    _set_target_linker_language(${TARGET_NAME})
     _configure_target(${TARGET_NAME})
 
     set_target_properties(${TARGET_NAME} PROPERTIES
@@ -128,7 +115,7 @@ macro(LibTarget TARGET_NAME)
         LIBRARY DESTINATION         "${CMAKE_INSTALL_LIBDIR}"
         ARCHIVE DESTINATION         "${CMAKE_INSTALL_LIBDIR}"
     )
-endmacro()
+endfunction()
 
 # Defines a target for building execution with all dependencies.
 #
@@ -143,7 +130,7 @@ endmacro()
 # SOURCES
 # LINKER_LANGUAGE
 # COMPILE_DEFINITIONS
-macro(ExecTarget TARGET_NAME)
+function(ExecTarget TARGET_NAME)
     set(_flags_kw   )
     set(_values_kw  COMMENT INCLUDE_DIR LINKER_LANGUAGE)
     set(_lists_kw   HEADERS SOURCES LIBRARIES DEPENDS COMPILE_DEFINITIONS)
@@ -151,15 +138,7 @@ macro(ExecTarget TARGET_NAME)
         _flags_kw _values_kw _lists_kw ${ARGN}
     )
 
-    set(_include_dir "")
-    if (${TARGET_NAME}_INCLUDE_DIR)
-        set(_include_dir "${${TARGET_NAME}_INCLUDE_DIR}")
-        if (NOT IS_ABSOLUTE "${_include_dir}")
-            set(_include_dir "${PROJECT_SOURCE_DIR}/${_include_dir}")
-        endif()
-    else()
-        _get_default_include_dirs(${TARGET_NAME} _include_dir)
-    endif()
+    _resolve_include_dir(${TARGET_NAME} _include_dir)
 
     add_executable(${TARGET_NAME}
         ${${TARGET_NAME}_HEADERS} ${${TARGET_NAME}_SOURCES}
@@ -167,20 +146,13 @@ macro(ExecTarget TARGET_NAME)
 
     target_include_directories(${TARGET_NAME} PRIVATE ${_include_dir})
 
-    if ("${${TARGET_NAME}_LINKER_LANGUAGE}" STREQUAL "C" OR "${${TARGET_NAME}_LINKER_LANGUAGE}" STREQUAL "CXX")
-        set_target_properties(${TARGET_NAME} PROPERTIES
-            LINKER_LANGUAGE ${${TARGET_NAME}_LINKER_LANGUAGE}
-        )
-    endif()
-
-    #target_compile_options(${TARGET_NAME} PRIVATE ${COVERAGE_FLAGS})
-
+    _set_target_linker_language(${TARGET_NAME})
     _configure_target(${TARGET_NAME})
 
     set_target_properties(${TARGET_NAME} PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}"
     )
-endmacro()
+endfunction()
 
 # Defines a target for building test execution with all dependencies.
 #
@@ -197,7 +169,7 @@ endmacro()
 # SOURCES
 # LINKER_LANGUAGE
 # COMPILE_DEFINITIONS
-macro(TestTarget TARGET_NAME)
+function(TestTarget TARGET_NAME)
     if (NOT BUILD_TESTS)
         return()
     endif()
@@ -209,6 +181,8 @@ macro(TestTarget TARGET_NAME)
         _flags_kw _values_kw _lists_kw ${ARGN}
     )
 
+    _resolve_include_dir(${TARGET_NAME} _include_dir)
+
     set(_target_dir "${CMAKE_BINARY_DIR}/test")
     set(_enable_autorun true)
     if (${TARGET_NAME}_DISABLE)
@@ -219,12 +193,9 @@ macro(TestTarget TARGET_NAME)
         ${${TARGET_NAME}_HEADERS} ${${TARGET_NAME}_SOURCES}
     )
 
-    if ("${${TARGET_NAME}_LINKER_LANGUAGE}" STREQUAL "C" OR "${${TARGET_NAME}_LINKER_LANGUAGE}" STREQUAL "CXX")
-        set_target_properties(${TARGET_NAME} PROPERTIES
-            LINKER_LANGUAGE ${${TARGET_NAME}_LINKER_LANGUAGE}
-        )
-    endif()
+    target_include_directories(${TARGET_NAME} PRIVATE ${_include_dir})
 
+    _set_target_linker_language(${TARGET_NAME})
     _configure_target(${TARGET_NAME})
 
     if (${_enable_autorun})
@@ -242,4 +213,4 @@ macro(TestTarget TARGET_NAME)
     set_target_properties(${TARGET_NAME} PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY "${_target_dir}"
     )
-endmacro()
+endfunction()
