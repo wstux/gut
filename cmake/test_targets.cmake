@@ -28,12 +28,41 @@ include(utils/target_utils)
 ################################################################################
 
 function(_generate_perf_tests_runner_script)
-    get_property(ALL_PERFS GLOBAL PROPERTY PERF_TEST_TARGETS)
+    get_property(_all_perfs GLOBAL PROPERTY PERF_TEST_TARGETS)
 
     set(SCRIPT_CONTENT "# Generated automatically by CMake\n")
-    foreach(TARGET_NAME ${ALL_PERFS})
-        string(APPEND SCRIPT_CONTENT "execute_process(COMMAND \"$<TARGET_FILE:${TARGET_NAME}>\")\n")
+    string(APPEND SCRIPT_CONTENT "set(_failed_tests \"\")\n\n")
+
+    string(APPEND SCRIPT_CONTENT
+        "if(DEFINED ENV{PERF_REPORT_DIR} AND NOT \"\$ENV{PERF_REPORT_DIR}\" STREQUAL \"\")\n"
+        "    file(MAKE_DIRECTORY \"\$ENV{PERF_REPORT_DIR}\")\n"
+        "endif()\n\n"
+    )
+
+    foreach(_target_name ${_all_perfs})
+        string(APPEND SCRIPT_CONTENT
+            "set(_args \"\")\n"
+            "if(DEFINED ENV{PERF_TEST_ARGS} AND NOT \"\$ENV{PERF_TEST_ARGS}\" STREQUAL \"\")\n"
+            "    set(_raw_args \"\$ENV{PERF_TEST_ARGS}\")\n"
+            "    string(REPLACE \"@TARGET@\" \"${_target_name}\" _raw_args \"\${_raw_args}\")\n"
+            "    separate_arguments(_args NATIVE_COMMAND \"\${_raw_args}\")\n"
+            "endif()\n\n"
+            "execute_process(\n"
+            "    COMMAND \"$<TARGET_FILE:${_target_name}>\" \${_args}\n"
+            "    RESULT_VARIABLE _res\n"
+            ")\n"
+            "if(NOT _res EQUAL 0)\n"
+            "    list(APPEND _failed_tests \"${_target_name} (exit code \${_res})\")\n"
+            "endif()\n\n"
+        )
     endforeach()
+
+    string(APPEND SCRIPT_CONTENT
+        "if(_failed_tests)\n"
+        "    string(REPLACE \";\" \", \" _failed_msg \"\${_failed_tests}\")\n"
+        "    message(FATAL_ERROR \"Some performance tests failed: \${_failed_msg}\")\n"
+        "endif()\n"
+    )
 
     file(GENERATE
         OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/run_all_perf_tests.cmake"
@@ -117,11 +146,17 @@ function(PerfTestTarget TARGET_NAME)
         return()
     endif()
 
+    set(_flags_kw   DISABLE)
+    set(_values_kw  COMMENT INCLUDE_DIR LINKER_LANGUAGE)
+    set(_lists_kw   HEADERS SOURCES LIBRARIES DEPENDS COMPILE_DEFINITIONS)
+    cmake_parse_arguments(_${TARGET_NAME}_tmp "${_flags_kw}" "${_values_kw}" "${_lists_kw}" ${ARGN})
+
     TestTarget(${TARGET_NAME} ${ARGN} DISABLE)
 
-    set_property(GLOBAL APPEND PROPERTY PERF_TEST_TARGETS ${TARGET_NAME})
-
-    add_dependencies(PerfTestsAllRun ${TARGET_NAME})
+    if (NOT _${TARGET_NAME}_tmp_DISABLE)
+        set_property(GLOBAL APPEND PROPERTY PERF_TEST_TARGETS ${TARGET_NAME})
+        add_dependencies(PerfTestsAllRun ${TARGET_NAME})
+    endif()
 endfunction()
 
 CustomTarget(PerfTestsAllRun

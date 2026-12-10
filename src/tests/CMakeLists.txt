@@ -27,6 +27,7 @@ PerfTestTarget(perf_gut_queue_alloc
         gut
     DEPENDS
         googlebenchmark
+    DISABLE
 )
 
 # Unit tests

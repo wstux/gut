@@ -181,3 +181,26 @@ function(_parse_target_args_strings TARGET_NAME KW_FLAGS KW_VALUES KW_LISTS)
         endif()
     endforeach()
 endfunction()
+
+function(_resolve_include_dir TARGET_NAME OUT_VAR)
+    set(_dir "")
+    if (${TARGET_NAME}_INCLUDE_DIR)
+        set(_dir "${${TARGET_NAME}_INCLUDE_DIR}")
+        if (NOT IS_ABSOLUTE "${_dir}")
+            set(_dir "${PROJECT_SOURCE_DIR}/${_dir}")
+        endif()
+    else()
+        _get_default_include_dirs(${TARGET_NAME} _dir)
+    endif()
+
+    set(${OUT_VAR} "${_dir}" PARENT_SCOPE)
+endfunction()
+
+function(_set_target_linker_language TARGET_NAME)
+    set(_lang "${${TARGET_NAME}_LINKER_LANGUAGE}")
+    if ("${_lang}" STREQUAL "C" OR "${_lang}" STREQUAL "CXX")
+        set_target_properties(${TARGET_NAME} PROPERTIES
+            LINKER_LANGUAGE ${_lang}
+        )
+    endif()
+endfunction()

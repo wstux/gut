@@ -34,23 +34,30 @@ macro(CustomTarget TARGET_NAME)
     add_custom_target(${TARGET_NAME} ${ARGN})
 endmacro()
 
-macro(ConfigureFile TARGET_NAME CONF_FILE)
+function(ConfigureFile TARGET_NAME CONF_FILE)
     set(_configure_variables)
     foreach(_conf_var IN ITEMS ${ARGN})
-        list(APPEND _configure_variables -D${_conf_var})
+        list(APPEND _configure_variables "-D${_conf_var}")
     endforeach()
 
-    set(_file "${CONF_FILE}")
-    CustomCommand(OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/${_file}
+    set(_in_file "${CMAKE_CURRENT_SOURCE_DIR}/${CONF_FILE}.in")
+    set(_out_file "${CMAKE_CURRENT_BINARY_DIR}/${CONF_FILE}")
+    set(_script_file "${CMAKE_SOURCE_DIR}/cmake/configure_file.cmake")
+
+    CustomCommand(OUTPUT "${_out_file}"
         COMMAND ${CMAKE_COMMAND}
-                -DINFILE=${CMAKE_CURRENT_SOURCE_DIR}/${_file}.in
-                -DOUTFILE=${CMAKE_CURRENT_BINARY_DIR}/${_file}
+                "-DINFILE=${_in_file}"
+                "-DOUTFILE=${_out_file}"
                 ${_configure_variables}
-                -P ${CMAKE_SOURCE_DIR}/cmake/configure_file.cmake
+                -P "${_script_file}"
+        DEPENDS
+            "${_in_file}"
+            "${_script_file}"
+        COMMENT "Configuring ${CONF_FILE}"
         VERBATIM
     )
 
     CustomTarget(${TARGET_NAME}
-        DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/${_file}
+        DEPENDS "${_out_file}"
     )
-endmacro()
+endfunction()
