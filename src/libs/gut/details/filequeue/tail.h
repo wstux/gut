@@ -33,6 +33,7 @@
 #include "gut/details/directory.h"
 #include "gut/details/filequeue/cleaner.h"
 #include "gut/details/filequeue/notifier.h"
+#include "gut/details/utils/object_pool.h"
 #include "gut/details/utils/tmp_dir.h"
 
 namespace wstux {
@@ -94,7 +95,8 @@ private:
     class active_tier final
     {
     public:
-        using ptr = std::unique_ptr<active_tier>;
+        using pool_type = pmr::object_pool<active_tier>;
+        using ptr = pool_type::unique_ptr;
 
     public:
         /// \brief  Constructs an active tier watcher and loads all existing files from nook directory.
@@ -153,7 +155,8 @@ private:
     class primary_tier final
     {
     public:
-        using ptr = std::unique_ptr<primary_tier>;
+        using pool_type = pmr::object_pool<primary_tier>;
+        using ptr = pool_type::unique_ptr;
 
     public:
         /// \brief  Constructs a primary tier manager and scans existing active subdirectories.
@@ -161,7 +164,8 @@ private:
         /// \param  p_dir - the opened primary directory.
         /// \param  notifier - the shared ::inotify dispatcher.
         /// \param  p_logger - a pointer to a logging handler.
-        primary_tier(const directory& parent_dir, const tmp_dir::ptr& p_dir, notifier& notifier, const logging_handler::ptr& p_logger);
+        primary_tier(const directory& parent_dir, const tmp_dir::ptr& p_dir, notifier& notifier,
+                     active_tier::pool_type& pool, const logging_handler::ptr& p_logger);
 
         /// \brief  Unregisters the ::inotify watch descriptor and destroys all managed active instances.
         ~primary_tier();
@@ -192,6 +196,7 @@ private:
         const logging_handler::ptr& m_p_logger;
         tmp_dir::ptr m_p_dir;
         notifier& m_notifier;
+        active_tier::pool_type& m_pool;
         int m_wd = -1;
         std::set<std::string> m_active_pool;
         std::map<std::string, active_tier::ptr> m_active_tiers;
@@ -217,6 +222,10 @@ private:
     std::mutex m_tail_mutex;
     notifier m_notifier;
     int m_root_wd = -1;
+
+    primary_tier::pool_type m_primary_obj_pool;
+    active_tier::pool_type m_active_obj_pool;
+
     std::set<std::string> m_primary_pool;
     std::map<std::string, primary_tier::ptr> m_primary_tiers;
 };

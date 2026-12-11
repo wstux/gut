@@ -124,12 +124,13 @@ void tail::active_tier::reload()
 ////////////////////////////////////////////////////////////////////////////////
 // class tail::primary_tier
 
-tail::primary_tier::primary_tier(const directory& parent_dir, const tmp_dir::ptr& p_dir,
-                                 notifier& notifier, const logging_handler::ptr& p_logger)
+tail::primary_tier::primary_tier(const directory& parent_dir, const tmp_dir::ptr& p_dir, notifier& notifier,
+                                 active_tier::pool_type& pool, const logging_handler::ptr& p_logger)
     : m_parent_dir(parent_dir)
     , m_p_logger(p_logger)
     , m_p_dir(p_dir)
     , m_notifier(notifier)
+    , m_pool(pool)
 {
     assert(m_p_dir && m_p_dir->is_open());
 
@@ -168,9 +169,16 @@ bool tail::primary_tier::get(std::string& filename, tmp_dir::ptr& p_dir, const c
         const std::string active_dir_name = *m_active_pool.begin();
         m_active_pool.erase(m_active_pool.begin());
 
+        //if (m_active_tiers.find(active_dir_name) != m_active_tiers.end()) {
+        //    continue;
+        //}
+
         tmp_dir::ptr p_active_dir = std::make_shared<tmp_dir>(active_dir_name, m_p_dir);
         if (p_active_dir->open() && p_active_dir->lock(false)) {
-            active_tier::ptr p_child = std::make_unique<active_tier>(m_parent_dir, m_p_dir, p_active_dir, m_notifier, m_p_logger);
+            active_tier::ptr p_child = m_pool.acquire<active_tier::ptr>(m_parent_dir, m_p_dir, p_active_dir, m_notifier, m_p_logger);
+            assert(p_child && "Active tier pool exhausted");
+
+            //if (p_child && (! p_child->empty() || ! p_active_dir->lock(true))) {
             if (! p_child->empty() || ! p_active_dir->lock(true)) {
                 m_active_tiers.emplace(active_dir_name, std::move(p_child));
             } else {
@@ -243,6 +251,8 @@ tail::tail(const directory& nook_dir, const cleaner::ptr& p_cleaner, const loggi
     , m_p_logger(p_logger)
     , m_is_stop_fn(is_stop_fn)
     , m_p_cleaner(p_cleaner)
+    , m_primary_obj_pool(k_primary_dirs_limit)
+    , m_active_obj_pool(k_primary_dirs_limit * k_active_dirs_limit)
 {}
 
 tail::~tail()
@@ -273,9 +283,19 @@ bool tail::get(std::string& filename, tmp_dir::ptr& p_dir, size_t wait_ms)
             std::string primary_name = *m_primary_pool.begin();
             m_primary_pool.erase(m_primary_pool.begin());
 
+            //if (m_primary_tiers.find(primary_name) != m_primary_tiers.end()) {
+            //    continue;
+            //}
+
             tmp_dir::ptr p_primary_dir = std::make_shared<tmp_dir>(primary_name, m_nook_dir.fd());
             if (p_primary_dir->open() && p_primary_dir->lock(false)) {
-                m_primary_tiers.emplace(primary_name, std::make_unique<primary_tier>(m_nook_dir, p_primary_dir, m_notifier, m_p_logger));
+                primary_tier::ptr p_tier
+                    = m_primary_obj_pool.acquire<primary_tier::ptr>(m_nook_dir, p_primary_dir, m_notifier, m_active_obj_pool, m_p_logger);
+                assert(p_tier && "Primary tier pool exhausted");
+
+                //if (p_tier) {
+                m_primary_tiers.emplace(primary_name, std::move(p_tier));
+                //}
             }
         }
 
