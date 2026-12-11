@@ -214,8 +214,6 @@ private:
 
     cleaner::ptr m_p_cleaner;
 
-    tmp_dir::ptr m_p_active_dir;
-
     std::mutex m_tail_mutex;
     notifier m_notifier;
     int m_root_wd = -1;
