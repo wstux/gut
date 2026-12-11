@@ -27,6 +27,7 @@
 
 #include <cassert>
 #include <cstring>
+#include <atomic>
 #include <mutex>
 #include <memory_resource>
 #include <vector>
