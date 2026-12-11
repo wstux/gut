@@ -27,6 +27,7 @@
 
 #include <atomic>
 #include <memory>
+#include <memory_resource>
 #include <type_traits>
 
 namespace wstux {

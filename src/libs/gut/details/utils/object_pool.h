@@ -26,6 +26,7 @@
 #define _LIBS_GUT_DETAILS_UTILS_OBJECT_POOL_H_
 
 #include <cassert>
+#include <cstring>
 #include <mutex>
 #include <memory_resource>
 #include <vector>
@@ -75,7 +76,7 @@ public:
         , m_capacity(capacity)
     {
         assert(capacity > 0 && "Pool capacity must be greater than zero");
-        assert((alignment & (alignment - 1)) == 0 && "Alignment must be a power of two");
+        assert(alignment > 0 && (alignment & (alignment - 1)) == 0 && "Alignment must be a power of two");
 
         // The alignment cannot be less than the alignment of a pointer, since a void*
         // is stored within a free block.
@@ -84,7 +85,10 @@ public:
 
         // Round the block size up to a multiple of m_alignment, so that each subsequent block
         // in a contiguous array also maintains the required alignment.
+        assert(min_size <= std::numeric_limits<size_t>::max() - (m_alignment - 1) && "Block size overflow");
         m_block_size = (min_size + m_alignment - 1) & ~(m_alignment - 1);
+
+        assert(m_capacity <= (std::numeric_limits<size_t>::max() - (m_alignment - 1)) / m_block_size && "Pool buffer size overflow");
 
         // Allocate a buffer with some extra space for manual alignment via std::align
         const size_t payload_bytes = m_block_size * m_capacity;
@@ -102,11 +106,12 @@ public:
         // Treat the contiguous buffer as a singly linked list of free blocks
         for (size_t i = 0; i < m_capacity - 1; ++i) {
             std::byte* current = m_buffer + i * m_block_size;
-            std::byte* next = m_buffer + (i + 1) * m_block_size;
-            *reinterpret_cast<void**>(current) = next;
+            void* next = m_buffer + (i + 1) * m_block_size;
+            std::memcpy(current, &next, sizeof(void*));
         }
         std::byte* last = m_buffer + (m_capacity - 1) * m_block_size;
-        *reinterpret_cast<void**>(last) = nullptr;
+        void* null_next = nullptr;
+        std::memcpy(last, &null_next, sizeof(void*));
 
         m_available_list = m_buffer;
     }
@@ -115,7 +120,12 @@ public:
     /// \warning    Before destroying the pool, all allocated blocks must be returned via deallocate().
     ~memory_resource_storage()
     {
-        assert(m_active_count == 0 && "memory_resource_storage destroyed while blocks are still allocated");
+#if ! defined(NDEBUG)
+        {
+            std::lock_guard<std::mutex> lock(m_mutex);
+            assert(m_active_count == 0 && "memory_resource_storage destroyed while blocks are still allocated");
+        }
+#endif
         if (m_raw_buffer) {
             byte_traits::deallocate(m_alloc, m_raw_buffer, m_raw_allocated_bytes);
         }
@@ -128,7 +138,7 @@ public:
 
     /// \brief  Request of the number of issued blocks.
     /// \return Current number of issued (unreturned) blocks.
-    size_t active_count() const noexcept
+    [[nodiscard]] size_t active_count() const noexcept
     {
         std::lock_guard<std::mutex> lock(m_mutex);
         return m_active_count;
@@ -136,14 +146,14 @@ public:
 
     /// \brief  Request of the actual alignment.
     /// \return The actual alignment of blocks in pool in bytes.
-    size_t alignment() const noexcept { return m_alignment; }
+    [[nodiscard]] size_t alignment() const noexcept { return m_alignment; }
 
     /// \brief  Allocates one free memory block from the pool.
     /// \return A pointer to an aligned memory block of size block_size() bytes,
     ///     or nullptr if all blocks in the pool are currently in use.
     /// \details    This operation is thread-safe and executes in O(1) time by
     ///     removing the head from an intrusive list of free blocks.
-    void* allocate() noexcept
+    [[nodiscard]] void* allocate() noexcept
     {
         std::lock_guard<std::mutex> lock(m_mutex);
         if (!m_available_list) {
@@ -151,31 +161,31 @@ public:
         }
 
         void* block = m_available_list;
-        m_available_list = *reinterpret_cast<void**>(block);
+        std::memcpy(&m_available_list, block, sizeof(void*));
         ++m_active_count;
         return block;
     }
 
     /// \brief  Request of the actual size of a single block in bytes.
     /// \return The actual size of a single block in bytes (including rounding for alignment).
-    size_t block_size() const noexcept { return m_block_size; }
+    [[nodiscard]] size_t block_size() const noexcept { return m_block_size; }
 
     /// \brief  Checks whether an arbitrary address belongs to the memory range of this pool.
     /// \param  ptr - the pointer to be checked.
     /// \return true if the address falls within the aligned working area of ​​the pool's buffer; otherwise, false.
     /// \details    Used for debugging checks and for integration with std::pmr::memory_resource
     ///     to distinguish blocks belonging to the pool from memory allocated via an upstream resource.
-    bool contains(const void* ptr) const noexcept
+    [[nodiscard]] bool contains(const void* ptr) const noexcept
     {
-        const auto addr = reinterpret_cast<std::uintptr_t>(ptr);
-        const auto begin = reinterpret_cast<std::uintptr_t>(m_buffer);
-        const auto end = begin + m_block_size * m_capacity;
+        const std::uintptr_t addr = reinterpret_cast<std::uintptr_t>(ptr);
+        const std::uintptr_t begin = reinterpret_cast<std::uintptr_t>(m_buffer);
+        const std::uintptr_t end = begin + m_block_size * m_capacity;
         return addr >= begin && addr < end;
     }
 
     /// \brief  Request of the pool capacity.
     /// \return Maximum pool capacity (number of blocks).
-    size_t capacity() const noexcept { return m_capacity; }
+    [[nodiscard]] size_t capacity() const noexcept { return m_capacity; }
 
     /// \brief  Returns a previously allocated memory block to the pool.
     /// \param  ptr - a pointer to a memory block previously obtained via allocate().
@@ -183,13 +193,15 @@ public:
     ///     the block to the head of the free list. Passing `nullptr` is safely ignored.
     void deallocate(void* ptr) noexcept
     {
-        if (!ptr) {
+        if (! ptr) {
             return;
         }
-        assert(contains(ptr) && "Pointer does not belong to this fixed_block_pool");
+        assert(contains(ptr) && "Pointer does not belong to this memory_resource_storage");
+        assert((reinterpret_cast<std::uintptr_t>(ptr) - reinterpret_cast<std::uintptr_t>(m_buffer)) % m_block_size == 0
+               && "Pointer is not aligned to a block boundary");
 
         std::lock_guard<std::mutex> lock(m_mutex);
-        *reinterpret_cast<void**>(ptr) = m_available_list;
+        std::memcpy(ptr, &m_available_list, sizeof(void*));
         m_available_list = ptr;
         --m_active_count;
     }
@@ -289,20 +301,22 @@ public:
     /// \details    Dispatches the call at compile time to either acquire_unique(), acquire_shared(),
     ///     or acquire_intrusive(), depending on the provided template parameter.
     template<typename TSmartPtr, typename... TArgs>
-    TSmartPtr acquire(TArgs&&... args)
+    [[nodiscard]] TSmartPtr acquire(TArgs&&... args)
     {
+        static_assert(! std::is_pointer_v<TSmartPtr>, "Raw pointers are not supported by acquire()");
+
         if constexpr (std::is_same_v<TSmartPtr, unique_ptr>) {
             return acquire_unique(std::forward<TArgs>(args)...);
-        } else if constexpr (is_shared_ptr<TSmartPtr>::value) {
+        } else if constexpr (std::is_same_v<TSmartPtr, shared_ptr>) {
             return acquire_shared(std::forward<TArgs>(args)...);
         } else {
             return acquire_intrusive<TSmartPtr>(std::forward<TArgs>(args)...);
         }
     }
 
-    size_t active_count() const noexcept { return m_pool.active_count(); }
+    [[nodiscard]] size_t active_count() const noexcept { return m_pool.active_count(); }
 
-    size_t capacity() const noexcept { return m_pool.capacity(); }
+    [[nodiscard]] size_t capacity() const noexcept { return m_pool.capacity(); }
 
     /// \brief  Invokes the object's destructor and returns the memory block it occupied to the pool.
     /// \param  ptr - a pointer to an object belonging to this pool. Ignored if it is nullptr.
@@ -316,17 +330,7 @@ public:
     }
 
 private:
-    union node
-    {
-        alignas(T) std::byte storage[sizeof(T)];
-        node* p_next;
-
-        node() noexcept : p_next(nullptr) {}
-        ~node() noexcept {}
-    };
-
     using allocator_type = TAllocator;
-    using node_allocator = typename std::allocator_traits<allocator_type>::template rebind_alloc<node>;
     using obj_traits = std::allocator_traits<allocator_type>;
 
     /**
@@ -338,9 +342,6 @@ private:
      */
     template<typename U, typename = void> struct has_ref_counter : std::false_type {};
     template<typename U> struct has_ref_counter<U, std::void_t<decltype(std::declval<U&>().ref_counter())>> : std::true_type {};
-
-    template<typename U> struct is_shared_ptr : std::false_type {};
-    template<typename U> struct is_shared_ptr<std::shared_ptr<U>> : std::true_type {};
 
 private:
     /// \brief  Creates an object in the pool and returns it as an unique_ptr.
@@ -364,7 +365,7 @@ private:
     shared_ptr acquire_shared(TArgs&&... args)
     {
         T* obj = create_object(std::forward<TArgs>(args)...);
-        if (!obj) {
+        if (! obj) {
             return nullptr;
         }
 
@@ -385,6 +386,8 @@ private:
     TIntrusivePtr acquire_intrusive(TArgs&&... args)
     {
         static_assert(has_ref_counter<T>::value, "Type T must implement ref_counter() to be used with intrusive_ptr");
+        static_assert(std::is_nothrow_constructible_v<TIntrusivePtr, T*>,
+                      "Intrusive pointer constructor from raw pointer must be noexcept");
 
         T* obj = create_object(std::forward<TArgs>(args)...);
         return TIntrusivePtr(obj);
@@ -480,22 +483,22 @@ public:
     pool_memory_resource(pool_memory_resource&&) = delete;
     pool_memory_resource& operator=(pool_memory_resource&&) = delete;
 
-    size_t active_count() const noexcept { return m_pool.active_count(); }
+    [[nodiscard]] size_t active_count() const noexcept { return m_pool.active_count(); }
 
-    size_t alignment() const noexcept { return m_pool.alignment(); }
+    [[nodiscard]] size_t alignment() const noexcept { return m_pool.alignment(); }
 
-    size_t block_size() const noexcept { return m_pool.block_size(); }
+    [[nodiscard]] size_t block_size() const noexcept { return m_pool.block_size(); }
 
-    size_t capacity() const noexcept { return m_pool.capacity(); }
+    [[nodiscard]] size_t capacity() const noexcept { return m_pool.capacity(); }
 
-    std::pmr::memory_resource* upstream_resource() const noexcept { return m_upstream; }
+    [[nodiscard]] std::pmr::memory_resource* upstream_resource() const noexcept { return m_upstream; }
 
 protected:
     /// \brief  Allocates a block of memory of a specified size and alignment.
     /// \param  bytes - the required memory size in bytes.
     /// \param  alignment - the required alignment in bytes.
     /// \return A pointer to the allocated memory block.
-    void* do_allocate(size_t bytes, size_t alignment) override
+    virtual void* do_allocate(size_t bytes, size_t alignment) override
     {
         if (bytes <= m_pool.block_size() && alignment <= m_pool.alignment()) {
             if (void* ptr = m_pool.allocate()) {
@@ -509,7 +512,7 @@ protected:
     /// \param  p - pointer to the memory to be freed.
     /// \param  bytes - size of the memory block to be freed, in bytes.
     /// \param  alignment - alignment of the memory block to be freed, in bytes.
-    void do_deallocate(void* p, size_t bytes, size_t alignment) override
+    virtual void do_deallocate(void* p, size_t bytes, size_t alignment) override
     {
         if (m_pool.contains(p)) {
             m_pool.deallocate(p);
@@ -611,32 +614,26 @@ public:
         : m_resource(resource)
     {}
 
-    /// \brief  Converting constructor to support polymorphic pointer conversion.
-    /// \details    Allows assigning a 'unique_ptr<Derived>' to a 'unique_ptr<Base>'.
-    template<typename U, typename = std::enable_if_t<std::is_convertible_v<U*, T*>>>
-    constexpr unique_deleter(const unique_deleter<U>& other) noexcept
-        : m_resource(other.resource())
-    {}
-
     /// \brief  Destroys the object and returns its memory to the 'std::pmr::memory_resource'.
     /// \param  ptr - pointer to the object being destroyed.
     void operator()(T* ptr) const noexcept
     {
-        if (!ptr) {
+        if (! ptr) {
             return;
         }
         assert(m_resource != nullptr && "unique_deleter has null memory_resource for non-null pointer");
 
         using element_t = std::remove_const_t<T>;
-        element_t* non_const_ptr = const_cast<element_t*>(ptr);
+        static_assert(std::is_nothrow_destructible_v<element_t>, "Managed type must have a noexcept destructor");
 
+        element_t* non_const_ptr = const_cast<element_t*>(ptr);
         non_const_ptr->~element_t();
         m_resource->deallocate(non_const_ptr, sizeof(element_t), alignof(element_t));
     }
 
     /// \brief  Request a pointer to the associated memory_resource.
     /// \return A pointer to the associated 'std::pmr::memory_resource'.
-    constexpr std::pmr::memory_resource* resource() const noexcept { return m_resource; }
+    [[nodiscard]] constexpr std::pmr::memory_resource* resource() const noexcept { return m_resource; }
 
 private:
     std::pmr::memory_resource* m_resource = nullptr; ///< Memory resource
@@ -688,6 +685,57 @@ template<typename T, typename U, typename... TArgs>
 {
     return allocate_unique<T>(alloc.resource(), std::forward<TArgs>(args)...);
 }
+
+class intrusive_pmr_ref_counter final
+{
+public:
+    intrusive_pmr_ref_counter() noexcept = default;
+
+    intrusive_pmr_ref_counter(const intrusive_pmr_ref_counter&) noexcept {}
+    intrusive_pmr_ref_counter& operator=(const intrusive_pmr_ref_counter&) noexcept { return *this; }
+
+    void add_ref() const noexcept { m_ref_count.fetch_add(1, std::memory_order_relaxed); }
+
+    template<typename T>
+    void release(const T* p_owner) const noexcept
+    {
+        assert(p_owner != nullptr);
+        assert(m_resource != nullptr && "intrusive_pmr_ref_counter has null memory_resource");
+
+#if defined(__has_feature)
+    #define _GUT_HAS_FEATURE(x) __has_feature(x)
+#else
+    #define _GUT_HAS_FEATURE(x) 0
+#endif
+
+#if _GUT_HAS_FEATURE(thread_sanitizer) || defined(__SANITIZE_THREAD__)
+        if (m_ref_count.fetch_sub(1, std::memory_order_acq_rel) == 1) {
+#else
+        if (m_ref_count.fetch_sub(1, std::memory_order_release) == 1) {
+            std::atomic_thread_fence(std::memory_order_acquire);
+#endif
+
+#undef _GUT_HAS_FEATURE
+
+            using element_t = std::remove_const_t<T>;
+            static_assert(std::is_nothrow_destructible_v<element_t>, "Managed type must have a noexcept destructor");
+
+            std::pmr::memory_resource* resource = m_resource;
+            element_t* non_const_owner = const_cast<element_t*>(p_owner);
+
+            non_const_owner->~element_t();
+            resource->deallocate(non_const_owner, sizeof(element_t), alignof(element_t));
+        }
+    }
+
+    [[nodiscard]] unsigned int use_count() const noexcept { return m_ref_count.load(std::memory_order_relaxed); }
+
+    void bind_resource(std::pmr::memory_resource* resource) const noexcept { m_resource = resource; }
+
+private:
+    mutable std::atomic_uint m_ref_count{0};
+    mutable std::pmr::memory_resource* m_resource = nullptr;
+};
 
 } // namespace pmr
 } // namespace details
