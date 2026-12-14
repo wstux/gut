@@ -35,7 +35,6 @@
 
 namespace wstux {
 namespace gut {
-namespace details { namespace fq { class cleaner; class queue; class sink_queue; }}
 
 class sink_filequeue final
 {
@@ -77,6 +76,8 @@ public:
                             logging_handler::ptr p_logger = logging_handler::ptr());
 
 private:
+    struct private_data;
+
 #if defined(GUT_QUEUE_SINK_FILEQUEUE_SIZE)
     static constexpr std::size_t k_queue_size = GUT_QUEUE_SINK_FILEQUEUE_SIZE;
 #else
@@ -90,11 +91,11 @@ private:
 
     sink_filequeue(const std::string_view& path, const std::function<bool()>& is_stop_fn, logging_handler::ptr&& p_logger);
 
+    private_data& impl() noexcept;
+
+    const private_data& impl() const noexcept;
+
     bool open();
-
-    details::fq::sink_queue& queue() noexcept;
-
-    const details::fq::sink_queue& queue() const noexcept;
 
 private:
     const std::string m_path;
@@ -102,7 +103,7 @@ private:
 
     logging_handler::ptr m_p_logger;
 
-    alignas(std::max_align_t) std::byte m_queue[k_queue_size];
+    alignas(std::max_align_t) std::byte m_private_data[k_queue_size];
 };
 
 class filequeue final
@@ -169,12 +170,12 @@ public:
                             logging_handler::ptr p_logger = logging_handler::ptr());
 
 private:
-    using cleaner_ptr_t = std::shared_ptr<details::fq::cleaner>;
+    struct private_data;
 
 #if defined(GUT_QUEUE_FILEQUEUE_SIZE)
     static constexpr std::size_t k_queue_size = GUT_QUEUE_FILEQUEUE_SIZE;
 #else
-    static constexpr std::size_t k_queue_size = 704;
+    static constexpr std::size_t k_queue_size = 720;
 #endif
 
 private:
@@ -185,9 +186,9 @@ private:
 
     bool open();
 
-    details::fq::queue& queue() noexcept;
+    private_data& impl() noexcept;
 
-    const details::fq::queue& queue() const noexcept;
+    const private_data& impl() const noexcept;
 
 private:
     const std::string m_path;
@@ -195,9 +196,7 @@ private:
 
     logging_handler::ptr m_p_logger;
 
-    cleaner_ptr_t m_p_cleaner;
-
-    alignas(std::max_align_t) std::byte m_queue[k_queue_size];
+    alignas(std::max_align_t) std::byte m_private_data[k_queue_size];
 };
 
 } // namespace gut
