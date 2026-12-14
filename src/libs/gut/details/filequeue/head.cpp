@@ -40,14 +40,14 @@ namespace {
 template<typename T>
 bool create_tmp_dir(const T& patent, tmp_dir::ptr& p_dir, const logging_handler::ptr& p_logger)
 {
-    tmp_dir::ptr p_tmp_dir = std::make_shared<tmp_dir>(patent);
+    tmp_dir::ptr p_tmp_dir = allocate_intrusive<tmp_dir>(std::allocator<tmp_dir>(), patent);
     if (! p_tmp_dir->create() || ! p_tmp_dir->lock(false)) {
         GUT_LOG_ERROR(p_logger, "Failed to create/lock directory '%s'. Errno %d", p_tmp_dir->name().data(), errno);
         p_tmp_dir.reset();
         return false;
     }
 
-    std::atomic_store(&p_dir, p_tmp_dir);
+    atomic_store(&p_dir, p_tmp_dir);
     return true;
 }
 
@@ -95,7 +95,7 @@ tmp_dir::ptr head::get_active_dir(bool force_rotation)
     assert(m_nook_dir.is_open());
 
     if (! force_rotation) {
-        tmp_dir::ptr p_active_dir = std::atomic_load(&m_p_active_dir);
+        tmp_dir::ptr p_active_dir = atomic_load(&m_p_active_dir);
         if (p_active_dir && is_acceptable_dir(p_active_dir)) {
             return p_active_dir;
         }
@@ -109,13 +109,13 @@ tmp_dir::ptr head::rotate(bool force_rotation)
     std::unique_lock<std::mutex> lock(m_dir_mutex);
 
     if (! force_rotation) {
-        tmp_dir::ptr p_active_dir = std::atomic_load(&m_p_active_dir);
+        tmp_dir::ptr p_active_dir = atomic_load(&m_p_active_dir);
         if (p_active_dir && is_acceptable_dir(p_active_dir)) {
             return p_active_dir;
         }
     }
 
-    std::atomic_store(&m_p_active_dir, tmp_dir::ptr());
+    atomic_store(&m_p_active_dir, tmp_dir::ptr());
     tmp_dir::ptr p_active_dir;
     for (size_t i = 0; ! is_acceptable_dir(p_active_dir) && i < 100 && ! m_is_stop_fn(); ++i) {
         assert(m_nook_dir.is_open());
@@ -131,7 +131,7 @@ tmp_dir::ptr head::rotate(bool force_rotation)
         lock.lock();
     }
 
-    return std::atomic_load(&m_p_active_dir);
+    return atomic_load(&m_p_active_dir);
 }
 
 } // namespace fq

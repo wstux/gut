@@ -72,7 +72,7 @@ private:
 #if defined(GUT_QUEUE_ITEM_SIZE)
     static constexpr std::size_t k_entry_size = GUT_QUEUE_ITEM_SIZE;
 #else
-    static constexpr std::size_t k_entry_size = 72;
+    static constexpr std::size_t k_entry_size = 64;
 #endif
 
 private:

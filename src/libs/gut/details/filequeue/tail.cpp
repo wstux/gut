@@ -173,7 +173,7 @@ bool tail::primary_tier::get(std::string& filename, tmp_dir::ptr& p_dir, const c
         //    continue;
         //}
 
-        tmp_dir::ptr p_active_dir = std::make_shared<tmp_dir>(active_dir_name, m_p_dir);
+        tmp_dir::ptr p_active_dir = allocate_intrusive<tmp_dir>(std::allocator<tmp_dir>(), active_dir_name, m_p_dir);
         if (p_active_dir->open() && p_active_dir->lock(false)) {
             active_tier::ptr p_child = m_pool.acquire<active_tier::ptr>(m_parent_dir, m_p_dir, p_active_dir, m_notifier, m_p_logger);
             assert(p_child && "Active tier pool exhausted");
@@ -287,10 +287,10 @@ bool tail::get(std::string& filename, tmp_dir::ptr& p_dir, size_t wait_ms)
             //    continue;
             //}
 
-            tmp_dir::ptr p_primary_dir = std::make_shared<tmp_dir>(primary_name, m_nook_dir.fd());
+            tmp_dir::ptr p_primary_dir = allocate_intrusive<tmp_dir>(std::allocator<tmp_dir>(), primary_name, m_nook_dir.fd());
             if (p_primary_dir->open() && p_primary_dir->lock(false)) {
-                primary_tier::ptr p_tier
-                    = m_primary_obj_pool.acquire<primary_tier::ptr>(m_nook_dir, p_primary_dir, m_notifier, m_active_obj_pool, m_p_logger);
+                primary_tier::ptr p_tier =
+                    m_primary_obj_pool.acquire<primary_tier::ptr>(m_nook_dir, p_primary_dir, m_notifier, m_active_obj_pool, m_p_logger);
                 assert(p_tier && "Primary tier pool exhausted");
 
                 //if (p_tier) {

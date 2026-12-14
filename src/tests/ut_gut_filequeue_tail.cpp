@@ -89,7 +89,7 @@ public:
 
     details::tmp_dir::ptr make_tmp_dir(const std::string& dir_name, const int parent_fd) const
     {
-        details::tmp_dir::ptr p_dir = std::make_shared<details::tmp_dir>(dir_name.c_str(), parent_fd);
+        details::tmp_dir::ptr p_dir = details::make_intrusive<details::tmp_dir>(dir_name.c_str(), parent_fd);
         p_dir->open();
         return p_dir;
     }

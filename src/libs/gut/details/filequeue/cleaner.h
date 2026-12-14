@@ -105,7 +105,6 @@ private:
     const std::function<bool()> m_is_stop_fn;
 
     std::mutex m_mutex;
-
     std::set<tmp_dir::ptr, dir_less> m_dir_queue;
 };
 
