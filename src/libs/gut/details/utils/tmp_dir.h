@@ -31,6 +31,7 @@
 #include <string_view>
 
 #include "gut/details/constants.h"
+#include "gut/details/utils/intrusive_ptr.h"
 
 namespace wstux {
 namespace gut {
@@ -49,7 +50,7 @@ namespace details {
 class tmp_dir final
 {
 public:
-    using ptr = std::shared_ptr<tmp_dir>;
+    using ptr = intrusive_ptr<tmp_dir>;
 
 public:
     /// \brief  Creates a new temporary directory descriptor relative to a parent directory descriptor.
@@ -105,6 +106,9 @@ public:
     /// \return true if opened successfully; false on error.
     bool open() noexcept;
 
+    /// \brief  Provides access to the intrusive reference counter for intrusive_ptr.
+    const intrusive_ref_counter<>& ref_counter() const noexcept { return m_ref_counter; }
+
     /// \brief  Unlinks the empty directory from its parent via ::unlinkat.
     /// \return true if removed or already absent (ENOENT); false on error.
     bool remove() noexcept;
@@ -113,12 +117,20 @@ public:
     /// \return Directory size in bytes, or 0 on error.
     size_t size() const noexcept;
 
+    unsigned int use_count() const noexcept { return m_ref_counter.use_count(); }
+
+private:
+    friend void intrusive_ptr_add_ref(const tmp_dir* p) noexcept { p->m_ref_counter.add_ref(); }
+    friend void intrusive_ptr_release(const tmp_dir* p) noexcept { p->m_ref_counter.release(p); }
+
 private:
     const ptr m_p_parent;
     const int m_parent_fd = -1;
 
     int m_fd = -1;
     char m_name[gk_name_buffer_size];
+
+    intrusive_ref_counter<> m_ref_counter;
 };
 
 /**

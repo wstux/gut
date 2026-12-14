@@ -168,7 +168,11 @@ bool tail::primary_tier::get(std::string& filename, tmp_dir::ptr& p_dir, const c
         const std::string active_dir_name = *m_active_pool.begin();
         m_active_pool.erase(m_active_pool.begin());
 
-        tmp_dir::ptr p_active_dir = std::make_shared<tmp_dir>(active_dir_name, m_p_dir);
+        //if (m_active_tiers.find(active_dir_name) != m_active_tiers.end()) {
+        //    continue;
+        //}
+
+        tmp_dir::ptr p_active_dir = allocate_intrusive<tmp_dir>(std::allocator<tmp_dir>(), active_dir_name, m_p_dir);
         if (p_active_dir->open() && p_active_dir->lock(false)) {
             active_tier::ptr p_child = std::make_unique<active_tier>(m_parent_dir, m_p_dir, p_active_dir, m_notifier, m_p_logger);
             if (! p_child->empty() || ! p_active_dir->lock(true)) {
@@ -273,9 +277,18 @@ bool tail::get(std::string& filename, tmp_dir::ptr& p_dir, size_t wait_ms)
             std::string primary_name = *m_primary_pool.begin();
             m_primary_pool.erase(m_primary_pool.begin());
 
-            tmp_dir::ptr p_primary_dir = std::make_shared<tmp_dir>(primary_name, m_nook_dir.fd());
+            //if (m_primary_tiers.find(primary_name) != m_primary_tiers.end()) {
+            //    continue;
+            //}
+
+            tmp_dir::ptr p_primary_dir = allocate_intrusive<tmp_dir>(std::allocator<tmp_dir>(), primary_name, m_nook_dir.fd());
             if (p_primary_dir->open() && p_primary_dir->lock(false)) {
-                m_primary_tiers.emplace(primary_name, std::make_unique<primary_tier>(m_nook_dir, p_primary_dir, m_notifier, m_p_logger));
+                primary_tier::ptr p_tier = std::make_unique<primary_tier>(m_nook_dir, p_primary_dir, m_notifier, m_p_logger);
+                assert(p_tier && "Primary tier pool exhausted");
+
+                //if (p_tier) {
+                m_primary_tiers.emplace(primary_name, std::move(p_tier));
+                //}
             }
         }
 

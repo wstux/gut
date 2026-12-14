@@ -81,7 +81,7 @@ private:
 #if defined(GUT_QUEUE_SINK_FILEQUEUE_SIZE)
     static constexpr std::size_t k_queue_size = GUT_QUEUE_SINK_FILEQUEUE_SIZE;
 #else
-    static constexpr std::size_t k_queue_size = 168;
+    static constexpr std::size_t k_queue_size = 152;
 #endif
 
 private:
@@ -175,7 +175,7 @@ private:
 #if defined(GUT_QUEUE_FILEQUEUE_SIZE)
     static constexpr std::size_t k_queue_size = GUT_QUEUE_FILEQUEUE_SIZE;
 #else
-    static constexpr std::size_t k_queue_size = 480;
+    static constexpr std::size_t k_queue_size = 464;
 #endif
 
 private:

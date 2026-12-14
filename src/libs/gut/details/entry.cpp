@@ -57,7 +57,7 @@ void entry::close()
 {
     unmap();
     __GUT_CLOSE_FD(m_fd);
-    std::atomic_store(&m_p_parent_dir, tmp_dir::ptr());
+    atomic_store(&m_p_parent_dir, tmp_dir::ptr());
 }
 
 bool entry::create(const tmp_dir::ptr& p_dir, const std::string_view& name)
@@ -85,7 +85,7 @@ bool entry::create(const tmp_dir::ptr& p_dir, const std::string_view& name)
                 return false;
             }
         } else {
-            std::atomic_store(&m_p_parent_dir, p_dir);
+            atomic_store(&m_p_parent_dir, p_dir);
             if (! __GUT_LOCK_FD(m_fd, true)) {
                 close();
                 return false;
@@ -132,7 +132,7 @@ bool entry::move(const tmp_dir::ptr& p_new_parent_dir)
 {
     assert(m_name[0] != '\0');
 
-    tmp_dir::ptr p_cur_parent_dir = std::atomic_load(&m_p_parent_dir);
+    tmp_dir::ptr p_cur_parent_dir = atomic_load(&m_p_parent_dir);
     assert(p_cur_parent_dir && p_new_parent_dir);
 
     if (m_name[0] == '\0') {
@@ -149,7 +149,7 @@ bool entry::move(const tmp_dir::ptr& p_new_parent_dir)
 
     const int rc = RETRY_EINTR(::renameat(p_cur_parent_dir->fd(), m_name, p_new_parent_dir->fd(), m_name));
     if (rc == 0) {
-        std::atomic_store(&m_p_parent_dir, p_new_parent_dir);
+        atomic_store(&m_p_parent_dir, p_new_parent_dir);
         return true;
     }
     GUT_LOG_WARN(m_p_logger, "Failed to move entry '%s'. Errno %d", m_name, errno);
@@ -180,7 +180,7 @@ bool entry::open(const tmp_dir::ptr& p_parent_dir, const std::string_view& name)
         __GUT_CLOSE_FD(m_fd);
         return false;
     }
-    std::atomic_store(&m_p_parent_dir, p_parent_dir);
+    atomic_store(&m_p_parent_dir, p_parent_dir);
     ::strncpy(m_name, name.data(), gk_filename_length);
     m_name[gk_filename_buffer_size - 1] = '\0';
     return true;
@@ -222,7 +222,7 @@ bool entry::remove()
         return false;
     }
 
-    tmp_dir::ptr p_dir = std::atomic_load(&m_p_parent_dir);
+    tmp_dir::ptr p_dir = atomic_load(&m_p_parent_dir);
     if (! p_dir) {
         return false;
     }

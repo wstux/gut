@@ -25,9 +25,11 @@
 #ifndef _LIBS_GUT_DETAILS_UTILS_INTRUSIVE_PTR_H_
 #define _LIBS_GUT_DETAILS_UTILS_INTRUSIVE_PTR_H_
 
+#include <array>
 #include <atomic>
 #include <memory>
 #include <memory_resource>
+#include <mutex>
 #include <type_traits>
 
 namespace wstux {
@@ -181,6 +183,10 @@ intrusive_ptr<T> allocate_intrusive(const Allocator& alloc, TArgs&&... args)
 
     try {
         alloc_traits::construct(rebound_alloc, raw_ptr, std::forward<TArgs>(args)...);
+
+        if constexpr (std::is_same_v<Allocator, std::pmr::polymorphic_allocator<typename Allocator::value_type>>) {
+            raw_ptr->ref_counter().bind_resource(alloc.resource());
+        }
     } catch (...) {
         alloc_traits::deallocate(rebound_alloc, raw_ptr, 1);
         throw;
@@ -250,6 +256,34 @@ public:
 private:
     mutable std::atomic_uint m_ref_count;
 };
+
+inline std::mutex& get_intrusive_ptr_mutex(const void* ptr) noexcept
+{
+    static constexpr size_t k_pool_size = 16;
+    static std::array<std::mutex, k_pool_size> mutexes;
+    const std::uintptr_t addr = reinterpret_cast<std::uintptr_t>(ptr);
+    return mutexes[(addr >> 4) & (k_pool_size - 1)];
+}
+
+template<typename T>
+[[nodiscard]] intrusive_ptr<T> atomic_load(const intrusive_ptr<T>* p_ptr) noexcept
+{
+    assert(p_ptr != nullptr);
+    std::lock_guard<std::mutex> lock(get_intrusive_ptr_mutex(p_ptr));
+    return *p_ptr;
+}
+
+template<typename T>
+void atomic_store(intrusive_ptr<T>* p_ptr, intrusive_ptr<T> desired) noexcept
+{
+    assert(p_ptr != nullptr);
+    intrusive_ptr<T> old;
+    {
+        std::lock_guard<std::mutex> lock(get_intrusive_ptr_mutex(p_ptr));
+        old = std::move(*p_ptr);
+        *p_ptr = std::move(desired);
+    }
+}
 
 } // namespace details
 } // namespace gut

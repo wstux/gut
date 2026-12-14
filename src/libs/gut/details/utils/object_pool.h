@@ -586,7 +586,6 @@ private:
     mutable TPool* m_p_pool = nullptr;
 };
 
-
 /**
  *  \brief  A deleter for 'std::unique_ptr' that deallocates memory via 'std::pmr::memory_resource'.
  *
