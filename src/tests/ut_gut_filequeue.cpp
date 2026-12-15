@@ -51,7 +51,7 @@ public:
         m_work_path = m_root_path / "queue";
         ASSERT_TRUE(std::filesystem::create_directory(m_work_path)) << "Failed to create work directory '" << m_work_path << "'";
 
-        m_p_cleaner = std::make_shared<details::fq::cleaner>([]() -> bool { return false; });
+        //m_p_cleaner = std::make_shared<details::fq::cleaner>([]() -> bool { return false; });
     }
 
     void TearDown() override
@@ -65,7 +65,7 @@ public:
 
     fq::queue make_fq(const std::string& path)
     {
-        return fq::queue(path, m_p_cleaner, m_p_logger, []() -> bool { return false; });
+        return fq::queue(path, m_cleaner, m_p_logger, []() -> bool { return false; });
     }
 
     gut::logging_handler::ptr& logger() { return m_p_logger; }
@@ -86,7 +86,7 @@ private:
 private:
     std::filesystem::path m_root_path;
     std::filesystem::path m_work_path;
-    details::fq::cleaner::ptr m_p_cleaner;
+    details::fq::cleaner m_cleaner{[]() -> bool { return false; }};
     gut::logging_handler::ptr m_p_logger;
 };
 

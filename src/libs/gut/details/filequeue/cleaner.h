@@ -26,7 +26,6 @@
 #define _LIBS_GUT_DETAILS_CLEANER_H_
 
 #include <functional>
-#include <memory>
 #include <mutex>
 #include <set>
 
@@ -53,8 +52,6 @@ namespace fq {
 class cleaner final
 {
 public:
-    using ptr = std::shared_ptr<cleaner>;
-
     /// \brief  Constructs a cleaner instance with a shutdown predicate.
     /// \param  is_stop_fn - a functor for interrupting operations when an application shuts down.
     explicit cleaner(std::function<bool()> is_stop_fn);
@@ -105,7 +102,6 @@ private:
     const std::function<bool()> m_is_stop_fn;
 
     std::mutex m_mutex;
-
     std::set<tmp_dir::ptr, dir_less> m_dir_queue;
 };
 

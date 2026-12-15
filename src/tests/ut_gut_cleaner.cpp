@@ -140,7 +140,7 @@ private:
         std::filesystem::path path = m_root_path / name;
         ASSERT_TRUE(std::filesystem::create_directories(path)) << "Failed to create directory '" << path << "'";
 
-        p_dir = std::make_shared<details::tmp_dir>(name, m_p_work_dir->fd());
+        p_dir = details::make_intrusive<details::tmp_dir>(name, m_p_work_dir->fd());
     }
 
     void create_file(int& file_fd, const details::tmp_dir::ptr& p_dir, const std::string& filename)

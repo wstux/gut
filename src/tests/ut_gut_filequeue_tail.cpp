@@ -63,7 +63,7 @@ public:
 
         m_p_work_dir = std::make_shared<details::directory>(m_work_path.string());
         ASSERT_TRUE(m_p_work_dir->open());
-        m_p_cleaner = std::make_shared<details::fq::cleaner>([]() -> bool { return false; });
+        //m_p_cleaner = std::make_shared<details::fq::cleaner>([]() -> bool { return false; });
     }
 
     void TearDown() override
@@ -73,7 +73,7 @@ public:
 
     bool cleaner_step()
     {
-        return m_p_cleaner->step(0, 0);
+        return m_cleaner.step(0, 0);
     }
 
     void create_dirs(const std::string& primary_dir, const std::string& active_dir)
@@ -84,12 +84,12 @@ public:
 
     fq::tail make_tail()
     {
-        return fq::tail(*m_p_work_dir, m_p_cleaner, m_p_logger, []() { return false; });
+        return fq::tail(*m_p_work_dir, m_cleaner, m_p_logger, []() { return false; });
     }
 
     details::tmp_dir::ptr make_tmp_dir(const std::string& dir_name, const int parent_fd) const
     {
-        details::tmp_dir::ptr p_dir = std::make_shared<details::tmp_dir>(dir_name.c_str(), parent_fd);
+        details::tmp_dir::ptr p_dir = details::make_intrusive<details::tmp_dir>(dir_name.c_str(), parent_fd);
         p_dir->open();
         return p_dir;
     }
@@ -141,7 +141,7 @@ private:
     std::filesystem::path m_tmp_path;
     std::filesystem::path m_work_path;
     std::shared_ptr<details::directory> m_p_work_dir;
-    details::fq::cleaner::ptr m_p_cleaner;
+    details::fq::cleaner m_cleaner{[]() -> bool { return false; }};
     gut::logging_handler::ptr m_p_logger;
 };
 

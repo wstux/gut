@@ -41,13 +41,35 @@
 #include "gut/details/utils/generator.h"
 #include "gut/details/utils/tmp_dir.h"
 
-static thread_local size_t g_alloc_count = 0;
-static thread_local size_t g_alloc_bytes = 0;
+struct alloc_stats final
+{
+    void account(size_t size)
+    {
+        if (enabled) {
+            ++alloc_count;
+            alloc_bytes += size;
+        }
+    }
+
+    void reset(bool is_enabled = false)
+    {
+        alloc_count = 0;
+        alloc_bytes = 0;
+        enabled = is_enabled;
+    }
+
+    size_t alloc_count = 0;
+    size_t alloc_bytes = 0;
+    bool enabled = false;
+};
+
+static thread_local alloc_stats tl_stats;
+
+#if defined(PERF_GUT_ALLOC_CHECK)
 
 void* operator new(size_t size)
 {
-    ++g_alloc_count;
-    g_alloc_bytes += size;
+    tl_stats.account(size);
     if (void* p = std::malloc(size)) {
         return p;
     }
@@ -55,27 +77,31 @@ void* operator new(size_t size)
 }
 
 void* operator new[](size_t size) { return ::operator new(size); }
-
 void operator delete(void* p) noexcept { std::free(p); }
 void operator delete(void* p, size_t) noexcept { std::free(p); }
 void operator delete[](void* p) noexcept { std::free(p); }
 void operator delete[](void* p, size_t) noexcept { std::free(p); }
 
-class memory_manager : public benchmark::MemoryManager
-{
-public:
-    void Start() override
+    #if __cpp_aligned_new >= 201606L
+
+    void* operator new(size_t size, std::align_val_t al)
     {
-        g_alloc_count = 0;
-        g_alloc_bytes = 0;
+        tl_stats.account(size);
+        size_t padded_size = (size + static_cast<size_t>(al) - 1) & ~(static_cast<size_t>(al) - 1);
+        if (void* p = std::aligned_alloc(static_cast<size_t>(al), padded_size)) {
+            return p;
+        }
+        throw std::bad_alloc();
     }
 
-    void Stop(Result& result) override
-    {
-        result.num_allocs = g_alloc_count;
-        result.max_bytes_used = g_alloc_bytes;
-    }
-};
+    void* operator new[](size_t size, std::align_val_t al) { return ::operator new(size, al); }
+    void operator delete(void* p, std::align_val_t) noexcept { std::free(p); }
+    void operator delete(void* p, size_t, std::align_val_t) noexcept { std::free(p); }
+    void operator delete[](void* p, std::align_val_t) noexcept { std::free(p); }
+    void operator delete[](void* p, size_t, std::align_val_t) noexcept { std::free(p); }
+
+    #endif
+#endif
 
 namespace {
 
@@ -90,10 +116,13 @@ public:
     {
         m_root_dir = make_tmp_dir("perf_filequeue_tail_fixture");
         std::filesystem::create_directory(m_root_dir);
+
+        tl_stats.reset(true);
     }
 
     void TearDown(const ::benchmark::State&) override
     {
+        tl_stats.enabled = false;
         std::filesystem::remove_all(m_root_dir);
     }
 
@@ -112,14 +141,13 @@ public:
     }
 
     std::shared_ptr<fq::tail> make_tail(const std::filesystem::path& nook_dir,
-                                        std::shared_ptr<details::directory>& p_dir, fq::cleaner::ptr& p_cleaner)
+                                        std::shared_ptr<details::directory>& p_dir, fq::cleaner& cleaner)
     {
         p_dir = std::make_shared<details::directory>(nook_dir.string());
         if (! p_dir->open()) {
             return nullptr;
         }
-        p_cleaner = std::make_shared<fq::cleaner>([]() -> bool { return false; });
-        std::shared_ptr<fq::tail> p_tail = std::make_shared<fq::tail>(*p_dir, p_cleaner, m_p_logging_handler, []() -> bool { return false; });
+        std::shared_ptr<fq::tail> p_tail = std::make_shared<fq::tail>(*p_dir, cleaner, m_p_logging_handler, []() -> bool { return false; });
         if (! p_tail->start()) {
             return nullptr;
         }
@@ -182,18 +210,20 @@ BENCHMARK_DEFINE_F(filequeue_tail_fixture, reading_all_in_one)(benchmark::State&
     const std::filesystem::path nook_dir = root_dir() / "merge_and_rotation_all_in_one";
     for (auto _ : state) {
         state.PauseTiming();
+        tl_stats.enabled = false;
         std::filesystem::remove_all(nook_dir);
         std::filesystem::create_directories(nook_dir);
         populate_files(nook_dir, primary_cnt, active_cnt, files_cnt);
 
         std::shared_ptr<details::directory> p_nook_dir;
-        fq::cleaner::ptr p_cleaner;
-        std::shared_ptr<fq::tail> p_tail = make_tail(nook_dir, p_nook_dir, p_cleaner);
+        fq::cleaner cleaner([]() -> bool { return false; });
+        std::shared_ptr<fq::tail> p_tail = make_tail(nook_dir, p_nook_dir, cleaner);
         if (! p_tail) {
             state.SkipWithError("Filed to create tail");
             break;
         }
 
+        tl_stats.enabled = true;
         state.ResumeTiming();
 
         std::string filename;
@@ -210,8 +240,10 @@ BENCHMARK_DEFINE_F(filequeue_tail_fixture, reading_all_in_one)(benchmark::State&
     }
 
     state.SetItemsProcessed(state.iterations() * total_files);
-    state.counters["allocs/iter"] = benchmark::Counter(static_cast<double>(g_alloc_count), benchmark::Counter::kAvgIterations);
-    state.counters["bytes/iter"] = benchmark::Counter(static_cast<double>(g_alloc_bytes), benchmark::Counter::kAvgIterations);
+#if defined(PERF_GUT_ALLOC_CHECK)
+    state.counters["allocs/iter"] = benchmark::Counter(static_cast<double>(tl_stats.alloc_count), benchmark::Counter::kAvgIterations);
+    state.counters["bytes/iter"] = benchmark::Counter(static_cast<double>(tl_stats.alloc_bytes), benchmark::Counter::kAvgIterations);
+#endif
 }
 
 BENCHMARK_DEFINE_F(filequeue_tail_fixture, reading_kway_merge)(benchmark::State& state)
@@ -224,18 +256,20 @@ BENCHMARK_DEFINE_F(filequeue_tail_fixture, reading_kway_merge)(benchmark::State&
     const std::filesystem::path nook_dir = root_dir() / "merge_and_rotation_kway_merge";
     for (auto _ : state) {
         state.PauseTiming();
+        tl_stats.enabled = false;
         std::filesystem::remove_all(nook_dir);
         std::filesystem::create_directories(nook_dir);
         populate_files(nook_dir, primary_cnt, active_cnt, files_cnt);
 
         std::shared_ptr<details::directory> p_nook_dir;
-        fq::cleaner::ptr p_cleaner;
-        std::shared_ptr<fq::tail> p_tail = make_tail(nook_dir, p_nook_dir, p_cleaner);
+        fq::cleaner cleaner([]() -> bool { return false; });
+        std::shared_ptr<fq::tail> p_tail = make_tail(nook_dir, p_nook_dir, cleaner);
         if (! p_tail) {
             state.SkipWithError("Filed to create tail");
             break;
         }
 
+        tl_stats.enabled = true;
         state.ResumeTiming();
 
         std::string filename;
@@ -252,8 +286,10 @@ BENCHMARK_DEFINE_F(filequeue_tail_fixture, reading_kway_merge)(benchmark::State&
     }
 
     state.SetItemsProcessed(state.iterations() * total_files);
-    state.counters["allocs/iter"] = benchmark::Counter(static_cast<double>(g_alloc_count), benchmark::Counter::kAvgIterations);
-    state.counters["bytes/iter"] = benchmark::Counter(static_cast<double>(g_alloc_bytes), benchmark::Counter::kAvgIterations);
+#if defined(PERF_GUT_ALLOC_CHECK)
+    state.counters["allocs/iter"] = benchmark::Counter(static_cast<double>(tl_stats.alloc_count), benchmark::Counter::kAvgIterations);
+    state.counters["bytes/iter"] = benchmark::Counter(static_cast<double>(tl_stats.alloc_bytes), benchmark::Counter::kAvgIterations);
+#endif
 }
 
 BENCHMARK_DEFINE_F(filequeue_tail_fixture, reading_sliding_window)(benchmark::State& state)
@@ -266,18 +302,20 @@ BENCHMARK_DEFINE_F(filequeue_tail_fixture, reading_sliding_window)(benchmark::St
     const std::filesystem::path nook_dir = root_dir() / "merge_and_rotation_sliding_window";
     for (auto _ : state) {
         state.PauseTiming();
+        tl_stats.enabled = false;
         std::filesystem::remove_all(nook_dir);
         std::filesystem::create_directories(nook_dir);
         populate_files(nook_dir, primary_cnt, active_cnt, files_cnt);
 
         std::shared_ptr<details::directory> p_nook_dir;
-        fq::cleaner::ptr p_cleaner;
-        std::shared_ptr<fq::tail> p_tail = make_tail(nook_dir, p_nook_dir, p_cleaner);
+        fq::cleaner cleaner([]() -> bool { return false; });
+        std::shared_ptr<fq::tail> p_tail = make_tail(nook_dir, p_nook_dir, cleaner);
         if (! p_tail) {
             state.SkipWithError("Filed to create tail");
             break;
         }
 
+        tl_stats.enabled = true;
         state.ResumeTiming();
 
         std::string filename;
@@ -294,8 +332,10 @@ BENCHMARK_DEFINE_F(filequeue_tail_fixture, reading_sliding_window)(benchmark::St
     }
 
     state.SetItemsProcessed(state.iterations() * total_files);
-    state.counters["allocs/iter"] = benchmark::Counter(static_cast<double>(g_alloc_count), benchmark::Counter::kAvgIterations);
-    state.counters["bytes/iter"] = benchmark::Counter(static_cast<double>(g_alloc_bytes), benchmark::Counter::kAvgIterations);
+#if defined(PERF_GUT_ALLOC_CHECK)
+    state.counters["allocs/iter"] = benchmark::Counter(static_cast<double>(tl_stats.alloc_count), benchmark::Counter::kAvgIterations);
+    state.counters["bytes/iter"] = benchmark::Counter(static_cast<double>(tl_stats.alloc_bytes), benchmark::Counter::kAvgIterations);
+#endif
 }
 
 BENCHMARK_DEFINE_F(filequeue_tail_fixture, inotify)(benchmark::State& state)
@@ -318,8 +358,8 @@ BENCHMARK_DEFINE_F(filequeue_tail_fixture, inotify)(benchmark::State& state)
     }
 
     std::shared_ptr<details::directory> p_nook_dir;
-    fq::cleaner::ptr p_cleaner;
-    std::shared_ptr<fq::tail> p_tail = make_tail(nook_dir, p_nook_dir, p_cleaner);
+    fq::cleaner cleaner([]() -> bool { return false; });
+    std::shared_ptr<fq::tail> p_tail = make_tail(nook_dir, p_nook_dir, cleaner);
     if (! p_tail) {
         state.SkipWithError("Filed to create tail");
     }
@@ -328,6 +368,7 @@ BENCHMARK_DEFINE_F(filequeue_tail_fixture, inotify)(benchmark::State& state)
     details::tmp_dir::ptr p_dir_out;
     for (auto _ : state) {
         state.PauseTiming();
+        tl_stats.enabled = false;
         for (size_t i = 0; i < batch_size; ++i) {
             const std::string name = generate_file_name();
             std::filesystem::path tmp_file = stage_dir / name;
@@ -337,6 +378,7 @@ BENCHMARK_DEFINE_F(filequeue_tail_fixture, inotify)(benchmark::State& state)
             }
             std::filesystem::rename(tmp_file, active_dir / name);
         }
+        tl_stats.enabled = true;
         state.ResumeTiming();
 
         size_t read_count = 0;
@@ -352,8 +394,10 @@ BENCHMARK_DEFINE_F(filequeue_tail_fixture, inotify)(benchmark::State& state)
 
     ::close(writer_dir_fd);
     state.SetItemsProcessed(state.iterations() * batch_size);
-    state.counters["allocs/iter"] = benchmark::Counter(static_cast<double>(g_alloc_count), benchmark::Counter::kAvgIterations);
-    state.counters["bytes/iter"] = benchmark::Counter(static_cast<double>(g_alloc_bytes), benchmark::Counter::kAvgIterations);
+#if defined(PERF_GUT_ALLOC_CHECK)
+    state.counters["allocs/iter"] = benchmark::Counter(static_cast<double>(tl_stats.alloc_count), benchmark::Counter::kAvgIterations);
+    state.counters["bytes/iter"] = benchmark::Counter(static_cast<double>(tl_stats.alloc_bytes), benchmark::Counter::kAvgIterations);
+#endif
 }
 
 } // namespace
@@ -366,12 +410,4 @@ BENCHMARK_REGISTER_F(filequeue_tail_fixture, reading_sliding_window)->Unit(bench
 
 BENCHMARK_REGISTER_F(filequeue_tail_fixture, inotify)->Arg(10)->Arg(100)->Arg(1000)->Unit(benchmark::kMicrosecond);
 
-int main(int argc, char** argv)
-{
-    memory_manager mm;
-    benchmark::RegisterMemoryManager(&mm);
-    benchmark::Initialize(&argc, argv);
-    benchmark::RunSpecifiedBenchmarks();
-    benchmark::RegisterMemoryManager(nullptr);
-    return 0;
-}
+BENCHMARK_MAIN();
