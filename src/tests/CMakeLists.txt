@@ -9,6 +9,18 @@ PerfTestTarget(perf_gut_filequeue_tail
         googlebenchmark
 )
 
+PerfTestTarget(perf_gut_filequeue_tail_alloc
+    SOURCES
+        perf_gut_filequeue_tail.cpp
+    COMPILE_DEFINITIONS
+        PERF_GUT_ALLOC_CHECK
+    LIBRARIES
+        gut
+    DEPENDS
+        googlebenchmark
+    DISABLE
+)
+
 PerfTestTarget(perf_gut_queue
     SOURCES
         perf_gut_queue.cpp
