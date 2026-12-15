@@ -99,11 +99,10 @@ class queue final
 public:
     /// \brief  Constructs a read-write queue stage.
     /// \param  nook_dir - absolute path to the target stage directory.
-    /// \param  p_cleaner - shared cleaner instance for removing exhausted rotation directories.
+    /// \param  cleaner - shared cleaner instance for removing exhausted rotation directories.
     /// \param  p_logger - the logging handler pointer.
     /// \param  is_stop_fn - a functor for interrupting operations when an application shuts down.
-    queue(const std::string_view& nook_dir, const cleaner::ptr& p_cleaner,
-          const logging_handler::ptr& p_logger, const std::function<bool()>& is_stop_fn);
+    queue(const std::string_view& nook_dir, cleaner& clnr, const logging_handler::ptr& p_logger, const std::function<bool()>& is_stop_fn);
 
     /// \brief  Shuts down the reading tail and closes the underlying stage directory.
     ~queue();
@@ -138,7 +137,7 @@ private:
     directory m_nook_dir;
     const logging_handler::ptr& m_p_logger;
 
-    cleaner::ptr m_p_cleaner;
+    cleaner& m_cleaner;
     std::atomic_size_t m_cleaner_ts = 0;
 
     head m_queue_head;

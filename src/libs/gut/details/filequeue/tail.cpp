@@ -163,7 +163,7 @@ tail::primary_tier::~primary_tier()
  *      merge across top() filenames of open tiers, pops the winning entry, and evicts any
  *      exhausted active directory to cleaner if not locked by a writer.
  */
-bool tail::primary_tier::get(std::string& filename, tmp_dir::ptr& p_dir, const cleaner::ptr& p_cleaner)
+bool tail::primary_tier::get(std::string& filename, tmp_dir::ptr& p_dir, cleaner& clnr)
 {
     while (m_active_tiers.size() < tail::k_active_dirs_limit && ! m_active_pool.empty()) {
         const std::string active_dir_name = *m_active_pool.begin();
@@ -183,7 +183,7 @@ bool tail::primary_tier::get(std::string& filename, tmp_dir::ptr& p_dir, const c
                 m_active_tiers.emplace(active_dir_name, std::move(p_child));
             } else {
                 //if (p_active_dir->lock(true)) {
-                p_cleaner->push(p_active_dir);
+                clnr.push(p_active_dir);
                 //}
             }
         }
@@ -205,7 +205,7 @@ bool tail::primary_tier::get(std::string& filename, tmp_dir::ptr& p_dir, const c
 
         if (cur_it->second->empty()) {
             if (cur_it->second->dir()->lock(true)) {
-                p_cleaner->push(cur_it->second->dir());
+                clnr.push(cur_it->second->dir());
                 m_active_tiers.erase(cur_it);
             }
         }
@@ -245,12 +245,11 @@ void tail::primary_tier::reload()
 ////////////////////////////////////////////////////////////////////////////////
 // class tail
 
-tail::tail(const directory& nook_dir, const cleaner::ptr& p_cleaner, const logging_handler::ptr& p_logger,
-           const std::function<bool()>& is_stop_fn)
+tail::tail(const directory& nook_dir, cleaner& clnr, const logging_handler::ptr& p_logger, const std::function<bool()>& is_stop_fn)
     : m_nook_dir(nook_dir)
     , m_p_logger(p_logger)
     , m_is_stop_fn(is_stop_fn)
-    , m_p_cleaner(p_cleaner)
+    , m_cleaner(clnr)
     , m_primary_obj_pool(k_primary_dirs_limit)
     , m_active_obj_pool(k_primary_dirs_limit * k_active_dirs_limit)
 {}
@@ -266,7 +265,7 @@ tail::~tail()
  *  \details    Queries active primary tiers in chronological order. If no items are
  *      currently cached, drains pending ::inotify events or sleeps up to wait_ms
  *      milliseconds waiting for new files or subdirectories to appear. Exhausted tiers
- *      are evicted to m_p_cleaner and replaced from m_primary_pool.
+ *      are evicted to cleaner and replaced from m_primary_pool.
  */
 bool tail::get(std::string& filename, tmp_dir::ptr& p_dir, size_t wait_ms)
 {
@@ -301,14 +300,14 @@ bool tail::get(std::string& filename, tmp_dir::ptr& p_dir, size_t wait_ms)
 
         // K-way Merge
         for (std::map<std::string, primary_tier::ptr>::iterator it = m_primary_tiers.begin(); it != m_primary_tiers.end();) {
-            if (it->second->get(filename, p_dir, m_p_cleaner)) {
+            if (it->second->get(filename, p_dir, m_cleaner)) {
                 return true;
             }
 
             if (it->second->empty()) {
                 const tmp_dir::ptr& target_dir = it->second->dir();
                 if (target_dir->lock(true)) {
-                    m_p_cleaner->push(target_dir);
+                    m_cleaner.push(target_dir);
                     it = m_primary_tiers.erase(it);
                 } else {
                     ++it;

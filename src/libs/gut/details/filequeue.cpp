@@ -155,11 +155,11 @@ const sink_filequeue::private_data& sink_filequeue::impl() const noexcept
 struct filequeue::private_data final
 {
     private_data(const std::string_view& path, const std::function<bool()>& is_stop_fn, const logging_handler::ptr& p_logger)
-        : p_cleaner(std::make_shared<details::fq::cleaner>(is_stop_fn))
-        , queue(path, p_cleaner, p_logger, is_stop_fn)
+        : cleaner(is_stop_fn)
+        , queue(path, cleaner, p_logger, is_stop_fn)
     {}
 
-    details::fq::cleaner::ptr p_cleaner;
+    details::fq::cleaner cleaner;
     details::fq::queue queue;
 };
 
