@@ -98,6 +98,15 @@ TestTarget(ut_gut_filequeue_tail
         googletest
 )
 
+TestTarget(ut_gut_flat_map
+    SOURCES
+        ut_gut_flat_map.cpp
+    LIBRARIES
+        gut
+    DEPENDS
+        googletest
+)
+
 TestTarget(ut_gut_generator
     SOURCES
         ut_gut_generator.cpp
