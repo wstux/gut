@@ -58,11 +58,10 @@ class tail final
 public:
     /// \brief  Constructs a reading tail bound to the stage nook directory.
     /// \param  nook_dir - absolute path to the target stage directory.
-    /// \param  p_cleaner - shared cleaner instance for removing exhausted rotation directories.
+    /// \param  cleaner - shared cleaner instance for removing exhausted rotation directories.
     /// \param  p_logger - the logging handler pointer.
     /// \param  is_stop_fn - a functor for interrupting operations when an application shuts down.
-    tail(const directory& nook_dir, const cleaner::ptr& p_cleaner, const logging_handler::ptr& p_logger,
-         const std::function<bool()>& is_stop_fn);
+    tail(const directory& nook_dir, cleaner& clnr, const logging_handler::ptr& p_logger, const std::function<bool()>& is_stop_fn);
 
     /// \brief  Unregisters filesystem watches and releases all held directory handles.
     ~tail();
@@ -179,7 +178,7 @@ private:
         /// \param  p_dir - output pointer populated with the open active directory containing file.
         /// \param  p_cleaner - shared cleaner instance for removing exhausted rotation directories.
         /// \return true if an item was retrieved; false if all active tiers are currently empty.
-        bool get(std::string& filename, tmp_dir::ptr& p_dir, const cleaner::ptr& p_cleaner);
+        bool get(std::string& filename, tmp_dir::ptr& p_dir, cleaner& clnr);
 
     private:
         void on_inotify_event(uint32_t mask, const std::string_view& name);
@@ -212,7 +211,7 @@ private:
     const logging_handler::ptr& m_p_logger;
     const std::function<bool()> m_is_stop_fn;
 
-    cleaner::ptr m_p_cleaner;
+    cleaner& m_cleaner;
 
     std::mutex m_tail_mutex;
     notifier m_notifier;

@@ -131,14 +131,13 @@ bool sink_queue::push_item(entry& e)
 ////////////////////////////////////////////////////////////////////////////////
 // class queue
 
-queue::queue(const std::string_view& nook_dir, const cleaner::ptr& p_cleaner,
-             const logging_handler::ptr& p_logger, const std::function<bool()>& is_stop_fn)
+queue::queue(const std::string_view& nook_dir, cleaner& clnr, const logging_handler::ptr& p_logger, const std::function<bool()>& is_stop_fn)
     : m_is_stop_fn(is_stop_fn)
     , m_nook_dir(nook_dir)
     , m_p_logger(p_logger)
-    , m_p_cleaner(p_cleaner)
+    , m_cleaner(clnr)
     , m_queue_head(m_nook_dir, m_p_logger, m_is_stop_fn)
-    , m_queue_tail(m_nook_dir, m_p_cleaner, m_p_logger, m_is_stop_fn)
+    , m_queue_tail(m_nook_dir, m_cleaner, m_p_logger, m_is_stop_fn)
 {}
 
 queue::~queue()
@@ -194,12 +193,12 @@ bool queue::pop_item(entry& e, TTargetQueue& target, const size_t wait_ms)
         }
         const size_t cur_time = monotime();
         if (m_cleaner_ts < cur_time) {
-            m_p_cleaner->step(5, 120);
+            m_cleaner.step(5, 120);
             m_cleaner_ts = cur_time;
         }
         //size_t expected_ts = m_cleaner_ts.load(std::memory_order_relaxed);
         //if (expected_ts < cur_time && m_cleaner_ts.compare_exchange_strong(expected_ts, cur_time, std::memory_order_acq_rel)) {
-        //    m_p_cleaner->step(5, 120);
+        //    m_cleaner.step(5, 120);
         //}
         return false;
     }

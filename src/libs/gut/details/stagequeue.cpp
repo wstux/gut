@@ -71,21 +71,21 @@ std::string make_queue_path(const std::string_view& root_path, const std::string
 struct stagequeue::private_data final
 {
     private_data(const std::string_view& path, const std::function<bool()>& is_stop_fn, const logging_handler::ptr& p_logger)
-        : p_cleaner(std::make_shared<details::fq::cleaner>(is_stop_fn))
-        , input(make_queue_path(path, "input"), p_cleaner, p_logger, is_stop_fn)
+        : cleaner(is_stop_fn)
+        , input(make_queue_path(path, "input"), cleaner, p_logger, is_stop_fn)
         , proc(make_queue_path(path, "proc"), p_logger, is_stop_fn)
         , output(make_queue_path(path, "output"), p_logger, is_stop_fn)
     {}
 
     private_data(const std::string_view& path, const std::string_view& out_path,
                  const std::function<bool()>& is_stop_fn, const logging_handler::ptr& p_logger)
-        : p_cleaner(std::make_shared<details::fq::cleaner>(is_stop_fn))
-        , input(make_queue_path(path, "input"), p_cleaner, p_logger, is_stop_fn)
+        : cleaner(is_stop_fn)
+        , input(make_queue_path(path, "input"), cleaner, p_logger, is_stop_fn)
         , proc(make_queue_path(path, "proc"), p_logger, is_stop_fn)
         , output(make_queue_path(out_path, "input"), p_logger, is_stop_fn)
     {}
 
-    details::fq::cleaner::ptr p_cleaner;
+    details::fq::cleaner cleaner;
 
     details::fq::queue input;
     details::fq::sink_queue proc;
@@ -298,11 +298,11 @@ bool stagequeue::rollback(const std::string_view& path, const std::function<bool
         return false;
     }
 
-    details::fq::cleaner::ptr p_cleaner = std::make_shared<details::fq::cleaner>(is_stop_fn);
+    details::fq::cleaner cleaner(is_stop_fn);
 
-    details::fq::queue input(make_queue_path(path, "input"), p_cleaner, p_logger, is_stop_fn);
+    details::fq::queue input(make_queue_path(path, "input"), cleaner, p_logger, is_stop_fn);
     details::fq::sink_queue dead(make_queue_path(path, "dead"), p_logger, is_stop_fn);
-    details::fq::queue proc(make_queue_path(path, "proc"), p_cleaner, p_logger, is_stop_fn);
+    details::fq::queue proc(make_queue_path(path, "proc"), cleaner, p_logger, is_stop_fn);
 
     if (! input.open() || ! proc.open() || ! dead.open()) {
         GUT_LOG_ERROR(p_logger, "Failed to open input, proc or dead directory");
@@ -334,7 +334,7 @@ bool stagequeue::rollback(const std::string_view& path, const std::function<bool
         return false;
     }
 
-    p_cleaner->cleanup(0, 0);
+    cleaner.cleanup(0, 0);
     return all_rolled_back;
 }
 
