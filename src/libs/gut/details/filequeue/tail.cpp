@@ -186,8 +186,8 @@ bool tail::primary_tier::get(std::string& filename, tmp_dir::ptr& p_dir, cleaner
     }
 
     // K-way Merge
-    std::map<std::string, active_tier::ptr>::iterator cur_it = m_active_tiers.end();
-    for (std::map<std::string, active_tier::ptr>::iterator it = m_active_tiers.begin(); it != m_active_tiers.end(); ++it) {
+    active_tiers_map::iterator cur_it = m_active_tiers.end();
+    for (active_tiers_map::iterator it = m_active_tiers.begin(); it != m_active_tiers.end(); ++it) {
         //if (! it->second.empty() && ((cur_it == m_active_tiers.end()) || it->second.top() < cur_it->first)) {
         if (! it->second->empty() && ((cur_it == m_active_tiers.end()) || it->second->top() < cur_it->second->top())) {
             cur_it = it;
@@ -292,7 +292,7 @@ bool tail::get(std::string& filename, tmp_dir::ptr& p_dir, size_t wait_ms)
         }
 
         // K-way Merge
-        for (std::map<std::string, primary_tier::ptr>::iterator it = m_primary_tiers.begin(); it != m_primary_tiers.end();) {
+        for (primary_tiers_map::iterator it = m_primary_tiers.begin(); it != m_primary_tiers.end();) {
             if (it->second->get(filename, p_dir, m_cleaner)) {
                 return true;
             }

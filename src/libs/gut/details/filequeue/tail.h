@@ -33,6 +33,7 @@
 #include "gut/details/directory.h"
 #include "gut/details/filequeue/cleaner.h"
 #include "gut/details/filequeue/notifier.h"
+#include "gut/details/utils/flat_map.h"
 #include "gut/details/utils/tmp_dir.h"
 
 namespace wstux {
@@ -78,6 +79,9 @@ public:
     bool start();
 
 private:
+    static constexpr size_t k_active_dirs_limit = 16;
+    static constexpr size_t k_primary_dirs_limit = 4;
+
     /**
      *  \brief  Leaf-level directory watcher and sorted file cache for a single active subdirectory.
      *
@@ -181,6 +185,9 @@ private:
         bool get(std::string& filename, tmp_dir::ptr& p_dir, cleaner& clnr);
 
     private:
+        using active_tiers_map = flat_map<std::string, active_tier::ptr, k_active_dirs_limit>;
+
+    private:
         void on_inotify_event(uint32_t mask, const std::string_view& name);
 
         /// \brief  Scans current primary directory and populates in-memory cache with all subdirectory names.
@@ -193,11 +200,10 @@ private:
         notifier& m_notifier;
         int m_wd = -1;
         std::set<std::string> m_active_pool;
-        std::map<std::string, active_tier::ptr> m_active_tiers;
+        active_tiers_map m_active_tiers;
     };
 
-    static constexpr size_t k_active_dirs_limit = 16;
-    static constexpr size_t k_primary_dirs_limit = 4;
+    using primary_tiers_map = flat_map<std::string, primary_tier::ptr, k_primary_dirs_limit>;
 
 private:
     void on_inotify_event(uint32_t mask, const std::string_view& name);
@@ -217,7 +223,7 @@ private:
     notifier m_notifier;
     int m_root_wd = -1;
     std::set<std::string> m_primary_pool;
-    std::map<std::string, primary_tier::ptr> m_primary_tiers;
+    primary_tiers_map m_primary_tiers;
 };
 
 } // namespace fq
