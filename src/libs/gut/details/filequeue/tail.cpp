@@ -27,7 +27,6 @@
 
 #include <time.h>
 #include <cassert>
-#include <cstring>
 #include <type_traits>
 
 #include "gut/details/logging.h"
@@ -65,12 +64,14 @@ inline std::array<char, N + 1> make_fixed_name(std::string_view sv) noexcept
 // class tail::active_tier
 
 tail::active_tier::active_tier(const directory& nook_dir, const tmp_dir::ptr& p_parent_dir, const tmp_dir::ptr& p_dir,
-                               notifier& notifier, const logging_handler::ptr& p_logger)
+                               notifier& notifier, std::pmr::memory_resource* p_mem_res, const logging_handler::ptr& p_logger)
     : m_p_dir(p_dir)
     , m_p_logger(p_logger)
     , m_notifier(notifier)
+    , m_files(p_mem_res)
 {
     assert(m_p_dir && m_p_dir->is_open());
+    assert(p_mem_res != nullptr);
 
     char path[PATH_MAX];
     [[maybe_unused]] const int len = ::snprintf(path, sizeof(path), "%.*s/%.*s/%.*s",
@@ -135,14 +136,18 @@ void tail::active_tier::reload()
 ////////////////////////////////////////////////////////////////////////////////
 // class tail::primary_tier
 
-tail::primary_tier::primary_tier(const directory& parent_dir, const tmp_dir::ptr& p_dir,
-                                 notifier& notifier, const logging_handler::ptr& p_logger)
+tail::primary_tier::primary_tier(const directory& parent_dir, const tmp_dir::ptr& p_dir, notifier& notifier,
+                                 std::pmr::memory_resource* p_mem_res, const logging_handler::ptr& p_logger)
     : m_parent_dir(parent_dir)
     , m_p_logger(p_logger)
     , m_p_dir(p_dir)
     , m_notifier(notifier)
+    , m_wd(-1)
+    , m_p_mem_res(p_mem_res)
+    , m_active_pool(m_p_mem_res)
 {
     assert(m_p_dir && m_p_dir->is_open());
+    assert(m_p_mem_res != nullptr);
 
     char path[PATH_MAX];
     [[maybe_unused]] const int len = ::snprintf(path, sizeof(path), "%.*s/%.*s",
@@ -186,7 +191,8 @@ bool tail::primary_tier::get(std::string& filename, tmp_dir::ptr& p_dir, cleaner
         const std::string_view active_dir_sv(active_dir_name.data(), gk_name_length);
         tmp_dir::ptr p_active_dir = allocate_intrusive<tmp_dir>(std::allocator<tmp_dir>(), active_dir_sv, m_p_dir);
         if (p_active_dir->open() && p_active_dir->lock(false)) {
-            active_tier::ptr p_child = std::make_unique<active_tier>(m_parent_dir, m_p_dir, p_active_dir, m_notifier, m_p_logger);
+            active_tier::ptr p_child =
+                std::make_unique<active_tier>(m_parent_dir, m_p_dir, p_active_dir, m_notifier, m_p_mem_res, m_p_logger);
             if (! p_child->empty() || ! p_active_dir->lock(true)) {
                 m_active_tiers.emplace(active_dir_name, std::move(p_child));
             } else {
@@ -258,6 +264,9 @@ tail::tail(const directory& nook_dir, cleaner& clnr, const logging_handler::ptr&
     , m_p_logger(p_logger)
     , m_is_stop_fn(is_stop_fn)
     , m_cleaner(clnr)
+    , m_root_wd(-1)
+    , m_node_pool(std::pmr::pool_options{/*max_blocks_per_chunk*/4096, /*largest_required_pool_block*/128})
+    , m_primary_pool(&m_node_pool)
 {}
 
 tail::~tail()
@@ -295,7 +304,8 @@ bool tail::get(std::string& filename, tmp_dir::ptr& p_dir, size_t wait_ms)
             const std::string_view primary_sv(primary_name.data(), gk_name_length);
             tmp_dir::ptr p_primary_dir = allocate_intrusive<tmp_dir>(std::allocator<tmp_dir>(), primary_sv, m_nook_dir.fd());
             if (p_primary_dir->open() && p_primary_dir->lock(false)) {
-                primary_tier::ptr p_tier = std::make_unique<primary_tier>(m_nook_dir, p_primary_dir, m_notifier, m_p_logger);
+                primary_tier::ptr p_tier =
+                    std::make_unique<primary_tier>(m_nook_dir, p_primary_dir, m_notifier, &m_node_pool, m_p_logger);
                 assert(p_tier && "Primary tier pool exhausted");
 
                 //if (p_tier) {

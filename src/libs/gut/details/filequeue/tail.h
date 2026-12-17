@@ -25,6 +25,7 @@
 #ifndef _LIBS_GUT_DETAILS_FILEQUEUE_TAIL_H_
 #define _LIBS_GUT_DETAILS_FILEQUEUE_TAIL_H_
 
+#include <cstring>
 #include <array>
 #include <memory>
 #include <set>
@@ -84,6 +85,15 @@ private:
     using file_name_t = std::array<char, gk_filename_buffer_size>;
     using dir_name_t  = std::array<char, gk_name_buffer_size>;
 
+    struct fixed_name_less final
+    {
+        template<size_t N>
+        bool operator()(const std::array<char, N>& lhs, const std::array<char, N>& rhs) const noexcept
+        {
+            return std::memcmp(lhs.data(), rhs.data(), N - 1) < 0;
+        }
+    };
+
     static constexpr size_t k_active_dirs_limit = 16;
     static constexpr size_t k_primary_dirs_limit = 4;
 
@@ -112,7 +122,7 @@ private:
         /// \param  notifier - the shared ::inotify dispatcher.
         /// \param  p_logger - a pointer to a logging handler.
         active_tier(const directory& nook_dir, const tmp_dir::ptr& p_parent_dir, const tmp_dir::ptr& p_dir,
-                    notifier& notifier, const logging_handler::ptr& p_logger);
+                    notifier& notifier, std::pmr::memory_resource* p_mem_res, const logging_handler::ptr& p_logger);
 
         /// \brief  Unregisters the ::inotify watch descriptor if active.
         ~active_tier();
@@ -143,7 +153,7 @@ private:
         const logging_handler::ptr& m_p_logger;
         notifier& m_notifier;
         int m_wd = -1;
-        std::set<file_name_t> m_files;
+        std::pmr::set<file_name_t, fixed_name_less> m_files;
     };
 
     /**
@@ -169,7 +179,8 @@ private:
         /// \param  p_dir - the opened primary directory.
         /// \param  notifier - the shared ::inotify dispatcher.
         /// \param  p_logger - a pointer to a logging handler.
-        primary_tier(const directory& parent_dir, const tmp_dir::ptr& p_dir, notifier& notifier, const logging_handler::ptr& p_logger);
+        primary_tier(const directory& parent_dir, const tmp_dir::ptr& p_dir, notifier& notifier,
+                     std::pmr::memory_resource* p_mem_res, const logging_handler::ptr& p_logger);
 
         /// \brief  Unregisters the ::inotify watch descriptor and destroys all managed active instances.
         ~primary_tier();
@@ -204,7 +215,9 @@ private:
         tmp_dir::ptr m_p_dir;
         notifier& m_notifier;
         int m_wd = -1;
-        std::set<dir_name_t> m_active_pool;
+
+        std::pmr::memory_resource* m_p_mem_res;
+        std::pmr::set<dir_name_t> m_active_pool;
         active_tiers_map m_active_tiers;
     };
 
@@ -227,7 +240,9 @@ private:
     std::mutex m_tail_mutex;
     notifier m_notifier;
     int m_root_wd = -1;
-    std::set<dir_name_t> m_primary_pool;
+
+    std::pmr::unsynchronized_pool_resource m_node_pool;
+    std::pmr::set<dir_name_t, fixed_name_less> m_primary_pool;
     primary_tiers_map m_primary_tiers;
 };
 
