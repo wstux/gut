@@ -25,9 +25,11 @@
 #ifndef _LIBS_GUT_DETAILS_FILEQUEUE_TAIL_H_
 #define _LIBS_GUT_DETAILS_FILEQUEUE_TAIL_H_
 
+#include <array>
 #include <memory>
 #include <set>
 #include <string>
+#include <string_view>
 
 #include "gut/logging_handler.h"
 #include "gut/details/directory.h"
@@ -79,6 +81,9 @@ public:
     bool start();
 
 private:
+    using file_name_t = std::array<char, gk_filename_buffer_size>;
+    using dir_name_t  = std::array<char, gk_name_buffer_size>;
+
     static constexpr size_t k_active_dirs_limit = 16;
     static constexpr size_t k_primary_dirs_limit = 4;
 
@@ -125,7 +130,7 @@ private:
 
         /// \brief  Returns the oldest available filename in this directory without removing it.
         /// \return Reference to the first filename in the in-memory cache.
-        const std::string& top() const { return *m_files.begin(); }
+        std::string_view top() const { return std::string_view(m_files.begin()->data(), gk_filename_length); }
 
     private:
         void on_inotify_event(uint32_t mask, const std::string_view& name);
@@ -138,7 +143,7 @@ private:
         const logging_handler::ptr& m_p_logger;
         notifier& m_notifier;
         int m_wd = -1;
-        std::set<std::string> m_files;
+        std::set<file_name_t> m_files;
     };
 
     /**
@@ -185,7 +190,7 @@ private:
         bool get(std::string& filename, tmp_dir::ptr& p_dir, cleaner& clnr);
 
     private:
-        using active_tiers_map = flat_map<std::string, active_tier::ptr, k_active_dirs_limit>;
+        using active_tiers_map = flat_map<dir_name_t, active_tier::ptr, k_active_dirs_limit>;
 
     private:
         void on_inotify_event(uint32_t mask, const std::string_view& name);
@@ -199,11 +204,11 @@ private:
         tmp_dir::ptr m_p_dir;
         notifier& m_notifier;
         int m_wd = -1;
-        std::set<std::string> m_active_pool;
+        std::set<dir_name_t> m_active_pool;
         active_tiers_map m_active_tiers;
     };
 
-    using primary_tiers_map = flat_map<std::string, primary_tier::ptr, k_primary_dirs_limit>;
+    using primary_tiers_map = flat_map<dir_name_t, primary_tier::ptr, k_primary_dirs_limit>;
 
 private:
     void on_inotify_event(uint32_t mask, const std::string_view& name);
@@ -222,7 +227,7 @@ private:
     std::mutex m_tail_mutex;
     notifier m_notifier;
     int m_root_wd = -1;
-    std::set<std::string> m_primary_pool;
+    std::set<dir_name_t> m_primary_pool;
     primary_tiers_map m_primary_tiers;
 };
 
