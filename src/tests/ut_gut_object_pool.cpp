@@ -489,122 +489,98 @@ TEST_F(object_pool_fixture, unique_and_shared)
     EXPECT_TRUE(pool.active_count() == 2);
 }
 
-TEST(pool_memory_resource, pmr_list)
+TEST(unsynchronized_pool_resource, array_policy)
 {
-    tracking_mem_resource upstream;
+    derived_node::alive_count = 0;
+    pmr::unsynchronized_pool_resource<derived_node, 3, pmr::pool_storage_policy::array> pool;
 
-    pmr::pool_memory_resource pool(64, alignof(std::max_align_t), 10, &upstream);
-
-    EXPECT_TRUE(upstream.alloc_calls == 1);
+    EXPECT_EQ(pool.capacity(), 3u);
+    EXPECT_EQ(pool.active_count(), 0u);
+    EXPECT_GE(pool.block_size(), sizeof(derived_node));
 
     {
-        std::pmr::list<int> list(&pool);
+        pmr::unique_ptr<derived_node> p1 = pmr::allocate_unique<derived_node>(&pool, 10);
+        pmr::unique_ptr<derived_node> p2 = pmr::allocate_unique<derived_node>(&pool, 20);
+        pmr::unique_ptr<derived_node> p3 = pmr::allocate_unique<derived_node>(&pool, 30);
 
-        for (int i = 0; i < 10; ++i) {
-            list.push_back(i * 10);
+        EXPECT_EQ(pool.active_count(), 3u);
+        EXPECT_EQ(derived_node::alive_count, 3);
+
+        p2.reset();
+        EXPECT_EQ(pool.active_count(), 2u);
+        EXPECT_EQ(derived_node::alive_count, 2);
+
+        pmr::unique_ptr<derived_node> p4 = pmr::allocate_unique<derived_node>(&pool, 40);
+        ASSERT_TRUE(p4);
+        EXPECT_EQ(p4->code(), 40);
+        EXPECT_EQ(pool.active_count(), 3u);
+    }
+
+    EXPECT_EQ(pool.active_count(), 0u);
+    EXPECT_EQ(derived_node::alive_count, 0);
+}
+
+TEST(unsynchronized_pool_resource, vector_policy)
+{
+    derived_node::alive_count = 0;
+    pmr::unsynchronized_pool_resource<derived_node, 4, pmr::pool_storage_policy::vector> pool;
+
+    EXPECT_EQ(pool.capacity(), 4u);
+    EXPECT_EQ(pool.active_count(), 0u);
+
+    {
+        std::vector<pmr::unique_ptr<derived_node>> items;
+        for (int i = 0; i < 4; ++i) {
+            items.push_back(pmr::allocate_unique<derived_node>(&pool, i * 10));
         }
 
-        EXPECT_TRUE(upstream.alloc_calls == 1);
-        EXPECT_TRUE(pool.active_count() == 10);
+        EXPECT_EQ(pool.active_count(), 4u);
+        EXPECT_EQ(derived_node::alive_count, 4);
 
-        list.pop_front();
-        list.pop_back();
-        EXPECT_TRUE(pool.active_count() == 8);
+        items.pop_back();
+        EXPECT_EQ(pool.active_count(), 3u);
+
+        items.push_back(pmr::allocate_unique<derived_node>(&pool, 999));
+        EXPECT_EQ(items.back()->code(), 999);
+        EXPECT_EQ(pool.active_count(), 4u);
     }
 
-    EXPECT_TRUE(pool.active_count() == 0);
-    EXPECT_TRUE(upstream.dealloc_calls == 0);
+    EXPECT_EQ(pool.active_count(), 0u);
+    EXPECT_EQ(derived_node::alive_count, 0);
 }
 
-TEST(pool_memory_resource, falls_back)
+#ifdef NDEBUG
+
+TEST(unsynchronized_pool_resource, throws_bad_alloc)
 {
-    tracking_mem_resource upstream;
-    pmr::pool_memory_resource pool(64, alignof(std::max_align_t), 2, &upstream);
-    EXPECT_TRUE(upstream.alloc_calls == 1);
+    pmr::unsynchronized_pool_resource<derived_node, 2, pmr::pool_storage_policy::array> pool;
 
-    {
-        std::pmr::list<int> list(&pool);
-        list.push_back(1); // In pool (1/2)
-        list.push_back(2); // In pool (2/2)
-        EXPECT_TRUE(pool.active_count() == 2);
-        EXPECT_TRUE(upstream.alloc_calls == 1);
+    pmr::unique_ptr<derived_node> p1 = pmr::allocate_unique<derived_node>(&pool, 1);
+    pmr::unique_ptr<derived_node> p2 = pmr::allocate_unique<derived_node>(&pool, 2);
+    EXPECT_EQ(pool.active_count(), 2u);
 
-        list.push_back(3);
-        EXPECT_TRUE(pool.active_count() == 2);
-        EXPECT_TRUE(upstream.alloc_calls == 2);
-    }
-
-    EXPECT_TRUE(pool.active_count() == 0);
-    EXPECT_TRUE(upstream.dealloc_calls == 1);
+    EXPECT_THROW(pmr::unique_ptr<derived_node> p3 = pmr::allocate_unique<derived_node>(&pool, 3), std::bad_alloc);
+    EXPECT_EQ(pool.active_count(), 2u);
 }
 
-TEST(pool_memory_resource, falls_back_oversized)
+#else
+
+TEST(unsynchronized_pool_resource_death, asserts_when_exhausted)
 {
-    tracking_mem_resource upstream;
-    pmr::pool_memory_resource pool(32, alignof(std::max_align_t), 4, &upstream);
+    pmr::unsynchronized_pool_resource<derived_node, 2, pmr::pool_storage_policy::array> pool;
 
-    {
-        std::pmr::vector<int> vec(&pool);
-        vec.reserve(100);
-        EXPECT_TRUE(pool.active_count() == 0);
-        EXPECT_TRUE(upstream.alloc_calls == 2);
-    }
+    pmr::unique_ptr<derived_node> p1 = pmr::allocate_unique<derived_node>(&pool, 1);
+    pmr::unique_ptr<derived_node> p2 = pmr::allocate_unique<derived_node>(&pool, 2);
 
-    EXPECT_TRUE(upstream.dealloc_calls == 1);
+    EXPECT_DEATH(pmr::unique_ptr<derived_node> p3 = pmr::allocate_unique<derived_node>(&pool, 3), "unsynchronized_pool_resource exhausted");
 }
 
-TEST(pool_memory_resource, pmr_map)
-{
-    tracking_mem_resource upstream;
-    pmr::pool_memory_resource pool(128, alignof(std::max_align_t), 16, &upstream);
-
-    {
-        std::pmr::map<int, double> map(&pool);
-        map.emplace(1, 1.5);
-        map.emplace(2, 2.5);
-        map.emplace(3, 3.5);
-        EXPECT_TRUE(pool.active_count() == 3);
-
-        std::pmr::polymorphic_allocator<int> alloc(&pool);
-        std::shared_ptr<int> shared_val = std::allocate_shared<int>(alloc, 999);
-        EXPECT_TRUE(*shared_val == 999);
-        EXPECT_TRUE(pool.active_count() == 4);
-        EXPECT_TRUE(upstream.alloc_calls == 1);
-    }
-
-    EXPECT_TRUE(pool.active_count() == 0);
-}
-
-TEST(pool_memory_resource, multithreading)
-{
-    pmr::pool_memory_resource pool(64, alignof(std::max_align_t), 128);
-    constexpr int num_threads = 4;
-
-    std::vector<std::thread> workers;
-    for (int t = 0; t < num_threads; ++t) {
-        workers.emplace_back([&pool, t]() {
-            for (int iter = 0; iter < 500; ++iter) {
-                std::pmr::list<int> local_list(&pool);
-                for (int i = 0; i < 16; ++i) {
-                    local_list.push_back(t * 100 + i);
-                }
-                EXPECT_TRUE(local_list.size() == 16);
-                EXPECT_TRUE(pool.active_count() > 0);
-            }
-        });
-    }
-
-    for (std::thread& w : workers) {
-        w.join();
-    }
-
-    EXPECT_TRUE(pool.active_count() == 0);
-}
+#endif
 
 TEST(pmr_unique_ptr, allocate)
 {
     derived_node::alive_count = 0;
-    pmr::pool_memory_resource pool(sizeof(derived_node), alignof(derived_node), 4);
+    pmr::unsynchronized_pool_resource<derived_node, 4, pmr::pool_storage_policy::array> pool;
 
     {
         pmr::unique_ptr<derived_node> derived = pmr::allocate_unique<derived_node>(&pool, 77);
@@ -612,12 +588,6 @@ TEST(pmr_unique_ptr, allocate)
         EXPECT_TRUE(derived->code() == 77);
         EXPECT_TRUE(pool.active_count() == 1);
         EXPECT_TRUE(derived_node::alive_count == 1);
-
-        /*pmr::unique_ptr<base_node> base = std::move(derived);
-        EXPECT_FALSE(derived);
-        ASSERT_TRUE(base);
-        EXPECT_TRUE(base->code() == 77);
-        EXPECT_TRUE(pool.active_count() == 1);*/
     }
 
     EXPECT_TRUE(derived_node::alive_count == 0);
@@ -626,7 +596,8 @@ TEST(pmr_unique_ptr, allocate)
 
 TEST(pmr_unique_ptr, exception_safety)
 {
-    pmr::pool_memory_resource pool(sizeof(derived_node), alignof(derived_node), 2);
+    derived_node::alive_count = 0;
+    pmr::unsynchronized_pool_resource<derived_node, 2, pmr::pool_storage_policy::array> pool;
 
     EXPECT_THROW(pmr::unique_ptr<derived_node> ptr = pmr::allocate_unique<derived_node>(&pool, 10, true), std::runtime_error);
 
@@ -636,19 +607,20 @@ TEST(pmr_unique_ptr, exception_safety)
 
 TEST(pmr_unique_ptr, existing_intrusive)
 {
-    pmr::pool_memory_resource pool(sizeof(pmr_intrusive_obj), alignof(pmr_intrusive_obj), 4);
+    pmr::unsynchronized_pool_resource<pmr_intrusive_obj, 4, pmr::pool_storage_policy::array> pool;
     std::pmr::polymorphic_allocator<pmr_intrusive_obj> alloc(&pool);
 
     {
         gut::intrusive_ptr<pmr_intrusive_obj> ptr = gut::allocate_intrusive<pmr_intrusive_obj>(alloc, "hello_pmr");
         ASSERT_TRUE(ptr);
-        EXPECT_TRUE(ptr->text() == "hello_pmr");
-        EXPECT_TRUE(ptr.use_count() == 1);
-        EXPECT_TRUE(pool.active_count() == 1);
+        EXPECT_EQ(ptr->text(), "hello_pmr");
+        EXPECT_EQ(ptr.use_count(), 1u);
+        EXPECT_EQ(pool.active_count(), 1u);
 
-        pmr::unique_ptr<derived_node> u_ptr = pmr::allocate_unique<derived_node>(alloc, 123);
+        pmr::unique_ptr<pmr_intrusive_obj> u_ptr = pmr::allocate_unique<pmr_intrusive_obj>(alloc, "second_pmr");
         ASSERT_TRUE(u_ptr);
-        EXPECT_TRUE(pool.active_count() == 2);
+        EXPECT_EQ(u_ptr->text(), "second_pmr");
+        EXPECT_EQ(pool.active_count(), 2u);
     }
 
     EXPECT_TRUE(pool.active_count() == 0);

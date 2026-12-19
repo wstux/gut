@@ -37,6 +37,7 @@
 #include "gut/details/filequeue/cleaner.h"
 #include "gut/details/filequeue/notifier.h"
 #include "gut/details/utils/flat_map.h"
+#include "gut/details/utils/object_pool.h"
 #include "gut/details/utils/tmp_dir.h"
 
 namespace wstux {
@@ -112,7 +113,7 @@ private:
     class active_tier final
     {
     public:
-        using ptr = std::unique_ptr<active_tier>;
+        using ptr = pmr::unique_ptr<active_tier>;
 
     public:
         /// \brief  Constructs an active tier watcher and loads all existing files from nook directory.
@@ -171,7 +172,7 @@ private:
     class primary_tier final
     {
     public:
-        using ptr = std::unique_ptr<primary_tier>;
+        using ptr = pmr::unique_ptr<primary_tier>;
 
     public:
         /// \brief  Constructs a primary tier manager and scans existing active subdirectories.
@@ -216,8 +217,8 @@ private:
         notifier& m_notifier;
         int m_wd = -1;
 
-        std::pmr::memory_resource* m_p_mem_res;
         std::pmr::set<dir_name_t> m_active_pool;
+        pmr::unsynchronized_pool_resource<active_tier, tail::k_active_dirs_limit, pmr::pool_storage_policy::array> m_active_tier_pool;
         active_tiers_map m_active_tiers;
     };
 
@@ -243,6 +244,7 @@ private:
 
     std::pmr::unsynchronized_pool_resource m_node_pool;
     std::pmr::set<dir_name_t, fixed_name_less> m_primary_pool;
+    pmr::unsynchronized_pool_resource<primary_tier, k_primary_dirs_limit, pmr::pool_storage_policy::vector> m_primary_tier_pool;
     primary_tiers_map m_primary_tiers;
 };
 

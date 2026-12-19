@@ -425,100 +425,146 @@ private:
     memory_resource_storage<allocator_type> m_pool; ///< Basic thread-safe raw memory pool.
 };
 
+enum class pool_storage_policy
+{
+    array,
+    vector
+};
+
 /**
- *  \brief  A polymorphic memory resource based on a pool of fixed-size blocks.
+ *  \brief  A fixed-capacity, non-thread-safe polymorphic memory resource.
+ *  \tparam T - object type whose size and alignment determine the pool slot geometry.
+ *  \tparam N - maximum number of simultaneously allocated objects (must be greater than 0).
+ *  \tparam Policy - backing storage strategy (in-place array or heap-allocated vector).
  *
- *  \details    This class adapts a 'memory_resource_storage' to the standard 'std::pmr::memory_resource'
- *      interface. This allows the pool to be used with any PMR-based containers from
- *      the standard library (such as 'std::pmr::list', 'std::pmr::map', etc.) as well
- *      as with factory functions like 'std::allocate_shared'.
+ *  \warning    Not thread-safe. External synchronization is required if accessed concurrently.
+ *
+ *  \details    Manages a contiguous buffer of N pre-aligned slots sized for type T,
+ *      maintaining an intrusive free list for O(1) allocation and deallocation.
+ *      Does not fall back to an upstream resource; throws std::bad_alloc if the pool
+ *      is exhausted or if requested parameters exceed the slot constraints.
+ *
+ *      Supports two storage strategies via pool_storage_policy:
+ *      - pool_storage_policy::array: embeds the storage buffer directly inside the object.
+ *      - pool_storage_policy::vector: allocates the backing buffer once on the heap.
  *
  *      Memory allocation and deallocation strategy:
- *      - Fast-Path: if the requested size 'bytes' does not exceed the pool's block size
- *        the required 'alignment' is compatible with the pool, and there are free slots
- *        available, memory is allocated from the 'memory_resource_storage' in O(1) time.
- *      - Fallback to upstream: if the pool is exhausted, or if a container requests a
- *        large buffer (for example, a bucket table for 'std::pmr::unordered_map' or a
- *        reallocation for 'std::pmr::vector'), the request is transparently forwarded to
- *        the parent ('upstream') resource.
- *      - Safe deallocation: when 'do_deallocate' is called, the system checks whether the
- *        pointer belongs to the pool using 'memory_resource_storage::contains()'. Blocks
- *        belonging to the pool are returned to its internal free list, while all others
- *        are returned to the 'upstream' resource.
+ *      - O(1) Allocation: pops a pre-aligned slot from an intrusive free list stored
+ *        directly within unused blocks.
+ *      - Strict Bounds (No Upstream Fallback): unlike general-purpose pools, this resource
+ *        does not forward requests to an upstream allocator. If all N slots are exhausted
+ *        or the requested size/alignment exceeds slot bounds, an assertion triggers in
+ *        debug builds and 'std::bad_alloc' is thrown in release builds.
+ *      - Safe Deallocation: validates that the returned pointer falls within the pool's
+ *        aligned buffer on a valid slot boundary before pushing it back onto the free list.
  *
- *      Implementation details:
- *      1. Allocation of the primary buffer: еhe 'memory_resource_storage' array of blocks
- *         itself is also allocated via an 'upstream' resource (using 'std::pmr::polymorphic_allocator'),
- *         which enables the construction of resource hierarchies (for example, on top
- *         of 'std::pmr::monotonic_buffer_resource').
- *      2. Usage with 'std::allocate_shared': The standard library allocates both the
- *         object T and the 'std::shared_ptr' control block as a single contiguous chunk
- *         of memory. Ensure that 'block_size' includes some extra space (typically
- *         'sizeof(T) + 32' bytes) so that such allocations can be accommodated by the pool.
+ *      Storage policies ('pool_storage_policy'):
+ *      - 'pool_storage_policy::array': embeds the storage buffer directly inside the object
+ *        (zero heap allocations, suitable for small capacities).
+ *      - 'pool_storage_policy::vector': allocates the backing buffer once on the heap during
+ *        construction (keeps the resource object footprint small for large types/capacities).
  */
-class pool_memory_resource final : public std::pmr::memory_resource
+template<typename T, std::size_t N, pool_storage_policy Policy>
+class unsynchronized_pool_resource final : public std::pmr::memory_resource
 {
+private:
+    static_assert(N > 0, "Pool capacity must be greater than zero");
+
+    static constexpr std::size_t k_alignment = std::max(alignof(T), alignof(void*));
+    static constexpr std::size_t k_block_size = (std::max(sizeof(T), sizeof(void*)) + k_alignment - 1) & ~(k_alignment - 1);
+    static constexpr std::size_t k_payload_bytes = k_block_size * N;
+    static constexpr std::size_t k_required_bytes = k_payload_bytes + k_alignment - 1;
+
+    using storage_type = std::conditional_t<Policy == pool_storage_policy::vector,
+        std::vector<std::byte>, std::array<std::byte, k_required_bytes>>;
+
 public:
-    /// \brief  Constructs a PMR resource backed by a pool of fixed-size blocks.
-    /// \param  block_size - the maximum size of a single block managed by the pool (in bytes).
-    /// \param  alignment - the maximum alignment for the pool's blocks (must be a power of two).
-    /// \param  capacity - the maximum number of blocks in the pool (must be greater than 0).
-    /// \param  upstream - the fallback memory resource used to allocate the pool's buffer
-    ///     and to handle requests that do not fit the block size or occur when the pool is exhausted.
-    pool_memory_resource(size_t block_size, size_t alignment, size_t capacity,
-                         std::pmr::memory_resource* upstream = std::pmr::get_default_resource())
-        : m_upstream(upstream)
-        , m_pool(block_size, alignment, capacity, std::pmr::polymorphic_allocator<std::byte>(upstream))
+    /// \brief  Constructs the pool and initializes the intrusive free list of N slots.
+    unsynchronized_pool_resource()
     {
-        assert(m_upstream != nullptr && "Upstream memory_resource must not be null");
+        if constexpr (Policy == pool_storage_policy::vector) {
+            m_pool.resize(k_required_bytes);
+        }
+
+        void* aligned_ptr = m_pool.data();
+        std::size_t space = m_pool.size();
+        [[maybe_unused]] void* res = std::align(k_alignment, k_payload_bytes, aligned_ptr, space);
+        assert(res != nullptr && "Failed to align pool buffer");
+
+        m_buffer = static_cast<std::byte*>(aligned_ptr);
+
+        for (std::size_t i = 0; i < N - 1; ++i) {
+            std::byte* current = m_buffer + i * k_block_size;
+            void* next = m_buffer + (i + 1) * k_block_size;
+            std::memcpy(current, &next, sizeof(void*));
+        }
+        std::byte* last = m_buffer + (N - 1) * k_block_size;
+        void* null_next = nullptr;
+        std::memcpy(last, &null_next, sizeof(void*));
+        m_available_list = m_buffer;
     }
 
     /// \brief  Destroys the memory resource.
-    /// \warning    All containers and objects that use this resource must be destroyed
-    ///     before the 'pool_memory_resource' destructor is called.
-    ~pool_memory_resource() override = default;
+    /// \warning    All objects allocated from this resource must be destroyed before the resource destructor runs.
+    ~unsynchronized_pool_resource()  override
+    {
+        assert(m_active_count == 0 && "unsynchronized_pool_resource destroyed while blocks are still allocated");
+    }
 
-    pool_memory_resource(const pool_memory_resource&) = delete;
-    pool_memory_resource& operator=(const pool_memory_resource&) = delete;
-    pool_memory_resource(pool_memory_resource&&) = delete;
-    pool_memory_resource& operator=(pool_memory_resource&&) = delete;
+    unsynchronized_pool_resource(const unsynchronized_pool_resource&) = delete;
+    unsynchronized_pool_resource& operator=(const unsynchronized_pool_resource&) = delete;
+    unsynchronized_pool_resource(unsynchronized_pool_resource&&) = delete;
+    unsynchronized_pool_resource& operator=(unsynchronized_pool_resource&&) = delete;
 
-    [[nodiscard]] size_t active_count() const noexcept { return m_pool.active_count(); }
+    /// \brief  Returns the number of currently allocated slots.
+    [[nodiscard]] size_t active_count() const noexcept { return m_active_count; }
 
-    [[nodiscard]] size_t alignment() const noexcept { return m_pool.alignment(); }
+    /// \brief  Returns the aligned size of a single slot in bytes.
+    [[nodiscard]] size_t block_size() const noexcept { return k_block_size; }
 
-    [[nodiscard]] size_t block_size() const noexcept { return m_pool.block_size(); }
-
-    [[nodiscard]] size_t capacity() const noexcept { return m_pool.capacity(); }
-
-    [[nodiscard]] std::pmr::memory_resource* upstream_resource() const noexcept { return m_upstream; }
+    /// \brief  Returns the maximum number of slots in the pool.
+    [[nodiscard]] size_t capacity() const noexcept { return N; }
 
 protected:
     /// \brief  Allocates a block of memory of a specified size and alignment.
     /// \param  bytes - the required memory size in bytes.
     /// \param  alignment - the required alignment in bytes.
     /// \return A pointer to the allocated memory block.
+    /// \throws std::bad_alloc if the pool is exhausted or requested size/alignment exceeds slot bounds.
     virtual void* do_allocate(size_t bytes, size_t alignment) override
     {
-        if (bytes <= m_pool.block_size() && alignment <= m_pool.alignment()) {
-            if (void* ptr = m_pool.allocate()) {
-                return ptr;
-            }
+        assert(bytes == sizeof(T));
+        assert(bytes <= k_block_size && alignment <= k_alignment && "Requested allocation exceeds pool block parameters");
+        assert(m_available_list != nullptr && "unsynchronized_pool_resource exhausted");
+
+        if (bytes > k_block_size || alignment > k_alignment || ! m_available_list) {
+            throw std::bad_alloc();
         }
-        return m_upstream->allocate(bytes, alignment);
+
+        void* block = m_available_list;
+        std::memcpy(&m_available_list, block, sizeof(void*));
+        ++m_active_count;
+        return block;
     }
 
-    /// \brief  Frees a previously allocated block of memory.
+    /// \brief  Returns a previously allocated slot back to the free list in O(1) time.
     /// \param  p - pointer to the memory to be freed.
     /// \param  bytes - size of the memory block to be freed, in bytes.
     /// \param  alignment - alignment of the memory block to be freed, in bytes.
-    virtual void do_deallocate(void* p, size_t bytes, size_t alignment) override
+    virtual void do_deallocate(void* p, [[maybe_unused]] size_t bytes, [[maybe_unused]] size_t alignment) override
     {
-        if (m_pool.contains(p)) {
-            m_pool.deallocate(p);
+        if (! p) {
             return;
         }
-        m_upstream->deallocate(p, bytes, alignment);
+        assert(contains(p) && "Pointer does not belong to this unsynchronized_pool_resource");
+        assert((reinterpret_cast<std::uintptr_t>(p) - reinterpret_cast<std::uintptr_t>(m_buffer)) % k_block_size == 0
+               && "Pointer is not aligned to a block boundary");
+        assert(bytes == sizeof(T));
+        assert(alignment <= k_alignment);
+
+        std::memcpy(p, &m_available_list, sizeof(void*));
+        m_available_list = p;
+        --m_active_count;
     }
 
     /// \brief  Compares two memory resources for equivalence.
@@ -530,8 +576,19 @@ protected:
     bool do_is_equal(const std::pmr::memory_resource& other) const noexcept override { return this == &other; }
 
 private:
-    std::pmr::memory_resource* m_upstream;  ///< Backup memory resource
-    memory_resource_storage<std::pmr::polymorphic_allocator<std::byte>> m_pool; ///< Base pool
+    [[nodiscard]] bool contains(const void* ptr) const noexcept
+    {
+        const std::uintptr_t addr = reinterpret_cast<std::uintptr_t>(ptr);
+        const std::uintptr_t begin = reinterpret_cast<std::uintptr_t>(m_buffer);
+        const std::uintptr_t end = begin + k_payload_bytes;
+        return addr >= begin && addr < end;
+    }
+
+private:
+    storage_type m_pool;
+    std::byte* m_buffer = nullptr;
+    void* m_available_list = nullptr;
+    std::size_t m_active_count = 0;
 };
 
 template<typename TPool>
