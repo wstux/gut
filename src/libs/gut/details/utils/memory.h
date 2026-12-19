@@ -352,6 +352,35 @@ private:
     mutable std::pmr::memory_resource* m_resource = nullptr;
 };
 
+template<typename T, typename U, typename... TArgs>
+[[nodiscard]] intrusive_ptr<T> allocate_intrusive(const std::pmr::polymorphic_allocator<U>& alloc, TArgs&&... args)
+{
+    static_assert(! std::is_array_v<T>, "allocate_intrusive does not support array types");
+
+    using element_t = std::remove_const_t<T>;
+    using rebound_alloc_t = typename std::allocator_traits<std::pmr::polymorphic_allocator<U>>::template rebind_alloc<element_t>;
+    using alloc_traits = std::allocator_traits<rebound_alloc_t>;
+
+    rebound_alloc_t rebound_alloc(alloc);
+    element_t* raw_ptr = alloc_traits::allocate(rebound_alloc, 1);
+
+    try {
+        alloc_traits::construct(rebound_alloc, raw_ptr, std::forward<TArgs>(args)...);
+        raw_ptr->ref_counter().bind_resource(rebound_alloc.resource());
+    } catch (...) {
+        alloc_traits::deallocate(rebound_alloc, raw_ptr, 1);
+        throw;
+    }
+    return intrusive_ptr<T>(raw_ptr);
+}
+
+template<typename T, typename... TArgs>
+[[nodiscard]] intrusive_ptr<T> allocate_intrusive(std::pmr::memory_resource* resource, TArgs&&... args)
+{
+    assert(resource != nullptr && "allocate_intrusive requires a non-null memory_resource");
+    return allocate_intrusive<T>(std::pmr::polymorphic_allocator<std::byte>(resource), std::forward<TArgs>(args)...);
+}
+
 } // namespace pmr
 } // namespace details
 } // namespace gut

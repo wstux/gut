@@ -221,7 +221,7 @@ TEST(pmr_unique_ptr, existing_intrusive)
     std::pmr::polymorphic_allocator<pmr_intrusive_obj> alloc(&pool);
 
     {
-        gut::intrusive_ptr<pmr_intrusive_obj> ptr = gut::allocate_intrusive<pmr_intrusive_obj>(alloc, "hello_pmr");
+        gut::intrusive_ptr<pmr_intrusive_obj> ptr = pmr::allocate_intrusive<pmr_intrusive_obj>(alloc, "hello_pmr");
         ASSERT_TRUE(ptr);
         EXPECT_EQ(ptr->text(), "hello_pmr");
         EXPECT_EQ(ptr.use_count(), 1u);
