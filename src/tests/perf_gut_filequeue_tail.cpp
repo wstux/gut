@@ -340,6 +340,7 @@ BENCHMARK_DEFINE_F(filequeue_tail_fixture, reading_sliding_window)(benchmark::St
 
 BENCHMARK_DEFINE_F(filequeue_tail_fixture, inotify)(benchmark::State& state)
 {
+    tl_stats.enabled = false;
     const size_t batch_size = state.range(0);
 
     const std::filesystem::path nook_dir = root_dir() / "inotify";

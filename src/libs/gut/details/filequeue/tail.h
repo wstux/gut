@@ -25,15 +25,19 @@
 #ifndef _LIBS_GUT_DETAILS_FILEQUEUE_TAIL_H_
 #define _LIBS_GUT_DETAILS_FILEQUEUE_TAIL_H_
 
+#include <cstring>
+#include <array>
 #include <memory>
 #include <set>
 #include <string>
+#include <string_view>
 
 #include "gut/logging_handler.h"
 #include "gut/details/directory.h"
 #include "gut/details/filequeue/cleaner.h"
 #include "gut/details/filequeue/notifier.h"
 #include "gut/details/utils/flat_map.h"
+#include "gut/details/utils/memory.h"
 #include "gut/details/utils/tmp_dir.h"
 
 namespace wstux {
@@ -79,6 +83,18 @@ public:
     bool start();
 
 private:
+    using file_name_t = std::array<char, gk_filename_buffer_size>;
+    using dir_name_t  = std::array<char, gk_name_buffer_size>;
+
+    struct fixed_name_less final
+    {
+        template<size_t N>
+        bool operator()(const std::array<char, N>& lhs, const std::array<char, N>& rhs) const noexcept
+        {
+            return std::memcmp(lhs.data(), rhs.data(), N - 1) < 0;
+        }
+    };
+
     static constexpr size_t k_active_dirs_limit = 16;
     static constexpr size_t k_primary_dirs_limit = 4;
 
@@ -97,7 +113,7 @@ private:
     class active_tier final
     {
     public:
-        using ptr = std::unique_ptr<active_tier>;
+        using ptr = pmr::unique_ptr<active_tier>;
 
     public:
         /// \brief  Constructs an active tier watcher and loads all existing files from nook directory.
@@ -107,7 +123,7 @@ private:
         /// \param  notifier - the shared ::inotify dispatcher.
         /// \param  p_logger - a pointer to a logging handler.
         active_tier(const directory& nook_dir, const tmp_dir::ptr& p_parent_dir, const tmp_dir::ptr& p_dir,
-                    notifier& notifier, const logging_handler::ptr& p_logger);
+                    notifier& notifier, std::pmr::memory_resource* p_mem_res, const logging_handler::ptr& p_logger);
 
         /// \brief  Unregisters the ::inotify watch descriptor if active.
         ~active_tier();
@@ -125,7 +141,7 @@ private:
 
         /// \brief  Returns the oldest available filename in this directory without removing it.
         /// \return Reference to the first filename in the in-memory cache.
-        const std::string& top() const { return *m_files.begin(); }
+        std::string_view top() const { return std::string_view(m_files.begin()->data(), gk_filename_length); }
 
     private:
         void on_inotify_event(uint32_t mask, const std::string_view& name);
@@ -138,7 +154,7 @@ private:
         const logging_handler::ptr& m_p_logger;
         notifier& m_notifier;
         int m_wd = -1;
-        std::set<std::string> m_files;
+        std::pmr::set<file_name_t, fixed_name_less> m_files;
     };
 
     /**
@@ -156,7 +172,7 @@ private:
     class primary_tier final
     {
     public:
-        using ptr = std::unique_ptr<primary_tier>;
+        using ptr = pmr::unique_ptr<primary_tier>;
 
     public:
         /// \brief  Constructs a primary tier manager and scans existing active subdirectories.
@@ -164,7 +180,8 @@ private:
         /// \param  p_dir - the opened primary directory.
         /// \param  notifier - the shared ::inotify dispatcher.
         /// \param  p_logger - a pointer to a logging handler.
-        primary_tier(const directory& parent_dir, const tmp_dir::ptr& p_dir, notifier& notifier, const logging_handler::ptr& p_logger);
+        primary_tier(const directory& parent_dir, const tmp_dir::ptr& p_dir, notifier& notifier,
+                     std::pmr::memory_resource* p_mem_res, const logging_handler::ptr& p_logger);
 
         /// \brief  Unregisters the ::inotify watch descriptor and destroys all managed active instances.
         ~primary_tier();
@@ -185,7 +202,7 @@ private:
         bool get(std::string& filename, tmp_dir::ptr& p_dir, cleaner& clnr);
 
     private:
-        using active_tiers_map = flat_map<std::string, active_tier::ptr, k_active_dirs_limit>;
+        using active_tiers_map = flat_map<dir_name_t, active_tier::ptr, k_active_dirs_limit>;
 
     private:
         void on_inotify_event(uint32_t mask, const std::string_view& name);
@@ -199,11 +216,13 @@ private:
         tmp_dir::ptr m_p_dir;
         notifier& m_notifier;
         int m_wd = -1;
-        std::set<std::string> m_active_pool;
+
+        std::pmr::set<dir_name_t> m_active_pool;
+        pmr::unsynchronized_pool_resource<active_tier, tail::k_active_dirs_limit, pmr::pool_storage_policy::array> m_active_tier_pool;
         active_tiers_map m_active_tiers;
     };
 
-    using primary_tiers_map = flat_map<std::string, primary_tier::ptr, k_primary_dirs_limit>;
+    using primary_tiers_map = flat_map<dir_name_t, primary_tier::ptr, k_primary_dirs_limit>;
 
 private:
     void on_inotify_event(uint32_t mask, const std::string_view& name);
@@ -222,7 +241,10 @@ private:
     std::mutex m_tail_mutex;
     notifier m_notifier;
     int m_root_wd = -1;
-    std::set<std::string> m_primary_pool;
+
+    std::pmr::unsynchronized_pool_resource m_node_pool;
+    std::pmr::set<dir_name_t, fixed_name_less> m_primary_pool;
+    pmr::unsynchronized_pool_resource<primary_tier, k_primary_dirs_limit, pmr::pool_storage_policy::vector> m_primary_tier_pool;
     primary_tiers_map m_primary_tiers;
 };
 

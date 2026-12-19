@@ -125,9 +125,9 @@ TestTarget(ut_gut_intrusive_ptr
         googletest
 )
 
-TestTarget(ut_gut_object_pool
+TestTarget(ut_gut_memory
     SOURCES
-        ut_gut_object_pool.cpp
+        ut_gut_memory.cpp
     LIBRARIES
         gut
     DEPENDS

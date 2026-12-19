@@ -27,8 +27,6 @@
 
 #include <array>
 #include <atomic>
-#include <memory>
-#include <memory_resource>
 #include <mutex>
 #include <type_traits>
 
@@ -173,25 +171,21 @@ inline bool operator!=(const T* lhs, const intrusive_ptr<U>& rhs) noexcept
 template<typename T, typename Allocator, typename... TArgs>
 intrusive_ptr<T> allocate_intrusive(const Allocator& alloc, TArgs&&... args)
 {
+    static_assert(! std::is_array_v<T>, "allocate_intrusive does not support array types");
+
     using element_t = typename std::remove_const<T>::type;
     using rebound_alloc_t = typename std::allocator_traits<Allocator>::template rebind_alloc<element_t>;
     using alloc_traits = std::allocator_traits<rebound_alloc_t>;
 
     rebound_alloc_t rebound_alloc(alloc);
-
     element_t* raw_ptr = alloc_traits::allocate(rebound_alloc, 1);
 
     try {
         alloc_traits::construct(rebound_alloc, raw_ptr, std::forward<TArgs>(args)...);
-
-        if constexpr (std::is_same_v<Allocator, std::pmr::polymorphic_allocator<typename Allocator::value_type>>) {
-            raw_ptr->ref_counter().bind_resource(alloc.resource());
-        }
     } catch (...) {
         alloc_traits::deallocate(rebound_alloc, raw_ptr, 1);
         throw;
     }
-
     return intrusive_ptr<T>(raw_ptr);
 }
 
