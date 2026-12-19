@@ -37,7 +37,7 @@
 #include "gut/details/filequeue/cleaner.h"
 #include "gut/details/filequeue/notifier.h"
 #include "gut/details/utils/flat_map.h"
-#include "gut/details/utils/object_pool.h"
+#include "gut/details/utils/memory.h"
 #include "gut/details/utils/tmp_dir.h"
 
 namespace wstux {
