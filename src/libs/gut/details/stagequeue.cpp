@@ -168,7 +168,7 @@ stagequeue::item::ptr stagequeue::create()
 stagequeue::ptr stagequeue::create_queue(const std::string_view& path, const std::function<bool()>& is_stop_fn, logging_handler::ptr p_logger)
 {
     if (p_logger && (! p_logger->can_log_fn || ! p_logger->log_fn)) {
-        p_logger.release();
+        p_logger.reset();
     }
 
     if (path.empty()) {
@@ -202,7 +202,7 @@ stagequeue::ptr stagequeue::create_queue(const std::string_view& path, const std
     namespace fs = std::filesystem;
 
     if (p_logger && (! p_logger->can_log_fn || ! p_logger->log_fn)) {
-        p_logger.release();
+        p_logger.reset();
     }
 
     if (path.empty() || out_path.empty()) {
@@ -218,7 +218,7 @@ stagequeue::ptr stagequeue::create_queue(const std::string_view& path, const std
     std::error_code error;
     fs::permissions(out_path, fs::perms::owner_all | fs::perms::group_read | fs::perms::group_exec | fs::perms::others_read, error);
     if (error) {
-        GUT_LOG_ERROR(p_logger, "Failed to set permissions for stage queue output directory %s", path.data());
+        GUT_LOG_ERROR(p_logger, "Failed to set permissions for stage queue output directory %s", out_path.data());
         return nullptr;
     }
     if (! create_queue_dir(fs::path(out_path) / "input", p_logger)) {

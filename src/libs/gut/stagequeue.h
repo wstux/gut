@@ -144,7 +144,7 @@ public:
     static bool cleanup_garbage(int secs_offset, const std::string_view& path,
                                 const std::function<bool()>& is_stop_fn, const std::string_view& out_path = std::string_view());
 
-    /// \brief  Creating a queue.
+    /// \brief  Creates a queue.
     /// \param  path - the path to the queue's root directory.
     /// \param  is_stop_fn - a functor for interrupting operations when an application shuts down.
     /// \param  p_logger - a pointer to a logging handler.

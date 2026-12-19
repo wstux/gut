@@ -237,6 +237,84 @@ BENCHMARK_DEFINE_F(queue_fixture, perf_queue_process_gut)(benchmark::State& stat
 #endif
 }
 
+BENCHMARK_DEFINE_F(queue_fixture, perf_queue_batch)(benchmark::State& state)
+{
+    const size_t batch_size = static_cast<size_t>(state.range(0));
+    gut::stagequeue::ptr& iq = input_queue();
+    gut::stagequeue::ptr& pq = proc_queue();
+
+    for (auto _ : state) {
+        for (size_t i = 0; i < batch_size; ++i) {
+            gut::stageitem::ptr p_item = iq->create();
+            if (! p_item || ! p_item->commit()) {
+                state.SkipWithError("Failed to create or commit item in batch");
+                break;
+            }
+        }
+
+        size_t consumed = 0;
+        while (consumed < batch_size) {
+            gut::stageitem::ptr p_item = pq->pop(100);
+            if (! p_item) {
+                state.SkipWithError("Unexpected empty pop during batch drain");
+                break;
+            }
+            if (! p_item->commit()) {
+                state.SkipWithError("Failed to commit consumed item");
+                break;
+            }
+            ++consumed;
+        }
+    }
+
+    state.SetItemsProcessed(state.iterations() * batch_size);
+#if defined(PERF_GUT_ALLOC_CHECK)
+    state.counters["allocs/item"] = benchmark::Counter(static_cast<double>(tl_stats.alloc_count) / static_cast<double>(batch_size),
+                                                       benchmark::Counter::kAvgIterations);
+    state.counters["bytes/item"] = benchmark::Counter(static_cast<double>(tl_stats.alloc_bytes) / static_cast<double>(batch_size),
+                                                      benchmark::Counter::kAvgIterations);
+#endif
+}
+
+BENCHMARK_DEFINE_F(queue_fixture, perf_queue_pipeline)(benchmark::State& state)
+{
+    constexpr size_t k_ops_per_iter = 2500;
+    gut::stagequeue::ptr& iq = input_queue();
+    gut::stagequeue::ptr& pq = proc_queue();
+
+    size_t local_processed = 0;
+    for (auto _ : state) {
+        if ((state.thread_index() % 2 == 0)) {
+            for (size_t i = 0; i < k_ops_per_iter; ++i) {
+                gut::stageitem::ptr p_item = iq->create();
+                if (! p_item || ! p_item->commit()) {
+                    state.SkipWithError("Producer failed to create/commit item");
+                    break;
+                }
+                ++local_processed;
+            }
+        } else {
+            size_t consumed = 0;
+            while (consumed < k_ops_per_iter) {
+                if (gut::stageitem::ptr p_item = pq->pop(50)) {
+                    if (! p_item->commit()) {
+                        state.SkipWithError("Consumer failed to commit item");
+                        break;
+                    }
+                    ++consumed;
+                    ++local_processed;
+                }
+            }
+        }
+    }
+
+    state.SetItemsProcessed(local_processed);
+#if defined(PERF_GUT_ALLOC_CHECK)
+    state.counters["allocs/iter"] = benchmark::Counter(static_cast<double>(tl_stats.alloc_count), benchmark::Counter::kAvgIterations);
+    state.counters["bytes/iter"] = benchmark::Counter(static_cast<double>(tl_stats.alloc_bytes), benchmark::Counter::kAvgIterations);
+#endif
+}
+
 void perf_queue_empty_pop(benchmark::State& state)
 {
     std::filesystem::path root_dir = queue_fixture::make_tmp_dir("perf_queue_empty_pop");
@@ -266,6 +344,12 @@ BENCHMARK_REGISTER_F(queue_fixture, perf_queue_create)->Threads(2)->Threads(4)->
 BENCHMARK_REGISTER_F(queue_fixture, perf_queue_move)->Threads(1)->Threads(2)->Threads(4)->Threads(8)->UseRealTime();
 
 BENCHMARK_REGISTER_F(queue_fixture, perf_queue_process_gut)->Threads(2)->Threads(4)->Threads(8)->UseRealTime();
+
+//BENCHMARK_REGISTER_F(queue_fixture, perf_queue_batch)->Arg(100)->Arg(2000)->Arg(10000)->MinTime(2.0)->Unit(benchmark::kMillisecond);
+//BENCHMARK_REGISTER_F(queue_fixture, perf_queue_batch)->Arg(100)->Arg(2000)->Arg(10000)->Unit(benchmark::kMillisecond);
+
+//BENCHMARK_REGISTER_F(queue_fixture, perf_queue_pipeline)->Threads(2)->Threads(4)->Threads(8)->MinTime(2.0)->Unit(benchmark::kMillisecond);
+//BENCHMARK_REGISTER_F(queue_fixture, perf_queue_pipeline)->Threads(2)->Threads(4)->Threads(8)->Unit(benchmark::kMillisecond);
 
 BENCHMARK(perf_queue_empty_pop)->UseRealTime();
 
