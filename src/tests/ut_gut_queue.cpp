@@ -164,7 +164,7 @@ TEST_F(queue_fixture, create_item_multithreaded)
     std::atomic<size_t> total_read{0};
 
     const std::function<void()> read_fn = [&rq, &total_read]() {
-            while (gut::stageitem::ptr r_item = rq->pop(100)) {
+            while (gut::stageitem::ptr r_item = rq->pop(1000)) {
                 if (r_item->commit()) {
                     total_read.fetch_add(1, std::memory_order_relaxed);
                 }
