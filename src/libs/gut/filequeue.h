@@ -81,13 +81,12 @@ private:
 #if defined(GUT_QUEUE_SINK_FILEQUEUE_SIZE)
     static constexpr std::size_t k_queue_size = GUT_QUEUE_SINK_FILEQUEUE_SIZE;
 #else
-    static constexpr std::size_t k_queue_size = 152;
+    static constexpr std::size_t k_queue_size = 296;
 #endif
 
 private:
     friend filequeue;
-    friend ptr std::make_unique<sink_filequeue>(const std::string_view&, const std::function<bool()>&,
-        ::wstux::gut::logging_handler::ptr&&);
+    friend ptr std::make_unique<sink_filequeue>(const std::string_view&, const std::function<bool()>&, ::wstux::gut::logging_handler::ptr&&);
 
     sink_filequeue(const std::string_view& path, const std::function<bool()>& is_stop_fn, logging_handler::ptr&& p_logger);
 
@@ -175,12 +174,11 @@ private:
 #if defined(GUT_QUEUE_FILEQUEUE_SIZE)
     static constexpr std::size_t k_queue_size = GUT_QUEUE_FILEQUEUE_SIZE;
 #else
-    static constexpr std::size_t k_queue_size = 776;
+    static constexpr std::size_t k_queue_size = 936;
 #endif
 
 private:
-    friend ptr std::make_unique<filequeue>(const std::string_view&, const std::function<bool()>&,
-        ::wstux::gut::logging_handler::ptr&&);
+    friend ptr std::make_unique<filequeue>(const std::string_view&, const std::function<bool()>&, ::wstux::gut::logging_handler::ptr&&);
 
     filequeue(const std::string_view& path, const std::function<bool()>& is_stop_fn, logging_handler::ptr&& p_logger);
 

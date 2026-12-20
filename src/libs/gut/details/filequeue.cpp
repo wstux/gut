@@ -61,9 +61,11 @@ bool create_queue_dir(const std::filesystem::path& path, const logging_handler::
 struct sink_filequeue::private_data final
 {
     private_data(const std::string_view& path, const std::function<bool()>& is_stop_fn, const logging_handler::ptr& p_logger)
-        : queue(path, p_logger, is_stop_fn)
+        : dir_pool(std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)})
+        , queue(path, dir_pool, p_logger, is_stop_fn)
     {}
 
+    std::pmr::synchronized_pool_resource dir_pool;
     details::fq::sink_queue queue;
 };
 
@@ -99,8 +101,7 @@ sink_filequeue::item::ptr sink_filequeue::create()
     return p_item;
 }
 
-sink_filequeue::ptr sink_filequeue::create_queue(const std::string_view& path, const std::function<bool()>& is_stop_fn,
-                                                 logging_handler::ptr p_logger)
+sink_filequeue::ptr sink_filequeue::create_queue(const std::string_view& path, const std::function<bool()>& is_stop_fn, logging_handler::ptr p_logger)
 {
     if (path.empty()) {
         GUT_LOG_ERROR(p_logger, "Sink filequeue directory path is empty");
@@ -139,6 +140,7 @@ bool sink_filequeue::push(const item::ptr& p_item)
     }
     return rc;
 }
+
 sink_filequeue::private_data& sink_filequeue::impl() noexcept
 {
     return *std::launder(reinterpret_cast<sink_filequeue::private_data*>(m_private_data));
@@ -155,9 +157,12 @@ const sink_filequeue::private_data& sink_filequeue::impl() const noexcept
 struct filequeue::private_data final
 {
     private_data(const std::string_view& path, const std::function<bool()>& is_stop_fn, const logging_handler::ptr& p_logger)
-        : cleaner(is_stop_fn)
-        , queue(path, cleaner, p_logger, is_stop_fn)
+        : dir_pool(std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)})
+        , cleaner(dir_pool, is_stop_fn)
+        , queue(path, cleaner, dir_pool, p_logger, is_stop_fn)
     {}
+
+    std::pmr::synchronized_pool_resource dir_pool;
 
     details::fq::cleaner cleaner;
     details::fq::queue queue;

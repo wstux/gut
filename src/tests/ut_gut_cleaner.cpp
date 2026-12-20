@@ -140,7 +140,7 @@ private:
         std::filesystem::path path = m_root_path / name;
         ASSERT_TRUE(std::filesystem::create_directories(path)) << "Failed to create directory '" << path << "'";
 
-        p_dir = details::make_intrusive<details::tmp_dir>(name, m_p_work_dir->fd());
+        p_dir = details::pmr::allocate_intrusive<details::tmp_dir>(&m_dir_pool, name, m_p_work_dir->fd());
     }
 
     void create_file(int& file_fd, const details::tmp_dir::ptr& p_dir, const std::string& filename)
@@ -169,13 +169,19 @@ private:
 private:
     std::filesystem::path m_root_path;
     std::shared_ptr<details::directory> m_p_work_dir;
+    std::pmr::synchronized_pool_resource m_dir_pool{
+        std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}
+    };
 };
 
 } // <anonymous> namespace
 
 TEST_F(cleaner_fixture, remove_dir)
 {
-    fq::cleaner cleaner([]() -> bool { return false; });
+    std::pmr::synchronized_pool_resource dir_pool{
+        std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}
+    };
+    fq::cleaner cleaner(dir_pool, []() -> bool { return false; });
     const std::string dir_name = "000000001";
     //details::tmp_dir::ptr p_dir = create_dir("000000001");
 
@@ -186,7 +192,10 @@ TEST_F(cleaner_fixture, remove_dir)
 
 TEST_F(cleaner_fixture, non_empty_dir)
 {
-    fq::cleaner cleaner([]() -> bool { return false; });
+    std::pmr::synchronized_pool_resource dir_pool{
+        std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}
+    };
+    fq::cleaner cleaner(dir_pool, []() -> bool { return false; });
     const std::string dir_name = "000000002";
     details::tmp_dir::ptr p_dir = create_dir(dir_name);
 
@@ -204,7 +213,10 @@ TEST_F(cleaner_fixture, non_empty_dir)
 
 TEST_F(cleaner_fixture, locked_file)
 {
-    fq::cleaner cleaner([]() -> bool { return false; });
+    std::pmr::synchronized_pool_resource dir_pool{
+        std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}
+    };
+    fq::cleaner cleaner(dir_pool, []() -> bool { return false; });
     details::tmp_dir::ptr p_dir = create_dir("000000003");
 
     int file_fd = create_file(p_dir, "randitem3.dat");
@@ -221,7 +233,10 @@ TEST_F(cleaner_fixture, locked_file)
 
 TEST_F(cleaner_fixture, file_timeout_to_remove)
 {
-    fq::cleaner cleaner([]() -> bool { return false; });
+    std::pmr::synchronized_pool_resource dir_pool{
+        std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}
+    };
+    fq::cleaner cleaner(dir_pool, []() -> bool { return false; });
     details::tmp_dir::ptr p_dir = create_dir("000000004");
 
     int file_fd = create_file(p_dir, "randitem4.dat");
@@ -238,7 +253,10 @@ TEST_F(cleaner_fixture, file_timeout_to_remove)
 
 TEST_F(cleaner_fixture, dir_timeout_to_remove)
 {
-    fq::cleaner cleaner([]() -> bool { return false; });
+    std::pmr::synchronized_pool_resource dir_pool{
+        std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}
+    };
+    fq::cleaner cleaner(dir_pool, []() -> bool { return false; });
     details::tmp_dir::ptr p_dir = create_dir("000000005");
 
     cleaner.push(p_dir);

@@ -137,11 +137,12 @@ void tail::active_tier::reload()
 // class tail::primary_tier
 
 tail::primary_tier::primary_tier(const directory& parent_dir, const tmp_dir::ptr& p_dir, notifier& notifier,
-                                 std::pmr::memory_resource* p_mem_res, const logging_handler::ptr& p_logger)
+                                 std::pmr::memory_resource* p_mem_res, std::pmr::synchronized_pool_resource& dir_pool, const logging_handler::ptr& p_logger)
     : m_parent_dir(parent_dir)
     , m_p_logger(p_logger)
     , m_p_dir(p_dir)
     , m_notifier(notifier)
+    , m_dir_pool(dir_pool)
     , m_wd(-1)
     , m_active_pool(p_mem_res)
 {
@@ -188,7 +189,7 @@ bool tail::primary_tier::get(std::string& filename, tmp_dir::ptr& p_dir, cleaner
         //}
 
         const std::string_view active_dir_sv(active_dir_name.data(), gk_name_length);
-        tmp_dir::ptr p_active_dir = allocate_intrusive<tmp_dir>(std::allocator<tmp_dir>(), active_dir_sv, m_p_dir);
+        tmp_dir::ptr p_active_dir = pmr::allocate_intrusive<tmp_dir>(&m_dir_pool, active_dir_sv, m_p_dir);
         if (p_active_dir->open() && p_active_dir->lock(false)) {
             active_tier::ptr p_child =
                 pmr::allocate_unique<active_tier>(&m_active_tier_pool, m_parent_dir, m_p_dir, p_active_dir,
@@ -259,11 +260,13 @@ void tail::primary_tier::reload()
 ////////////////////////////////////////////////////////////////////////////////
 // class tail
 
-tail::tail(const directory& nook_dir, cleaner& clnr, const logging_handler::ptr& p_logger, const std::function<bool()>& is_stop_fn)
+tail::tail(const directory& nook_dir, cleaner& clnr, std::pmr::synchronized_pool_resource& dir_pool,
+           const logging_handler::ptr& p_logger, const std::function<bool()>& is_stop_fn)
     : m_nook_dir(nook_dir)
     , m_p_logger(p_logger)
     , m_is_stop_fn(is_stop_fn)
     , m_cleaner(clnr)
+    , m_dir_pool(dir_pool)
     , m_root_wd(-1)
     , m_node_pool(std::pmr::pool_options{/*max_blocks_per_chunk*/4096, /*largest_required_pool_block*/64})
     , m_primary_pool(&m_node_pool)
@@ -302,10 +305,11 @@ bool tail::get(std::string& filename, tmp_dir::ptr& p_dir, size_t wait_ms)
             //}
 
             const std::string_view primary_sv(primary_name.data(), gk_name_length);
-            tmp_dir::ptr p_primary_dir = allocate_intrusive<tmp_dir>(std::allocator<tmp_dir>(), primary_sv, m_nook_dir.fd());
+            tmp_dir::ptr p_primary_dir = pmr::allocate_intrusive<tmp_dir>(&m_dir_pool, primary_sv, m_nook_dir.fd());
             if (p_primary_dir->open() && p_primary_dir->lock(false)) {
                 primary_tier::ptr p_tier =
-                    pmr::allocate_unique<primary_tier>(&m_primary_tier_pool, m_nook_dir, p_primary_dir, m_notifier, &m_node_pool, m_p_logger);
+                    pmr::allocate_unique<primary_tier>(&m_primary_tier_pool, m_nook_dir, p_primary_dir,
+                                                       m_notifier, &m_node_pool, m_dir_pool, m_p_logger);
                 assert(p_tier && "Primary tier pool exhausted");
 
                 //if (p_tier) {

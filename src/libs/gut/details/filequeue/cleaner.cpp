@@ -169,8 +169,8 @@ bool cleanup_active_dir(const tmp_dir::ptr& p_parent, bool remove_files, int fil
     return can_cleanup;
 }
 
-bool cleanup_primary_dir(cleaner& clnr, const tmp_dir::ptr& p_parent, bool remove_files,
-                         int file_gap_seconds, const std::function<bool()>& is_stop_fn)
+bool cleanup_primary_dir(cleaner& clnr, const tmp_dir::ptr& p_parent, bool remove_files, int file_gap_seconds,
+                         std::pmr::synchronized_pool_resource& dir_pool, const std::function<bool()>& is_stop_fn)
 {
     assert(p_parent->is_open());
 
@@ -194,7 +194,7 @@ bool cleanup_primary_dir(cleaner& clnr, const tmp_dir::ptr& p_parent, bool remov
             if (entry_name.size() != gk_name_length) {
                 can_cleanup &= remove_dir(p_parent->fd(), entry_name, is_stop_fn);
             } else {
-                tmp_dir::ptr p_dir = allocate_intrusive<tmp_dir>(std::allocator<tmp_dir>(), entry_name, p_parent);
+                tmp_dir::ptr p_dir = pmr::allocate_intrusive<tmp_dir>(&dir_pool, entry_name, p_parent);
                 if (p_dir->open() && p_dir->lock(true)) {
                     if (cleanup_active_dir(p_dir, remove_files, file_gap_seconds, is_stop_fn)) {
                         clnr.push(p_dir);
@@ -214,8 +214,9 @@ bool cleanup_primary_dir(cleaner& clnr, const tmp_dir::ptr& p_parent, bool remov
 
 } // <anonymous> namespace
 
-cleaner::cleaner(std::function<bool()> is_stop_fn)
+cleaner::cleaner(std::pmr::synchronized_pool_resource& dir_pool, std::function<bool()> is_stop_fn)
     : m_is_stop_fn(std::move(is_stop_fn))
+    , m_dir_pool(dir_pool)
 {}
 
 /**
@@ -262,7 +263,11 @@ bool cleaner::cleanup(const std::string_view& nook_path, int dir_gap_seconds, in
 
     bool is_cleaned = true;
 
-    cleaner clnr(is_stop_fn);
+    std::pmr::synchronized_pool_resource dir_pool{
+        std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}
+    };
+
+    cleaner clnr(dir_pool, is_stop_fn);
     while (struct ::dirent* p_ent = reader.readdir()) {
         const std::string_view entry_name = p_ent->d_name;
         if (entry_name == "." || entry_name == "..") {
@@ -273,9 +278,9 @@ bool cleaner::cleanup(const std::string_view& nook_path, int dir_gap_seconds, in
             if (entry_name.size() != gk_name_length) {
                 is_cleaned &= remove_dir(root_dir.fd(), entry_name, is_stop_fn);
             } else {
-                tmp_dir::ptr p_dir = allocate_intrusive<tmp_dir>(std::allocator<tmp_dir>(), entry_name, root_dir.fd());
+                tmp_dir::ptr p_dir = pmr::allocate_intrusive<tmp_dir>(&dir_pool, entry_name, root_dir.fd());
                 if (p_dir->open() && p_dir->lock(true)) {
-                    if (cleanup_primary_dir(clnr, p_dir, remove_files, file_gap_seconds, is_stop_fn)) {
+                    if (cleanup_primary_dir(clnr, p_dir, remove_files, file_gap_seconds, dir_pool, is_stop_fn)) {
                         clnr.push(p_dir);
                     } else if (remove_files) {
                         is_cleaned = false;
@@ -319,7 +324,7 @@ bool cleaner::perform(const tmp_dir::ptr& p_dir, int file_gap_seconds)
                 continue;
             }
 
-            tmp_dir::ptr p_child_dir = allocate_intrusive<tmp_dir>(std::allocator<tmp_dir>(), p_ent->d_name, p_dir);
+            tmp_dir::ptr p_child_dir = pmr::allocate_intrusive<tmp_dir>(&m_dir_pool, p_ent->d_name, p_dir);
             if (p_child_dir->open()) {
                 push(p_child_dir);
             }

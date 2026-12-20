@@ -71,19 +71,23 @@ std::string make_queue_path(const std::string_view& root_path, const std::string
 struct stagequeue::private_data final
 {
     private_data(const std::string_view& path, const std::function<bool()>& is_stop_fn, const logging_handler::ptr& p_logger)
-        : cleaner(is_stop_fn)
-        , input(make_queue_path(path, "input"), cleaner, p_logger, is_stop_fn)
-        , proc(make_queue_path(path, "proc"), p_logger, is_stop_fn)
-        , output(make_queue_path(path, "output"), p_logger, is_stop_fn)
+        : dir_pool(std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)})
+        , cleaner(dir_pool, is_stop_fn)
+        , input(make_queue_path(path, "input"), cleaner, dir_pool, p_logger, is_stop_fn)
+        , proc(make_queue_path(path, "proc"), dir_pool, p_logger, is_stop_fn)
+        , output(make_queue_path(path, "output"), dir_pool, p_logger, is_stop_fn)
     {}
 
     private_data(const std::string_view& path, const std::string_view& out_path,
                  const std::function<bool()>& is_stop_fn, const logging_handler::ptr& p_logger)
-        : cleaner(is_stop_fn)
-        , input(make_queue_path(path, "input"), cleaner, p_logger, is_stop_fn)
-        , proc(make_queue_path(path, "proc"), p_logger, is_stop_fn)
-        , output(make_queue_path(out_path, "input"), p_logger, is_stop_fn)
+        : dir_pool(std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)})
+        , cleaner(dir_pool, is_stop_fn)
+        , input(make_queue_path(path, "input"), cleaner, dir_pool, p_logger, is_stop_fn)
+        , proc(make_queue_path(path, "proc"), dir_pool, p_logger, is_stop_fn)
+        , output(make_queue_path(out_path, "input"), dir_pool, p_logger, is_stop_fn)
     {}
+
+    std::pmr::synchronized_pool_resource dir_pool;
 
     details::fq::cleaner cleaner;
 
@@ -298,11 +302,15 @@ bool stagequeue::rollback(const std::string_view& path, const std::function<bool
         return false;
     }
 
-    details::fq::cleaner cleaner(is_stop_fn);
+    std::pmr::synchronized_pool_resource dir_pool{
+        std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}
+    };
 
-    details::fq::queue input(make_queue_path(path, "input"), cleaner, p_logger, is_stop_fn);
-    details::fq::sink_queue dead(make_queue_path(path, "dead"), p_logger, is_stop_fn);
-    details::fq::queue proc(make_queue_path(path, "proc"), cleaner, p_logger, is_stop_fn);
+    details::fq::cleaner cleaner(dir_pool, is_stop_fn);
+
+    details::fq::queue input(make_queue_path(path, "input"), cleaner, dir_pool, p_logger, is_stop_fn);
+    details::fq::sink_queue dead(make_queue_path(path, "dead"), dir_pool, p_logger, is_stop_fn);
+    details::fq::queue proc(make_queue_path(path, "proc"), cleaner, dir_pool, p_logger, is_stop_fn);
 
     if (! input.open() || ! proc.open() || ! dead.open()) {
         GUT_LOG_ERROR(p_logger, "Failed to open input, proc or dead directory");

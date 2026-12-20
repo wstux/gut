@@ -58,7 +58,8 @@ public:
     /// \param  nook_dir - absolute path to the target stage directory.
     /// \param  p_logger - the logging handler pointer.
     /// \param  is_stop_fn - a functor for interrupting operations when an application shuts down.
-    sink_queue(const std::string_view& nook_dir, const logging_handler::ptr& p_logger, const std::function<bool()>& is_stop_fn);
+    sink_queue(const std::string_view& nook_dir, std::pmr::synchronized_pool_resource& dir_pool,
+               const logging_handler::ptr& p_logger, const std::function<bool()>& is_stop_fn);
 
     /// \brief  Closes the underlying directory descriptor and releases head resources.
     ~sink_queue();
@@ -102,7 +103,8 @@ public:
     /// \param  cleaner - shared cleaner instance for removing exhausted rotation directories.
     /// \param  p_logger - the logging handler pointer.
     /// \param  is_stop_fn - a functor for interrupting operations when an application shuts down.
-    queue(const std::string_view& nook_dir, cleaner& clnr, const logging_handler::ptr& p_logger, const std::function<bool()>& is_stop_fn);
+    queue(const std::string_view& nook_dir, cleaner& clnr, std::pmr::synchronized_pool_resource& dir_pool,
+          const logging_handler::ptr& p_logger, const std::function<bool()>& is_stop_fn);
 
     /// \brief  Shuts down the reading tail and closes the underlying stage directory.
     ~queue();
