@@ -84,7 +84,7 @@ public:
 
     fq::tail make_tail()
     {
-        return fq::tail(*m_p_work_dir, m_cleaner, m_p_logger, []() { return false; });
+        return fq::tail(*m_p_work_dir, m_cleaner, m_dir_pool, m_p_logger, []() { return false; });
     }
 
     details::tmp_dir::ptr make_tmp_dir(const std::string& dir_name, const int parent_fd) const
@@ -141,7 +141,8 @@ private:
     std::filesystem::path m_tmp_path;
     std::filesystem::path m_work_path;
     std::shared_ptr<details::directory> m_p_work_dir;
-    details::fq::cleaner m_cleaner{[]() -> bool { return false; }};
+    std::pmr::synchronized_pool_resource m_dir_pool{std::pmr::pool_options{256, sizeof(details::tmp_dir)}};
+    details::fq::cleaner m_cleaner{m_dir_pool, []() -> bool { return false; }};
     gut::logging_handler::ptr m_p_logger;
 };
 

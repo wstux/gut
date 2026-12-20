@@ -112,6 +112,16 @@ namespace fq = gut::details::fq;
 class filequeue_tail_fixture : public benchmark::Fixture
 {
 public:
+    struct tail_ctx final
+    {
+        using ptr = std::shared_ptr<tail_ctx>;
+
+        std::shared_ptr<details::directory> p_nook_dir;
+        std::shared_ptr<fq::cleaner> p_cleaner;
+        std::shared_ptr<fq::tail> p_tail;
+    };
+
+public:
     void SetUp(const ::benchmark::State&) override
     {
         m_root_dir = make_tmp_dir("perf_filequeue_tail_fixture");
@@ -140,18 +150,20 @@ public:
         return (std::string(name) + ".dat");
     }
 
-    std::shared_ptr<fq::tail> make_tail(const std::filesystem::path& nook_dir,
-                                        std::shared_ptr<details::directory>& p_dir, fq::cleaner& cleaner)
+    tail_ctx::ptr make_tail(const std::filesystem::path& nook_dir)
     {
-        p_dir = std::make_shared<details::directory>(nook_dir.string());
-        if (! p_dir->open()) {
+        tail_ctx::ptr p_ctx = std::make_shared<tail_ctx>();
+        p_ctx->p_nook_dir = std::make_shared<details::directory>(nook_dir.string());
+        if (! p_ctx->p_nook_dir->open()) {
             return nullptr;
         }
-        std::shared_ptr<fq::tail> p_tail = std::make_shared<fq::tail>(*p_dir, cleaner, m_p_logging_handler, []() -> bool { return false; });
-        if (! p_tail->start()) {
+        p_ctx->p_cleaner = std::make_shared<fq::cleaner>(m_dir_pool, []() -> bool { return false; });
+        p_ctx->p_tail =
+            std::make_shared<fq::tail>(*(p_ctx->p_nook_dir), *(p_ctx->p_cleaner), m_dir_pool, m_p_logging_handler, []() -> bool { return false; });
+        if (! p_ctx->p_tail->start()) {
             return nullptr;
         }
-        return p_tail;
+        return p_ctx;
     }
 
     void populate_files(const std::filesystem::path& nook_dir, const size_t primary_count,
@@ -198,6 +210,7 @@ private:
 private:
     std::filesystem::path m_root_dir;
     gut::logging_handler::ptr m_p_logging_handler;
+    std::pmr::synchronized_pool_resource m_dir_pool{std::pmr::pool_options{256, sizeof(details::tmp_dir)}};
 };
 
 BENCHMARK_DEFINE_F(filequeue_tail_fixture, reading_all_in_one)(benchmark::State& state)
@@ -215,13 +228,12 @@ BENCHMARK_DEFINE_F(filequeue_tail_fixture, reading_all_in_one)(benchmark::State&
         std::filesystem::create_directories(nook_dir);
         populate_files(nook_dir, primary_cnt, active_cnt, files_cnt);
 
-        std::shared_ptr<details::directory> p_nook_dir;
-        fq::cleaner cleaner([]() -> bool { return false; });
-        std::shared_ptr<fq::tail> p_tail = make_tail(nook_dir, p_nook_dir, cleaner);
-        if (! p_tail) {
+        tail_ctx::ptr p_ctx = make_tail(nook_dir);
+        if (! p_ctx) {
             state.SkipWithError("Filed to create tail");
             break;
         }
+        std::shared_ptr<fq::tail> p_tail = p_ctx->p_tail;
 
         tl_stats.enabled = true;
         state.ResumeTiming();
@@ -261,13 +273,12 @@ BENCHMARK_DEFINE_F(filequeue_tail_fixture, reading_kway_merge)(benchmark::State&
         std::filesystem::create_directories(nook_dir);
         populate_files(nook_dir, primary_cnt, active_cnt, files_cnt);
 
-        std::shared_ptr<details::directory> p_nook_dir;
-        fq::cleaner cleaner([]() -> bool { return false; });
-        std::shared_ptr<fq::tail> p_tail = make_tail(nook_dir, p_nook_dir, cleaner);
-        if (! p_tail) {
+        tail_ctx::ptr p_ctx = make_tail(nook_dir);
+        if (! p_ctx) {
             state.SkipWithError("Filed to create tail");
             break;
         }
+        std::shared_ptr<fq::tail> p_tail = p_ctx->p_tail;
 
         tl_stats.enabled = true;
         state.ResumeTiming();
@@ -307,13 +318,12 @@ BENCHMARK_DEFINE_F(filequeue_tail_fixture, reading_sliding_window)(benchmark::St
         std::filesystem::create_directories(nook_dir);
         populate_files(nook_dir, primary_cnt, active_cnt, files_cnt);
 
-        std::shared_ptr<details::directory> p_nook_dir;
-        fq::cleaner cleaner([]() -> bool { return false; });
-        std::shared_ptr<fq::tail> p_tail = make_tail(nook_dir, p_nook_dir, cleaner);
-        if (! p_tail) {
+        tail_ctx::ptr p_ctx = make_tail(nook_dir);
+        if (! p_ctx) {
             state.SkipWithError("Filed to create tail");
             break;
         }
+        std::shared_ptr<fq::tail> p_tail = p_ctx->p_tail;
 
         tl_stats.enabled = true;
         state.ResumeTiming();
@@ -358,12 +368,11 @@ BENCHMARK_DEFINE_F(filequeue_tail_fixture, inotify)(benchmark::State& state)
         state.SkipWithError("Failed to lock active_dir");
     }
 
-    std::shared_ptr<details::directory> p_nook_dir;
-    fq::cleaner cleaner([]() -> bool { return false; });
-    std::shared_ptr<fq::tail> p_tail = make_tail(nook_dir, p_nook_dir, cleaner);
-    if (! p_tail) {
+    tail_ctx::ptr p_ctx = make_tail(nook_dir);
+    if (! p_ctx) {
         state.SkipWithError("Filed to create tail");
     }
+    std::shared_ptr<fq::tail> p_tail = p_ctx->p_tail;
 
     std::string filename;
     details::tmp_dir::ptr p_dir_out;

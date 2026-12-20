@@ -109,7 +109,7 @@ private:
         std::filesystem::path path = m_root_path / name;
         ASSERT_TRUE(std::filesystem::create_directories(path)) << "Failed to create directory '" << path << "'";
 
-        p_dir = details::make_intrusive<details::tmp_dir>(name, m_p_work_dir->fd());
+        p_dir = details::pmr::allocate_intrusive<details::tmp_dir>(&m_dir_pool, name, m_p_work_dir->fd());
     }
 
     void create_file(int& file_fd, const details::tmp_dir::ptr& p_dir, const std::string& filename)
@@ -138,6 +138,9 @@ private:
 private:
     std::filesystem::path m_root_path;
     std::shared_ptr<details::directory> m_p_work_dir;
+    std::pmr::synchronized_pool_resource m_dir_pool{
+        std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}
+    };
 };
 
 } // <anonymous> namespace

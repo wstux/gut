@@ -58,7 +58,8 @@ public:
     /// \param  nook_dir - absolute path to the target stage directory.
     /// \param  p_logger - a pointer to a logging handler.
     /// \param  is_stop_fn - a functor for interrupting operations when an application shuts down.
-    head(const directory& nook_dir, const logging_handler::ptr& p_logger, const std::function<bool()>& is_stop_fn);
+    head(const directory& nook_dir, std::pmr::synchronized_pool_resource& dir_pool,
+         const logging_handler::ptr& p_logger, const std::function<bool()>& is_stop_fn);
 
     /// \brief  Returns the currently active subdirectory for writing, rotating if necessary.
     /// \param  force_rotation - if true, forces immediate creation of a new active directory.
@@ -73,6 +74,7 @@ private:
     const directory& m_nook_dir;
     const logging_handler::ptr& m_p_logger;
     const std::function<bool()> m_is_stop_fn;
+    std::pmr::synchronized_pool_resource& m_dir_pool;
 
     std::mutex m_dir_mutex;
     tmp_dir::ptr m_p_primary_dir;

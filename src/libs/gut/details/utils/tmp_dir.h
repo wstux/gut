@@ -32,6 +32,7 @@
 
 #include "gut/details/constants.h"
 #include "gut/details/utils/intrusive_ptr.h"
+#include "gut/details/utils/memory.h"
 
 namespace wstux {
 namespace gut {
@@ -107,7 +108,7 @@ public:
     bool open() noexcept;
 
     /// \brief  Provides access to the intrusive reference counter for intrusive_ptr.
-    const intrusive_ref_counter<>& ref_counter() const noexcept { return m_ref_counter; }
+    const pmr::intrusive_pmr_ref_counter& ref_counter() const noexcept { return m_ref_counter; }
 
     /// \brief  Unlinks the empty directory from its parent via ::unlinkat.
     /// \return true if removed or already absent (ENOENT); false on error.
@@ -124,13 +125,13 @@ private:
     friend void intrusive_ptr_release(const tmp_dir* p) noexcept { p->m_ref_counter.release(p); }
 
 private:
+    pmr::intrusive_pmr_ref_counter m_ref_counter;
+
     const ptr m_p_parent;
     const int m_parent_fd = -1;
 
     int m_fd = -1;
     char m_name[gk_name_buffer_size];
-
-    intrusive_ref_counter<> m_ref_counter;
 };
 
 /**

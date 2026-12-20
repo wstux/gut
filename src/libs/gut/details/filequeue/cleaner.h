@@ -54,7 +54,7 @@ class cleaner final
 public:
     /// \brief  Constructs a cleaner instance with a shutdown predicate.
     /// \param  is_stop_fn - a functor for interrupting operations when an application shuts down.
-    explicit cleaner(std::function<bool()> is_stop_fn);
+    explicit cleaner(std::pmr::synchronized_pool_resource& dir_pool, std::function<bool()> is_stop_fn);
 
     /// \brief  Executes a bounded pass over all directories currently queued in the cleaner.
     /// \param  dir_gap_seconds - minimum age in seconds before an empty directory can be removed.
@@ -100,6 +100,7 @@ private:
 
 private:
     const std::function<bool()> m_is_stop_fn;
+    std::pmr::synchronized_pool_resource& m_dir_pool;
 
     std::mutex m_mutex;
     std::set<tmp_dir::ptr, dir_less> m_dir_queue;

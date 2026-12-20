@@ -66,7 +66,8 @@ public:
     /// \param  cleaner - shared cleaner instance for removing exhausted rotation directories.
     /// \param  p_logger - the logging handler pointer.
     /// \param  is_stop_fn - a functor for interrupting operations when an application shuts down.
-    tail(const directory& nook_dir, cleaner& clnr, const logging_handler::ptr& p_logger, const std::function<bool()>& is_stop_fn);
+    tail(const directory& nook_dir, cleaner& clnr, std::pmr::synchronized_pool_resource& dir_pool,
+         const logging_handler::ptr& p_logger, const std::function<bool()>& is_stop_fn);
 
     /// \brief  Unregisters filesystem watches and releases all held directory handles.
     ~tail();
@@ -181,7 +182,8 @@ private:
         /// \param  notifier - the shared ::inotify dispatcher.
         /// \param  p_logger - a pointer to a logging handler.
         primary_tier(const directory& parent_dir, const tmp_dir::ptr& p_dir, notifier& notifier,
-                     std::pmr::memory_resource* p_mem_res, const logging_handler::ptr& p_logger);
+                     std::pmr::memory_resource* p_mem_res, std::pmr::synchronized_pool_resource& dir_pool,
+                     const logging_handler::ptr& p_logger);
 
         /// \brief  Unregisters the ::inotify watch descriptor and destroys all managed active instances.
         ~primary_tier();
@@ -215,6 +217,7 @@ private:
         const logging_handler::ptr& m_p_logger;
         tmp_dir::ptr m_p_dir;
         notifier& m_notifier;
+        std::pmr::synchronized_pool_resource& m_dir_pool;
         int m_wd = -1;
 
         std::pmr::set<dir_name_t> m_active_pool;
@@ -237,6 +240,7 @@ private:
     const std::function<bool()> m_is_stop_fn;
 
     cleaner& m_cleaner;
+    std::pmr::synchronized_pool_resource& m_dir_pool;
 
     std::mutex m_tail_mutex;
     notifier m_notifier;

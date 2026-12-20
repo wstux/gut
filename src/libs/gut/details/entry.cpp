@@ -31,6 +31,7 @@
 #include <cassert>
 #include <cstdio>
 #include <cstring>
+#include <utility>
 
 #include "gut/details/entry.h"
 #include "gut/details/logging.h"
@@ -46,6 +47,18 @@ entry::entry(const logging_handler::ptr& p_logger)
     : m_p_logger(p_logger)
 {
     m_name[0] = '\0';
+}
+
+entry::entry(entry&& other) noexcept
+    : m_p_logger(other.m_p_logger)
+    , m_fd(std::exchange(other.m_fd, -1))
+    , m_p_parent_dir(std::move(other.m_p_parent_dir))
+    , m_map_addr(std::exchange(other.m_map_addr, nullptr))
+    , m_map_size(std::exchange(other.m_map_size, 0))
+    , m_map_offset(std::exchange(other.m_map_offset, 0))
+{
+    std::memcpy(m_name, other.m_name, sizeof(m_name));
+    other.m_name[0] = '\0';
 }
 
 entry::~entry()

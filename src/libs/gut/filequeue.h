@@ -63,7 +63,7 @@ public:
     /// \brief  Add an element to the queue.
     /// \param  p_item - an element that needs to be placed into the queue.
     /// \return true if the element was successfully pushed, otherwise false.
-    bool push(const item::ptr& p_item);
+    bool push(item::ptr& p_item);
 
     /// \brief  Creating a queue.
     /// \param  path - the path to the queue's root directory.
@@ -81,13 +81,12 @@ private:
 #if defined(GUT_QUEUE_SINK_FILEQUEUE_SIZE)
     static constexpr std::size_t k_queue_size = GUT_QUEUE_SINK_FILEQUEUE_SIZE;
 #else
-    static constexpr std::size_t k_queue_size = 152;
+    static constexpr std::size_t k_queue_size = 296;
 #endif
 
 private:
     friend filequeue;
-    friend ptr std::make_unique<sink_filequeue>(const std::string_view&, const std::function<bool()>&,
-        ::wstux::gut::logging_handler::ptr&&);
+    friend ptr std::make_unique<sink_filequeue>(const std::string_view&, const std::function<bool()>&, ::wstux::gut::logging_handler::ptr&&);
 
     sink_filequeue(const std::string_view& path, const std::function<bool()>& is_stop_fn, logging_handler::ptr&& p_logger);
 
@@ -155,7 +154,7 @@ public:
     /// \brief  Add an element to the queue.
     /// \param  p_item - an element that needs to be placed into the queue.
     /// \return true if the element was successfully pushed, otherwise false.
-    bool push(const item::ptr& p_item);
+    bool push(item::ptr& p_item);
 
     static bool cleanup_garbage(int secs_offset, const std::string_view& path, const std::function<bool()>& is_stop_fn, bool remove_files);
 
@@ -175,12 +174,11 @@ private:
 #if defined(GUT_QUEUE_FILEQUEUE_SIZE)
     static constexpr std::size_t k_queue_size = GUT_QUEUE_FILEQUEUE_SIZE;
 #else
-    static constexpr std::size_t k_queue_size = 776;
+    static constexpr std::size_t k_queue_size = 936;
 #endif
 
 private:
-    friend ptr std::make_unique<filequeue>(const std::string_view&, const std::function<bool()>&,
-        ::wstux::gut::logging_handler::ptr&&);
+    friend ptr std::make_unique<filequeue>(const std::string_view&, const std::function<bool()>&, ::wstux::gut::logging_handler::ptr&&);
 
     filequeue(const std::string_view& path, const std::function<bool()>& is_stop_fn, logging_handler::ptr&& p_logger);
 

@@ -28,7 +28,7 @@
 #include <sys/types.h>
 
 #include <cstddef>
-#include <memory>
+#include <optional>
 #include <string_view>
 
 #include "gut/logging_handler.h"
@@ -79,16 +79,16 @@ class stagequeue;
 class stageitem final
 {
 public:
-    using ptr = std::unique_ptr<stageitem>;
+    using ptr = std::optional<stageitem>;
 
 public:
     ~stageitem();
 
     stageitem(const stageitem& other) = delete;
-    stageitem& operator=(const stageitem& other) = delete;
+    stageitem(stageitem&& other) noexcept;
 
-    stageitem(stageitem&& other) noexcept = delete;
-    stageitem& operator=(stageitem&& other) noexcept = delete;
+    stageitem& operator=(const stageitem& other) = delete;
+    stageitem& operator=(stageitem&& other) noexcept;
 
     /// \brief  Commits the item and moves it to the target output stage.
     /// \return true if the element was successfully committed, otherwise false.
@@ -148,16 +148,16 @@ public:
     ssize_t write(const off64_t offset, const char* p_data, const ssize_t size);
 
 private:
-#if defined(GUT_QUEUE_ITEM_SIZE)
-    static constexpr std::size_t k_entry_size = GUT_QUEUE_ITEM_SIZE;
+    struct private_data;
+
+#if defined(GUT_QUEUE_STAGEITEM_SIZE)
+    static constexpr std::size_t k_private_data_size = GUT_QUEUE_STAGEITEM_SIZE;
 #else
-    static constexpr std::size_t k_entry_size = 64;
+    static constexpr std::size_t k_private_data_size = 88;
 #endif
 
 private:
     friend class stagequeue;
-    friend ptr std::make_unique<stageitem>(::wstux::gut::details::fq::sink_queue&,
-        ::wstux::gut::details::fq::queue&, const ::wstux::gut::logging_handler::ptr&);
 
     stageitem(details::fq::sink_queue& commit_queue, details::fq::queue& rollback_queue, const logging_handler::ptr& p_logger);
 
@@ -165,13 +165,12 @@ private:
 
     const details::entry& entry() const noexcept;
 
-private:
-    const logging_handler::ptr& m_p_logger;
-    alignas(std::max_align_t) std::byte m_entry[k_entry_size];
+    private_data& impl() noexcept;
 
-    details::fq::sink_queue& m_commit_queue;
-    details::fq::queue& m_rollback_queue;
-    bool m_is_moved = false;
+    const private_data& impl() const noexcept;
+
+private:
+    alignas(std::max_align_t) std::byte m_private_data[k_private_data_size];
 };
 
 } // namespace gut
