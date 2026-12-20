@@ -154,7 +154,7 @@ bool stagequeue::cleanup_garbage(int secs_offset, const std::string_view& path,
  */
 stagequeue::item::ptr stagequeue::create()
 {
-    item::ptr p_item = std::make_unique<item>(impl().output, impl().input, std::as_const(m_p_logger));
+    item::ptr p_item(item(impl().output, impl().input, std::as_const(m_p_logger)));
 
     if (! impl().proc.create_item(p_item->entry())) {
         assert(! p_item->entry().is_alive());
@@ -276,7 +276,7 @@ bool stagequeue::open()
  */
 stagequeue::item::ptr stagequeue::pop(size_t wait_ms)
 {
-    item::ptr p_item = std::make_unique<item>(impl().output, impl().input, std::as_const(m_p_logger));
+    item::ptr p_item(item(impl().output, impl().input, std::as_const(m_p_logger)));
 
     if (! impl().input.pop_item(p_item->entry(), impl().proc, wait_ms)) {
         assert(! p_item->entry().is_alive());
@@ -319,7 +319,7 @@ bool stagequeue::rollback(const std::string_view& path, const std::function<bool
 
     bool all_rolled_back = true;
     while (! is_stop_fn()) {
-        item::ptr p_item = std::make_unique<item>(dead, input, p_logger);
+        item::ptr p_item(item(dead, input, p_logger));
 
         if (! proc.pop_item(p_item->entry(), proc, 0)) {
             break;

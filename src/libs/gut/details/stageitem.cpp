@@ -32,21 +32,60 @@
 namespace wstux {
 namespace gut {
 
-stageitem::stageitem(details::fq::sink_queue& commit_queue, details::fq::queue& rollback_queue, const logging_handler::ptr& p_logger)
-    : m_p_logger(p_logger)
-    , m_commit_queue(commit_queue)
-    , m_rollback_queue(rollback_queue)
-{
-    static_assert(sizeof(details::entry) == k_entry_size, "Size mismatch");
-    static_assert(alignof(details::entry) <= alignof(std::max_align_t), "Over-aligned type!");
+////////////////////////////////////////////////////////////////////////////////
+// struct stageitem::private_data
 
-    ::new (m_entry) details::entry(m_p_logger);
+struct stageitem::private_data final
+{
+    private_data(details::fq::sink_queue& commit_q, details::fq::queue& rollback_q, const logging_handler::ptr& logger)
+        : p_logger(logger)
+        , entry(logger)
+        , commit_queue(commit_q)
+        , rollback_queue(rollback_q)
+    {}
+
+    private_data(private_data&& other) noexcept
+        : p_logger(other.p_logger)
+        , entry(std::move(other.entry))
+        , commit_queue(other.commit_queue)
+        , rollback_queue(other.rollback_queue)
+    {}
+
+    const logging_handler::ptr& p_logger;
+    details::entry entry;
+
+    details::fq::sink_queue& commit_queue;
+    details::fq::queue& rollback_queue;
+};
+
+////////////////////////////////////////////////////////////////////////////////
+// class stageitem
+
+stageitem::stageitem(details::fq::sink_queue& commit_queue, details::fq::queue& rollback_queue, const logging_handler::ptr& p_logger)
+{
+    static_assert(sizeof(private_data) == k_private_data_size, "Size mismatch");
+    static_assert(alignof(private_data) <= alignof(std::max_align_t), "Over-aligned type!");
+
+    ::new (m_private_data) private_data(commit_queue, rollback_queue, p_logger);
+}
+
+stageitem::stageitem(stageitem&& other) noexcept
+{
+    ::new (m_private_data) private_data(std::move(other.impl()));
 }
 
 stageitem::~stageitem()
 {
-    entry().close();
-    entry().~entry();
+    impl().~private_data();
+}
+
+stageitem& stageitem::operator=(stageitem&& other) noexcept
+{
+    if (this != &other) {
+        impl().~private_data();
+        ::new (m_private_data) private_data(std::move(other.impl()));
+    }
+    return *this;
 }
 
 /**
@@ -57,16 +96,14 @@ stageitem::~stageitem()
 bool stageitem::commit()
 {
     assert(entry().is_alive());
-    assert(! m_is_moved);
 
-    if (m_is_moved) {
-        GUT_LOG_ERROR(m_p_logger, "Item '%s' already has been commited", entry().name().data());
+    if (! entry().is_alive()) {
+        GUT_LOG_ERROR(impl().p_logger, "Item '%s' is not alive or already committed", entry().name().data());
         return false;
     }
 
-    const bool rc = m_commit_queue.push_item(entry());
+    const bool rc = impl().commit_queue.push_item(entry());
     if (rc) {
-        m_is_moved = true;
         entry().close();
         return true;
     }
@@ -76,12 +113,22 @@ bool stageitem::commit()
 
 details::entry& stageitem::entry() noexcept
 {
-    return *std::launder(reinterpret_cast<details::entry*>(m_entry));
+    return impl().entry;
 }
 
 const details::entry& stageitem::entry() const noexcept
 {
-    return *std::launder(reinterpret_cast<const details::entry*>(m_entry));
+    return impl().entry;
+}
+
+stageitem::private_data& stageitem::impl() noexcept
+{
+    return *std::launder(reinterpret_cast<private_data*>(m_private_data));
+}
+
+const stageitem::private_data& stageitem::impl() const noexcept
+{
+    return *std::launder(reinterpret_cast<const private_data*>(m_private_data));
 }
 
 bool stageitem::is_alive() const
@@ -91,6 +138,7 @@ bool stageitem::is_alive() const
 
 bool stageitem::is_mapped() const
 {
+    assert(entry().is_alive());
     return entry().is_mapped();
 }
 
@@ -103,6 +151,7 @@ bool stageitem::is_mapped() const
  */
 const void* stageitem::map()
 {
+    assert(entry().is_alive());
     const off64_t file_size = size();
     if (file_size > 0) {
         return entry().map(0, file_size);
@@ -112,6 +161,7 @@ const void* stageitem::map()
 
 const void* stageitem::map(const off64_t offset, const size_t size)
 {
+    assert(entry().is_alive());
     if (size > 0 && ((off64_t)(offset + size) > 0) && (stageitem::size() >= (off64_t)(offset + size))) {
         return entry().map(offset, size);
     }
@@ -120,6 +170,7 @@ const void* stageitem::map(const off64_t offset, const size_t size)
 
 ssize_t stageitem::read(const off64_t offset, char* p_buffer, const size_t size)
 {
+    assert(entry().is_alive());
     return entry().read(offset, p_buffer, size);
 }
 
@@ -129,6 +180,7 @@ ssize_t stageitem::read(const off64_t offset, char* p_buffer, const size_t size)
  */
 bool stageitem::remove()
 {
+    assert(entry().is_alive());
     if (is_mapped()) {
         return false;
     }
@@ -142,15 +194,13 @@ bool stageitem::remove()
 bool stageitem::rollback()
 {
     assert(entry().is_alive());
-    assert(! m_is_moved);
 
-    if (m_is_moved) {
-        GUT_LOG_ERROR(m_p_logger, "Item '%s' already has been rollbacked", entry().name().data());
+    if (! entry().is_alive()) {
+        GUT_LOG_ERROR(impl().p_logger, "Item '%s' is not alive or already rolled back", entry().name().data());
         return false;
     }
 
-    if (m_rollback_queue.push_item(entry())) {
-        m_is_moved = true;
+    if (impl().rollback_queue.push_item(entry())) {
         entry().close();
         return true;
     }
@@ -160,6 +210,7 @@ bool stageitem::rollback()
 
 ssize_t stageitem::size() const
 {
+    assert(entry().is_alive());
     return entry().size();
 }
 
@@ -170,6 +221,7 @@ ssize_t stageitem::size() const
  */
 bool stageitem::truncate(const size_t size)
 {
+    assert(entry().is_alive());
     return entry().truncate(size);
 }
 
@@ -178,11 +230,13 @@ bool stageitem::truncate(const size_t size)
  */
 void stageitem::unmap()
 {
+    assert(entry().is_alive());
     entry().unmap();
 }
 
 ssize_t stageitem::write(const off64_t offset, const char* p_data, const ssize_t size)
 {
+    assert(entry().is_alive());
     return entry().write(offset, p_data, size);
 }
 

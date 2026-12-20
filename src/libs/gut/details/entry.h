@@ -46,7 +46,7 @@ public:
     ~entry();
 
     entry(const entry&) = delete;
-    entry(entry&&) = delete;
+    entry(entry&& other) noexcept;
 
     entry& operator=(const entry&) = delete;
     entry& operator=(entry&&) = delete;

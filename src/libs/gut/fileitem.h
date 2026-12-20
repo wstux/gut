@@ -28,7 +28,7 @@
 #include <sys/types.h>
 
 #include <cstddef>
-#include <memory>
+#include <optional>
 #include <string_view>
 
 #include "gut/logging_handler.h"
@@ -43,10 +43,16 @@ class sink_filequeue;
 class fileitem final
 {
 public:
-    using ptr = std::unique_ptr<fileitem>;
+    using ptr = std::optional<fileitem>;
 
 public:
     ~fileitem();
+
+    fileitem(const fileitem& other) = delete;
+    fileitem(fileitem&& other) noexcept;
+
+    fileitem& operator=(const fileitem& other) = delete;
+    fileitem& operator=(fileitem&& other) noexcept;
 
     bool is_alive() const;
 
@@ -69,26 +75,33 @@ public:
     ssize_t write(const off64_t offset, const char* p_data, const ssize_t size);
 
 private:
-#if defined(GUT_QUEUE_ITEM_SIZE)
-    static constexpr std::size_t k_entry_size = GUT_QUEUE_ITEM_SIZE;
+    struct private_data;
+
+#if defined(GUT_QUEUE_FILEITEM_SIZE)
+    static constexpr std::size_t k_private_data_size = GUT_QUEUE_FILEITEM_SIZE;
 #else
-    static constexpr std::size_t k_entry_size = 64;
+    static constexpr std::size_t k_private_data_size = 72;
 #endif
 
 private:
     friend filequeue;
     friend sink_filequeue;
-    friend ptr std::make_unique<fileitem>(::wstux::gut::logging_handler::ptr&);
+    //friend ptr std::make_unique<fileitem>(::wstux::gut::logging_handler::ptr&);
 
-    explicit fileitem(logging_handler::ptr& p_logger);
+    explicit fileitem(const logging_handler::ptr& p_logger);
 
     details::entry& entry() noexcept;
 
     const details::entry& entry() const noexcept;
 
+    private_data& impl() noexcept;
+
+    const private_data& impl() const noexcept;
+
 private:
-    const logging_handler::ptr& m_p_logger;
-    alignas(std::max_align_t) std::byte m_entry[k_entry_size];
+    //const logging_handler::ptr& m_p_logger;
+    //alignas(std::max_align_t) std::byte m_entry[k_entry_size];
+    alignas(std::max_align_t) std::byte m_private_data[k_private_data_size];
 };
 
 } // namespace gut

@@ -30,29 +30,73 @@
 namespace wstux {
 namespace gut {
 
-fileitem::fileitem(logging_handler::ptr& p_logger)
-    : m_p_logger(p_logger)
-{
-    static_assert(sizeof(details::entry) == k_entry_size, "Size mismatch");
-    static_assert(alignof(details::entry) <= alignof(std::max_align_t), "Over-aligned type!");
+////////////////////////////////////////////////////////////////////////////////
+// struct fileitem::private_data
 
-    ::new (m_entry) details::entry(m_p_logger);
+struct fileitem::private_data final
+{
+    explicit private_data(const logging_handler::ptr& logger)
+        : p_logger(logger)
+        , entry(logger)
+    {}
+
+    private_data(private_data&& other) noexcept
+        : p_logger(other.p_logger)
+        , entry(std::move(other.entry))
+    {}
+
+    const logging_handler::ptr& p_logger;
+    details::entry entry;
+};
+
+////////////////////////////////////////////////////////////////////////////////
+// class fileitem
+
+fileitem::fileitem(const logging_handler::ptr& p_logger)
+{
+    static_assert(sizeof(private_data) == k_private_data_size, "Size mismatch");
+    static_assert(alignof(private_data) <= alignof(std::max_align_t), "Over-aligned type!");
+
+    ::new (m_private_data) private_data(p_logger);
+}
+
+fileitem::fileitem(fileitem&& other) noexcept
+{
+    ::new (m_private_data) private_data(std::move(other.impl()));
 }
 
 fileitem::~fileitem()
 {
-    entry().close();
-    entry().~entry();
+    impl().~private_data();
+}
+
+fileitem& fileitem::operator=(fileitem&& other) noexcept
+{
+    if (this != &other) {
+        impl().~private_data();
+        ::new (m_private_data) private_data(std::move(other.impl()));
+    }
+    return *this;
 }
 
 details::entry& fileitem::entry() noexcept
 {
-    return *std::launder(reinterpret_cast<details::entry*>(m_entry));
+    return impl().entry;
 }
 
 const details::entry& fileitem::entry() const noexcept
 {
-    return *std::launder(reinterpret_cast<const details::entry*>(m_entry));
+    return impl().entry;
+}
+
+fileitem::private_data& fileitem::impl() noexcept
+{
+    return *std::launder(reinterpret_cast<private_data*>(m_private_data));
+}
+
+const fileitem::private_data& fileitem::impl() const noexcept
+{
+    return *std::launder(reinterpret_cast<const private_data*>(m_private_data));
 }
 
 bool fileitem::is_alive() const

@@ -63,7 +63,7 @@ public:
     /// \brief  Add an element to the queue.
     /// \param  p_item - an element that needs to be placed into the queue.
     /// \return true if the element was successfully pushed, otherwise false.
-    bool push(const item::ptr& p_item);
+    bool push(item::ptr& p_item);
 
     /// \brief  Creating a queue.
     /// \param  path - the path to the queue's root directory.
@@ -154,7 +154,7 @@ public:
     /// \brief  Add an element to the queue.
     /// \param  p_item - an element that needs to be placed into the queue.
     /// \return true if the element was successfully pushed, otherwise false.
-    bool push(const item::ptr& p_item);
+    bool push(item::ptr& p_item);
 
     static bool cleanup_garbage(int secs_offset, const std::string_view& path, const std::function<bool()>& is_stop_fn, bool remove_files);
 

@@ -24,6 +24,7 @@
 
 #include <cassert>
 #include <filesystem>
+#include <utility>
 
 #include "gut/filequeue.h"
 #include "gut/details/logging.h"
@@ -90,7 +91,7 @@ sink_filequeue::~sink_filequeue()
 
 sink_filequeue::item::ptr sink_filequeue::create()
 {
-    item::ptr p_item = std::make_unique<item>(m_p_logger);
+    item::ptr p_item(item(std::as_const(m_p_logger)));
 
     if (! impl().queue.create_item(p_item->entry())) {
         assert(! p_item->entry().is_alive());
@@ -130,7 +131,7 @@ bool sink_filequeue::open()
     return true;
 }
 
-bool sink_filequeue::push(const item::ptr& p_item)
+bool sink_filequeue::push(item::ptr& p_item)
 {
     assert(p_item);
 
@@ -194,7 +195,7 @@ bool filequeue::cleanup_garbage(int secs_offset, const std::string_view& path, c
 
 filequeue::item::ptr filequeue::create()
 {
-    item::ptr p_item = std::make_unique<item>(m_p_logger);
+    item::ptr p_item(item(std::as_const(m_p_logger)));
 
     if (! impl().queue.create_item(p_item->entry())) {
         assert(! p_item->entry().is_alive());
@@ -247,7 +248,7 @@ bool filequeue::open()
 
 filequeue::item::ptr filequeue::pop(filequeue& queue, size_t wait_ms)
 {
-    item::ptr p_item = std::make_unique<item>(m_p_logger);
+    item::ptr p_item(item(std::as_const(m_p_logger)));
 
     if (! impl().queue.pop_item(p_item->entry(), queue.impl().queue, wait_ms)) {
         assert(! p_item->entry().is_alive());
@@ -260,7 +261,7 @@ filequeue::item::ptr filequeue::pop(filequeue& queue, size_t wait_ms)
 
 filequeue::item::ptr filequeue::pop(sink_filequeue& queue, size_t wait_ms)
 {
-    item::ptr p_item = std::make_unique<item>(m_p_logger);
+    item::ptr p_item(item(std::as_const(m_p_logger)));
 
     if (! impl().queue.pop_item(p_item->entry(), queue.impl().queue, wait_ms)) {
         assert(! p_item->entry().is_alive());
@@ -271,7 +272,7 @@ filequeue::item::ptr filequeue::pop(sink_filequeue& queue, size_t wait_ms)
     return p_item;
 }
 
-bool filequeue::push(const item::ptr& p_item)
+bool filequeue::push(item::ptr& p_item)
 {
     assert(p_item);
 
