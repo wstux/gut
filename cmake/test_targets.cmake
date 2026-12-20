@@ -162,5 +162,6 @@ endfunction()
 CustomTarget(PerfTestsAllRun
     COMMAND ${CMAKE_COMMAND} -P "${CMAKE_CURRENT_BINARY_DIR}/run_all_perf_tests.cmake"
     COMMENT "Running all performance tests sequentially..."
+    USES_TERMINAL
     VERBATIM
 )
