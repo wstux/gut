@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797788610216,
+  "lastUpdate": 1797875890867,
   "repoUrl": "https://github.com/wstux/gut",
   "entries": {
     "Benchmark": [
@@ -2094,6 +2094,132 @@ window.BENCHMARK_DATA = {
             "value": 566.3280586334772,
             "unit": "ns/iter",
             "extra": "iterations: 1239565\ncpu: 566.3039098393391 ns\nthreads: 1"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "wstux1@gmail.com",
+            "name": "wstux",
+            "username": "wstux"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "6a1e458422861491cd48c7cf1b4a9b1eecf5692c",
+          "message": "Merge pull request #25 from wstux/bugfix/lost_item\n\nEliminate directory rotation race condition and item loss under load",
+          "timestamp": "2026-12-21T20:51:15+03:00",
+          "tree_id": "62b2d99d9a75e7ece58f0c96c8fb3712a6cb6c76",
+          "url": "https://github.com/wstux/gut/commit/6a1e458422861491cd48c7cf1b4a9b1eecf5692c"
+        },
+        "date": 1797875889739,
+        "tool": "googlecpp",
+        "benches": [
+          {
+            "name": "filequeue_tail_fixture/reading_all_in_one",
+            "value": 2.3301411077156557,
+            "unit": "ms/iter",
+            "extra": "iterations: 687\ncpu: 1.0186199359534849 ms\nthreads: 1"
+          },
+          {
+            "name": "filequeue_tail_fixture/reading_kway_merge",
+            "value": 11.541086047060055,
+            "unit": "ms/iter",
+            "extra": "iterations: 85\ncpu: 8.259066964705774 ms\nthreads: 1"
+          },
+          {
+            "name": "filequeue_tail_fixture/reading_sliding_window",
+            "value": 11.742201697679088,
+            "unit": "ms/iter",
+            "extra": "iterations: 86\ncpu: 8.25696477907019 ms\nthreads: 1"
+          },
+          {
+            "name": "filequeue_tail_fixture/inotify/10",
+            "value": 12.638520539251195,
+            "unit": "us/iter",
+            "extra": "iterations: 56720\ncpu: 12.411184308903035 us\nthreads: 1"
+          },
+          {
+            "name": "filequeue_tail_fixture/inotify/100",
+            "value": 91.64707543004059,
+            "unit": "us/iter",
+            "extra": "iterations: 7729\ncpu: 91.3152469918716 us\nthreads: 1"
+          },
+          {
+            "name": "filequeue_tail_fixture/inotify/1000",
+            "value": 944.6170755956064,
+            "unit": "us/iter",
+            "extra": "iterations: 754\ncpu: 943.1894045090997 us\nthreads: 1"
+          },
+          {
+            "name": "queue_fixture/perf_queue_create/real_time/threads:2",
+            "value": 69521.79910089595,
+            "unit": "ns/iter",
+            "extra": "iterations: 10010\ncpu: 69388.49120879121 ns\nthreads: 2"
+          },
+          {
+            "name": "queue_fixture/perf_queue_create/real_time/threads:4",
+            "value": 176098.13463417508,
+            "unit": "ns/iter",
+            "extra": "iterations: 4100\ncpu: 170427.6897560976 ns\nthreads: 4"
+          },
+          {
+            "name": "queue_fixture/perf_queue_create/real_time/threads:8",
+            "value": 262761.40647168946,
+            "unit": "ns/iter",
+            "extra": "iterations: 2256\ncpu: 167480.49822695038 ns\nthreads: 8"
+          },
+          {
+            "name": "queue_fixture/perf_queue_move/real_time/threads:1",
+            "value": 44667.106726929625,
+            "unit": "ns/iter",
+            "extra": "iterations: 15713\ncpu: 44608.87838095847 ns\nthreads: 1"
+          },
+          {
+            "name": "queue_fixture/perf_queue_move/real_time/threads:2",
+            "value": 68645.30533979394,
+            "unit": "ns/iter",
+            "extra": "iterations: 10300\ncpu: 68533.581262136 ns\nthreads: 2"
+          },
+          {
+            "name": "queue_fixture/perf_queue_move/real_time/threads:4",
+            "value": 177509.35440887898,
+            "unit": "ns/iter",
+            "extra": "iterations: 4128\ncpu: 176464.2340116278 ns\nthreads: 4"
+          },
+          {
+            "name": "queue_fixture/perf_queue_move/real_time/threads:8",
+            "value": 293324.20609755337,
+            "unit": "ns/iter",
+            "extra": "iterations: 3280\ncpu: 167060.9612804878 ns\nthreads: 8"
+          },
+          {
+            "name": "queue_fixture/perf_queue_process_gut/real_time/threads:2",
+            "value": 99276.7466891987,
+            "unit": "ns/iter",
+            "extra": "iterations: 7098\ncpu: 99001.64539306833 ns\nthreads: 2"
+          },
+          {
+            "name": "queue_fixture/perf_queue_process_gut/real_time/threads:4",
+            "value": 222692.34222079924,
+            "unit": "ns/iter",
+            "extra": "iterations: 3188\ncpu: 220334.2907779176 ns\nthreads: 4"
+          },
+          {
+            "name": "queue_fixture/perf_queue_process_gut/real_time/threads:8",
+            "value": 433576.9057905611,
+            "unit": "ns/iter",
+            "extra": "iterations: 2176\ncpu: 216945.77435661727 ns\nthreads: 8"
+          },
+          {
+            "name": "perf_queue_empty_pop/real_time",
+            "value": 454.6938951347935,
+            "unit": "ns/iter",
+            "extra": "iterations: 1578446\ncpu: 454.66389030730227 ns\nthreads: 1"
           }
         ]
       }
