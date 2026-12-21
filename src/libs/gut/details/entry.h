@@ -57,6 +57,8 @@ public:
 
     bool is_alive() const;
 
+    bool is_open() const noexcept;
+
     bool is_mapped() const { return (m_map_addr != nullptr); }
 
     const void* map(const off64_t offset, const size_t size);

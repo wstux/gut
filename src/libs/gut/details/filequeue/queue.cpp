@@ -182,7 +182,28 @@ bool queue::pop_item(entry& e, TTargetQueue& target, const size_t wait_ms)
 
     while (! m_is_stop_fn()) {
         if (m_queue_tail.get(filename, p_file_dir, wait_ms)) {
-            if (! e.open(p_file_dir, filename)) {
+            // A writer atomically moves the file via renameat() before closing its descriptor
+            // and releasing LOCK_EX. If we react to IN_MOVED_TO within that brief window,
+            // e.open() fails with EWOULDBLOCK/EAGAIN. Use a two-phase backoff (short yields
+            // for normal execution, 1 ms sleeps if the writer was preempted by the OS scheduler)
+            // instead of dropping the filename from the tail cache.
+            constexpr size_t k_max_open_attempts = 200;
+            constexpr size_t k_yield_attempts = 20;
+            for (size_t attempt = 0; attempt < k_max_open_attempts && ! m_is_stop_fn(); ++attempt) {
+                if (e.open(p_file_dir, filename)) {
+                    break;
+                }
+                if (errno != EWOULDBLOCK && errno != EAGAIN) {
+                    break;
+                }
+                if (attempt < k_yield_attempts) {
+                    std::this_thread::yield();
+                } else {
+                    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+                }
+            }
+
+            if (! e.is_open()) {
                 continue;
             }
 
