@@ -140,15 +140,15 @@ private:
         /// \brief  Removes the oldest (lexicographically smallest) filename from the cache.
         void pop();
 
+        /// \brief Scans active directory and populates in-memory cache with all regular filenames.
+        void reload();
+
         /// \brief  Returns the oldest available filename in this directory without removing it.
         /// \return Reference to the first filename in the in-memory cache.
         std::string_view top() const { return std::string_view(m_files.begin()->data(), gk_filename_length); }
 
     private:
         void on_inotify_event(uint32_t mask, const std::string_view& name);
-
-        /// \brief Scans active directory and populates in-memory cache with all regular filenames.
-        void reload();
 
     private:
         tmp_dir::ptr m_p_dir;
@@ -203,14 +203,14 @@ private:
         /// \return true if an item was retrieved; false if all active tiers are currently empty.
         bool get(std::string& filename, tmp_dir::ptr& p_dir, cleaner& clnr);
 
+        /// \brief  Scans current primary directory and populates in-memory cache with all subdirectory names.
+        void reload();
+
     private:
         using active_tiers_map = flat_map<dir_name_t, active_tier::ptr, k_active_dirs_limit>;
 
     private:
         void on_inotify_event(uint32_t mask, const std::string_view& name);
-
-        /// \brief  Scans current primary directory and populates in-memory cache with all subdirectory names.
-        void reload();
 
     private:
         const directory& m_parent_dir;

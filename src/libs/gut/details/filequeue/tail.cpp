@@ -181,12 +181,12 @@ tail::primary_tier::~primary_tier()
 bool tail::primary_tier::get(std::string& filename, tmp_dir::ptr& p_dir, cleaner& clnr)
 {
     while (m_active_tiers.size() < tail::k_active_dirs_limit && ! m_active_pool.empty()) {
-        const dir_name_t& active_dir_name = *m_active_pool.begin();
+        const dir_name_t active_dir_name = *m_active_pool.begin();
         m_active_pool.erase(m_active_pool.begin());
 
-        //if (m_active_tiers.find(active_dir_name) != m_active_tiers.end()) {
-        //    continue;
-        //}
+        if (m_active_tiers.find(active_dir_name) != m_active_tiers.end()) {
+            continue;
+        }
 
         const std::string_view active_dir_sv(active_dir_name.data(), gk_name_length);
         tmp_dir::ptr p_active_dir = pmr::allocate_intrusive<tmp_dir>(&m_dir_pool, active_dir_sv, m_p_dir);
@@ -197,9 +197,16 @@ bool tail::primary_tier::get(std::string& filename, tmp_dir::ptr& p_dir, cleaner
             if (! p_child->empty() || ! p_active_dir->lock(true)) {
                 m_active_tiers.emplace(active_dir_name, std::move(p_child));
             } else {
-                //if (p_active_dir->lock(true)) {
-                clnr.push(p_active_dir);
-                //}
+                p_child->reload();
+                if (! p_child->empty()) {
+                    p_active_dir->lock(false);
+                    m_active_tiers.emplace(active_dir_name, std::move(p_child));
+                } else {
+                    clnr.push(p_active_dir);
+                }
+                ////if (p_active_dir->lock(true)) {
+                //clnr.push(p_active_dir);
+                ////}
             }
         }
     }
@@ -220,8 +227,13 @@ bool tail::primary_tier::get(std::string& filename, tmp_dir::ptr& p_dir, cleaner
 
         if (cur_it->second->empty()) {
             if (cur_it->second->dir()->lock(true)) {
-                clnr.push(cur_it->second->dir());
-                m_active_tiers.erase(cur_it);
+                cur_it->second->reload();
+                if (cur_it->second->empty()) {
+                    clnr.push(cur_it->second->dir());
+                    m_active_tiers.erase(cur_it);
+                } else {
+                    cur_it->second->dir()->lock(false);
+                }
             }
         }
         return true;
@@ -297,12 +309,12 @@ bool tail::get(std::string& filename, tmp_dir::ptr& p_dir, size_t wait_ms)
     m_notifier.fetch(0);
     while (! m_is_stop_fn()) {
         while (m_primary_tiers.size() < k_primary_dirs_limit && ! m_primary_pool.empty()) {
-            const dir_name_t& primary_name = *m_primary_pool.begin();
+            const dir_name_t primary_name = *m_primary_pool.begin();
             m_primary_pool.erase(m_primary_pool.begin());
 
-            //if (m_primary_tiers.find(primary_name) != m_primary_tiers.end()) {
-            //    continue;
-            //}
+            if (m_primary_tiers.find(primary_name) != m_primary_tiers.end()) {
+                continue;
+            }
 
             const std::string_view primary_sv(primary_name.data(), gk_name_length);
             tmp_dir::ptr p_primary_dir = pmr::allocate_intrusive<tmp_dir>(&m_dir_pool, primary_sv, m_nook_dir.fd());
@@ -311,7 +323,6 @@ bool tail::get(std::string& filename, tmp_dir::ptr& p_dir, size_t wait_ms)
                     pmr::allocate_unique<primary_tier>(&m_primary_tier_pool, m_nook_dir, p_primary_dir,
                                                        m_notifier, &m_node_pool, m_dir_pool, m_p_logger);
                 assert(p_tier && "Primary tier pool exhausted");
-
                 //if (p_tier) {
                 m_primary_tiers.emplace(primary_name, std::move(p_tier));
                 //}
@@ -327,8 +338,14 @@ bool tail::get(std::string& filename, tmp_dir::ptr& p_dir, size_t wait_ms)
             if (it->second->empty()) {
                 const tmp_dir::ptr& target_dir = it->second->dir();
                 if (target_dir->lock(true)) {
-                    m_cleaner.push(target_dir);
-                    it = m_primary_tiers.erase(it);
+                    it->second->reload();
+                    if (it->second->empty()) {
+                        m_cleaner.push(target_dir);
+                        it = m_primary_tiers.erase(it);
+                    } else {
+                        target_dir->lock(false);
+                        ++it;
+                    }
                 } else {
                     ++it;
                 }
