@@ -120,6 +120,11 @@ bool entry::is_alive() const
     return (rc == 0) ? info.st_nlink > 0 : false;
 }
 
+bool entry::is_open() const noexcept
+{
+    return __GUT_IS_OPEN_FD(m_fd);
+}
+
 const void* entry::map(const off64_t offset, const size_t size)
 {
     assert(__GUT_IS_OPEN_FD(m_fd));
