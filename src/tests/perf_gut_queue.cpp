@@ -346,10 +346,10 @@ BENCHMARK_REGISTER_F(queue_fixture, perf_queue_move)->Threads(1)->Threads(2)->Th
 BENCHMARK_REGISTER_F(queue_fixture, perf_queue_process_gut)->Threads(2)->Threads(4)->Threads(8)->UseRealTime();
 
 //BENCHMARK_REGISTER_F(queue_fixture, perf_queue_batch)->Arg(100)->Arg(2000)->Arg(10000)->MinTime(2.0)->Unit(benchmark::kMillisecond);
-//BENCHMARK_REGISTER_F(queue_fixture, perf_queue_batch)->Arg(100)->Arg(2000)->Arg(10000)->Unit(benchmark::kMillisecond);
+BENCHMARK_REGISTER_F(queue_fixture, perf_queue_batch)->Arg(100)->Arg(2000)->Arg(10000)->Unit(benchmark::kMillisecond);
 
 //BENCHMARK_REGISTER_F(queue_fixture, perf_queue_pipeline)->Threads(2)->Threads(4)->Threads(8)->MinTime(2.0)->Unit(benchmark::kMillisecond);
-//BENCHMARK_REGISTER_F(queue_fixture, perf_queue_pipeline)->Threads(2)->Threads(4)->Threads(8)->Unit(benchmark::kMillisecond);
+BENCHMARK_REGISTER_F(queue_fixture, perf_queue_pipeline)->Threads(2)->Threads(4)->Threads(8)->Unit(benchmark::kMillisecond);
 
 BENCHMARK(perf_queue_empty_pop)->UseRealTime();
 
