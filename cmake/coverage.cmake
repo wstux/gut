@@ -62,8 +62,10 @@ if (COVERAGE_BUILD)
     _get_lcov_version(${LCOV_EXECUTABLE} _lcov_version_major _lcov_version_minor)
 
     set(_coverage_dir   "${CMAKE_BINARY_DIR}/__coverage")
-    set(_lcov_out       "${_coverage_dir}/lcov_base.info")
+    set(_lcov_base      "${_coverage_dir}/lcov_base.info")
     set(_lcov_final_out "${_coverage_dir}/lcov_final.info")
+    set(_lcov_run       "${_coverage_dir}/lcov_run.info")
+    set(_lcov_total     "${_coverage_dir}/lcov_total.info")
     set(_genhtml_out    "${_coverage_dir}/report")
     set(_cov_log_file)
     if (TRUE)
@@ -78,27 +80,33 @@ if (COVERAGE_BUILD)
     endif()
     set(_lcov_args      --follow --ignore-errors ${_lcov_ignore_errors} --rc lcov_branch_coverage=1)
     CustomTarget(coverage
-        # Cleanup lcov
-        COMMAND ${LCOV_EXECUTABLE} ${_lcov_args} --initial --zerocounters
+        # 1. Cleanup old lcov counters
+        COMMAND ${LCOV_EXECUTABLE} ${_lcov_args} --zerocounters
                     --directory "${CMAKE_BINARY_DIR}" ${_cov_log_file}
-        # Run tests
+        # 2. Capture baseline (0% coverage for all compiled files)
+        COMMAND ${LCOV_EXECUTABLE} ${_lcov_args} --initial --capture
+                    --directory "${CMAKE_BINARY_DIR}"
+                    --output-file ${_lcov_base} ${_cov_log_file}
+        # 3. Run tests
         COMMAND ${CMAKE_CTEST_COMMAND} --output-on-failure #make coverage/test
-        # Capturing lcov counters
+        # 4. Capture runtime counters after tests
         COMMAND ${LCOV_EXECUTABLE} ${_lcov_args} --capture
                     --directory "${CMAKE_BINARY_DIR}"
-                    --output-file ${_lcov_out} ${_cov_log_file}
-        COMMAND ${LCOV_EXECUTABLE} ${_lcov_args} --add-tracefile ${_lcov_out}
-                    --add-tracefile ${_lcov_out}
-                    --output-file ${_lcov_out} ${_cov_log_file}
-        COMMAND ${LCOV_EXECUTABLE} ${_lcov_args} --remove ${_lcov_out}
+                    --output-file ${_lcov_run} ${_cov_log_file}
+        # 5. Merge baseline and runtime tracefiles
+        COMMAND ${LCOV_EXECUTABLE} ${_lcov_args} --add-tracefile ${_lcov_base}
+                    --add-tracefile ${_lcov_run}
+                    --output-file ${_lcov_total} ${_cov_log_file}
+        # 6. Remove system headers and build directory
+        COMMAND ${LCOV_EXECUTABLE} ${_lcov_args} --remove ${_lcov_total}
                     "*/usr/include*" "*${CMAKE_BINARY_DIR}*"
                     --output-file ${_lcov_final_out} ${_cov_log_file}
-        # Generating report
+        # 7. Generating report
         COMMAND ${GENHTML_EXECUTABLE} --branch-coverage --demangle-cpp --legend
                     --show-details --ignore-errors ${_lcov_ignore_errors}
                     --title "${PROJECT_NAME}"
                     --output-directory ${_genhtml_out} ${_lcov_final_out} ${_cov_log_file}
-        # Print summary
+        # 8. Print summary
         COMMAND ${LCOV_EXECUTABLE} --summary ${_lcov_final_out}
         WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
         COMMENT "Processing code coverage counters and generating report."
