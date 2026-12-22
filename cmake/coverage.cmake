@@ -82,7 +82,7 @@ if (COVERAGE_BUILD)
         COMMAND ${LCOV_EXECUTABLE} ${_lcov_args} --initial --zerocounters
                     --directory "${CMAKE_BINARY_DIR}" ${_cov_log_file}
         # Run tests
-        COMMAND ${CMAKE_MAKE_PROGRAM} test #make coverage/test
+        COMMAND ${CMAKE_CTEST_COMMAND} --output-on-failure #make coverage/test
         # Capturing lcov counters
         COMMAND ${LCOV_EXECUTABLE} ${_lcov_args} --capture
                     --directory "${CMAKE_BINARY_DIR}"

@@ -27,6 +27,13 @@ jobs:
       run: |
         make coverage | tee coverage_output.txt
 
+    - name: Print tests log on failure
+      if: failure()
+      run: |
+        if [ -f build_coverage/Testing/Temporary/LastTest.log ]; then
+          cat build_coverage/Testing/Temporary/LastTest.log
+        fi
+
     # Parsing "lcov --summary" output and generating markdown-table
     - name: Parse coverage summary
       id: parse_coverage
