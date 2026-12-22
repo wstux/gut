@@ -67,6 +67,10 @@ if (COVERAGE_BUILD)
     set(_lcov_run       "${_coverage_dir}/lcov_run.info")
     set(_lcov_total     "${_coverage_dir}/lcov_total.info")
     set(_genhtml_out    "${_coverage_dir}/report")
+
+    # Toggle to quickly enable/disable coverage tool log redirection (set to FALSE
+    # for console debugging). Overwrite ('>') is intentional: each step replaces
+    # the log, leaving only the output of the failed step.
     set(_cov_log_file)
     if (TRUE)
         set(_cov_log_file   > ${_coverage_dir}/cov_generate.log 2>&1)
@@ -75,10 +79,12 @@ if (COVERAGE_BUILD)
     file(MAKE_DIRECTORY "${_coverage_dir}")
 
     set(_lcov_ignore_errors "source")
+    set(_lcov_branch_rc     "lcov_branch_coverage=1")
     if(_lcov_version_major GREATER_EQUAL 2)
-        set(_lcov_ignore_errors "deprecated,inconsistent,mismatch,negative")
+        set(_lcov_ignore_errors "deprecated,inconsistent,mismatch,negative,source")
+        set(_lcov_branch_rc     "branch_coverage=1")
     endif()
-    set(_lcov_args      --follow --ignore-errors ${_lcov_ignore_errors} --rc lcov_branch_coverage=1)
+    set(_lcov_args  --follow --gcov-tool "${GCOV_EXECUTABLE}" --ignore-errors ${_lcov_ignore_errors} --rc ${_lcov_branch_rc})
     CustomTarget(coverage
         # 1. Cleanup old lcov counters
         COMMAND ${LCOV_EXECUTABLE} ${_lcov_args} --zerocounters
@@ -107,7 +113,7 @@ if (COVERAGE_BUILD)
                     --title "${PROJECT_NAME}"
                     --output-directory ${_genhtml_out} ${_lcov_final_out} ${_cov_log_file}
         # 8. Print summary
-        COMMAND ${LCOV_EXECUTABLE} --summary ${_lcov_final_out}
+        COMMAND ${LCOV_EXECUTABLE} --rc ${_lcov_branch_rc} --summary ${_lcov_final_out}
         WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
         COMMENT "Processing code coverage counters and generating report."
     )
