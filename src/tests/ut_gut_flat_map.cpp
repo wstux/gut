@@ -191,9 +191,9 @@ TEST(flat_map, erase)
     map.emplace("d", 4);
     map.emplace("e", 5);
 
-    gut::flat_map<std::string, int, 4>::iterator it_c = map.find("c");
+    gut::flat_map<std::string, int, 5>::iterator it_c = map.find("c");
     ASSERT_NE(it_c, map.end());
-    gut::flat_map<std::string, int, 4>::iterator next_it = map.erase(it_c);
+    gut::flat_map<std::string, int, 5>::iterator next_it = map.erase(it_c);
     ASSERT_NE(next_it, map.end());
     EXPECT_EQ(next_it->first, "d");
     EXPECT_EQ(map.size(), 4u);
@@ -202,13 +202,13 @@ TEST(flat_map, erase)
     EXPECT_EQ(next_it->first, "b");
     EXPECT_EQ(map.size(), 3u);
 
-    gut::flat_map<std::string, int, 4>::iterator last_it = map.find("e");
+    gut::flat_map<std::string, int, 5>::iterator last_it = map.find("e");
     ASSERT_NE(last_it, map.end());
     next_it = map.erase(last_it);
     EXPECT_EQ(next_it, map.end());
     EXPECT_EQ(map.size(), 2u);
 
-    for (gut::flat_map<std::string, int, 4>::iterator it = map.begin(); it != map.end();) {
+    for (gut::flat_map<std::string, int, 5>::iterator it = map.begin(); it != map.end();) {
         if (it->first == "b" || it->first == "d") {
             it = map.erase(it);
         } else {

@@ -59,13 +59,13 @@ public:
     flat_map(flat_map&&) = delete;
     flat_map& operator=(flat_map&&) = delete;
 
-    [[nodiscard]] iterator begin() noexcept { return ptr(0); }
-    [[nodiscard]] const_iterator begin() const noexcept { return ptr(0); }
-    [[nodiscard]] const_iterator cbegin() const noexcept { return ptr(0); }
+    [[nodiscard]] iterator begin() noexcept { return std::launder(reinterpret_cast<value_type*>(m_storage.data()));; }
+    [[nodiscard]] const_iterator begin() const noexcept { return std::launder(reinterpret_cast<const value_type*>(m_storage.data())); }
+    [[nodiscard]] const_iterator cbegin() const noexcept { return std::launder(reinterpret_cast<const value_type*>(m_storage.data())); }
 
-    [[nodiscard]] iterator end() noexcept { return ptr(m_size); }
-    [[nodiscard]] const_iterator end() const noexcept { return ptr(m_size); }
-    [[nodiscard]] const_iterator cend() const noexcept { return ptr(m_size); }
+    [[nodiscard]] iterator end() noexcept { return begin() + m_size; }
+    [[nodiscard]] const_iterator end() const noexcept { return begin() + m_size; }
+    [[nodiscard]] const_iterator cend() const noexcept { return begin() + m_size; }
 
     [[nodiscard]] constexpr size_type capacity() const noexcept { return N; }
 
@@ -126,16 +126,17 @@ public:
 
     iterator erase(iterator pos) noexcept
     {
-        assert(pos >= begin() && pos < end() && "Invalid iterator passed to static_flat_map::erase");
-        const auto idx = static_cast<size_type>(pos - begin());
+        assert(pos >= cbegin() && pos < cend() && "Invalid iterator passed to flat_map::erase");
+        const size_type idx = static_cast<size_type>(pos - cbegin());
 
         for (size_type i = idx; i + 1 < m_size; ++i) {
             *ptr(i) = std::move(*ptr(i + 1));
         }
 
-        ptr(m_size - 1)->~value_type();
         --m_size;
-        return ptr(idx);
+        ptr(m_size)->~value_type();
+
+        return begin() + idx;
     }
 
     template<typename K>
