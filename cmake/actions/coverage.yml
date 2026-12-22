@@ -25,13 +25,16 @@ jobs:
 
     - name: Generate coverage report
       run: |
-        make coverage | tee coverage_output.txt
+        make coverage 2>&1 | tee coverage_output.txt
 
     - name: Print tests log on failure
       if: failure()
       run: |
         if [ -f build_coverage/Testing/Temporary/LastTest.log ]; then
           cat build_coverage/Testing/Temporary/LastTest.log
+        fi
+        if [ -f build_coverage/__coverage/cov_generate.log ]; then
+          cat build_coverage/__coverage/cov_generate.log
         fi
 
     # Parsing "lcov --summary" output and generating markdown-table
@@ -63,7 +66,7 @@ jobs:
 
         # Add link to current build
         echo "" >> coverage_summary.md
-        echo "[Full CI workflow run](\${{ github.server_url }}/ github.repository /actions/runs/{{ github.run_id }})" >> coverage_summary.md
+        echo "[Full CI workflow run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})" >> coverage_summary.md
 
     # Print and update comment into pull-request
     - name: Post PR sticky comment
