@@ -40,10 +40,11 @@ namespace details {
 namespace fq {
 
 notifier::notifier()
+    : m_inotify_fd(-1)
+    , m_handlers()
 {
     m_inotify_fd = RETRY_EINTR(::inotify_init1(IN_CLOEXEC | IN_NONBLOCK));
     assert(m_inotify_fd >= 0);
-    m_handlers.reserve(1 + 4 * 16);
 }
 
 notifier::~notifier()
@@ -63,10 +64,17 @@ int notifier::add_watch(const std::string_view& path, uint32_t mask, void* p_thi
         return -1;
     }
 
+    handlers_list::iterator free_slot = std::find_if(m_handlers.begin(), m_handlers.end(),
+        [](const watch_callback& w) noexcept { return w.wd < 0; });
+    if (free_slot == m_handlers.end()) {
+        return -1;
+    }
+
     const int wd = RETRY_EINTR(::inotify_add_watch(m_inotify_fd, path.data(), mask));
     if (wd >= 0) {
-        m_handlers.emplace_back(wd, p_this, cb);
-        //m_wd_to_callback.emplace(wd, std::move(cb));
+        free_slot->wd = wd;
+        free_slot->p_this = p_this;
+        free_slot->p_cb_fn = cb;
     }
     return wd;
 }
@@ -100,7 +108,7 @@ bool notifier::fetch()
             struct ::inotify_event* p_event = reinterpret_cast<struct inotify_event*>(i);
             if (p_event->mask & IN_Q_OVERFLOW) {
                 skip_all();
-            } else if (p_event->wd != -1) {
+            } else if (p_event->wd >= 0) {
                 handlers_list::iterator it = find_wd(p_event->wd);
                 if (it != m_handlers.end() && p_event->len > 0) {
                     it->p_cb_fn(it->p_this, p_event->mask, std::string_view(p_event->name));
@@ -141,20 +149,22 @@ void notifier::remove_watch(int wd)
         return;
     }
 
-    m_handlers.erase(std::remove_if(m_handlers.begin(), m_handlers.end(),
-                                    [wd](const handlers_list::value_type& w) -> bool { return w.wd == wd; }),
-                     m_handlers.end());
+    handlers_list::iterator it = find_wd(wd);
+    if (it != m_handlers.end()) {
+        it->wd = -1;
+        it->p_this = nullptr;
+        it->p_cb_fn = nullptr;
+    }
 
     RETRY_EINTR(::inotify_rm_watch(m_inotify_fd, wd));
 }
 
 void notifier::skip_all()
 {
-    //for (std::map<int, callback_fn_t>::value_type& p : m_wd_to_callback) {
-    //    p.second(0, std::string_view());
-    //}
-    for (const handlers_list::value_type& w : m_handlers) {
-        w.p_cb_fn(w.p_this, 0, std::string_view());
+    for (const watch_callback& w : m_handlers) {
+        if (w.wd >= 0) {
+            w.p_cb_fn(w.p_this, 0, std::string_view());
+        }
     }
 }
 

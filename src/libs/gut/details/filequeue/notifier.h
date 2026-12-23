@@ -25,6 +25,7 @@
 #ifndef _LIBS_GUT_DETAILS_FILEQUEUE_NOTIFIER_H_
 #define _LIBS_GUT_DETAILS_FILEQUEUE_NOTIFIER_H_
 
+#include <array>
 #include <functional>
 #include <map>
 #include <string_view>
@@ -51,7 +52,9 @@ public:
     /// \param  mask - bitmask of ::inotify event flags (e.g., IN_MOVED_TO, IN_CREATE).
     /// \param  name - relative filename associated with the event (may be empty for directory-level events).
     using callback_fn_t = void (*)(void* p_this, uint32_t mask, std::string_view name);
-    //using callback_fn_t = std::function<void(uint32_t mask, const std::string_view& name)>;
+
+    // 1 root_dir + 4 primary_tier + (4 * 16) active_tier = 69 watchers
+    static constexpr size_t k_max_watches = 1 + 4 + 4 * 16;
 
 public:
     /// \brief  Initializes a new non-blocking, close-on-exec ::inotify instance.
@@ -92,6 +95,8 @@ public:
 private:
     struct watch_callback final
     {
+        watch_callback() = default;
+
         watch_callback(int wd, void* p_this, callback_fn_t p_cb_fn)
             : wd(wd)
             , p_this(p_this)
@@ -105,7 +110,7 @@ private:
         callback_fn_t p_cb_fn = nullptr;
     };
 
-    using handlers_list = std::vector<watch_callback>;
+    using handlers_list = std::array<watch_callback, k_max_watches>;
 
 private:
     handlers_list::iterator find_wd(int wd);
@@ -115,7 +120,6 @@ private:
 
 private:
     int m_inotify_fd = -1;
-    //std::map<int, callback_fn_t> m_wd_to_callback;
     handlers_list m_handlers;
 };
 
