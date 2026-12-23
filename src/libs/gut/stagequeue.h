@@ -176,7 +176,7 @@ private:
 #if defined(GUT_QUEUE_STAGEQUEUE_SIZE)
     static constexpr std::size_t k_private_data_size = GUT_QUEUE_STAGEQUEUE_SIZE;
 #else
-    static constexpr std::size_t k_private_data_size = 1256;
+    static constexpr std::size_t k_private_data_size = 1336;
 #endif
 
 private:

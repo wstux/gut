@@ -103,7 +103,8 @@ private:
     std::pmr::synchronized_pool_resource& m_dir_pool;
 
     std::mutex m_mutex;
-    std::set<tmp_dir::ptr, dir_less> m_dir_queue;
+    std::pmr::unsynchronized_pool_resource m_node_pool;
+    std::pmr::set<tmp_dir::ptr, dir_less> m_dir_queue;
 };
 
 } // namespace fq
