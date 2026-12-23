@@ -174,7 +174,7 @@ private:
 #if defined(GUT_QUEUE_FILEQUEUE_SIZE)
     static constexpr std::size_t k_queue_size = GUT_QUEUE_FILEQUEUE_SIZE;
 #else
-    static constexpr std::size_t k_queue_size = 936;
+    static constexpr std::size_t k_queue_size = 2648;
 #endif
 
 private:

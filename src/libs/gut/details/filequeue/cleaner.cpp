@@ -217,6 +217,8 @@ bool cleanup_primary_dir(cleaner& clnr, const tmp_dir::ptr& p_parent, bool remov
 cleaner::cleaner(std::pmr::synchronized_pool_resource& dir_pool, std::function<bool()> is_stop_fn)
     : m_is_stop_fn(std::move(is_stop_fn))
     , m_dir_pool(dir_pool)
+    , m_node_pool(std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/64})
+    , m_dir_queue(&m_node_pool)
 {}
 
 /**
@@ -422,7 +424,7 @@ bool cleaner::step(int dir_gap_seconds, int file_gap_seconds)
         if (m_dir_queue.empty()) {
             return true;
         }
-        std::set<tmp_dir::ptr, dir_less>::iterator it = m_dir_queue.begin();
+        std::pmr::set<tmp_dir::ptr, dir_less>::iterator it = m_dir_queue.begin();
         p_dir = std::move(*it);
         m_dir_queue.erase(it);
     }

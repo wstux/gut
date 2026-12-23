@@ -282,7 +282,9 @@ tail::tail(const directory& nook_dir, cleaner& clnr, std::pmr::synchronized_pool
     , m_root_wd(-1)
     , m_node_pool(std::pmr::pool_options{/*max_blocks_per_chunk*/4096, /*largest_required_pool_block*/64})
     , m_primary_pool(&m_node_pool)
-{}
+{
+    static_assert(notifier::k_max_watches == (1 + k_primary_dirs_limit + k_primary_dirs_limit * k_active_dirs_limit));
+}
 
 tail::~tail()
 {
