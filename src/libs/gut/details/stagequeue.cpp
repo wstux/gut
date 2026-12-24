@@ -70,19 +70,21 @@ std::string make_queue_path(const std::string_view& root_path, const std::string
 
 struct stagequeue::private_data final
 {
-    private_data(const std::string_view& path, const std::function<bool()>& is_stop_fn, const logging_handler::ptr& p_logger)
-        : dir_pool(std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)})
-        , cleaner(dir_pool, is_stop_fn)
-        , input(make_queue_path(path, "input"), cleaner, dir_pool, p_logger, is_stop_fn)
+    private_data(const std::string_view& path, const std::function<bool()>& is_stop_fn,
+                 const logging_handler::ptr& p_logger, std::pmr::memory_resource* p_mem_res)
+        : dir_pool(std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}, p_mem_res)
+        , cleaner(dir_pool, p_mem_res, is_stop_fn)
+        , input(make_queue_path(path, "input"), cleaner, dir_pool, p_mem_res, p_logger, is_stop_fn)
         , proc(make_queue_path(path, "proc"), dir_pool, p_logger, is_stop_fn)
         , output(make_queue_path(path, "output"), dir_pool, p_logger, is_stop_fn)
     {}
 
     private_data(const std::string_view& path, const std::string_view& out_path,
-                 const std::function<bool()>& is_stop_fn, const logging_handler::ptr& p_logger)
-        : dir_pool(std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)})
-        , cleaner(dir_pool, is_stop_fn)
-        , input(make_queue_path(path, "input"), cleaner, dir_pool, p_logger, is_stop_fn)
+                 const std::function<bool()>& is_stop_fn, const logging_handler::ptr& p_logger,
+                 std::pmr::memory_resource* p_mem_res)
+        : dir_pool(std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}, p_mem_res)
+        , cleaner(dir_pool, p_mem_res, is_stop_fn)
+        , input(make_queue_path(path, "input"), cleaner, dir_pool, p_mem_res, p_logger, is_stop_fn)
         , proc(make_queue_path(path, "proc"), dir_pool, p_logger, is_stop_fn)
         , output(make_queue_path(out_path, "input"), dir_pool, p_logger, is_stop_fn)
     {}
@@ -99,7 +101,8 @@ struct stagequeue::private_data final
 ////////////////////////////////////////////////////////////////////////////////
 // class stagequeue
 
-stagequeue::stagequeue(const std::string_view& path, const std::function<bool()>& is_stop_fn, logging_handler::ptr&& p_logger)
+stagequeue::stagequeue(const std::string_view& path, const std::function<bool()>& is_stop_fn,
+                       logging_handler::ptr&& p_logger, std::pmr::memory_resource* p_mem_res)
     : m_path(path)
     , m_is_stop_fn(is_stop_fn)
     , m_p_logger(std::move(p_logger))
@@ -107,11 +110,12 @@ stagequeue::stagequeue(const std::string_view& path, const std::function<bool()>
     static_assert(sizeof(private_data) == k_private_data_size, "Size mismatch");
     static_assert(alignof(private_data) <= alignof(std::max_align_t), "Over-aligned type!");
 
-    ::new (m_private_data) private_data(path, m_is_stop_fn, m_p_logger);
+    ::new (m_private_data) private_data(path, m_is_stop_fn, m_p_logger, p_mem_res);
 }
 
 stagequeue::stagequeue(const std::string_view& path, const std::string_view& out_path,
-                       const std::function<bool()>& is_stop_fn, logging_handler::ptr&& p_logger)
+                       const std::function<bool()>& is_stop_fn, logging_handler::ptr&& p_logger,
+                       std::pmr::memory_resource* p_mem_res)
     : m_path(path)
     , m_is_stop_fn(is_stop_fn)
     , m_p_logger(std::move(p_logger))
@@ -119,7 +123,7 @@ stagequeue::stagequeue(const std::string_view& path, const std::string_view& out
     static_assert(sizeof(private_data) == k_private_data_size, "Size mismatch");
     static_assert(alignof(private_data) <= alignof(std::max_align_t), "Over-aligned type!");
 
-    ::new (m_private_data) private_data(path, out_path, m_is_stop_fn, m_p_logger);
+    ::new (m_private_data) private_data(path, out_path, m_is_stop_fn, m_p_logger, p_mem_res);
 }
 
 stagequeue::~stagequeue()
@@ -132,16 +136,20 @@ stagequeue::~stagequeue()
  *      purges unlocked stale files in 'proc', and deletes any malformed entries whose
  *      names do not conform to internal naming rules.
  */
-bool stagequeue::cleanup_garbage(int secs_offset, const std::string_view& path,
-                                 const std::function<bool()>& is_stop_fn, const std::string_view& out_path)
+bool stagequeue::cleanup_garbage(int secs_offset, const std::string_view& path, const std::function<bool()>& is_stop_fn,
+                                 const std::string_view& out_path, std::pmr::memory_resource* p_mem_res)
 {
+    if (! p_mem_res) {
+        p_mem_res = std::pmr::get_default_resource();
+    }
+
     bool is_ok = true;
-    is_ok &= details::fq::cleaner::cleanup(make_queue_path(path, "input"), 0, secs_offset, false, is_stop_fn);
-    is_ok &= details::fq::cleaner::cleanup(make_queue_path(path, "proc"), 0, secs_offset, true, is_stop_fn);
+    is_ok &= details::fq::cleaner::cleanup(make_queue_path(path, "input"), 0, secs_offset, false, p_mem_res, is_stop_fn);
+    is_ok &= details::fq::cleaner::cleanup(make_queue_path(path, "proc"), 0, secs_offset, true, p_mem_res, is_stop_fn);
     if (! out_path.empty()) {
-        is_ok &= details::fq::cleaner::cleanup(make_queue_path(out_path, "input"), 0, secs_offset, false, is_stop_fn);
+        is_ok &= details::fq::cleaner::cleanup(make_queue_path(out_path, "input"), 0, secs_offset, false, p_mem_res, is_stop_fn);
     } else {
-        is_ok &= details::fq::cleaner::cleanup(make_queue_path(path, "output"), 0, secs_offset, false, is_stop_fn);
+        is_ok &= details::fq::cleaner::cleanup(make_queue_path(path, "output"), 0, secs_offset, false, p_mem_res, is_stop_fn);
     }
     return is_ok;
 }
@@ -169,7 +177,8 @@ stagequeue::item::ptr stagequeue::create()
  *  \details    Creates a directory structure ('input', 'proc' and 'output' subdirectories)
  *      at the specified path, configures access permissions, and opens them.
  */
-stagequeue::ptr stagequeue::create_queue(const std::string_view& path, const std::function<bool()>& is_stop_fn, logging_handler::ptr p_logger)
+stagequeue::ptr stagequeue::create_queue(const std::string_view& path, const std::function<bool()>& is_stop_fn,
+                                         logging_handler::ptr p_logger, std::pmr::memory_resource* p_mem_res)
 {
     if (p_logger && (! p_logger->can_log_fn || ! p_logger->log_fn)) {
         p_logger.reset();
@@ -183,7 +192,10 @@ stagequeue::ptr stagequeue::create_queue(const std::string_view& path, const std
     if (! create_queue_dir(path, p_logger)) {
         return nullptr;
     }
-    stagequeue::ptr p_queue = std::make_unique<stagequeue>(path, is_stop_fn, std::move(p_logger));
+    if (! p_mem_res) {
+        p_mem_res = std::pmr::get_default_resource();
+    }
+    stagequeue::ptr p_queue = std::make_unique<stagequeue>(path, is_stop_fn, std::move(p_logger), p_mem_res);
     if (! p_queue->open()) {
         GUT_LOG_ERROR(p_queue->m_p_logger, "Failed to open stage queue directory %s", p_queue->m_path.c_str());
         return nullptr;
@@ -201,7 +213,8 @@ stagequeue::ptr stagequeue::create_queue(const std::string_view& path, const std
  *      them directly into the input pool of the target queue.
  */
 stagequeue::ptr stagequeue::create_queue(const std::string_view& path, const std::string_view& out_path,
-                                         const std::function<bool()>& is_stop_fn, logging_handler::ptr p_logger)
+                                         const std::function<bool()>& is_stop_fn, logging_handler::ptr p_logger,
+                                         std::pmr::memory_resource* p_mem_res)
 {
     namespace fs = std::filesystem;
 
@@ -229,7 +242,10 @@ stagequeue::ptr stagequeue::create_queue(const std::string_view& path, const std
         return nullptr;
     }
 
-    stagequeue::ptr p_queue = std::make_unique<stagequeue>(path, out_path, is_stop_fn, std::move(p_logger));
+    if (! p_mem_res) {
+        p_mem_res = std::pmr::get_default_resource();
+    }
+    stagequeue::ptr p_queue = std::make_unique<stagequeue>(path, out_path, is_stop_fn, std::move(p_logger), p_mem_res);
     if (! p_queue->open()) {
         GUT_LOG_ERROR(p_queue->m_p_logger, "Failed to open stage queue directory %s", p_queue->m_path.c_str());
         return nullptr;
@@ -295,22 +311,26 @@ stagequeue::item::ptr stagequeue::pop(size_t wait_ms)
  *      analysis.
  */
 bool stagequeue::rollback(const std::string_view& path, const std::function<bool(item::ptr&)>& rollback_fn,
-                          const logging_handler::ptr& p_logger, const std::function<bool()>& is_stop_fn)
+                          const logging_handler::ptr& p_logger, const std::function<bool()>& is_stop_fn,
+                          std::pmr::memory_resource* p_mem_res)
 {
     if (path.empty()) {
         GUT_LOG_ERROR(p_logger, "Stage queue directory path is empty");
         return false;
     }
 
+    if (! p_mem_res) {
+        p_mem_res = std::pmr::get_default_resource();
+    }
     std::pmr::synchronized_pool_resource dir_pool{
-        std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}
+        std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}, p_mem_res
     };
 
-    details::fq::cleaner cleaner(dir_pool, is_stop_fn);
+    details::fq::cleaner cleaner(dir_pool, p_mem_res, is_stop_fn);
 
-    details::fq::queue input(make_queue_path(path, "input"), cleaner, dir_pool, p_logger, is_stop_fn);
+    details::fq::queue input(make_queue_path(path, "input"), cleaner, dir_pool, p_mem_res, p_logger, is_stop_fn);
     details::fq::sink_queue dead(make_queue_path(path, "dead"), dir_pool, p_logger, is_stop_fn);
-    details::fq::queue proc(make_queue_path(path, "proc"), cleaner, dir_pool, p_logger, is_stop_fn);
+    details::fq::queue proc(make_queue_path(path, "proc"), cleaner, dir_pool, p_mem_res, p_logger, is_stop_fn);
 
     if (! input.open() || ! proc.open() || ! dead.open()) {
         GUT_LOG_ERROR(p_logger, "Failed to open input, proc or dead directory");

@@ -65,7 +65,7 @@ public:
 
     fq::queue make_fq(const std::string& path)
     {
-        return fq::queue(path, m_cleaner, m_dir_pool, m_p_logger, []() -> bool { return false; });
+        return fq::queue(path, m_cleaner, m_dir_pool, std::pmr::get_default_resource(), m_p_logger, []() -> bool { return false; });
     }
 
     gut::logging_handler::ptr& logger() { return m_p_logger; }
@@ -87,7 +87,7 @@ private:
     std::filesystem::path m_root_path;
     std::filesystem::path m_work_path;
     std::pmr::synchronized_pool_resource m_dir_pool{std::pmr::pool_options{256, sizeof(details::tmp_dir)}};
-    details::fq::cleaner m_cleaner{m_dir_pool, []() -> bool { return false; }};
+    details::fq::cleaner m_cleaner{m_dir_pool, std::pmr::get_default_resource(), []() -> bool { return false; }};
     gut::logging_handler::ptr m_p_logger;
 };
 

@@ -64,10 +64,12 @@ public:
     /// \brief  Constructs a reading tail bound to the stage nook directory.
     /// \param  nook_dir - absolute path to the target stage directory.
     /// \param  cleaner - shared cleaner instance for removing exhausted rotation directories.
+    /// \param  p_mem_res - upstream memory resource backing internal pools.
     /// \param  p_logger - the logging handler pointer.
     /// \param  is_stop_fn - a functor for interrupting operations when an application shuts down.
     tail(const directory& nook_dir, cleaner& clnr, std::pmr::synchronized_pool_resource& dir_pool,
-         const logging_handler::ptr& p_logger, const std::function<bool()>& is_stop_fn);
+         std::pmr::memory_resource* p_mem_res, const logging_handler::ptr& p_logger,
+         const std::function<bool()>& is_stop_fn);
 
     /// \brief  Unregisters filesystem watches and releases all held directory handles.
     ~tail();

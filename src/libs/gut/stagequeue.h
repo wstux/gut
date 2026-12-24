@@ -27,6 +27,7 @@
 
 #include <functional>
 #include <memory>
+#include <memory_resource>
 #include <string>
 #include <string_view>
 
@@ -140,35 +141,43 @@ public:
     /// \param  secs_offset - minimum age in seconds before an unlocked file in 'proc' can be purged.
     /// \param  path - the path to the queue's root directory.
     /// \param  is_stop_fn - a functor for interrupting operations when an application shuts down.
+    /// \param  p_mem_res - upstream memory resource for internal pools.
     /// \return true if all eligible garbage was removed; false otherwise.
     static bool cleanup_garbage(int secs_offset, const std::string_view& path,
-                                const std::function<bool()>& is_stop_fn, const std::string_view& out_path = std::string_view());
+                                const std::function<bool()>& is_stop_fn, const std::string_view& out_path = std::string_view(),
+                                std::pmr::memory_resource* p_mem_res = std::pmr::get_default_resource());
 
     /// \brief  Creates a queue.
     /// \param  path - the path to the queue's root directory.
     /// \param  is_stop_fn - a functor for interrupting operations when an application shuts down.
     /// \param  p_logger - a pointer to a logging handler.
+    /// \param  p_mem_res - upstream memory resource for internal pools.
     /// \return A pointer to an initialized queue, or nullptr in case of an error.
     static ptr create_queue(const std::string_view& path, const std::function<bool()>& is_stop_fn,
-                            logging_handler::ptr p_logger = logging_handler::ptr());
+                            logging_handler::ptr p_logger = logging_handler::ptr(),
+                            std::pmr::memory_resource* p_mem_res = std::pmr::get_default_resource());
 
     /// \brief  Creating a queue associated with a destination output queue.
     /// \param  path - the path to the queue's root directory.
     /// \param  out_path - the path to the root directory of the target recipient queue.
     /// \param  is_stop_fn - a functor for interrupting operations when an application shuts down.
     /// \param  p_logger - a pointer to a logging handler.
+    /// \param  p_mem_res - upstream memory resource for internal pools.
     /// \return A pointer to an initialized queue, or nullptr in case of an error.
     static ptr create_queue(const std::string_view& path, const std::string_view& out_path,
-                            const std::function<bool()>& is_stop_fn, logging_handler::ptr p_logger = logging_handler::ptr());
+                            const std::function<bool()>& is_stop_fn, logging_handler::ptr p_logger = logging_handler::ptr(),
+                            std::pmr::memory_resource* p_mem_res = std::pmr::get_default_resource());
 
     /// \brief  Restores dangling items from the proc directory back to input.
     /// \param  path - the root path of the queue.
     /// \param  rollback_fn - predicate for processing the element before rolling back.
     /// \param  p_logger - a pointer to a logging handler.
     /// \param  is_stop_fn - a functor for interrupting operations when an application shuts down.
+    /// \param  p_mem_res - upstream memory resource for internal pools.
     /// \return true if all found elements were successfully rolled back, otherwise, false.
     static bool rollback(const std::string_view& path, const std::function<bool(item::ptr&)>& rollback_fn,
-                         const logging_handler::ptr& p_logger, const std::function<bool()>& is_stop_fn);
+                         const logging_handler::ptr& p_logger, const std::function<bool()>& is_stop_fn,
+                         std::pmr::memory_resource* p_mem_res = std::pmr::get_default_resource());
 
 private:
     struct private_data;
@@ -176,20 +185,21 @@ private:
 #if defined(GUT_QUEUE_STAGEQUEUE_SIZE)
     static constexpr std::size_t k_private_data_size = GUT_QUEUE_STAGEQUEUE_SIZE;
 #else
-    static constexpr std::size_t k_private_data_size = 2968;
+    static constexpr std::size_t k_private_data_size = 2976;
 #endif
 
 private:
     friend ptr std::make_unique<stagequeue>(const std::string_view&,
-        const std::function<bool()>&, ::wstux::gut::logging_handler::ptr&&);
+        const std::function<bool()>&, ::wstux::gut::logging_handler::ptr&&, std::pmr::memory_resource*&);
     friend ptr std::make_unique<stagequeue>(const std::string_view&,
-        const std::string_view&, const std::function<bool()>&, ::wstux::gut::logging_handler::ptr&&);
+        const std::string_view&, const std::function<bool()>&, ::wstux::gut::logging_handler::ptr&&, std::pmr::memory_resource*&);
 
     stagequeue(const std::string_view& path, const std::function<bool()>& is_stop_fn,
-               logging_handler::ptr&& p_logger);
+               logging_handler::ptr&& p_logger, std::pmr::memory_resource* p_mem_res);
 
     stagequeue(const std::string_view& path, const std::string_view& out_path,
-               const std::function<bool()>& is_stop_fn, logging_handler::ptr&& p_logger);
+               const std::function<bool()>& is_stop_fn, logging_handler::ptr&& p_logger,
+               std::pmr::memory_resource* p_mem_res);
 
     bool open();
 

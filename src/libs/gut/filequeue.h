@@ -27,6 +27,7 @@
 
 #include <functional>
 #include <memory>
+#include <memory_resource>
 #include <string>
 #include <string_view>
 
@@ -67,13 +68,14 @@ public:
 
     /// \brief  Creating a queue.
     /// \param  path - the path to the queue's root directory.
-    /// \param  is_stop_fn - a functor for interrupting blocking operations when
-    ///     an application shuts down.
+    /// \param  is_stop_fn - a functor for interrupting blocking operations when an application shuts down.
+    /// \param  p_mem_res - upstream memory resource for internal pools.
     /// \return A pointer to an initialized queue, or nullptr in case of an error.
     /// \details    Creates a directory structure at the specified path, configures
     ///     access permissions, and opens them.
     static ptr create_queue(const std::string_view& path, const std::function<bool()>& is_stop_fn,
-                            logging_handler::ptr p_logger = logging_handler::ptr());
+                            logging_handler::ptr p_logger = logging_handler::ptr(),
+                            std::pmr::memory_resource* p_mem_res = std::pmr::get_default_resource());
 
 private:
     struct private_data;
@@ -86,9 +88,11 @@ private:
 
 private:
     friend filequeue;
-    friend ptr std::make_unique<sink_filequeue>(const std::string_view&, const std::function<bool()>&, ::wstux::gut::logging_handler::ptr&&);
+    friend ptr std::make_unique<sink_filequeue>(const std::string_view&, const std::function<bool()>&,
+                                                ::wstux::gut::logging_handler::ptr&&, std::pmr::memory_resource*&);
 
-    sink_filequeue(const std::string_view& path, const std::function<bool()>& is_stop_fn, logging_handler::ptr&& p_logger);
+    sink_filequeue(const std::string_view& path, const std::function<bool()>& is_stop_fn,
+                   logging_handler::ptr&& p_logger, std::pmr::memory_resource* p_mem_res);
 
     private_data& impl() noexcept;
 
@@ -156,17 +160,19 @@ public:
     /// \return true if the element was successfully pushed, otherwise false.
     bool push(item::ptr& p_item);
 
-    static bool cleanup_garbage(int secs_offset, const std::string_view& path, const std::function<bool()>& is_stop_fn, bool remove_files);
+    static bool cleanup_garbage(int secs_offset, const std::string_view& path, const std::function<bool()>& is_stop_fn,
+                                bool remove_files, std::pmr::memory_resource* p_mem_res = std::pmr::get_default_resource());
 
     /// \brief  Creating a queue.
     /// \param  path - the path to the queue's root directory.
-    /// \param  is_stop_fn - a functor for interrupting blocking operations when
-    ///     an application shuts down.
+    /// \param  is_stop_fn - a functor for interrupting blocking operations when an application shuts down.
+    /// \param  p_mem_res - upstream memory resource for internal pools.
     /// \return A pointer to an initialized queue, or nullptr in case of an error.
     /// \details    Creates a directory structure at the specified path, configures
     ///     access permissions, and opens them.
     static ptr create_queue(const std::string_view& path, const std::function<bool()>& is_stop_fn,
-                            logging_handler::ptr p_logger = logging_handler::ptr());
+                            logging_handler::ptr p_logger = logging_handler::ptr(),
+                            std::pmr::memory_resource* p_mem_res = std::pmr::get_default_resource());
 
 private:
     struct private_data;
@@ -174,13 +180,15 @@ private:
 #if defined(GUT_QUEUE_FILEQUEUE_SIZE)
     static constexpr std::size_t k_queue_size = GUT_QUEUE_FILEQUEUE_SIZE;
 #else
-    static constexpr std::size_t k_queue_size = 2648;
+    static constexpr std::size_t k_queue_size = 2656;
 #endif
 
 private:
-    friend ptr std::make_unique<filequeue>(const std::string_view&, const std::function<bool()>&, ::wstux::gut::logging_handler::ptr&&);
+    friend ptr std::make_unique<filequeue>(const std::string_view&, const std::function<bool()>&,
+                                           ::wstux::gut::logging_handler::ptr&&, std::pmr::memory_resource*&);
 
-    filequeue(const std::string_view& path, const std::function<bool()>& is_stop_fn, logging_handler::ptr&& p_logger);
+    filequeue(const std::string_view& path, const std::function<bool()>& is_stop_fn,
+              logging_handler::ptr&& p_logger, std::pmr::memory_resource* p_mem_res);
 
     bool open();
 
