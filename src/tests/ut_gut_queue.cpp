@@ -374,6 +374,39 @@ TEST_F(queue_fixture, rotation_race)
     EXPECT_EQ(total_read.load(), k_expected_total);
 }
 
+TEST_F(queue_fixture, custom_pmr_resource)
+{
+    const std::filesystem::path rqueue_dir = root_path() / "pmr_rq";
+    const std::filesystem::path wqueue_dir = root_path() / "pmr_wq";
+
+    alignas(std::max_align_t) std::array<std::byte, 512 * 1024> stack_buffer;
+    std::pmr::monotonic_buffer_resource mono_res(
+        stack_buffer.data(), stack_buffer.size(), std::pmr::null_memory_resource());
+
+    gut::stagequeue::ptr rq = gut::stagequeue::create_queue(
+        rqueue_dir.string(), []() -> bool { return false; }, nullptr, &mono_res);
+    gut::stagequeue::ptr wq = gut::stagequeue::create_queue(
+        wqueue_dir.string(), rq->path(), []() -> bool { return false; }, nullptr, &mono_res);
+
+    ASSERT_TRUE(rq);
+    ASSERT_TRUE(wq);
+
+    constexpr size_t k_items_count = 2000;
+    for (size_t i = 0; i < k_items_count; ++i) {
+        gut::stageitem::ptr w_item = wq->create();
+        ASSERT_TRUE(w_item);
+        ASSERT_TRUE(w_item->commit());
+    }
+
+    size_t read_count = 0;
+    while (gut::stageitem::ptr r_item = rq->pop(0)) {
+        ASSERT_TRUE(r_item->commit());
+        ++read_count;
+    }
+
+    EXPECT_EQ(read_count, k_items_count);
+}
+
 int main(int argc, char** argv)
 {
     testing::InitGoogleTest(&argc, argv);

@@ -87,16 +87,42 @@ private:
     static constexpr std::size_t k_required_bytes = k_payload_bytes + k_alignment - 1;
 
     using storage_type = std::conditional_t<Policy == pool_storage_policy::vector,
-        std::vector<std::byte>, std::array<std::byte, k_required_bytes>>;
+        std::pmr::vector<std::byte>, std::array<std::byte, k_required_bytes>>;
 
 public:
     /// \brief  Constructs the pool and initializes the intrusive free list of N slots.
+    template<pool_storage_policy P = Policy, std::enable_if_t<P == pool_storage_policy::array, int> = 0>
     unsynchronized_pool_resource()
     {
         if constexpr (Policy == pool_storage_policy::vector) {
             m_pool.resize(k_required_bytes);
         }
 
+        void* aligned_ptr = m_pool.data();
+        std::size_t space = m_pool.size();
+        [[maybe_unused]] void* res = std::align(k_alignment, k_payload_bytes, aligned_ptr, space);
+        assert(res != nullptr && "Failed to align pool buffer");
+
+        m_buffer = static_cast<std::byte*>(aligned_ptr);
+
+        for (std::size_t i = 0; i < N - 1; ++i) {
+            std::byte* current = m_buffer + i * k_block_size;
+            void* next = m_buffer + (i + 1) * k_block_size;
+            std::memcpy(current, &next, sizeof(void*));
+        }
+        std::byte* last = m_buffer + (N - 1) * k_block_size;
+        void* null_next = nullptr;
+        std::memcpy(last, &null_next, sizeof(void*));
+        m_available_list = m_buffer;
+    }
+
+    /// \brief  Constructs the pool and initializes the intrusive free list of N slots.
+    /// \param  p_upstream - upstream memory resource used to allocate the backing vector.
+    template<pool_storage_policy P = Policy, std::enable_if_t<P == pool_storage_policy::vector, int> = 0>
+    explicit unsynchronized_pool_resource(std::pmr::memory_resource* p_upstream)
+        : m_pool(k_required_bytes, p_upstream)
+    {
+        assert(p_upstream != nullptr);
         void* aligned_ptr = m_pool.data();
         std::size_t space = m_pool.size();
         [[maybe_unused]] void* res = std::align(k_alignment, k_payload_bytes, aligned_ptr, space);
@@ -193,6 +219,16 @@ private:
         const std::uintptr_t begin = reinterpret_cast<std::uintptr_t>(m_buffer);
         const std::uintptr_t end = begin + k_payload_bytes;
         return addr >= begin && addr < end;
+    }
+
+    static storage_type create_storage([[maybe_unused]] std::pmr::memory_resource* p_upstream)
+    {
+        if constexpr (Policy == pool_storage_policy::vector) {
+            assert(p_upstream != nullptr && "Upstream memory_resource must not be null");
+            return std::pmr::vector<std::byte>(k_required_bytes, p_upstream);
+        } else {
+            return storage_type{};
+        }
     }
 
 private:

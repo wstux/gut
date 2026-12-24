@@ -133,7 +133,7 @@ TEST(unsynchronized_pool_resource, array_policy)
 TEST(unsynchronized_pool_resource, vector_policy)
 {
     object::alive_count = 0;
-    pmr::unsynchronized_pool_resource<object, 4, pmr::pool_storage_policy::vector> pool;
+    pmr::unsynchronized_pool_resource<object, 4, pmr::pool_storage_policy::vector> pool(std::pmr::get_default_resource());
 
     EXPECT_EQ(pool.capacity(), 4u);
     EXPECT_EQ(pool.active_count(), 0u);
