@@ -84,7 +84,7 @@ public:
 
     fq::tail make_tail()
     {
-        return fq::tail(*m_p_work_dir, m_cleaner, m_dir_pool, m_p_logger, []() { return false; });
+        return fq::tail(*m_p_work_dir, m_cleaner, m_dir_pool, std::pmr::get_default_resource(), m_p_logger, []() { return false; });
     }
 
     details::tmp_dir::ptr make_tmp_dir(const std::string& dir_name, const int parent_fd) const

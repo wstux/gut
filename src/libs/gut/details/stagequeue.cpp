@@ -74,7 +74,7 @@ struct stagequeue::private_data final
                  const logging_handler::ptr& p_logger, std::pmr::memory_resource* p_mem_res)
         : dir_pool(std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}, p_mem_res)
         , cleaner(dir_pool, p_mem_res, is_stop_fn)
-        , input(make_queue_path(path, "input"), cleaner, dir_pool, p_logger, is_stop_fn)
+        , input(make_queue_path(path, "input"), cleaner, dir_pool, p_mem_res, p_logger, is_stop_fn)
         , proc(make_queue_path(path, "proc"), dir_pool, p_logger, is_stop_fn)
         , output(make_queue_path(path, "output"), dir_pool, p_logger, is_stop_fn)
     {}
@@ -84,7 +84,7 @@ struct stagequeue::private_data final
                  std::pmr::memory_resource* p_mem_res)
         : dir_pool(std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}, p_mem_res)
         , cleaner(dir_pool, p_mem_res, is_stop_fn)
-        , input(make_queue_path(path, "input"), cleaner, dir_pool, p_logger, is_stop_fn)
+        , input(make_queue_path(path, "input"), cleaner, dir_pool, p_mem_res, p_logger, is_stop_fn)
         , proc(make_queue_path(path, "proc"), dir_pool, p_logger, is_stop_fn)
         , output(make_queue_path(out_path, "input"), dir_pool, p_logger, is_stop_fn)
     {}
@@ -328,9 +328,9 @@ bool stagequeue::rollback(const std::string_view& path, const std::function<bool
 
     details::fq::cleaner cleaner(dir_pool, p_mem_res, is_stop_fn);
 
-    details::fq::queue input(make_queue_path(path, "input"), cleaner, dir_pool, p_logger, is_stop_fn);
+    details::fq::queue input(make_queue_path(path, "input"), cleaner, dir_pool, p_mem_res, p_logger, is_stop_fn);
     details::fq::sink_queue dead(make_queue_path(path, "dead"), dir_pool, p_logger, is_stop_fn);
-    details::fq::queue proc(make_queue_path(path, "proc"), cleaner, dir_pool, p_logger, is_stop_fn);
+    details::fq::queue proc(make_queue_path(path, "proc"), cleaner, dir_pool, p_mem_res, p_logger, is_stop_fn);
 
     if (! input.open() || ! proc.open() || ! dead.open()) {
         GUT_LOG_ERROR(p_logger, "Failed to open input, proc or dead directory");

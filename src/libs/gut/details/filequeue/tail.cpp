@@ -273,14 +273,15 @@ void tail::primary_tier::reload()
 // class tail
 
 tail::tail(const directory& nook_dir, cleaner& clnr, std::pmr::synchronized_pool_resource& dir_pool,
-           const logging_handler::ptr& p_logger, const std::function<bool()>& is_stop_fn)
+           std::pmr::memory_resource* p_mem_res, const logging_handler::ptr& p_logger,
+           const std::function<bool()>& is_stop_fn)
     : m_nook_dir(nook_dir)
     , m_p_logger(p_logger)
     , m_is_stop_fn(is_stop_fn)
     , m_cleaner(clnr)
     , m_dir_pool(dir_pool)
     , m_root_wd(-1)
-    , m_node_pool(std::pmr::pool_options{/*max_blocks_per_chunk*/4096, /*largest_required_pool_block*/64})
+    , m_node_pool(std::pmr::pool_options{/*max_blocks_per_chunk*/4096, /*largest_required_pool_block*/64}, p_mem_res)
     , m_primary_pool(&m_node_pool)
 {
     static_assert(notifier::k_max_watches == (1 + k_primary_dirs_limit + k_primary_dirs_limit * k_active_dirs_limit));

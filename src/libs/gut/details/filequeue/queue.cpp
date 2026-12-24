@@ -133,13 +133,14 @@ bool sink_queue::push_item(entry& e)
 // class queue
 
 queue::queue(const std::string_view& nook_dir, cleaner& clnr, std::pmr::synchronized_pool_resource& dir_pool,
-             const logging_handler::ptr& p_logger, const std::function<bool()>& is_stop_fn)
+             std::pmr::memory_resource* p_mem_res, const logging_handler::ptr& p_logger,
+             const std::function<bool()>& is_stop_fn)
     : m_is_stop_fn(is_stop_fn)
     , m_nook_dir(nook_dir)
     , m_p_logger(p_logger)
     , m_cleaner(clnr)
     , m_queue_head(m_nook_dir, dir_pool, m_p_logger, m_is_stop_fn)
-    , m_queue_tail(m_nook_dir, m_cleaner, dir_pool, m_p_logger, m_is_stop_fn)
+    , m_queue_tail(m_nook_dir, m_cleaner, dir_pool, p_mem_res, m_p_logger, m_is_stop_fn)
 {}
 
 queue::~queue()

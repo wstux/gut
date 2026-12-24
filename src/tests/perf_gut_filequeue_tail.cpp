@@ -159,7 +159,8 @@ public:
         }
         p_ctx->p_cleaner = std::make_shared<fq::cleaner>(m_dir_pool, std::pmr::get_default_resource(), []() -> bool { return false; });
         p_ctx->p_tail =
-            std::make_shared<fq::tail>(*(p_ctx->p_nook_dir), *(p_ctx->p_cleaner), m_dir_pool, m_p_logging_handler, []() -> bool { return false; });
+            std::make_shared<fq::tail>(*(p_ctx->p_nook_dir), *(p_ctx->p_cleaner), m_dir_pool, std::pmr::get_default_resource(),
+                                       m_p_logging_handler, []() -> bool { return false; });
         if (! p_ctx->p_tail->start()) {
             return nullptr;
         }

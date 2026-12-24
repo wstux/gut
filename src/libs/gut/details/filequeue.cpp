@@ -167,7 +167,7 @@ struct filequeue::private_data final
                  const logging_handler::ptr& p_logger, std::pmr::memory_resource* p_mem_res)
         : dir_pool(std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}, p_mem_res)
         , cleaner(dir_pool, p_mem_res, is_stop_fn)
-        , queue(path, cleaner, dir_pool, p_logger, is_stop_fn)
+        , queue(path, cleaner, dir_pool, p_mem_res, p_logger, is_stop_fn)
     {}
 
     std::pmr::synchronized_pool_resource dir_pool;
