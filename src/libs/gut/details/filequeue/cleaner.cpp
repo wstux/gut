@@ -214,10 +214,10 @@ bool cleanup_primary_dir(cleaner& clnr, const tmp_dir::ptr& p_parent, bool remov
 
 } // <anonymous> namespace
 
-cleaner::cleaner(std::pmr::synchronized_pool_resource& dir_pool, std::function<bool()> is_stop_fn)
+cleaner::cleaner(std::pmr::synchronized_pool_resource& dir_pool, std::pmr::memory_resource* p_mem_res, std::function<bool()> is_stop_fn)
     : m_is_stop_fn(std::move(is_stop_fn))
     , m_dir_pool(dir_pool)
-    , m_node_pool(std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/64})
+    , m_node_pool(std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/64}, p_mem_res)
     , m_dir_queue(&m_node_pool)
 {}
 
@@ -251,7 +251,7 @@ bool cleaner::cleanup(int dir_gap_seconds, int file_gap_seconds)
  *      - When remove_files is true, unlocked files older than file_gap_seconds are purged.
  */
 bool cleaner::cleanup(const std::string_view& nook_path, int dir_gap_seconds, int file_gap_seconds,
-                      bool remove_files, const std::function<bool()>& is_stop_fn)
+                      bool remove_files, std::pmr::memory_resource* p_mem_res, const std::function<bool()>& is_stop_fn)
 {
     directory root_dir(nook_path);
     if (! root_dir.open()) {
@@ -269,7 +269,7 @@ bool cleaner::cleanup(const std::string_view& nook_path, int dir_gap_seconds, in
         std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}
     };
 
-    cleaner clnr(dir_pool, is_stop_fn);
+    cleaner clnr(dir_pool, p_mem_res, is_stop_fn);
     while (struct ::dirent* p_ent = reader.readdir()) {
         const std::string_view entry_name = p_ent->d_name;
         if (entry_name == "." || entry_name == "..") {

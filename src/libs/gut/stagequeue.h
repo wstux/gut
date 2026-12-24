@@ -141,9 +141,11 @@ public:
     /// \param  secs_offset - minimum age in seconds before an unlocked file in 'proc' can be purged.
     /// \param  path - the path to the queue's root directory.
     /// \param  is_stop_fn - a functor for interrupting operations when an application shuts down.
+    /// \param  p_mem_res - upstream memory resource for internal pools.
     /// \return true if all eligible garbage was removed; false otherwise.
     static bool cleanup_garbage(int secs_offset, const std::string_view& path,
-                                const std::function<bool()>& is_stop_fn, const std::string_view& out_path = std::string_view());
+                                const std::function<bool()>& is_stop_fn, const std::string_view& out_path = std::string_view(),
+                                std::pmr::memory_resource* p_mem_res = std::pmr::get_default_resource());
 
     /// \brief  Creates a queue.
     /// \param  path - the path to the queue's root directory.

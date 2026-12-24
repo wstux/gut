@@ -166,7 +166,7 @@ struct filequeue::private_data final
     private_data(const std::string_view& path, const std::function<bool()>& is_stop_fn,
                  const logging_handler::ptr& p_logger, std::pmr::memory_resource* p_mem_res)
         : dir_pool(std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}, p_mem_res)
-        , cleaner(dir_pool, is_stop_fn)
+        , cleaner(dir_pool, p_mem_res, is_stop_fn)
         , queue(path, cleaner, dir_pool, p_logger, is_stop_fn)
     {}
 
@@ -196,9 +196,10 @@ filequeue::~filequeue()
     impl().~private_data();
 }
 
-bool filequeue::cleanup_garbage(int secs_offset, const std::string_view& path, const std::function<bool()>& is_stop_fn, bool remove_files)
+bool filequeue::cleanup_garbage(int secs_offset, const std::string_view& path, const std::function<bool()>& is_stop_fn,
+                                bool remove_files, std::pmr::memory_resource* p_mem_res)
 {
-    return details::fq::cleaner::cleanup(path, 0, secs_offset, remove_files, is_stop_fn);
+    return details::fq::cleaner::cleanup(path, 0, secs_offset, remove_files, p_mem_res, is_stop_fn);
 }
 
 filequeue::item::ptr filequeue::create()

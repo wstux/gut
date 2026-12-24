@@ -160,7 +160,8 @@ public:
     /// \return true if the element was successfully pushed, otherwise false.
     bool push(item::ptr& p_item);
 
-    static bool cleanup_garbage(int secs_offset, const std::string_view& path, const std::function<bool()>& is_stop_fn, bool remove_files);
+    static bool cleanup_garbage(int secs_offset, const std::string_view& path, const std::function<bool()>& is_stop_fn,
+                                bool remove_files, std::pmr::memory_resource* p_mem_res = std::pmr::get_default_resource());
 
     /// \brief  Creating a queue.
     /// \param  path - the path to the queue's root directory.

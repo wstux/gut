@@ -73,7 +73,7 @@ struct stagequeue::private_data final
     private_data(const std::string_view& path, const std::function<bool()>& is_stop_fn,
                  const logging_handler::ptr& p_logger, std::pmr::memory_resource* p_mem_res)
         : dir_pool(std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}, p_mem_res)
-        , cleaner(dir_pool, is_stop_fn)
+        , cleaner(dir_pool, p_mem_res, is_stop_fn)
         , input(make_queue_path(path, "input"), cleaner, dir_pool, p_logger, is_stop_fn)
         , proc(make_queue_path(path, "proc"), dir_pool, p_logger, is_stop_fn)
         , output(make_queue_path(path, "output"), dir_pool, p_logger, is_stop_fn)
@@ -83,7 +83,7 @@ struct stagequeue::private_data final
                  const std::function<bool()>& is_stop_fn, const logging_handler::ptr& p_logger,
                  std::pmr::memory_resource* p_mem_res)
         : dir_pool(std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}, p_mem_res)
-        , cleaner(dir_pool, is_stop_fn)
+        , cleaner(dir_pool, p_mem_res, is_stop_fn)
         , input(make_queue_path(path, "input"), cleaner, dir_pool, p_logger, is_stop_fn)
         , proc(make_queue_path(path, "proc"), dir_pool, p_logger, is_stop_fn)
         , output(make_queue_path(out_path, "input"), dir_pool, p_logger, is_stop_fn)
@@ -136,16 +136,20 @@ stagequeue::~stagequeue()
  *      purges unlocked stale files in 'proc', and deletes any malformed entries whose
  *      names do not conform to internal naming rules.
  */
-bool stagequeue::cleanup_garbage(int secs_offset, const std::string_view& path,
-                                 const std::function<bool()>& is_stop_fn, const std::string_view& out_path)
+bool stagequeue::cleanup_garbage(int secs_offset, const std::string_view& path, const std::function<bool()>& is_stop_fn,
+                                 const std::string_view& out_path, std::pmr::memory_resource* p_mem_res)
 {
+    if (! p_mem_res) {
+        p_mem_res = std::pmr::get_default_resource();
+    }
+
     bool is_ok = true;
-    is_ok &= details::fq::cleaner::cleanup(make_queue_path(path, "input"), 0, secs_offset, false, is_stop_fn);
-    is_ok &= details::fq::cleaner::cleanup(make_queue_path(path, "proc"), 0, secs_offset, true, is_stop_fn);
+    is_ok &= details::fq::cleaner::cleanup(make_queue_path(path, "input"), 0, secs_offset, false, p_mem_res, is_stop_fn);
+    is_ok &= details::fq::cleaner::cleanup(make_queue_path(path, "proc"), 0, secs_offset, true, p_mem_res, is_stop_fn);
     if (! out_path.empty()) {
-        is_ok &= details::fq::cleaner::cleanup(make_queue_path(out_path, "input"), 0, secs_offset, false, is_stop_fn);
+        is_ok &= details::fq::cleaner::cleanup(make_queue_path(out_path, "input"), 0, secs_offset, false, p_mem_res, is_stop_fn);
     } else {
-        is_ok &= details::fq::cleaner::cleanup(make_queue_path(path, "output"), 0, secs_offset, false, is_stop_fn);
+        is_ok &= details::fq::cleaner::cleanup(make_queue_path(path, "output"), 0, secs_offset, false, p_mem_res, is_stop_fn);
     }
     return is_ok;
 }
@@ -322,7 +326,7 @@ bool stagequeue::rollback(const std::string_view& path, const std::function<bool
         std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}, p_mem_res
     };
 
-    details::fq::cleaner cleaner(dir_pool, is_stop_fn);
+    details::fq::cleaner cleaner(dir_pool, p_mem_res, is_stop_fn);
 
     details::fq::queue input(make_queue_path(path, "input"), cleaner, dir_pool, p_logger, is_stop_fn);
     details::fq::sink_queue dead(make_queue_path(path, "dead"), dir_pool, p_logger, is_stop_fn);

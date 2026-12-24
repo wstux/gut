@@ -181,7 +181,7 @@ TEST_F(cleaner_fixture, remove_dir)
     std::pmr::synchronized_pool_resource dir_pool{
         std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}
     };
-    fq::cleaner cleaner(dir_pool, []() -> bool { return false; });
+    fq::cleaner cleaner(dir_pool, std::pmr::get_default_resource(), []() -> bool { return false; });
     const std::string dir_name = "000000001";
     //details::tmp_dir::ptr p_dir = create_dir("000000001");
 
@@ -195,7 +195,7 @@ TEST_F(cleaner_fixture, non_empty_dir)
     std::pmr::synchronized_pool_resource dir_pool{
         std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}
     };
-    fq::cleaner cleaner(dir_pool, []() -> bool { return false; });
+    fq::cleaner cleaner(dir_pool, std::pmr::get_default_resource(), []() -> bool { return false; });
     const std::string dir_name = "000000002";
     details::tmp_dir::ptr p_dir = create_dir(dir_name);
 
@@ -216,7 +216,7 @@ TEST_F(cleaner_fixture, locked_file)
     std::pmr::synchronized_pool_resource dir_pool{
         std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}
     };
-    fq::cleaner cleaner(dir_pool, []() -> bool { return false; });
+    fq::cleaner cleaner(dir_pool, std::pmr::get_default_resource(), []() -> bool { return false; });
     details::tmp_dir::ptr p_dir = create_dir("000000003");
 
     int file_fd = create_file(p_dir, "randitem3.dat");
@@ -236,7 +236,7 @@ TEST_F(cleaner_fixture, file_timeout_to_remove)
     std::pmr::synchronized_pool_resource dir_pool{
         std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}
     };
-    fq::cleaner cleaner(dir_pool, []() -> bool { return false; });
+    fq::cleaner cleaner(dir_pool, std::pmr::get_default_resource(), []() -> bool { return false; });
     details::tmp_dir::ptr p_dir = create_dir("000000004");
 
     int file_fd = create_file(p_dir, "randitem4.dat");
@@ -256,7 +256,7 @@ TEST_F(cleaner_fixture, dir_timeout_to_remove)
     std::pmr::synchronized_pool_resource dir_pool{
         std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}
     };
-    fq::cleaner cleaner(dir_pool, []() -> bool { return false; });
+    fq::cleaner cleaner(dir_pool, std::pmr::get_default_resource(), []() -> bool { return false; });
     details::tmp_dir::ptr p_dir = create_dir("000000005");
 
     cleaner.push(p_dir);
@@ -273,7 +273,7 @@ TEST_F(cleaner_fixture, cleanup_with_saving_files)
     const std::filesystem::path empty_branch = root_path() / "000000003/000000004";
     ASSERT_TRUE(std::filesystem::create_directories(empty_branch));
 
-    EXPECT_TRUE(fq::cleaner::cleanup(root_path().string(), 0, 0, false, []() -> bool { return false; }));
+    EXPECT_TRUE(fq::cleaner::cleanup(root_path().string(), 0, 0, false, std::pmr::get_default_resource(), []() -> bool { return false; }));
     EXPECT_TRUE(exists("000000001/000000002"));
     EXPECT_TRUE(exists("000000001/000000002/item_0001.dat"));
     EXPECT_FALSE(exists("000000003"));
@@ -287,7 +287,7 @@ TEST_F(cleaner_fixture, cleanup_partial_primary_dir)
     create_file(active_with_data);
     std::filesystem::create_directories(empty_active);
 
-    EXPECT_TRUE(fq::cleaner::cleanup(root_path().string(), 0, 0, false, []() -> bool { return false; }));
+    EXPECT_TRUE(fq::cleaner::cleanup(root_path().string(), 0, 0, false, std::pmr::get_default_resource(), []() -> bool { return false; }));
     EXPECT_TRUE(exists("000000010"));
     EXPECT_TRUE(exists("000000010/000000011"));
     EXPECT_TRUE(exists("000000010/000000011/item_0002.dat"));
@@ -299,7 +299,7 @@ TEST_F(cleaner_fixture, cleanup_removes_files)
     const std::filesystem::path abandoned_file = root_path() / "000000020/000000021/item_0003.dat";
     create_file(abandoned_file);
 
-    EXPECT_TRUE(fq::cleaner::cleanup(root_path().string(), 0, 0, true, []() -> bool { return false; }));
+    EXPECT_TRUE(fq::cleaner::cleanup(root_path().string(), 0, 0, true, std::pmr::get_default_resource(), []() -> bool { return false; }));
 
     EXPECT_FALSE(std::filesystem::exists(abandoned_file));
     EXPECT_FALSE(exists("000000020"));
@@ -317,7 +317,7 @@ TEST_F(cleaner_fixture, cleanup_skips_locked_and_fresh_files)
     ASSERT_TRUE(lock_fd > 0);
     ASSERT_TRUE(__GUT_LOCK_FD(lock_fd, true));
 
-    EXPECT_FALSE(fq::cleaner::cleanup(root_path().string(), 0, 60, true, []() -> bool { return false; }));
+    EXPECT_FALSE(fq::cleaner::cleanup(root_path().string(), 0, 60, true, std::pmr::get_default_resource(), []() -> bool { return false; }));
     EXPECT_TRUE(exists("000000030/000000031/item_0004.dat"));
     EXPECT_TRUE(exists("000000030/000000032/item_0005.dat"));
     EXPECT_TRUE(exists("000000030"));
@@ -335,7 +335,7 @@ TEST_F(cleaner_fixture, cleanup_garbage)
     create_file(root_path() / "000000040/000000041/invalid.txt");
     create_file(root_path() / "stray_root_file.tmp");
 
-    EXPECT_TRUE(fq::cleaner::cleanup(root_path().string(), 0, 0, false, []() -> bool { return false; }));
+    EXPECT_TRUE(fq::cleaner::cleanup(root_path().string(), 0, 0, false, std::pmr::get_default_resource(), []() -> bool { return false; }));
     EXPECT_FALSE(exists("bad_dir"));
     EXPECT_FALSE(exists("000000040/too_long_directory_name"));
     EXPECT_FALSE(exists("000000040/000000041/invalid.txt"));
@@ -352,7 +352,7 @@ TEST_F(cleaner_fixture, cleanup_locked_directory)
     ASSERT_TRUE(dir_fd > 0);
     ASSERT_TRUE(__GUT_LOCK_FD(dir_fd, false));
 
-    EXPECT_TRUE(fq::cleaner::cleanup(root_path().string(), 0, 0, false, []() -> bool { return false; }));
+    EXPECT_TRUE(fq::cleaner::cleanup(root_path().string(), 0, 0, false, std::pmr::get_default_resource(), []() -> bool { return false; }));
     EXPECT_TRUE(exists("000000050/000000051"));
 
     __GUT_UNLOCK_FD(dir_fd);
