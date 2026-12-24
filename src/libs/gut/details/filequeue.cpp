@@ -61,8 +61,9 @@ bool create_queue_dir(const std::filesystem::path& path, const logging_handler::
 
 struct sink_filequeue::private_data final
 {
-    private_data(const std::string_view& path, const std::function<bool()>& is_stop_fn, const logging_handler::ptr& p_logger)
-        : dir_pool(std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)})
+    private_data(const std::string_view& path, const std::function<bool()>& is_stop_fn,
+                 const logging_handler::ptr& p_logger, std::pmr::memory_resource* p_mem_res)
+        : dir_pool(std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}, p_mem_res)
         , queue(path, dir_pool, p_logger, is_stop_fn)
     {}
 
@@ -73,7 +74,8 @@ struct sink_filequeue::private_data final
 ////////////////////////////////////////////////////////////////////////////////
 // class sink_filequeue
 
-sink_filequeue::sink_filequeue(const std::string_view& path, const std::function<bool()>& is_stop_fn, logging_handler::ptr&& p_logger)
+sink_filequeue::sink_filequeue(const std::string_view& path, const std::function<bool()>& is_stop_fn,
+                               logging_handler::ptr&& p_logger, std::pmr::memory_resource* p_mem_res)
     : m_path(path)
     , m_is_stop_fn(is_stop_fn)
     , m_p_logger(std::move(p_logger))
@@ -81,7 +83,7 @@ sink_filequeue::sink_filequeue(const std::string_view& path, const std::function
     static_assert(sizeof(private_data) == k_queue_size, "Size mismatch");
     static_assert(alignof(private_data) <= alignof(std::max_align_t), "Over-aligned type!");
 
-    ::new (m_private_data) private_data(path, m_is_stop_fn, m_p_logger);
+    ::new (m_private_data) private_data(path, m_is_stop_fn, m_p_logger, p_mem_res);
 }
 
 sink_filequeue::~sink_filequeue()
@@ -102,7 +104,8 @@ sink_filequeue::item::ptr sink_filequeue::create()
     return p_item;
 }
 
-sink_filequeue::ptr sink_filequeue::create_queue(const std::string_view& path, const std::function<bool()>& is_stop_fn, logging_handler::ptr p_logger)
+sink_filequeue::ptr sink_filequeue::create_queue(const std::string_view& path, const std::function<bool()>& is_stop_fn,
+                                                 logging_handler::ptr p_logger, std::pmr::memory_resource* p_mem_res)
 {
     if (path.empty()) {
         GUT_LOG_ERROR(p_logger, "Sink filequeue directory path is empty");
@@ -112,8 +115,11 @@ sink_filequeue::ptr sink_filequeue::create_queue(const std::string_view& path, c
     if (! create_queue_dir(path, p_logger)) {
         return nullptr;
     }
-    //return std::make_unique<queue>(path, is_stop_fn);
-    sink_filequeue::ptr p_queue = std::make_unique<sink_filequeue>(path, is_stop_fn, std::move(p_logger));
+
+    if (! p_mem_res) {
+        p_mem_res = std::pmr::get_default_resource();
+    }
+    sink_filequeue::ptr p_queue = std::make_unique<sink_filequeue>(path, is_stop_fn, std::move(p_logger), p_mem_res);
     if (! p_queue->open()) {
         GUT_LOG_ERROR(p_queue->m_p_logger, "Failed to open sink filequeue directory %s", p_queue->m_path.c_str());
         return nullptr;
@@ -157,8 +163,9 @@ const sink_filequeue::private_data& sink_filequeue::impl() const noexcept
 
 struct filequeue::private_data final
 {
-    private_data(const std::string_view& path, const std::function<bool()>& is_stop_fn, const logging_handler::ptr& p_logger)
-        : dir_pool(std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)})
+    private_data(const std::string_view& path, const std::function<bool()>& is_stop_fn,
+                 const logging_handler::ptr& p_logger, std::pmr::memory_resource* p_mem_res)
+        : dir_pool(std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}, p_mem_res)
         , cleaner(dir_pool, is_stop_fn)
         , queue(path, cleaner, dir_pool, p_logger, is_stop_fn)
     {}
@@ -172,7 +179,8 @@ struct filequeue::private_data final
 ////////////////////////////////////////////////////////////////////////////////
 // class filequeue
 
-filequeue::filequeue(const std::string_view& path, const std::function<bool()>& is_stop_fn, logging_handler::ptr&& p_logger)
+filequeue::filequeue(const std::string_view& path, const std::function<bool()>& is_stop_fn,
+                     logging_handler::ptr&& p_logger, std::pmr::memory_resource* p_mem_res)
     : m_path(path)
     , m_is_stop_fn(is_stop_fn)
     , m_p_logger(std::move(p_logger))
@@ -180,7 +188,7 @@ filequeue::filequeue(const std::string_view& path, const std::function<bool()>& 
     static_assert(sizeof(private_data) == k_queue_size, "Size mismatch");
     static_assert(alignof(private_data) <= alignof(std::max_align_t), "Over-aligned type!");
 
-    ::new (m_private_data) private_data(path, m_is_stop_fn, m_p_logger);
+    ::new (m_private_data) private_data(path, m_is_stop_fn, m_p_logger, p_mem_res);
 }
 
 filequeue::~filequeue()
@@ -207,7 +215,7 @@ filequeue::item::ptr filequeue::create()
 }
 
 filequeue::ptr filequeue::create_queue(const std::string_view& path, const std::function<bool()>& is_stop_fn,
-                                       logging_handler::ptr p_logger)
+                                       logging_handler::ptr p_logger, std::pmr::memory_resource* p_mem_res)
 {
     if (path.empty()) {
         GUT_LOG_ERROR(p_logger, "Filequeue directory path is empty");
@@ -217,8 +225,11 @@ filequeue::ptr filequeue::create_queue(const std::string_view& path, const std::
     if (! create_queue_dir(path, p_logger)) {
         return nullptr;
     }
-    //return std::make_unique<queue>(path, is_stop_fn);
-    filequeue::ptr p_queue = std::make_unique<filequeue>(path, is_stop_fn, std::move(p_logger));
+
+    if (! p_mem_res) {
+        p_mem_res = std::pmr::get_default_resource();
+    }
+    filequeue::ptr p_queue = std::make_unique<filequeue>(path, is_stop_fn, std::move(p_logger), p_mem_res);
     if (! p_queue->open()) {
         GUT_LOG_ERROR(p_queue->m_p_logger, "Failed to open filequeue directory %s", p_queue->m_path.c_str());
         return nullptr;
