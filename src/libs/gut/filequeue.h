@@ -39,9 +39,16 @@ namespace gut {
 
 class sink_filequeue final
 {
+private:
+    struct deleter final
+    {
+        std::pmr::memory_resource* p_mem_res = nullptr;
+        void operator()(sink_filequeue* p_queue) const noexcept;
+    };
+
 public:
     using item = fileitem;
-    using ptr = std::unique_ptr<sink_filequeue>;
+    using ptr = std::unique_ptr<sink_filequeue, deleter>;
 
 public:
     ~sink_filequeue();
@@ -88,8 +95,6 @@ private:
 
 private:
     friend filequeue;
-    friend ptr std::make_unique<sink_filequeue>(const std::string_view&, const std::function<bool()>&,
-                                                ::wstux::gut::logging_handler::ptr&&, std::pmr::memory_resource*&);
 
     sink_filequeue(const std::string_view& path, const std::function<bool()>& is_stop_fn,
                    logging_handler::ptr&& p_logger, std::pmr::memory_resource* p_mem_res);
@@ -99,6 +104,9 @@ private:
     const private_data& impl() const noexcept;
 
     bool open();
+
+    template<typename... TArgs>
+    static ptr allocate_queue(std::pmr::memory_resource* p_mem_res, TArgs&&... args);
 
 private:
     const std::string m_path;
@@ -111,9 +119,16 @@ private:
 
 class filequeue final
 {
+private:
+    struct deleter final
+    {
+        std::pmr::memory_resource* p_mem_res = nullptr;
+        void operator()(filequeue* p_queue) const noexcept;
+    };
+
 public:
     using item = fileitem;
-    using ptr = std::unique_ptr<filequeue>;
+    using ptr = std::unique_ptr<filequeue, deleter>;
 
 public:
     ~filequeue();
@@ -184,9 +199,6 @@ private:
 #endif
 
 private:
-    friend ptr std::make_unique<filequeue>(const std::string_view&, const std::function<bool()>&,
-                                           ::wstux::gut::logging_handler::ptr&&, std::pmr::memory_resource*&);
-
     filequeue(const std::string_view& path, const std::function<bool()>& is_stop_fn,
               logging_handler::ptr&& p_logger, std::pmr::memory_resource* p_mem_res);
 
@@ -195,6 +207,9 @@ private:
     private_data& impl() noexcept;
 
     const private_data& impl() const noexcept;
+
+    template<typename... TArgs>
+    static ptr allocate_queue(std::pmr::memory_resource* p_mem_res, TArgs&&... args);
 
 private:
     const std::string m_path;

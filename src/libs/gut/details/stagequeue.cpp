@@ -99,6 +99,18 @@ struct stagequeue::private_data final
 };
 
 ////////////////////////////////////////////////////////////////////////////////
+// struct stagequeue::deleter
+
+void stagequeue::deleter::operator()(stagequeue* p_queue) const noexcept
+{
+    if (p_queue) {
+        assert(p_mem_res != nullptr);
+        p_queue->~stagequeue();
+        p_mem_res->deallocate(p_queue, sizeof(stagequeue), alignof(stagequeue));
+    }
+}
+
+////////////////////////////////////////////////////////////////////////////////
 // class stagequeue
 
 stagequeue::stagequeue(const std::string_view& path, const std::function<bool()>& is_stop_fn,
@@ -129,6 +141,22 @@ stagequeue::stagequeue(const std::string_view& path, const std::string_view& out
 stagequeue::~stagequeue()
 {
     impl().~private_data();
+}
+
+template<typename... TArgs>
+stagequeue::ptr stagequeue::allocate_queue(std::pmr::memory_resource* p_mem_res, TArgs&&... args)
+{
+    if (! p_mem_res) {
+        p_mem_res = std::pmr::get_default_resource();
+    }
+
+    void* p_raw = p_mem_res->allocate(sizeof(stagequeue), alignof(stagequeue));
+    try {
+        return ptr(::new (p_raw) stagequeue(std::forward<TArgs>(args)...), deleter{p_mem_res});
+    } catch (...) {
+        p_mem_res->deallocate(p_raw, sizeof(stagequeue), alignof(stagequeue));
+        throw;
+    }
 }
 
 /**
@@ -195,7 +223,7 @@ stagequeue::ptr stagequeue::create_queue(const std::string_view& path, const std
     if (! p_mem_res) {
         p_mem_res = std::pmr::get_default_resource();
     }
-    stagequeue::ptr p_queue = std::make_unique<stagequeue>(path, is_stop_fn, std::move(p_logger), p_mem_res);
+    ptr p_queue = allocate_queue(p_mem_res, path, is_stop_fn, std::move(p_logger), p_mem_res);
     if (! p_queue->open()) {
         GUT_LOG_ERROR(p_queue->m_p_logger, "Failed to open stage queue directory %s", p_queue->m_path.c_str());
         return nullptr;
@@ -245,7 +273,7 @@ stagequeue::ptr stagequeue::create_queue(const std::string_view& path, const std
     if (! p_mem_res) {
         p_mem_res = std::pmr::get_default_resource();
     }
-    stagequeue::ptr p_queue = std::make_unique<stagequeue>(path, out_path, is_stop_fn, std::move(p_logger), p_mem_res);
+    ptr p_queue = allocate_queue(p_mem_res, path, out_path, is_stop_fn, std::move(p_logger), p_mem_res);
     if (! p_queue->open()) {
         GUT_LOG_ERROR(p_queue->m_p_logger, "Failed to open stage queue directory %s", p_queue->m_path.c_str());
         return nullptr;
