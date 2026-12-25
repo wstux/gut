@@ -36,7 +36,7 @@ if (CPPCHECK_EXE)
     endif()
 
     set(_cppcheck_dir           "${CMAKE_BINARY_DIR}/__lint/cppcheck")
-    set(_cppcheck_suppressions  "${CMAKE_SOURCE_DIR}/__lint/cppcheck_suppressions.lint")
+    set(_cppcheck_suppressions  "${CMAKE_SOURCE_DIR}/lint/cppcheck_suppressions.lint")
     set(_cppcheck_src_dir       "${CMAKE_SOURCE_DIR}/src")
     set(_compile_commands       "${CMAKE_BINARY_DIR}/compile_commands.json")
 
