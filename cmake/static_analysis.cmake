@@ -30,14 +30,25 @@ find_program(CPPCHECK_EXE NAMES cppcheck DOC "cppcheck path")
 find_program(CPPCHECK_HTMLREPORT_EXE NAMES cppcheck-htmlreport DOC "cppcheck-htmlreport path")
 
 if (CPPCHECK_EXE)
+    set(_cppcheck_is_ci FALSE)
+    if (DEFINED ENV{LINT_CPP_CHECK_CI} AND NOT "$ENV{LINT_CPP_CHECK_CI}" STREQUAL "")
+        set(_cppcheck_is_ci TRUE)
+    endif()
+
     set(_cppcheck_dir           "${CMAKE_BINARY_DIR}/__lint/cppcheck")
     set(_cppcheck_suppressions  "${CMAKE_SOURCE_DIR}/__lint/cppcheck_suppressions.lint")
     set(_cppcheck_src_dir       "${CMAKE_SOURCE_DIR}/src")
     set(_compile_commands       "${CMAKE_BINARY_DIR}/compile_commands.json")
 
-    set(_cppcheck_build_dir         "${_cppcheck_dir}/build")
-    set(_cppcheck_report_dir        "${_cppcheck_dir}/report")
-    set(_cppcheck_report_error_path "${_cppcheck_dir}/cppcheck_err.xml")
+    set(_cppcheck_build_dir     "${_cppcheck_dir}/build")
+    set(_cppcheck_report_dir    "${_cppcheck_dir}/report")
+
+    set(_cppcheck_report_path   "${_cppcheck_dir}/cppcheck_err.xml")
+    set(_cppcheck_report_args   --xml)
+    if (_cppcheck_is_ci)
+        set(_cppcheck_report_path   "${_cppcheck_dir}/cppcheck_err.txt")
+        set(_cppcheck_report_args   --template=gcc --error-exitcode=1)
+    endif()
 
     # Check for the existence of the suppression file to prevent cppcheck from
     # crashing if the file has not been created.
@@ -47,12 +58,12 @@ if (CPPCHECK_EXE)
     endif()
 
     set(_html_report_cmd "")
-    if (CPPCHECK_HTMLREPORT_EXE)
+    if (CPPCHECK_HTMLREPORT_EXE AND NOT ${_cppcheck_is_ci})
         set(_proj_ver "${${PROJECT_NAME}_MAJOR_VERSION}.${${PROJECT_NAME}_MINOR_VERSION}.${${PROJECT_NAME}_PATCH_LEVEL}.${${PROJECT_NAME}_BUILD_NUMBER}")
         set(_html_report_cmd
             COMMAND ${CPPCHECK_HTMLREPORT_EXE}
                 --title "${CMAKE_PROJECT_NAME} ${_proj_ver}"
-                --file=${_cppcheck_report_error_path}
+                --file=${_cppcheck_report_path}
                 --report-dir=${_cppcheck_report_dir}
                 --source-dir=${CMAKE_SOURCE_DIR}
                 --source-encoding=UTF-8
@@ -67,13 +78,13 @@ if (CPPCHECK_EXE)
             --project=${_compile_commands}
             --file-filter=${_cppcheck_src_dir}/*
             --suppress=*:${CMAKE_BINARY_DIR}/*
+            --suppress=missingIncludeSystem
             --cppcheck-build-dir=${_cppcheck_build_dir}
             ${_suppression_arg}
             --enable=all
             --inline-suppr
-            --report-progress
-            --xml
-            --output-file=${_cppcheck_report_error_path}
+            ${_cppcheck_report_args}
+            --output-file=${_cppcheck_report_path}
         ${_html_report_cmd}
         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
         COMMENT "Running cppcheck static analysis..."
