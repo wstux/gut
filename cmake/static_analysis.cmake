@@ -26,29 +26,57 @@ include(custom_targets)
 # Cppcheck static analyzer
 ################################################################################
 
-find_program(CPPCHECK_EXE cppcheck DOC "cppcheck path")
+find_program(CPPCHECK_EXE NAMES cppcheck DOC "cppcheck path")
+find_program(CPPCHECK_HTMLREPORT_EXE NAMES cppcheck-htmlreport DOC "cppcheck-htmlreport path")
+
 if (CPPCHECK_EXE)
-    set(_cppcheck_dir           "${CMAKE_BINARY_DIR}/lint/cppcheck")
-    set(_cppcheck_suppressions  "${CMAKE_SOURCE_DIR}/lint/cppcheck_suppressions.lint")
+    set(_cppcheck_dir           "${CMAKE_BINARY_DIR}/__lint/cppcheck")
+    set(_cppcheck_suppressions  "${CMAKE_SOURCE_DIR}/__lint/cppcheck_suppressions.lint")
     set(_cppcheck_src_dir       "${CMAKE_SOURCE_DIR}/src")
+    set(_compile_commands       "${CMAKE_BINARY_DIR}/compile_commands.json")
 
-    set(_cppcheck_report_dir            "${_cppcheck_dir}/report")
-    set(_cppcheck_report_error_path     "${_cppcheck_dir}/cppcheck_err.xml")
+    set(_cppcheck_build_dir         "${_cppcheck_dir}/build")
+    set(_cppcheck_report_dir        "${_cppcheck_dir}/report")
+    set(_cppcheck_report_error_path "${_cppcheck_dir}/cppcheck_err.xml")
 
-    CustomTarget(stat_cppcheck
-        COMMAND bash -c "mkdir -p ${_cppcheck_dir}"
-        COMMAND bash -c "mkdir -p ${_cppcheck_report_dir}"
-        COMMAND cppcheck
-            #--platform=unix64
-            --language=c++
-            #--std=c++17
-            --suppressions-list=${_cppcheck_suppressions}
-            --report-progress --inline-suppr --enable=all --xml
-            #--report-progress --enable=all --xml
-            ${_cppcheck_src_dir} 2> ${_cppcheck_report_error_path}
-        COMMAND cppcheck-htmlreport --title "${CMAKE_PROJECT_NAME} ${${PROJECT_NAME}_MAJOR_VERSION}.${${PROJECT_NAME}_MINOR_VERSION}.${${PROJECT_NAME}_PATCH_LEVEL}.${${PROJECT_NAME}_BUILD_NUMBER}"
-            --file=${_cppcheck_report_error_path} --report-dir=${_cppcheck_report_dir} --source-dir=${CMAKE_SOURCE_DIR} --source-encoding=UTF-8
+    # Check for the existence of the suppression file to prevent cppcheck from
+    # crashing if the file has not been created.
+    set(_suppression_arg "")
+    if (EXISTS "${_cppcheck_suppressions}")
+        set(_suppression_arg "--suppressions-list=${_cppcheck_suppressions}")
+    endif()
+
+    set(_html_report_cmd "")
+    if (CPPCHECK_HTMLREPORT_EXE)
+        set(_proj_ver "${${PROJECT_NAME}_MAJOR_VERSION}.${${PROJECT_NAME}_MINOR_VERSION}.${${PROJECT_NAME}_PATCH_LEVEL}.${${PROJECT_NAME}_BUILD_NUMBER}")
+        set(_html_report_cmd
+            COMMAND ${CPPCHECK_HTMLREPORT_EXE}
+                --title "${CMAKE_PROJECT_NAME} ${_proj_ver}"
+                --file=${_cppcheck_report_error_path}
+                --report-dir=${_cppcheck_report_dir}
+                --source-dir=${CMAKE_SOURCE_DIR}
+                --source-encoding=UTF-8
+        )
+    endif()
+
+    CustomTarget(lint_cppcheck
+        COMMAND ${CMAKE_COMMAND} -E make_directory "${_cppcheck_dir}"
+        COMMAND ${CMAKE_COMMAND} -E make_directory "${_cppcheck_build_dir}"
+        COMMAND ${CMAKE_COMMAND} -E make_directory "${_cppcheck_report_dir}"
+        COMMAND ${CPPCHECK_EXE}
+            --project=${_compile_commands}
+            --file-filter=${_cppcheck_src_dir}/*
+            --suppress=*:${CMAKE_BINARY_DIR}/*
+            --cppcheck-build-dir=${_cppcheck_build_dir}
+            ${_suppression_arg}
+            --enable=all
+            --inline-suppr
+            --report-progress
+            --xml
+            --output-file=${_cppcheck_report_error_path}
+        ${_html_report_cmd}
         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+        COMMENT "Running cppcheck static analysis..."
         VERBATIM
     )
 endif()
