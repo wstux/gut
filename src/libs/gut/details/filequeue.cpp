@@ -91,6 +91,22 @@ sink_filequeue::~sink_filequeue()
     impl().~private_data();
 }
 
+template<typename... TArgs>
+sink_filequeue::ptr sink_filequeue::allocate_queue(std::pmr::memory_resource* p_mem_res, TArgs&&... args)
+{
+    if (! p_mem_res) {
+        p_mem_res = std::pmr::get_default_resource();
+    }
+
+    void* p_raw = p_mem_res->allocate(sizeof(sink_filequeue), alignof(sink_filequeue));
+    try {
+        return ptr(::new (p_raw) sink_filequeue(std::forward<TArgs>(args)...), deleter{p_mem_res});
+    } catch (...) {
+        p_mem_res->deallocate(p_raw, sizeof(sink_filequeue), alignof(sink_filequeue));
+        throw;
+    }
+}
+
 sink_filequeue::item::ptr sink_filequeue::create()
 {
     item::ptr p_item(item(std::as_const(m_p_logger)));
@@ -119,7 +135,7 @@ sink_filequeue::ptr sink_filequeue::create_queue(const std::string_view& path, c
     if (! p_mem_res) {
         p_mem_res = std::pmr::get_default_resource();
     }
-    sink_filequeue::ptr p_queue = std::make_unique<sink_filequeue>(path, is_stop_fn, std::move(p_logger), p_mem_res);
+    sink_filequeue::ptr p_queue = allocate_queue(p_mem_res, path, is_stop_fn, std::move(p_logger), p_mem_res);
     if (! p_queue->open()) {
         GUT_LOG_ERROR(p_queue->m_p_logger, "Failed to open sink filequeue directory %s", p_queue->m_path.c_str());
         return nullptr;
@@ -196,6 +212,22 @@ filequeue::~filequeue()
     impl().~private_data();
 }
 
+template<typename... TArgs>
+filequeue::ptr filequeue::allocate_queue(std::pmr::memory_resource* p_mem_res, TArgs&&... args)
+{
+    if (! p_mem_res) {
+        p_mem_res = std::pmr::get_default_resource();
+    }
+
+    void* p_raw = p_mem_res->allocate(sizeof(filequeue), alignof(filequeue));
+    try {
+        return ptr(::new (p_raw) filequeue(std::forward<TArgs>(args)...), deleter{p_mem_res});
+    } catch (...) {
+        p_mem_res->deallocate(p_raw, sizeof(filequeue), alignof(filequeue));
+        throw;
+    }
+}
+
 bool filequeue::cleanup_garbage(int secs_offset, const std::string_view& path, const std::function<bool()>& is_stop_fn,
                                 bool remove_files, std::pmr::memory_resource* p_mem_res)
 {
@@ -230,7 +262,7 @@ filequeue::ptr filequeue::create_queue(const std::string_view& path, const std::
     if (! p_mem_res) {
         p_mem_res = std::pmr::get_default_resource();
     }
-    filequeue::ptr p_queue = std::make_unique<filequeue>(path, is_stop_fn, std::move(p_logger), p_mem_res);
+    filequeue::ptr p_queue = allocate_queue(p_mem_res, path, is_stop_fn, std::move(p_logger), p_mem_res);
     if (! p_queue->open()) {
         GUT_LOG_ERROR(p_queue->m_p_logger, "Failed to open filequeue directory %s", p_queue->m_path.c_str());
         return nullptr;

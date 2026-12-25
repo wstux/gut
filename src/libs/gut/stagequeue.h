@@ -108,9 +108,16 @@ namespace gut {
  */
 class stagequeue final
 {
+private:
+    struct deleter final
+    {
+        std::pmr::memory_resource* p_mem_res = nullptr;
+        void operator()(stagequeue* p_queue) const noexcept;
+    };
+
 public:
     using item = stageitem;
-    using ptr = std::unique_ptr<stagequeue>;
+    using ptr = std::unique_ptr<stagequeue, deleter>;
 
 public:
     ~stagequeue();
@@ -189,11 +196,6 @@ private:
 #endif
 
 private:
-    friend ptr std::make_unique<stagequeue>(const std::string_view&,
-        const std::function<bool()>&, ::wstux::gut::logging_handler::ptr&&, std::pmr::memory_resource*&);
-    friend ptr std::make_unique<stagequeue>(const std::string_view&,
-        const std::string_view&, const std::function<bool()>&, ::wstux::gut::logging_handler::ptr&&, std::pmr::memory_resource*&);
-
     stagequeue(const std::string_view& path, const std::function<bool()>& is_stop_fn,
                logging_handler::ptr&& p_logger, std::pmr::memory_resource* p_mem_res);
 
@@ -206,6 +208,9 @@ private:
     private_data& impl() noexcept;
 
     const private_data& impl() const noexcept;
+
+    template<typename... TArgs>
+    static ptr allocate_queue(std::pmr::memory_resource* p_mem_res, TArgs&&... args);
 
 private:
     const std::string m_path;
