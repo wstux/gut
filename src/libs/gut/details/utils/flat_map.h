@@ -124,7 +124,7 @@ public:
         return {target, true};
     }
 
-    iterator erase(iterator pos) noexcept
+    iterator erase(const iterator pos) noexcept
     {
         assert(pos >= cbegin() && pos < cend() && "Invalid iterator passed to flat_map::erase");
         const size_type idx = static_cast<size_type>(pos - cbegin());

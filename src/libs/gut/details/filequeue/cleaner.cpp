@@ -401,7 +401,7 @@ bool cleaner::push(const tmp_dir::ptr& p_dir)
     return m_dir_queue.insert(p_dir).second;
 }
 
-bool cleaner::remove_file(dir_reader& reader, const char* name)
+bool cleaner::remove_file(const dir_reader& reader, const char* name)
 {
     if (::unlinkat(reader.dirfd(), name, 0) == 0) {
         return true;

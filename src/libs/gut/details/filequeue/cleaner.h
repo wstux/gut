@@ -99,7 +99,7 @@ private:
     bool perform(const tmp_dir::ptr& p_dir, int file_gap_seconds);
 
     /// \brief  Unlinks a single file relative to reader, treating ENOENT as success.
-    bool remove_file(dir_reader& reader, const char* name);
+    bool remove_file(const dir_reader& reader, const char* name);
 
 private:
     const std::function<bool()> m_is_stop_fn;

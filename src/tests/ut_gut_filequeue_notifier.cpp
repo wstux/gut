@@ -96,7 +96,7 @@ TEST_F(notifier_fixture, file_creation)
 {
     details::notifier n;
 
-    struct сontext
+    struct context
     {
         std::string captured_name;
         uint32_t captured_mask = 0;
@@ -106,7 +106,7 @@ TEST_F(notifier_fixture, file_creation)
     int wd = n.add_watch(test_dir(), IN_CREATE, &ctx,
         [](void* p_this, uint32_t mask, std::string_view name) {
             if (! name.empty()) {
-                сontext* p_ctx = static_cast<сontext*>(p_this);
+                context* p_ctx = static_cast<context*>(p_this);
                 p_ctx->callback_triggered = true;
                 p_ctx->captured_mask = mask;
                 p_ctx->captured_name = name;
@@ -134,7 +134,7 @@ TEST_F(notifier_fixture, file_creation_fetch)
 {
     details::notifier n;
 
-    struct сontext
+    struct context
     {
         std::string captured_name;
         uint32_t captured_mask = 0;
@@ -144,7 +144,7 @@ TEST_F(notifier_fixture, file_creation_fetch)
     int wd = n.add_watch(test_dir(), IN_CREATE, &ctx,
         [](void* p_this, uint32_t mask, std::string_view name) {
             if (! name.empty()) {
-                сontext* p_ctx = static_cast<сontext*>(p_this);
+                context* p_ctx = static_cast<context*>(p_this);
                 p_ctx->callback_triggered = true;
                 p_ctx->captured_mask = mask;
                 p_ctx->captured_name = name;

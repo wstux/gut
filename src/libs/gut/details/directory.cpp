@@ -61,39 +61,39 @@ bool directory::open()
     return open_dir(m_fd, AT_FDCWD, m_path.c_str());
 }
 
-int directory::openat(int dir_fd, const std::string_view& dir_name, int flags)
+int directory::openat(int parent_fd, const std::string_view& dir_name, int flags)
 {
-    int fd = RETRY_EINTR(::openat(dir_fd, dir_name.data(), flags, 0));
-    if (! __GUT_IS_OPEN_FD(fd)) {
+    int dir_fd = RETRY_EINTR(::openat(parent_fd, dir_name.data(), flags, 0));
+    if (! __GUT_IS_OPEN_FD(dir_fd)) {
         switch (errno) {
         case EINVAL:
             if (flags & O_CLOEXEC) {
                 flags &= ~O_CLOEXEC;
-                fd = directory::openat(dir_fd, dir_name, flags);
-                if (__GUT_IS_OPEN_FD(fd)) {
-                    flags = RETRY_EINTR(::fcntl(fd, F_GETFD));
-                    if ((flags == -1) || RETRY_EINTR(::fcntl(fd, F_SETFD, FD_CLOEXEC | flags))) {
-                        close(fd);
+                dir_fd = directory::openat(parent_fd, dir_name, flags);
+                if (__GUT_IS_OPEN_FD(dir_fd)) {
+                    flags = RETRY_EINTR(::fcntl(dir_fd, F_GETFD));
+                    if ((flags == -1) || RETRY_EINTR(::fcntl(dir_fd, F_SETFD, FD_CLOEXEC | flags))) {
+                        close(dir_fd);
                     }
                 }
-                return fd;
+                return dir_fd;
             } else {
-                return fd;
+                return dir_fd;
             }
             break;
         case EPERM:
             if (flags & O_NOATIME) {
                 flags &= ~O_NOATIME;
-                return directory::openat(dir_fd, dir_name, flags);
+                return directory::openat(parent_fd, dir_name, flags);
             } else {
-                return fd;
+                return dir_fd;
             }
             break;
         default:
-            return fd;
+            return dir_fd;
         }
     }
-    return fd;
+    return dir_fd;
 }
 
 bool directory::open_dir(int& fd, const int parent_fd, const std::string_view& dir_name)

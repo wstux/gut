@@ -121,8 +121,6 @@ public:
         std::filesystem::remove(m_work_path / primary_dir / active_dir / filename);
     }
 
-    const details::directory& work_dir() const { return *m_p_work_dir; }
-
 private:
     static std::filesystem::path make_tmp_dir(const std::string& prefix)
     {
