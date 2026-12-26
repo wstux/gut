@@ -35,6 +35,18 @@ if (CMAKE_VERSION VERSION_GREATER_EQUAL "3.24.0")
 endif()
 
 ################################################################################
+# Meta target
+################################################################################
+
+# Ensure the target 'externals' target exists so all third-party dependencies
+# can be built independently
+if (NOT TARGET externals)
+    CustomTarget(externals
+        COMMENT "Building all external dependencies..."
+    )
+endif()
+
+################################################################################
 # Constants
 ################################################################################
 
@@ -180,4 +192,7 @@ function(ExternalTarget EXT_TARGET_NAME)
         LIBRARIES           "${_libraries}"
         INSTALL_DIR         "${_install_dir}"
     )
+
+    # Register this external target under the target 'externals' target
+    add_dependencies(externals ${_target_name})
 endfunction()

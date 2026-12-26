@@ -124,24 +124,42 @@ if (SCAN_BUILD_EXE)
     endif()
 
     CustomTarget(lint_clang_analyzer
+        COMMAND ${CMAKE_COMMAND} -E rm -rf "${_clang_analyzer_report_dir}"
         COMMAND ${CMAKE_COMMAND} -E make_directory "${_clang_analyzer_build_dir}"
         COMMAND ${CMAKE_COMMAND} -E make_directory "${_clang_analyzer_report_dir}"
+        # 1. Configure the build for scan-build so that cmake sets up ccc-analyzer/c++-analyzer.
         COMMAND ${SCAN_BUILD_EXE}
             ${_clang_analyzer_compilers}
-            ${_clang_analyzer_mode_args}
+            -o "${_clang_analyzer_report_dir}"
             ${CMAKE_COMMAND}
                 -S "${CMAKE_SOURCE_DIR}"
                 -B "${_clang_analyzer_build_dir}"
                 -DCMAKE_BUILD_TYPE=Debug
                 -DPROJECT_C_STANDARD=${PROJECT_C_STANDARD}
                 -DPROJECT_CXX_STANDARD=${PROJECT_CXX_STANDARD}
-                -DEXTERNALS_INSTALL_DIR="${CMAKE_BINARY_DIR}/externals"
+        # 2. Build externals with an empty CCC_ANALYZER_ANALYSIS variable. Compilation is performed
+        # using clang++, but static analysis for externals is disabled
+        COMMAND ${CMAKE_COMMAND} -E env CCC_ANALYZER_ANALYSIS=
+            ${CMAKE_COMMAND}
+                --build "${_clang_analyzer_build_dir}"
+                --target externals
+                --parallel
+        # 3. Clean only the project targets (the 'clean' target does not remove built externals;
+        # however, if FetchContent is affected, we re-prime the externals without performing an analysis)
+        COMMAND ${CMAKE_COMMAND}
+            --build "${_clang_analyzer_build_dir}"
+            --target clean
+        COMMAND ${CMAKE_COMMAND} -E env CCC_ANALYZER_ANALYSIS=
+            ${CMAKE_COMMAND}
+                --build "${_clang_analyzer_build_dir}"
+                --target externals
+                --parallel
+        # 4. Run a full static analysis only for project code
         COMMAND ${SCAN_BUILD_EXE}
             ${_clang_analyzer_compilers}
             ${_clang_analyzer_mode_args}
             ${CMAKE_COMMAND}
                 --build "${_clang_analyzer_build_dir}"
-                --clean-first
                 --parallel
         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
         COMMENT "Running Clang Static Analyzer (scan-build)..."
