@@ -31,7 +31,7 @@ find_program(CPPCHECK_HTMLREPORT_EXE NAMES cppcheck-htmlreport DOC "cppcheck-htm
 
 if (CPPCHECK_EXE)
     set(_cppcheck_is_ci FALSE)
-    if (DEFINED ENV{LINT_CPP_CHECK_CI} AND NOT "$ENV{LINT_CPP_CHECK_CI}" STREQUAL "")
+    if (DEFINED ENV{LINT_CPP_ANALYZER_CI} AND NOT "$ENV{LINT_CPP_ANALYZER_CI}" STREQUAL "")
         set(_cppcheck_is_ci TRUE)
     endif()
 
@@ -95,3 +95,56 @@ endif()
 ################################################################################
 # Clang static analyzer
 ################################################################################
+
+find_program(SCAN_BUILD_EXE NAMES scan-build DOC "clang static analyzer scan-build path")
+
+if (SCAN_BUILD_EXE)
+    set(_clang_analyzer_is_ci FALSE)
+    if (DEFINED ENV{LINT_CPP_ANALYZER_CI} AND NOT "$ENV{LINT_CPP_ANALYZER_CI}" STREQUAL "")
+        set(_clang_analyzer_is_ci TRUE)
+    endif()
+
+    set(_clang_analyzer_dir         "${CMAKE_BINARY_DIR}/__lint/clang_analyzer")
+    set(_clang_analyzer_build_dir   "${_clang_analyzer_dir}/build")
+    set(_clang_analyzer_report_dir  "${_clang_analyzer_dir}/report")
+
+    set(_clang_analyzer_mode_args   -o "${_clang_analyzer_report_dir}")
+    if (_clang_analyzer_is_ci)
+        set(_clang_analyzer_mode_args   --status-bugs --no-failure-reports)
+    endif()
+
+    set(_clang_analyzer_compilers "")
+    find_program(_clang_c_compiler NAMES clang)
+    find_program(_clang_cxx_compiler NAMES clang++)
+    if (_clang_c_compiler AND _clang_cxx_compiler)
+        set(_clang_analyzer_compilers
+            --use-cc=${_clang_c_compiler}
+            --use-c++=${_clang_cxx_compiler}
+        )
+    endif()
+
+    CustomTarget(lint_clang_analyzer
+        COMMAND ${CMAKE_COMMAND} -E make_directory "${_clang_analyzer_build_dir}"
+        COMMAND ${CMAKE_COMMAND} -E make_directory "${_clang_analyzer_report_dir}"
+        COMMAND ${SCAN_BUILD_EXE}
+            ${_clang_analyzer_compilers}
+            ${_clang_analyzer_mode_args}
+            ${CMAKE_COMMAND}
+                -S "${CMAKE_SOURCE_DIR}"
+                -B "${_clang_analyzer_build_dir}"
+                -DCMAKE_BUILD_TYPE=Debug
+                -DPROJECT_C_STANDARD=${PROJECT_C_STANDARD}
+                -DPROJECT_CXX_STANDARD=${PROJECT_CXX_STANDARD}
+                -DEXTERNALS_INSTALL_DIR="${CMAKE_BINARY_DIR}/externals"
+        COMMAND ${SCAN_BUILD_EXE}
+            ${_clang_analyzer_compilers}
+            ${_clang_analyzer_mode_args}
+            ${CMAKE_COMMAND}
+                --build "${_clang_analyzer_build_dir}"
+                --clean-first
+                --parallel
+        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+        COMMENT "Running Clang Static Analyzer (scan-build)..."
+        VERBATIM
+    )
+endif()
