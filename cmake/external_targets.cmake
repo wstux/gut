@@ -176,7 +176,7 @@ function(ExternalTarget EXT_TARGET_NAME)
         if (TARGET ${_dep})
             get_target_property(_dep_include_dirs ${_dep} INCLUDE_DIRECTORIES)
             if (_dep_include_dirs)
-                include_directories(${_dep_include_dirs})
+                include_directories(SYSTEM ${_dep_include_dirs})
             endif()
 
             #get_target_property(_dep_libraries ${_dep} LIBRARIES)
@@ -191,6 +191,7 @@ function(ExternalTarget EXT_TARGET_NAME)
         IMPORTED_LOCATION   "${_libraries}"
         LIBRARIES           "${_libraries}"
         INSTALL_DIR         "${_install_dir}"
+        IS_EXTERNAL         TRUE
     )
 
     # Register this external target under the target 'externals' target

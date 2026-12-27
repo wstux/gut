@@ -33,6 +33,17 @@ endfunction()
 # Public functions for setting global compilation options
 ################################################################################
 
+function(SanitizeExternalFlags OUT_C_FLAGS OUT_CXX_FLAGS)
+    set(_c_flags   "${CMAKE_C_FLAGS}")
+    set(_cxx_flags "${CMAKE_CXX_FLAGS}")
+
+    string(REGEX REPLACE "(-std=[^ ]+|-flto[^ ]*|-pedantic-errors|-Werror)" "" _c_flags   "${_c_flags}")
+    string(REGEX REPLACE "(-flto[^ ]*|-pedantic-errors|-Werror)"             "" _cxx_flags "${_cxx_flags}")
+
+    set(${OUT_C_FLAGS}   "${_c_flags} -fno-lto -w"   PARENT_SCOPE)
+    set(${OUT_CXX_FLAGS} "${_cxx_flags} -fno-lto -w" PARENT_SCOPE)
+endfunction()
+
 macro(SetCxxStandard STANDARD)
     set(_std_version "${STANDARD}")
 
@@ -69,4 +80,10 @@ macro(SetCStandard STANDARD)
     else ()
         log_fatal("Failed to set C${_std_version} standard")
     endif()
+endmacro()
+
+# Public wrapper for try_set_flag to test and apply a compiler flag for both C and C++.
+# Usage: TrySetFlag(<PROP_NAME> <FLAG> [BUILD_TYPE])
+macro(TrySetFlag PROP FLAG)
+    try_set_flag(${PROP} "${FLAG}" ${ARGN})
 endmacro()

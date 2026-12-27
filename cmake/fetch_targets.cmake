@@ -177,6 +177,7 @@ function(FetchTarget EXT_TARGET_NAME)
     #include_directories(${_bin_dir})
     set_target_properties(${EXT_TARGET_NAME} PROPERTIES
         LIBRARIES       "${_libraries}"
+        IS_EXTERNAL     TRUE
     )
 
     # Register the fetched target and all its associated libraries under the
@@ -193,6 +194,12 @@ function(FetchTarget EXT_TARGET_NAME)
             else()
                 add_dependencies(externals ${_lib})
             endif()
+
+            add_dependencies(externals ${_real_target})
+            set_target_properties(${_real_target} PROPERTIES
+                SYSTEM      TRUE
+                IS_EXTERNAL TRUE
+            )
         endif()
     endforeach()
 endfunction()

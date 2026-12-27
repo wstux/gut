@@ -22,6 +22,7 @@ option(COVERAGE_BUILD       "Building a project in coverage mode" OFF)
 option(USE_DEFAULT_STANDARD "Using the C/C++ standard by default" ON)
 option(USE_FAST_MATH        "Tell the compiler to use fast math" OFF)
 option(USE_LTO              "Use link-time optimization for release builds" ON)
+option(USE_NATIVE_ARCH      "Optimize for host CPU architecture" OFF)
 option(USE_PEDANTIC         "Tell the compiler to be pedantic" ON)
 option(USE_WERROR           "Tell the compiler to make the build fail when warnings are present" ON)
 
