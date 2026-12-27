@@ -1,25 +1,45 @@
+################################################################################
+# Parallelism configuration
+################################################################################
+
+# Detect available CPU cores (defaults to system nproc if not overridden)
 export NPROC ?= $(shell (nproc))
+# Use NPROC + 1 jobs for parallel builds to keep CPU saturated during I/O waits
 export NJOB  ?= $(shell expr '(' $(NPROC) + 1 ')')
 
+# Default goal when make is invoked without arguments
 .PHONY: default
 default: release/all
 
+################################################################################
+# C/C++ standard configuration
+################################################################################
+
 # C/C++ standard
 STD_FLAGS :=
-# Parsing --stdc_<ver> and --stdcxx_<ver> from command line
-# $(1) - language suffix (c, cxx); $(2) - cmake option name; $(3) - env var name (C_STD, CXX_STD)
+# Macro to parse language standard from either environment variables (C_STD/CXX_STD)
+# or pseudo-flag targets (--stdc_<ver> / --stdcxx_<ver>) passed on the command line.
+# Arguments:
+#   $(1) - language suffix (c or cxx)
+#   $(2) - corresponding CMake cache variable name
+#   $(3) - environment variable name to check first
 define check_standard
+# Extract matching --std<lang>_<ver> token from command-line goals
 STD_CMD_$(1) := $$(filter --std$(1)_%,$$(MAKECMDGOALS))
 ifneq ($$(STD_CMD_$(1)),)
+    # Register the pseudo-flag as a no-op target so Make doesn't complain about unknown rules
     $$(eval $$(STD_CMD_$(1)):;@:)
 endif
 
 ifdef $(3)
+    # Environment/Make variable takes highest precedence (e.g., make CXX_STD=20)
     STD_FLAGS += -D$(2)=$($(3))
 else ifneq ($$(STD_CMD_$(1)),)
+    # Strip the prefix to extract the standard version number from the CLI option
     STD_VALUE_$(1) := $$(patsubst --std$(1)_%,%,$$(STD_CMD_$(1)))
     STD_FLAGS += -D$(2)=$$(STD_VALUE_$(1))
 else
+    # Fall back to the project's default standard defined in CMake
     STD_FLAGS += -D$(2)=default
 endif
 endef
@@ -27,10 +47,30 @@ endef
 $(eval $(call check_standard,c,PROJECT_C_STANDARD,C_STD))
 $(eval $(call check_standard,cxx,PROJECT_CXX_STANDARD,CXX_STD))
 
+################################################################################
+# Build generator selection
+################################################################################
+
+CMAKE_GENERATOR_FLAG :=
+BUILD_TOOL           := make
+# Switch CMake generator to Ninja if --ninja is passed; otherwise keep CMake's default (Makefiles)
+# ifeq ($(filter --ninja,$(MAKECMDGOALS)),--ninja)
+#     CMAKE_GENERATOR_FLAG := -G Ninja
+#     BUILD_TOOL           := ninja
+#     # Hide flag for make
+#     $(eval --ninja:;@:)
+# endif
+
+################################################################################
+# Sanitizers configuration
+################################################################################
+
 # Sanitizers
 SANITIZER_FLAGS :=
-# Sanitizer processing template
-# $(1) — command line argument; $(2) — cmake option name
+# Macro to convert --sanitizer_<type> CLI flags into CMake ON/OFF options.
+# Arguments:
+#   $(1) - command-line pseudo-flag (e.g., --sanitizer_addr)
+#   $(2) - CMake option name (e.g., USE_ADDR_SANITIZER)
 define check_sanitizer
 ifeq ($$(filter $(1),$$(MAKECMDGOALS)),$(1))
     SANITIZER_FLAGS += -D$(2)=ON
@@ -46,29 +86,46 @@ $(eval $(call check_sanitizer,--sanitizer_leak,USE_LEAK_SANITIZER))
 $(eval $(call check_sanitizer,--sanitizer_ub,USE_BEHAVIOR_SANITIZER))
 $(eval $(call check_sanitizer,--sanitizer_thread,USE_THREAD_SANITIZER))
 
-# Building extra flags for cmake
-CMAKE_EXPORT_COMPILE_COMMANDS_FLAG := -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
-CMAKE_EXTRA_FLAGS := $(CMAKE_EXPORT_COMPILE_COMMANDS_FLAG) $(STD_FLAGS) $(SANITIZER_FLAGS)
+################################################################################
+# Combined CMake configuration flags
+################################################################################
 
-# Base rule declaration
+# Building extra flags for cmake
+# Always export compile_commands.json for IDEs and static analysis tools (cppcheck, clangd)
+CMAKE_EXPORT_COMPILE_COMMANDS_FLAG := -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+CMAKE_EXTRA_FLAGS := $(CMAKE_GENERATOR_FLAG) $(CMAKE_EXPORT_COMPILE_COMMANDS_FLAG) $(STD_FLAGS) $(SANITIZER_FLAGS)
+
+################################################################################
+# Profile build rules generator
+################################################################################
+
+# Base rule template generating targets and forwarding any arbitrary CMake target for a given build profile.
+# Arguments:
+#   $(1) - profile name (e.g., debug, release, coverage)
 define base_rule
 
+# Trigger cmake configuration step if Makefile does not exist yet
 .PHONY: $(1)/configure
 $(1)/configure: build_$(1)/Makefile
 
+# Pattern rule forwarding any <profile>/<target>
 $(1)/%: $(1)/configure
-	@make -j $(NJOB) --output-sync=target --no-print-directory -C build_$(1) $$*
+	@$(BUILD_TOOL) -j $(NJOB) --output-sync=target --no-print-directory -C build_$(1) $$*
 
+# Shorthand <profile> defaults to building <profile>/all
 .PHONY: $(1)
 $(1): $(1)/all
 
+# Remove the entire build directory for this profile
 .PHONY: $(1)/clean
 $(1)/clean: check_gitignore
 	@rm -rf build_$(1)
 
+# Clean and perform a full rebuild for this profile
 .PHONY: $(1)/rebuild
 $(1)/rebuild: $(1)/clean $(1)/all
 
+# Print usage instructions and list all available cmake targets for this profile
 .PHONY: $(1)/help
 $(1)/help: $(1)/configure
 	@echo "Usage: make <command> [profile/<target>] [VAR=value ...] [-- <options>]"
@@ -100,26 +157,30 @@ $(1)/help: $(1)/configure
 	@echo "  --sanitizer_thread  Enable ThreadSanitizer (TSan) for data races"
 	@echo ""
 	@echo "List of all cmake targets:"
-	@make --no-print-directory -C build_$(1) help
+	@$(BUILD_TOOL) --no-print-directory -C build_$(1) help
 
+# Build the project and execute test suite in parallel with failure logs
 .PHONY: $(1)/test
 $(1)/test: $(1)/all
-	@make -j $(NJOB) -C build_$(1) test
+	@$(BUILD_TOOL) -j $(NJOB) -C build_$(1) test
 
 # Dynamic import of cmake targets for auto completion.
+# Dynamically expose all internal CMake targets as explicit Make rules (<profile>/<target>)
+# so shell tab-completion works out of the box once the build directory is configured.
 $(if $(wildcard build_$(1)/Makefile),
-    $(eval _RAW_TARGETS := $(shell $(MAKE) --no-print-directory -C build_$(1) help 2>/dev/null | awk '/^\.\.\./ {print $$2}'))
+    $(eval _RAW_TARGETS := $(shell $(BUILD_TOOL) --no-print-directory -C build_$(1) help 2>/dev/null | awk '/^\.\.\./ {print $$2}'))
     $(foreach t,$(_RAW_TARGETS),
         $(if $(filter-out configure clean rebuild help test,$(t)),
             $(eval .PHONY: $(1)/$(t))
-            $(eval $(1)/$(t): build_$(1)/Makefile ; @\$$(MAKE) -j \$$(NJOB) --output-sync=target --no-print-directory -C build_$(1) $(t))
+            $(eval $(1)/$(t): build_$(1)/Makefile ; @\$$(BUILD_TOOL) -j \$$(NJOB) --output-sync=target --no-print-directory -C build_$(1) $(t))
         )
     )
 )
-
 endef
 
-# Common rule declaration
+# Common build profile rule
+# Arguments:
+#   $(1) - build type (debug or release)
 define common_rule
 
 build_$(1)/Makefile: check_gitignore
@@ -132,7 +193,9 @@ $$(eval $$(call base_rule,$(1)))
 
 endef
 
-# Coverage rule declaration
+# Code coverage build profile rule (forces debug build with coverage instrumentation and tests enabled)
+# Arguments:
+#   $(1) - profile name (coverage)
 define coverage_rule
 
 build_$(1)/Makefile: check_gitignore
@@ -145,10 +208,14 @@ $$(eval $$(call base_rule,$(1)))
 
 endef
 
-# Debug and release build types definition
+# Instantiate build profiles
 $(eval $(call common_rule,debug))
 $(eval $(call common_rule,release))
 $(eval $(call coverage_rule,coverage))
+
+################################################################################
+# Top-level convenience aliases (default to release profile)
+################################################################################
 
 .PHONY: all
 all: release/all
@@ -168,9 +235,11 @@ help: release/help
 .PHONY: coverage
 coverage: coverage/all coverage/coverage
 
-#.PHONY: coverage
-#coverage: coverage/coverage
+################################################################################
+# Repository checking
+################################################################################
 
+# Ensure build directories and KDevelop project files are ignored by git
 .PHONY: check_gitignore
 check_gitignore:
 	@if [ -f .gitignore ]; then \
