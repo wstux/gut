@@ -62,6 +62,18 @@ BUILD_TOOL           := make
 # endif
 
 ################################################################################
+# Compiler selection
+################################################################################
+
+COMPILER_FLAGS :=
+# Switch C/C++ compilers to Clang if --compiler_clang is passed; otherwise keep CMake defaults
+ifeq ($(filter --compiler_clang,$(MAKECMDGOALS)),--compiler_clang)
+    COMPILER_FLAGS += -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
+    # Hide flag for make
+    $(eval --compiler_clang:;@:)
+endif
+
+################################################################################
 # Sanitizers configuration
 ################################################################################
 
@@ -93,7 +105,7 @@ $(eval $(call check_sanitizer,--sanitizer_thread,USE_THREAD_SANITIZER))
 # Building extra flags for cmake
 # Always export compile_commands.json for IDEs and static analysis tools (cppcheck, clangd)
 CMAKE_EXPORT_COMPILE_COMMANDS_FLAG := -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
-CMAKE_EXTRA_FLAGS := $(CMAKE_GENERATOR_FLAG) $(CMAKE_EXPORT_COMPILE_COMMANDS_FLAG) $(STD_FLAGS) $(SANITIZER_FLAGS)
+CMAKE_EXTRA_FLAGS := $(CMAKE_GENERATOR_FLAG) $(CMAKE_EXPORT_COMPILE_COMMANDS_FLAG) $(COMPILER_FLAGS) $(STD_FLAGS) $(SANITIZER_FLAGS)
 
 ################################################################################
 # Profile build rules generator
@@ -149,6 +161,7 @@ $(1)/help: $(1)/configure
 	@echo "  CXX_STD=<ver>     Set C++ standard version (e.g., 14, 17, 20, 23, default)"
 	@echo ""
 	@echo "Options (passed after '--'):"
+	@echo "  --compiler_clang    Use Clang/Clang++ instead of default system compiler"
 	@echo "  --stdc_<ver>        Set C standard version (e.g., 99, 11, 17, 23, default)"
 	@echo "  --stdcxx_<ver>      Set C++ standard version (e.g., 14, 17, 20, 23, default)"
 	@echo "  --sanitizer_addr    Enable AddressSanitizer (ASan) for memory errors"
