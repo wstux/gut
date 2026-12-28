@@ -202,7 +202,7 @@ TEST_F(queue_fixture, rollback_proc)
     generate_items_in_proc(queue_dir, k_items_count);
 
     size_t callback_calls = 0;
-    std::function<bool(gut::stageitem::ptr&)> rollback_fn = [&callback_calls](gut::stageitem::ptr& p_item) -> bool {
+    std::function<bool(const gut::stageitem::ptr&)> rollback_fn = [&callback_calls](const gut::stageitem::ptr& p_item) -> bool {
         if (p_item) {
             ++callback_calls;
             return true;

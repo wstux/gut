@@ -128,7 +128,6 @@ public:
 
     gut::stagequeue::ptr& input_queue() { return m_iq; }
     gut::stagequeue::ptr& proc_queue() { return m_pq; }
-    gut::stagequeue::ptr& output_queue() { return m_oq; }
 
     static std::filesystem::path make_tmp_dir(const std::string& prefix)
     {

@@ -31,6 +31,7 @@
 #include <optional>
 #include <string_view>
 
+#include "gut/export.h"
 #include "gut/logging_handler.h"
 
 namespace wstux {
@@ -40,7 +41,7 @@ namespace details { class entry; } // namespace details
 class filequeue;
 class sink_filequeue;
 
-class fileitem final
+class GUT_API fileitem final
 {
 public:
     using ptr = std::optional<fileitem>;
@@ -86,7 +87,6 @@ private:
 private:
     friend filequeue;
     friend sink_filequeue;
-    //friend ptr std::make_unique<fileitem>(::wstux::gut::logging_handler::ptr&);
 
     explicit fileitem(const logging_handler::ptr& p_logger);
 
@@ -99,8 +99,6 @@ private:
     const private_data& impl() const noexcept;
 
 private:
-    //const logging_handler::ptr& m_p_logger;
-    //alignas(std::max_align_t) std::byte m_entry[k_entry_size];
     alignas(std::max_align_t) std::byte m_private_data[k_private_data_size];
 };
 

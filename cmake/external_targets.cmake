@@ -35,6 +35,18 @@ if (CMAKE_VERSION VERSION_GREATER_EQUAL "3.24.0")
 endif()
 
 ################################################################################
+# Meta target
+################################################################################
+
+# Ensure the target 'externals' target exists so all third-party dependencies
+# can be built independently
+if (NOT TARGET externals)
+    CustomTarget(externals
+        COMMENT "Building all external dependencies..."
+    )
+endif()
+
+################################################################################
 # Constants
 ################################################################################
 
@@ -120,6 +132,7 @@ function(ExternalTarget EXT_TARGET_NAME)
         BUILD_COMMAND       ${_build_cmd}
         PATCH_COMMAND       ${_patch_cmd}
         UPDATE_COMMAND      ""
+        BUILD_BYPRODUCTS    ${_libraries}
         DEPENDS             ${_depends}
     )
 
@@ -153,10 +166,11 @@ function(ExternalTarget EXT_TARGET_NAME)
         endforeach()
 
         ExternalProject_Add_Step(${EXT_TARGET_NAME} copy-libraries
-            COMMAND bash ${_target_dir}/${_target_name}-prefix/copy_libraries.sh
+            COMMAND           bash ${_target_dir}/${_target_name}-prefix/copy_libraries.sh
             WORKING_DIRECTORY <SOURCE_DIR>
-            DEPENDEES install
-            LOG 1
+            DEPENDEES         install
+            BYPRODUCTS        ${_libraries}
+            LOG               1
         )
     endif()
 
@@ -164,7 +178,7 @@ function(ExternalTarget EXT_TARGET_NAME)
         if (TARGET ${_dep})
             get_target_property(_dep_include_dirs ${_dep} INCLUDE_DIRECTORIES)
             if (_dep_include_dirs)
-                include_directories(${_dep_include_dirs})
+                include_directories(SYSTEM ${_dep_include_dirs})
             endif()
 
             #get_target_property(_dep_libraries ${_dep} LIBRARIES)
@@ -179,5 +193,9 @@ function(ExternalTarget EXT_TARGET_NAME)
         IMPORTED_LOCATION   "${_libraries}"
         LIBRARIES           "${_libraries}"
         INSTALL_DIR         "${_install_dir}"
+        IS_EXTERNAL         TRUE
     )
+
+    # Register this external target under the target 'externals' target
+    add_dependencies(externals ${_target_name})
 endfunction()

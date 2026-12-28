@@ -9,17 +9,19 @@ PerfTestTarget(perf_gut_filequeue_tail
         googlebenchmark
 )
 
-PerfTestTarget(perf_gut_filequeue_tail_alloc
-    SOURCES
-        perf_gut_filequeue_tail.cpp
-    COMPILE_DEFINITIONS
-        PERF_GUT_ALLOC_CHECK
-    LIBRARIES
-        gut
-    DEPENDS
-        googlebenchmark
-    DISABLE
-)
+if (NOT USE_ADDR_SANITIZER AND NOT USE_LEAK_SANITIZER AND NOT USE_THREAD_SANITIZER)
+    PerfTestTarget(perf_gut_filequeue_tail_alloc
+        SOURCES
+            perf_gut_filequeue_tail.cpp
+        COMPILE_DEFINITIONS
+            PERF_GUT_ALLOC_CHECK
+        LIBRARIES
+            gut
+        DEPENDS
+            googlebenchmark
+        DISABLE
+    )
+endif()
 
 PerfTestTarget(perf_gut_queue
     SOURCES
@@ -30,17 +32,19 @@ PerfTestTarget(perf_gut_queue
         googlebenchmark
 )
 
-PerfTestTarget(perf_gut_queue_alloc
-    SOURCES
-        perf_gut_queue.cpp
-    COMPILE_DEFINITIONS
-        PERF_GUT_ALLOC_CHECK
-    LIBRARIES
-        gut
-    DEPENDS
-        googlebenchmark
-    DISABLE
-)
+if (NOT USE_ADDR_SANITIZER AND NOT USE_LEAK_SANITIZER AND NOT USE_THREAD_SANITIZER)
+    PerfTestTarget(perf_gut_queue_alloc
+        SOURCES
+            perf_gut_queue.cpp
+        COMPILE_DEFINITIONS
+            PERF_GUT_ALLOC_CHECK
+        LIBRARIES
+            gut
+        DEPENDS
+            googlebenchmark
+        DISABLE
+    )
+endif()
 
 # Unit tests
 

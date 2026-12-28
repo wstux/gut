@@ -94,26 +94,7 @@ public:
     template<pool_storage_policy P = Policy, std::enable_if_t<P == pool_storage_policy::array, int> = 0>
     unsynchronized_pool_resource()
     {
-        if constexpr (Policy == pool_storage_policy::vector) {
-            m_pool.resize(k_required_bytes);
-        }
-
-        void* aligned_ptr = m_pool.data();
-        std::size_t space = m_pool.size();
-        [[maybe_unused]] void* res = std::align(k_alignment, k_payload_bytes, aligned_ptr, space);
-        assert(res != nullptr && "Failed to align pool buffer");
-
-        m_buffer = static_cast<std::byte*>(aligned_ptr);
-
-        for (std::size_t i = 0; i < N - 1; ++i) {
-            std::byte* current = m_buffer + i * k_block_size;
-            void* next = m_buffer + (i + 1) * k_block_size;
-            std::memcpy(current, &next, sizeof(void*));
-        }
-        std::byte* last = m_buffer + (N - 1) * k_block_size;
-        void* null_next = nullptr;
-        std::memcpy(last, &null_next, sizeof(void*));
-        m_available_list = m_buffer;
+        init();
     }
 
     /// \brief  Constructs the pool and initializes the intrusive free list of N slots.
@@ -123,22 +104,7 @@ public:
         : m_pool(k_required_bytes, p_upstream)
     {
         assert(p_upstream != nullptr);
-        void* aligned_ptr = m_pool.data();
-        std::size_t space = m_pool.size();
-        [[maybe_unused]] void* res = std::align(k_alignment, k_payload_bytes, aligned_ptr, space);
-        assert(res != nullptr && "Failed to align pool buffer");
-
-        m_buffer = static_cast<std::byte*>(aligned_ptr);
-
-        for (std::size_t i = 0; i < N - 1; ++i) {
-            std::byte* current = m_buffer + i * k_block_size;
-            void* next = m_buffer + (i + 1) * k_block_size;
-            std::memcpy(current, &next, sizeof(void*));
-        }
-        std::byte* last = m_buffer + (N - 1) * k_block_size;
-        void* null_next = nullptr;
-        std::memcpy(last, &null_next, sizeof(void*));
-        m_available_list = m_buffer;
+        init();
     }
 
     /// \brief  Destroys the memory resource.
@@ -219,6 +185,28 @@ private:
         const std::uintptr_t begin = reinterpret_cast<std::uintptr_t>(m_buffer);
         const std::uintptr_t end = begin + k_payload_bytes;
         return addr >= begin && addr < end;
+    }
+
+    void init()
+    {
+        static_assert(sizeof(std::uintptr_t) == sizeof(void*));
+
+        void* aligned_ptr = m_pool.data();
+        std::size_t space = m_pool.size();
+        [[maybe_unused]] void* res = std::align(k_alignment, k_payload_bytes, aligned_ptr, space);
+        assert(res != nullptr && "Failed to align pool buffer");
+
+        m_buffer = static_cast<std::byte*>(aligned_ptr);
+
+        for (std::size_t i = 0; i < N - 1; ++i) {
+            std::byte* current = m_buffer + i * k_block_size;
+            void* next = m_buffer + (i + 1) * k_block_size;
+            std::memcpy(current, &next, sizeof(next));
+        }
+        std::byte* last = m_buffer + (N - 1) * k_block_size;
+        void* null_next = nullptr;
+        std::memcpy(last, &null_next, sizeof(null_next));
+        m_available_list = m_buffer;
     }
 
     static storage_type create_storage([[maybe_unused]] std::pmr::memory_resource* p_upstream)
@@ -317,8 +305,7 @@ template<typename T, typename... TArgs>
 
     void* raw_mem = resource->allocate(sizeof(element_t), alignof(element_t));
     try {
-        element_t* obj = ::new (raw_mem) element_t(std::forward<TArgs>(args)...);
-        return unique_ptr<T>(obj, pmr_unique_deleter<T>(resource));
+        return unique_ptr<T>(::new (raw_mem) element_t(std::forward<TArgs>(args)...), pmr_unique_deleter<T>(resource));
     } catch (...) {
         resource->deallocate(raw_mem, sizeof(element_t), alignof(element_t));
         throw;

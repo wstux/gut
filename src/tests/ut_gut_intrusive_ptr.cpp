@@ -196,7 +196,8 @@ TEST_F(intrusive_ptr_fixture, copy)
     ptr3 = ptr1;
     EXPECT_TRUE(ptr1.use_count() == 3);
 
-    ptr3 = ptr3;
+    gut::intrusive_ptr<object_dfl>& self_ref = ptr3;
+    ptr3 = self_ref;
     EXPECT_TRUE(ptr1.use_count() == 3);
 
     ptr2.reset();

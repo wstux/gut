@@ -31,16 +31,17 @@
 #include <string>
 #include <string_view>
 
+#include "gut/export.h"
 #include "gut/fileitem.h"
 #include "gut/logging_handler.h"
 
 namespace wstux {
 namespace gut {
 
-class sink_filequeue final
+class GUT_API sink_filequeue final
 {
 private:
-    struct deleter final
+    struct GUT_API deleter final
     {
         std::pmr::memory_resource* p_mem_res = nullptr;
         void operator()(sink_filequeue* p_queue) const noexcept;
@@ -117,10 +118,10 @@ private:
     alignas(std::max_align_t) std::byte m_private_data[k_queue_size];
 };
 
-class filequeue final
+class GUT_API filequeue final
 {
 private:
-    struct deleter final
+    struct GUT_API deleter final
     {
         std::pmr::memory_resource* p_mem_res = nullptr;
         void operator()(filequeue* p_queue) const noexcept;

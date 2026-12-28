@@ -172,7 +172,7 @@ public:
         if (! empty()) {
             ptr_at(m_head)->~T();
             m_head = (m_head + 1) % N;
-            m_size--;
+            --m_size;
         }
     }
 

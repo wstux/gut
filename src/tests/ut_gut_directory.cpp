@@ -112,17 +112,6 @@ private:
         p_dir = details::pmr::allocate_intrusive<details::tmp_dir>(&m_dir_pool, name, m_p_work_dir->fd());
     }
 
-    void create_file(int& file_fd, const details::tmp_dir::ptr& p_dir, const std::string& filename)
-    {
-        ASSERT_TRUE(p_dir->open());
-        file_fd = ::openat(p_dir->fd(), filename.c_str(), O_CREAT | O_WRONLY | O_TRUNC, 0644);
-        ASSERT_TRUE(file_fd >= 0);
-        p_dir->close();
-
-        const ssize_t rc = ::write(file_fd, "test_data", 9);
-        ASSERT_TRUE(rc == 9);
-    }
-
     static std::filesystem::path make_tmp_dir(const std::string& prefix)
     {
         std::filesystem::path temp_dir = std::filesystem::temp_directory_path();

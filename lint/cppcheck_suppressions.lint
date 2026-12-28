@@ -1,0 +1,29 @@
+# Template and instantiable functions
+unusedFunction:*src/libs/gut/details/filequeue/queue.cpp:177
+unusedFunction:*src/libs/gut/details/stagequeue.cpp:167
+
+# The reference counter intentionally does not copy the counter and the resource during assignment
+operatorEqVarError:*src/libs/gut/details/utils/memory.h:333
+
+# Conversion constructors for smart pointers
+noExplicitConstructor:*src/libs/gut/details/utils/intrusive_ptr.h:64
+noExplicitConstructor:*src/libs/gut/details/utils/intrusive_ptr.h:79
+noExplicitConstructor:*src/tests/ut_gut_intrusive_ptr.cpp:61
+
+# Friend functions for ADL in intrusive_ptr
+unusedPrivateFunction:*src/libs/gut/details/utils/tmp_dir.h
+unusedPrivateFunction:*src/tests/ut_gut_intrusive_ptr.cpp
+unusedPrivateFunction:*src/tests/ut_gut_memory.cpp
+
+# GoogleTest fixture methods (SetUp, TearDown, TestBody) invoked within the framework
+unusedFunction:*src/tests/ut_gut_stageitem.cpp:45
+unusedFunction:*src/tests/ut_gut_stageitem.cpp:51
+
+# Google Benchmark registration macros (BENCHMARK_DEFINE_F)
+unknownMacro:*src/tests/perf_gut_filequeue_tail.cpp:217
+unknownMacro:*src/tests/perf_gut_queue.cpp:155
+
+# C-style explicit type casting and manual loops
+cstyleCast:*src/libs/gut/details/entry.cpp:287
+useStlAlgorithm:*src/libs/gut/details/filequeue/notifier.cpp:139
+useStlAlgorithm:*src/tests/ut_gut_queue.cpp:300

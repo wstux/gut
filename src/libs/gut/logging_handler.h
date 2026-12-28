@@ -27,6 +27,8 @@
 
 #include <memory>
 
+#include "gut/export.h"
+
 namespace wstux {
 namespace gut {
 
@@ -58,7 +60,7 @@ namespace gut {
  *  \warning    Both can_log_fn and log_fn callbacks **must be thread-safe**, as multiple
  *      producer and consumer threads may emit log messages concurrently.
  */
-struct logging_handler
+struct GUT_API logging_handler
 {
     using ptr = std::unique_ptr<logging_handler>;
 

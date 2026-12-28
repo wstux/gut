@@ -35,6 +35,18 @@ if (CMAKE_VERSION VERSION_GREATER_EQUAL "3.24.0")
 endif()
 
 ################################################################################
+# Meta target
+################################################################################
+
+# Ensure the target 'externals' target exists so all third-party dependencies
+# can be built independently
+if (NOT TARGET externals)
+    CustomTarget(externals
+        COMMENT "Building all external dependencies..."
+    )
+endif()
+
+################################################################################
 # Constants
 ################################################################################
 
@@ -165,5 +177,29 @@ function(FetchTarget EXT_TARGET_NAME)
     #include_directories(${_bin_dir})
     set_target_properties(${EXT_TARGET_NAME} PROPERTIES
         LIBRARIES       "${_libraries}"
+        IS_EXTERNAL     TRUE
     )
+
+    # Register the fetched target and all its associated libraries under the
+    # 'externals' target, resolving ALIAS targets to real targets.
+    if (TARGET ${EXT_TARGET_NAME})
+        add_dependencies(externals ${EXT_TARGET_NAME})
+    endif()
+
+    foreach (_lib IN LISTS _libraries)
+        if (TARGET ${_lib})
+            get_target_property(_aliased_target ${_lib} ALIASED_TARGET)
+            if (_aliased_target)
+                set(_real_target "${_aliased_target}")
+            else()
+                set(_real_target "${_lib}")
+            endif()
+
+            add_dependencies(externals ${_real_target})
+            set_target_properties(${_real_target} PROPERTIES
+                SYSTEM      TRUE
+                IS_EXTERNAL TRUE
+            )
+        endif()
+    endforeach()
 endfunction()

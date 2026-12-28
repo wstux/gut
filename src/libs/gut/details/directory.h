@@ -75,11 +75,11 @@ public:
     void unlock() const;
 
     /// \brief  Low-level wrapper around ::openat().
-    /// \param  dir_fd - open file descriptor of the parent directory (or AT_FDCWD).
+    /// \param  parent_fd - open file descriptor of the parent directory (or AT_FDCWD).
     /// \param  dir_name - relative name of the target entry.
     /// \param  flags - open flags.
     /// \return Opened file descriptor on success, or -1 on error.
-    static int openat(int dir_fd, const std::string_view& dir_name, int flags);
+    static int openat(int parent_fd, const std::string_view& dir_name, int flags);
 
     /// \brief  Opens a subdirectory relative to parent descriptor with standard directory flags.
     /// \param  fd - output reference populated with the newly opened descriptor on success.

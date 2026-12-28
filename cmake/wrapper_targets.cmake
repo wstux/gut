@@ -122,6 +122,7 @@ and/or BUILD_CMD is required")
     add_custom_command(
         OUTPUT ${TARGET_NAME}_build
         ${_build_cmd}
+        BYPRODUCTS ${_libraries}
         WORKING_DIRECTORY ${_build_dir}
         DEPENDS ${TARGET_NAME}_configure
         ${${TARGET_NAME}_VERBATIM}
