@@ -29,23 +29,28 @@ include(utils/target_utils)
 # Defines a target for building library with all dependencies.
 #
 # LibTarget(_target_name TYPE
+#   HEADERS     <list_of_public_header_files>
 #   SOURCES     <list_of_source_files>
 #   INCLUDE_DIR <include_directory>     # the directory relative to which the
 #                                       # search for includes will be performed
 #   LINKER_LANGUAGE     <lang>
+#   GENERATE_EXPORT
 #   COMPILE_DEFINITIONS <list_of_compile_defs>
 #   LIBRARIES   <list_of_libraries>
 #   DEPENDS     <list_of_dependencies>
 # )
 #
 # TYPE - target type (MODULE, SHARED, STATIC or INTERFACE).
+# GENERATE_EXPORT - flag that hides non-exported symbols by default and defines
+#   <TARGET>_STATIC (for STATIC targets) or <TARGET>_EXPORTS (for SHARED targets).
+# HEADERS - list of public header files to install (globs all headers if omitted).
 # SOURCES
 # INCLUDE_DIR - the directory relative to which the search for includes will be
 #   performed.
 # LINKER_LANGUAGE
 # COMPILE_DEFINITIONS
 function(LibTarget TARGET_NAME)
-    set(_flags_kw   MODULE SHARED STATIC INTERFACE)
+    set(_flags_kw   MODULE SHARED STATIC INTERFACE GENERATE_EXPORT)
     set(_values_kw  COMMENT INCLUDE_DIR LINKER_LANGUAGE)
     set(_lists_kw   HEADERS SOURCES LIBRARIES DEPENDS COMPILE_DEFINITIONS)
     _parse_target_args(${TARGET_NAME}
@@ -70,6 +75,24 @@ function(LibTarget TARGET_NAME)
         add_library(${TARGET_NAME} ${LIB_TYPE}
             ${${TARGET_NAME}_HEADERS} ${${TARGET_NAME}_SOURCES}
         )
+
+        # Configure symbol visibility and export/import macros when requested
+        if (${TARGET_NAME}_GENERATE_EXPORT)
+            set_target_properties(${TARGET_NAME} PROPERTIES
+                CXX_VISIBILITY_PRESET hidden
+                VISIBILITY_INLINES_HIDDEN ON
+            )
+
+            string(MAKE_C_IDENTIFIER "${TARGET_NAME}" _target_c_id)
+            string(TOUPPER "${_target_c_id}" _target_upper)
+            if (${TARGET_NAME}_STATIC)
+                # Propagate <TARGET>_STATIC to consumers so API macros expand to empty
+                target_compile_definitions(${TARGET_NAME} PUBLIC "${_target_upper}_STATIC")
+            else()
+                # Define <TARGET>_EXPORTS only while building the shared library itself
+                target_compile_definitions(${TARGET_NAME} PRIVATE "${_target_upper}_EXPORTS")
+            endif()
+        endif()
 
         target_include_directories(${TARGET_NAME} PRIVATE ${_include_dir})
         set_target_properties(${TARGET_NAME} PROPERTIES INCLUDE_DIRECTORIES ${_include_dir})
