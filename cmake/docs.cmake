@@ -27,36 +27,33 @@ include(custom_targets)
 ################################################################################
 
 find_package(Doxygen OPTIONAL_COMPONENTS dot)
+
 if (Doxygen_FOUND)
     set(DOXYGEN_HAVE_DOT "NO")
     if (Doxygen_dot_FOUND)
         set(DOXYGEN_HAVE_DOT "YES")
     endif()
 
-    set(_working_dir "${CMAKE_BINARY_DIR}/doc")
-    set(DOXYGEN_OUTPUT_DIRECTORY "${_working_dir}")
+    set(_doc_base_dir    "${CMAKE_BINARY_DIR}/__doc")
+    set(_doxygen_out_dir "${_doc_base_dir}/doxygen")
+    set(_doxyfile_path   "${CMAKE_BINARY_DIR}/Doxyfile")
 
-    configure_file(doc/Doxyfile.in Doxyfile @ONLY)
-
-    #set(DOXYGEN_QUIET               YES)
-    #set(DOXYGEN_CALLER_GRAPH        YES)
-    #set(DOXYGEN_CALL_GRAPH          YES)
-    #set(DOXYGEN_EXTRACT_ALL         YES)
-    #set(DOXYGEN_GENERATE_TREEVIEW   YES)
-    #set(DOXYGEN_DOT_IMAGE_FORMAT    svg)
-    #set(DOXYGEN_DOT_TRANSPARENT     YES)
-    #set(DOXYGEN_GENERATE_HTML       YES)
-    #set(DOXYGEN_GENERATE_MAN        NO)
-    #set(DOXYGEN_OUTPUT_DIRECTORY    "${_working_dir}")
-
-    CustomCommand(OUTPUT doxygen_html
-        COMMAND ${CMAKE_COMMAND} -E make_directory ${_working_dir}
-        COMMAND ${DOXYGEN_EXECUTABLE} ${CMAKE_CURRENT_BINARY_DIR}/Doxyfile
-        COMMAND ${CMAKE_COMMAND} -E touch ${CMAKE_CURRENT_BINARY_DIR}/html
-        WORKING_DIRECTORY ${CMAKE_CURRENT_LIST_DIR}/../
+    # Lazily generate Doxyfile in the root of build directory only when doxygen_doc is requested
+    ConfigureFile(doxygen_config "doc/Doxyfile.in" "${_doxyfile_path}"
+        "DOXYGEN_SOURCE_DIR=${CMAKE_SOURCE_DIR}"
+        "DOXYGEN_OUTPUT_DIRECTORY=${_doc_base_dir}"
+        "DOXYGEN_HTML_OUTPUT=doxygen"
+        "DOXYGEN_HAVE_DOT=${DOXYGEN_HAVE_DOT}"
     )
-    CustomTarget(doxygen_doc DEPENDS doxygen_html)
-    #install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/html
-    #    DESTINATION ${DOC_INSTALL_DIR}
-    #    COMPONENT doc)
+
+    # Clean old output and generate fresh HTML documentation directly in __doc/doxygen/
+    CustomTarget(doxygen_doc
+        COMMAND ${CMAKE_COMMAND} -E rm -rf "${_doxygen_out_dir}"
+        COMMAND ${CMAKE_COMMAND} -E make_directory "${_doxygen_out_dir}"
+        COMMAND ${DOXYGEN_EXECUTABLE} "${_doxyfile_path}"
+        DEPENDS doxygen_config
+        WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+        COMMENT "Generating Doxygen documentation..."
+        VERBATIM
+    )
 endif()
