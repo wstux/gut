@@ -132,6 +132,7 @@ function(ExternalTarget EXT_TARGET_NAME)
         BUILD_COMMAND       ${_build_cmd}
         PATCH_COMMAND       ${_patch_cmd}
         UPDATE_COMMAND      ""
+        BUILD_BYPRODUCTS    ${_libraries}
         DEPENDS             ${_depends}
     )
 
@@ -165,10 +166,11 @@ function(ExternalTarget EXT_TARGET_NAME)
         endforeach()
 
         ExternalProject_Add_Step(${EXT_TARGET_NAME} copy-libraries
-            COMMAND bash ${_target_dir}/${_target_name}-prefix/copy_libraries.sh
+            COMMAND           bash ${_target_dir}/${_target_name}-prefix/copy_libraries.sh
             WORKING_DIRECTORY <SOURCE_DIR>
-            DEPENDEES install
-            LOG 1
+            DEPENDEES         install
+            BYPRODUCTS        ${_libraries}
+            LOG               1
         )
     endif()
 

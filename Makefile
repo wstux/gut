@@ -53,7 +53,19 @@ $(eval $(call check_standard,cxx,PROJECT_CXX_STANDARD,CXX_STD))
 
 CMAKE_GENERATOR_FLAG :=
 BUILD_TOOL           := make
+BUILD_FILE           := Makefile
+BUILD_FLAGS          := -j $(NJOB) --output-sync=target --no-print-directory
+BUILD_HELP_FLAGS     := --no-print-directory
 # Switch CMake generator to Ninja if --ninja is passed; otherwise keep CMake's default (Makefiles)
+ifeq ($(filter --ninja,$(MAKECMDGOALS)),--ninja)
+    CMAKE_GENERATOR_FLAG := -G Ninja
+    BUILD_TOOL           := ninja
+    BUILD_FILE           := build.ninja
+    BUILD_FLAGS          := -j $(NJOB)
+    BUILD_HELP_FLAGS     :=
+    # Hide flag for make
+    $(eval --ninja:;@:)
+endif
 # ifeq ($(filter --ninja,$(MAKECMDGOALS)),--ninja)
 #     CMAKE_GENERATOR_FLAG := -G Ninja
 #     BUILD_TOOL           := ninja
@@ -116,13 +128,13 @@ CMAKE_EXTRA_FLAGS := $(CMAKE_GENERATOR_FLAG) $(CMAKE_EXPORT_COMPILE_COMMANDS_FLA
 #   $(1) - profile name (e.g., debug, release, coverage)
 define base_rule
 
-# Trigger cmake configuration step if Makefile does not exist yet
+# Trigger cmake configuration step if $(BUILD_FILE) does not exist yet
 .PHONY: $(1)/configure
-$(1)/configure: build_$(1)/Makefile
+$(1)/configure: build_$(1)/$(BUILD_FILE)
 
 # Pattern rule forwarding any <profile>/<target>
 $(1)/%: $(1)/configure
-	@$(BUILD_TOOL) -j $(NJOB) --output-sync=target --no-print-directory -C build_$(1) $$*
+	@$(BUILD_TOOL) $(BUILD_FLAGS) -C build_$(1) $$*
 
 # Shorthand <profile> defaults to building <profile>/all
 .PHONY: $(1)
@@ -162,6 +174,7 @@ $(1)/help: $(1)/configure
 	@echo ""
 	@echo "Options (passed after '--'):"
 	@echo "  --compiler_clang    Use Clang/Clang++ instead of default system compiler"
+	@echo "  --ninja             Use Ninja build generator instead of Unix Makefiles"
 	@echo "  --stdc_<ver>        Set C standard version (e.g., 99, 11, 17, 23, default)"
 	@echo "  --stdcxx_<ver>      Set C++ standard version (e.g., 14, 17, 20, 23, default)"
 	@echo "  --sanitizer_addr    Enable AddressSanitizer (ASan) for memory errors"
@@ -170,7 +183,7 @@ $(1)/help: $(1)/configure
 	@echo "  --sanitizer_thread  Enable ThreadSanitizer (TSan) for data races"
 	@echo ""
 	@echo "List of all cmake targets:"
-	@$(BUILD_TOOL) --no-print-directory -C build_$(1) help
+	@$(BUILD_TOOL) $(BUILD_HELP_FLAGS) -C build_$(1) help
 
 # Build the project and execute test suite in parallel with failure logs
 .PHONY: $(1)/test
@@ -180,12 +193,12 @@ $(1)/test: $(1)/all
 # Dynamic import of cmake targets for auto completion.
 # Dynamically expose all internal CMake targets as explicit Make rules (<profile>/<target>)
 # so shell tab-completion works out of the box once the build directory is configured.
-$(if $(wildcard build_$(1)/Makefile),
-    $(eval _RAW_TARGETS := $(shell $(BUILD_TOOL) --no-print-directory -C build_$(1) help 2>/dev/null | awk '/^\.\.\./ {print $$2}'))
+$(if $(wildcard build_$(1)/$(BUILD_FILE)),
+    $(eval _RAW_TARGETS := $(shell $(BUILD_TOOL) $(BUILD_HELP_FLAGS) -C build_$(1) help 2>/dev/null | awk '/^\.\.\./ {print $$2} /: phony/ {sub(/:/, "", $$1); print $$1}'))
     $(foreach t,$(_RAW_TARGETS),
         $(if $(filter-out configure clean rebuild help test,$(t)),
             $(eval .PHONY: $(1)/$(t))
-            $(eval $(1)/$(t): build_$(1)/Makefile ; @\$$(BUILD_TOOL) -j \$$(NJOB) --output-sync=target --no-print-directory -C build_$(1) $(t))
+            $(eval $(1)/$(t): build_$(1)/$(BUILD_FILE) ; @\$$(BUILD_TOOL) \$$(BUILD_FLAGS) -C build_$(1) $(t))
         )
     )
 )
@@ -196,7 +209,7 @@ endef
 #   $(1) - build type (debug or release)
 define common_rule
 
-build_$(1)/Makefile: check_gitignore
+build_$(1)/$(BUILD_FILE): check_gitignore
 	@mkdir -p $$(@D) && \
 	touch $$(@D)/.kdev_ignore && \
 	cd $$(@D) && \
@@ -211,7 +224,7 @@ endef
 #   $(1) - profile name (coverage)
 define coverage_rule
 
-build_$(1)/Makefile: check_gitignore
+build_$(1)/$(BUILD_FILE): check_gitignore
 	@mkdir -p $$(@D) && \
 	touch $$(@D)/.kdev_ignore && \
 	cd $$(@D) && \
