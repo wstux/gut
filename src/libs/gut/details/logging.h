@@ -55,6 +55,9 @@ inline bool can_log(const logging_handler::ptr& p_hdlr, logging_handler::severit
  *  \note   Formatted output is truncated to 255 characters plus null terminator to avoid
  *      heap allocations on the logging path.
  */
+#if defined(__GNUC__) || defined(__clang__)
+__attribute__((format(printf, 3, 4)))
+#endif
 inline void log(const logging_handler::ptr& p_hdlr, logging_handler::severity_level lvl, const char* p_fmt, ...)
 {
     char buffer[256];
