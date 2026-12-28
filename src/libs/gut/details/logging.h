@@ -74,21 +74,21 @@ inline void log(const logging_handler::ptr& p_hdlr, logging_handler::severity_le
 /**
  * \brief Internal helper macro that checks can_log() before formatting arguments.
  */
-#define _GUT_LOG(logger, level, fmt, ...)                                       \
+#define _GUT_LOG(logger, level, ...)                                            \
     do {                                                                        \
         if (::wstux::gut::details::can_log(logger, level)) {                    \
-            ::wstux::gut::details::log(logger, level, fmt, ##__VA_ARGS__);      \
+            ::wstux::gut::details::log(logger, level, __VA_ARGS__);             \
         }                                                                       \
     } while(0)
 
-#define GUT_LOG_EMERG(logger,  fmt, ...)    _GUT_LOG(logger, ::wstux::gut::logging_handler::severity_level::emerg,  fmt, ##__VA_ARGS__)
-#define GUT_LOG_FATAL(logger,  fmt, ...)    _GUT_LOG(logger, ::wstux::gut::logging_handler::severity_level::fatal,  fmt, ##__VA_ARGS__)
-#define GUT_LOG_CRIT(logger,   fmt, ...)    _GUT_LOG(logger, ::wstux::gut::logging_handler::severity_level::crit,   fmt, ##__VA_ARGS__)
-#define GUT_LOG_ERROR(logger,  fmt, ...)    _GUT_LOG(logger, ::wstux::gut::logging_handler::severity_level::error,  fmt, ##__VA_ARGS__)
-#define GUT_LOG_WARN(logger,   fmt, ...)    _GUT_LOG(logger, ::wstux::gut::logging_handler::severity_level::warning,fmt, ##__VA_ARGS__)
-#define GUT_LOG_NOTICE(logger, fmt, ...)    _GUT_LOG(logger, ::wstux::gut::logging_handler::severity_level::notice, fmt, ##__VA_ARGS__)
-#define GUT_LOG_INFO(logger,   fmt, ...)    _GUT_LOG(logger, ::wstux::gut::logging_handler::severity_level::info,   fmt, ##__VA_ARGS__)
-#define GUT_LOG_DEBUG(logger,  fmt, ...)    _GUT_LOG(logger, ::wstux::gut::logging_handler::severity_level::debug,  fmt, ##__VA_ARGS__)
-#define GUT_LOG_TRACE(logger,  fmt, ...)    _GUT_LOG(logger, ::wstux::gut::logging_handler::severity_level::trace,  fmt, ##__VA_ARGS__)
+#define GUT_LOG_EMERG(logger,  ...)     _GUT_LOG(logger, ::wstux::gut::logging_handler::severity_level::emerg,   __VA_ARGS__)
+#define GUT_LOG_FATAL(logger,  ...)     _GUT_LOG(logger, ::wstux::gut::logging_handler::severity_level::fatal,   __VA_ARGS__)
+#define GUT_LOG_CRIT(logger,   ...)     _GUT_LOG(logger, ::wstux::gut::logging_handler::severity_level::crit,    __VA_ARGS__)
+#define GUT_LOG_ERROR(logger,  ...)     _GUT_LOG(logger, ::wstux::gut::logging_handler::severity_level::error,   __VA_ARGS__)
+#define GUT_LOG_WARN(logger,   ...)     _GUT_LOG(logger, ::wstux::gut::logging_handler::severity_level::warning, __VA_ARGS__)
+#define GUT_LOG_NOTICE(logger, ...)     _GUT_LOG(logger, ::wstux::gut::logging_handler::severity_level::notice,  __VA_ARGS__)
+#define GUT_LOG_INFO(logger,   ...)     _GUT_LOG(logger, ::wstux::gut::logging_handler::severity_level::info,    __VA_ARGS__)
+#define GUT_LOG_DEBUG(logger,  ...)     _GUT_LOG(logger, ::wstux::gut::logging_handler::severity_level::debug,   __VA_ARGS__)
+#define GUT_LOG_TRACE(logger,  ...)     _GUT_LOG(logger, ::wstux::gut::logging_handler::severity_level::trace,   __VA_ARGS__)
 
 #endif /* _LIBS_GUT_DETAILS_LOGGING_H_ */
