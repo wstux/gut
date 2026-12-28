@@ -26,6 +26,7 @@ endif()
 
 LibTarget(gut STATIC
     HEADERS
+        export.h
         fileitem.h
         filequeue.h
         logging_handler.h
@@ -53,4 +54,5 @@ LibTarget(gut STATIC
         ${GUT_QUEUE_SINK_FILEQUEUE_SIZE_COMPILE_DEFINITION}
         ${GUT_QUEUE_STAGEITEM_SIZE_COMPILE_DEFINITION}
         ${GUT_QUEUE_STAGEQUEUE_SIZE_COMPILE_DEFINITION}
+    GENERATE_EXPORT
 )

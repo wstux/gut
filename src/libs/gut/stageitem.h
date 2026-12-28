@@ -31,6 +31,7 @@
 #include <optional>
 #include <string_view>
 
+#include "gut/export.h"
 #include "gut/logging_handler.h"
 
 namespace wstux {
@@ -76,7 +77,7 @@ class stagequeue;
  *  \warning    Individual item instances are **not thread-safe**. Do not share a
  *      single item across multiple threads without external synchronization.
  */
-class stageitem final
+class GUT_API stageitem final
 {
 public:
     using ptr = std::optional<stageitem>;

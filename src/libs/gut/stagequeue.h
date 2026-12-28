@@ -31,6 +31,7 @@
 #include <string>
 #include <string_view>
 
+#include "gut/export.h"
 #include "gut/logging_handler.h"
 #include "gut/stageitem.h"
 
@@ -106,10 +107,10 @@ namespace gut {
  *      not recommended for tiny payloads (< 1–4 KB) due to SSD page/block write
  *      amplification and inode exhaustion.
  */
-class stagequeue final
+class GUT_API stagequeue final
 {
 private:
-    struct deleter final
+    struct GUT_API deleter final
     {
         std::pmr::memory_resource* p_mem_res = nullptr;
         void operator()(stagequeue* p_queue) const noexcept;
