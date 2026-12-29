@@ -1,0 +1,1 @@
+genhtml --branch-coverage --demangle-cpp --legend --show-details --ignore-errors deprecated,inconsistent,mismatch,negative,source --title gut --output-directory /home/runner/work/gut/gut/build_coverage/__coverage/report /home/runner/work/gut/gut/build_coverage/__coverage/lcov_final.info

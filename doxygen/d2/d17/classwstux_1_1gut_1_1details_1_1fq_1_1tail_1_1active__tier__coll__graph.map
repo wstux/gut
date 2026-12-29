@@ -1,0 +1,11 @@
+<map id="wstux::gut::details::fq::tail::active_tier" name="wstux::gut::details::fq::tail::active_tier">
+<area shape="rect" id="Node000001" title="Leaf&#45;level directory watcher and sorted file cache for a single active subdirectory." alt="" coords="663,75,811,119"/>
+<area shape="rect" id="Node000002" href="$dc/d87/classwstux_1_1gut_1_1details_1_1intrusive__ptr.html" title=" " alt="" coords="340,5,531,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="547,44,640,64,669,74,664,74,638,69,546,49"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="345,75,526,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="541,94,665,97,660,97,542,100"/>
+<area shape="rect" id="Node000004" href="$de/d2e/classwstux_1_1gut_1_1details_1_1fq_1_1notifier.html" title="RAII wrapper around Linux inotify for monitoring filesystem directory events." alt="" coords="365,144,506,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="521,150,638,125,663,120,668,120,640,130,521,155"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="5,144,208,189"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="223,164,367,166,361,167,223,169"/>
+</map>

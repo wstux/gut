@@ -1,0 +1,9 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,210,207,237"/>
+<area shape="rect" id="Node000001" href="$d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html" title=" " alt="" coords="255,5,470,135"/>
+<area shape="poly" id="edge5_Node000000_Node000001" title=" " alt="" coords="142,199,256,132,253,137,146,204"/>
+<area shape="rect" id="Node000002" href="$d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html" title=" " alt="" coords="255,159,470,288"/>
+<area shape="poly" id="edge6_Node000000_Node000002" title=" " alt="" coords="222,221,257,223,252,224,223,226"/>
+<area shape="rect" id="Node000003" href="$d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html" title="A fixed&#45;capacity, non&#45;thread&#45;safe polymorphic memory resource." alt="" coords="280,312,445,391"/>
+<area shape="poly" id="edge7_Node000000_Node000003" title=" " alt="" coords="148,242,256,298,282,313,277,313,253,303,147,248"/>
+</map>

@@ -1,0 +1,10 @@
+<map id="wstux::gut::fileitem::private_data" name="wstux::gut::fileitem::private_data">
+<area shape="rect" id="Node000001" title=" " alt="" coords="44,241,191,285"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,187,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,64,111,167,118,241,112,240,105,168,97,68"/>
+<area shape="rect" id="Node000003" href="$d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html" title=" " alt="" coords="184,123,325,168"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="135,57,188,97,224,122,219,123,185,101,135,63"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="220,177,145,242,142,238,215,179"/>
+<area shape="rect" id="Node000004" href="$dc/d87/classwstux_1_1gut_1_1details_1_1intrusive__ptr.html" title=" " alt="" coords="211,5,402,50"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="293,62,267,124,262,121,289,66"/>
+</map>

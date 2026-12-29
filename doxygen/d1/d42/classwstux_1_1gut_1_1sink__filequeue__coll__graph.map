@@ -1,0 +1,9 @@
+<map id="wstux::gut::sink_filequeue" name="wstux::gut::sink_filequeue">
+<area shape="rect" id="Node000001" title=" " alt="" coords="58,217,249,245"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="31,108,118,136"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,146,146,216,141,217,92,150"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,144,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="75,63,77,108,72,107,74,68"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="141,99,322,144"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="214,156,190,195,168,219,165,214,186,191,210,159"/>
+</map>

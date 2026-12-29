@@ -1,0 +1,7 @@
+<map id="wstux::gut::details::tmp_dir" name="wstux::gut::details::tmp_dir">
+<area shape="rect" id="Node000001" title="RAII handle representing a rotated temporary subdirectory inside a queue stage." alt="" coords="347,52,488,97"/>
+<area shape="rect" id="Node000002" href="$d3/dd1/classwstux_1_1gut_1_1details_1_1pmr_1_1intrusive__pmr__ref__counter.html" title=" " alt="" coords="24,5,178,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="193,45,348,65,344,68,193,50"/>
+<area shape="rect" id="Node000003" href="$dc/d87/classwstux_1_1gut_1_1details_1_1intrusive__ptr.html" title=" " alt="" coords="5,91,197,136"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="212,103,322,91,344,90,349,89,323,96,212,108"/>
+</map>

@@ -1,0 +1,19 @@
+<map id="wstux::gut::details::fq::sink_queue" name="wstux::gut::details::fq::sink_queue">
+<area shape="rect" id="Node000001" title="Write&#45;only queue stage managing item creation and atomic ingestion." alt="" coords="1038,126,1179,171"/>
+<area shape="rect" id="Node000002" href="$d4/dbf/classwstux_1_1gut_1_1details_1_1directory.html" title="RAII handle for a persistent nook stage directory." alt="" coords="409,249,551,294"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="566,272,640,270,717,262,809,243,899,219,1046,172,1051,171,901,224,810,249,718,267,640,275,566,277"/>
+<area shape="rect" id="Node000006" href="$d9/dea/classwstux_1_1gut_1_1details_1_1fq_1_1head.html" title="Thread&#45;safe directory writer and rotator for incoming queue items." alt="" coords="742,126,883,171"/>
+<area shape="poly" id="edge6_Node000006_Node000002" title=" " alt="" coords="565,263,641,249,680,238,716,223,756,198,787,173,792,171,759,202,719,228,681,243,642,254,566,268"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="193,258,279,285"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="294,269,411,271,406,272,295,274"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="5,249,144,294"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="159,269,195,271,190,272,159,274"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="389,6,571,51"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="586,24,600,23,659,20,718,23,804,41,869,62,932,86,1015,116,1041,126,1035,126,1013,121,931,91,867,67,802,46,717,29,659,26,600,29,587,29"/>
+<area shape="poly" id="edge7_Node000006_Node000005" title=" " alt="" coords="586,49,653,68,719,92,780,126,774,126,717,97,651,73,586,54"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="899,146,1040,148,1035,149,899,151"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="434,95,526,123"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="541,113,744,140,739,141,541,119"/>
+<area shape="rect" id="Node000008" href="$dc/d87/classwstux_1_1gut_1_1details_1_1intrusive__ptr.html" title=" " alt="" coords="384,165,576,210"/>
+<area shape="poly" id="edge9_Node000006_Node000008" title=" " alt="" coords="591,192,654,191,717,183,760,172,765,171,718,188,654,196,591,197"/>
+</map>

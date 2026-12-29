@@ -1,0 +1,5 @@
+<map id="wstux::gut::details::fq::notifier" name="wstux::gut::details::fq::notifier">
+<area shape="rect" id="Node000001" title="RAII wrapper around Linux inotify for monitoring filesystem directory events." alt="" coords="36,123,177,168"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,208,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,64,109,123,104,122,105,68"/>
+</map>

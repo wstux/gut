@@ -1,0 +1,8 @@
+var searchData=
+[
+  ['data_0',['data',['../d7/dc4/structwstux_1_1gut_1_1details_1_1circular__buffer_1_1value__storage.html#a55fefe14a1b84b775ba3bac6e4a993ac',1,'wstux::gut::details::circular_buffer::value_storage::data'],['../d7/d26/classanonymous__namespace_02ut__gut__circular__buffer_8cpp_03_1_1instance__counter.html#a15e0c6b4db543b37d0b083e37d6e9f62',1,'anonymous_namespace{ut_gut_circular_buffer.cpp}::instance_counter::data']]],
+  ['deallocations_1',['deallocations',['../df/dc8/structanonymous__namespace_02ut__gut__intrusive__ptr_8cpp_03_1_1alloc__stats.html#a7221a148904eac029935d0028b0b7a8b',1,'anonymous_namespace{ut_gut_intrusive_ptr.cpp}::alloc_stats']]],
+  ['destruct_5fcount_2',['destruct_count',['../db/dff/structanonymous__namespace_02ut__gut__flat__map_8cpp_03_1_1lifecycle__tracker.html#a85999cd1fed6fe050968f3a72404b9c4',1,'anonymous_namespace{ut_gut_flat_map.cpp}::lifecycle_tracker']]],
+  ['destructions_3',['destructions',['../df/dc8/structanonymous__namespace_02ut__gut__intrusive__ptr_8cpp_03_1_1alloc__stats.html#a1fd3bb002869bd529436c36ad4b4bbc3',1,'anonymous_namespace{ut_gut_intrusive_ptr.cpp}::alloc_stats']]],
+  ['dir_5fpool_4',['dir_pool',['../d3/dc0/structwstux_1_1gut_1_1sink__filequeue_1_1private__data.html#a5c17cea0a3ce41a7e06c80f4fc0ed2b5',1,'wstux::gut::sink_filequeue::private_data::dir_pool'],['../d8/d1f/structwstux_1_1gut_1_1filequeue_1_1private__data.html#a92c69c9fb137bc494910e43ae6a0b5a0',1,'wstux::gut::filequeue::private_data::dir_pool'],['../d7/dae/structwstux_1_1gut_1_1stagequeue_1_1private__data.html#a202f954504e8de41be685a02b36a6ce8',1,'wstux::gut::stagequeue::private_data::dir_pool']]]
+];
