@@ -11,6 +11,11 @@ permissions:
   deployments: write
   pull-requests: write
 
+# Prevent concurrent pushes to the gh-pages branch
+concurrency:
+  group: ${{ github.event_name == 'push' && 'deploy-gh-pages' || format('bench-{0}', github.ref) }}
+  cancel-in-progress: false
+
 jobs:
   benchmark:
     name: PR Performance Tests

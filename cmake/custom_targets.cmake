@@ -34,26 +34,40 @@ macro(CustomTarget TARGET_NAME)
     add_custom_target(${TARGET_NAME} ${ARGN})
 endmacro()
 
-function(ConfigureFile TARGET_NAME CONF_FILE)
+# Configures a template file using an external CMake script target, resolving
+# relative input/output paths against CMAKE_CURRENT_SOURCE_DIR and CMAKE_CURRENT_BINARY_DIR.
+# Usage: ConfigureFile(<TARGET_NAME> <IN_FILE> <OUT_FILE> [VAR1=VAL1 ...])
+function(ConfigureFile TARGET_NAME IN_FILE OUT_FILE)
     set(_configure_variables)
     foreach(_conf_var IN ITEMS ${ARGN})
         list(APPEND _configure_variables "-D${_conf_var}")
     endforeach()
 
-    set(_in_file "${CMAKE_CURRENT_SOURCE_DIR}/${CONF_FILE}.in")
-    set(_out_file "${CMAKE_CURRENT_BINARY_DIR}/${CONF_FILE}")
+    # Resolve relative paths against current source/binary directories (just like native configure_file)
+    if (IS_ABSOLUTE "${IN_FILE}")
+        set(_in_file "${IN_FILE}")
+    else()
+        set(_in_file "${CMAKE_CURRENT_SOURCE_DIR}/${IN_FILE}")
+    endif()
+
+    if (IS_ABSOLUTE "${OUT_FILE}")
+        set(_out_file "${OUT_FILE}")
+    else()
+        set(_out_file "${CMAKE_CURRENT_BINARY_DIR}/${OUT_FILE}")
+    endif()
+
     set(_script_file "${CMAKE_SOURCE_DIR}/cmake/configure_file.cmake")
 
     CustomCommand(OUTPUT "${_out_file}"
         COMMAND ${CMAKE_COMMAND}
-                "-DINFILE=${_in_file}"
-                "-DOUTFILE=${_out_file}"
-                ${_configure_variables}
-                -P "${_script_file}"
+            "-DINFILE=${_in_file}"
+            "-DOUTFILE=${_out_file}"
+            ${_configure_variables}
+            -P "${_script_file}"
         DEPENDS
             "${_in_file}"
             "${_script_file}"
-        COMMENT "Configuring ${CONF_FILE}"
+        COMMENT "Configuring ${OUT_FILE}"
         VERBATIM
     )
 
