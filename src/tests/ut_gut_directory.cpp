@@ -47,7 +47,7 @@ public:
         m_root_path = make_tmp_dir("ut_gut_directory");
         ASSERT_TRUE(std::filesystem::create_directory(m_root_path)) << "Failed to create root directory '" << m_root_path << "'";
 
-        m_p_work_dir = std::make_shared<details::directory>(m_root_path.string());
+        m_p_work_dir = std::make_shared<details::directory>(m_root_path.string(), std::pmr::get_default_resource());
         ASSERT_TRUE(m_p_work_dir->open());
     }
 

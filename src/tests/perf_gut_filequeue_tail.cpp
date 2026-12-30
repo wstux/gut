@@ -153,7 +153,7 @@ public:
     tail_ctx::ptr make_tail(const std::filesystem::path& nook_dir)
     {
         tail_ctx::ptr p_ctx = std::make_shared<tail_ctx>();
-        p_ctx->p_nook_dir = std::make_shared<details::directory>(nook_dir.string());
+        p_ctx->p_nook_dir = std::make_shared<details::directory>(nook_dir.string(), std::pmr::get_default_resource());
         if (! p_ctx->p_nook_dir->open()) {
             return nullptr;
         }

@@ -22,8 +22,9 @@
  * THE SOFTWARE.
  */
 
+#include <sys/stat.h>
+
 #include <cassert>
-#include <filesystem>
 #include <utility>
 
 #include "gut/filequeue.h"
@@ -35,20 +36,41 @@ namespace wstux {
 namespace gut {
 namespace {
 
-bool create_queue_dir(const std::filesystem::path& path, const logging_handler::ptr& p_logger)
+bool create_queue_dir(std::string_view path, mode_t mode, const logging_handler::ptr& p_logger) noexcept
 {
-    namespace fs = std::filesystem;
-
-    std::error_code error;
-    fs::create_directories(path, error);
-    if (error) {
-        GUT_LOG_ERROR(p_logger, "Failed to create filequeue directory %s", path.c_str());
+    if (path.empty() || path.size() >= PATH_MAX) {
+        GUT_LOG_ERROR(p_logger, "Invalid stage queue directory path length");
         return false;
     }
-    fs::perms perms = fs::perms::owner_all | fs::perms::group_all | fs::perms::others_read;
-    fs::permissions(path, perms, error);
-    if (error) {
-        GUT_LOG_ERROR(p_logger, "Failed to set permissions for filequeue directory %s", path.c_str());
+
+    char buf[PATH_MAX];
+    std::memcpy(buf, path.data(), path.size());
+    buf[path.size()] = '\0';
+
+    // Strip trailing slashes (except root "/")
+    size_t len = path.size();
+    while (len > 1 && buf[len - 1] == '/') {
+        buf[--len] = '\0';
+    }
+
+    for (size_t i = 1; i < len; ++i) {
+        if (buf[i] == '/') {
+            buf[i] = '\0';
+            if (::mkdir(buf, mode) != 0 && errno != EEXIST) {
+                GUT_LOG_ERROR(p_logger, "Failed to create intermediate directory %s (errno=%d)", buf, errno);
+                return false;
+            }
+            buf[i] = '/';
+        }
+    }
+
+    if (::mkdir(buf, mode) != 0 && errno != EEXIST) {
+        GUT_LOG_ERROR(p_logger, "Failed to create stage queue directory %s (errno=%d)", buf, errno);
+        return false;
+    }
+
+    if (::chmod(buf, mode) != 0) {
+        GUT_LOG_ERROR(p_logger, "Failed to set permissions for stage queue directory %s (errno=%d)", buf, errno);
         return false;
     }
     return true;
@@ -57,6 +79,17 @@ bool create_queue_dir(const std::filesystem::path& path, const logging_handler::
 } // <anonymous> namespace
 
 ////////////////////////////////////////////////////////////////////////////////
+// struct sink_filequeue::deleter
+
+void sink_filequeue::deleter::operator()(sink_filequeue* p_queue) const noexcept
+{
+    if (p_queue) {
+        assert(p_mem_res != nullptr);
+        p_queue->~sink_filequeue();
+        p_mem_res->deallocate(p_queue, sizeof(sink_filequeue), alignof(sink_filequeue));
+    }
+}
+////////////////////////////////////////////////////////////////////////////////
 // class sink_filequeue::private_data
 
 struct sink_filequeue::private_data final
@@ -64,7 +97,7 @@ struct sink_filequeue::private_data final
     private_data(const std::string_view& path, const std::function<bool()>& is_stop_fn,
                  const logging_handler::ptr& p_logger, std::pmr::memory_resource* p_mem_res)
         : dir_pool(std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}, p_mem_res)
-        , queue(path, dir_pool, p_logger, is_stop_fn)
+        , queue(path, dir_pool, p_mem_res, p_logger, is_stop_fn)
     {}
 
     std::pmr::synchronized_pool_resource dir_pool;
@@ -123,12 +156,17 @@ sink_filequeue::item::ptr sink_filequeue::create()
 sink_filequeue::ptr sink_filequeue::create_queue(const std::string_view& path, const std::function<bool()>& is_stop_fn,
                                                  logging_handler::ptr p_logger, std::pmr::memory_resource* p_mem_res)
 {
+    if (p_logger && (! p_logger->can_log_fn || ! p_logger->log_fn)) {
+        p_logger.reset();
+    }
+
     if (path.empty()) {
         GUT_LOG_ERROR(p_logger, "Sink filequeue directory path is empty");
         return nullptr;
     }
 
-    if (! create_queue_dir(path, p_logger)) {
+    constexpr mode_t k_dir_perms = S_IRWXU | S_IRWXG | S_IROTH; // 0774 (owner_all | group_all | others_read)
+    if (! create_queue_dir(path, k_dir_perms, p_logger)) {
         return nullptr;
     }
 
@@ -172,6 +210,18 @@ sink_filequeue::private_data& sink_filequeue::impl() noexcept
 const sink_filequeue::private_data& sink_filequeue::impl() const noexcept
 {
     return *std::launder(reinterpret_cast<const sink_filequeue::private_data*>(m_private_data));
+}
+
+////////////////////////////////////////////////////////////////////////////////
+// struct filequeue::deleter
+
+void filequeue::deleter::operator()(filequeue* p_queue) const noexcept
+{
+    if (p_queue) {
+        assert(p_mem_res != nullptr);
+        p_queue->~filequeue();
+        p_mem_res->deallocate(p_queue, sizeof(filequeue), alignof(filequeue));
+    }
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -231,6 +281,9 @@ filequeue::ptr filequeue::allocate_queue(std::pmr::memory_resource* p_mem_res, T
 bool filequeue::cleanup_garbage(int secs_offset, const std::string_view& path, const std::function<bool()>& is_stop_fn,
                                 bool remove_files, std::pmr::memory_resource* p_mem_res)
 {
+    if (! p_mem_res) {
+        p_mem_res = std::pmr::get_default_resource();
+    }
     return details::fq::cleaner::cleanup(path, 0, secs_offset, remove_files, p_mem_res, is_stop_fn);
 }
 
@@ -250,12 +303,17 @@ filequeue::item::ptr filequeue::create()
 filequeue::ptr filequeue::create_queue(const std::string_view& path, const std::function<bool()>& is_stop_fn,
                                        logging_handler::ptr p_logger, std::pmr::memory_resource* p_mem_res)
 {
+    if (p_logger && (! p_logger->can_log_fn || ! p_logger->log_fn)) {
+        p_logger.reset();
+    }
+
     if (path.empty()) {
         GUT_LOG_ERROR(p_logger, "Filequeue directory path is empty");
         return nullptr;
     }
 
-    if (! create_queue_dir(path, p_logger)) {
+    constexpr mode_t k_dir_perms = S_IRWXU | S_IRWXG | S_IROTH; // 0774 (owner_all | group_all | others_read)
+    if (! create_queue_dir(path, k_dir_perms, p_logger)) {
         return nullptr;
     }
 

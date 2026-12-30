@@ -22,8 +22,9 @@
  * THE SOFTWARE.
  */
 
+#include <sys/stat.h>
+
 #include <cassert>
-#include <filesystem>
 #include <utility>
 
 #include "gut/stagequeue.h"
@@ -35,33 +36,64 @@ namespace wstux {
 namespace gut {
 namespace {
 
-bool create_queue_dir(const std::filesystem::path& path, const logging_handler::ptr& p_logger)
+bool create_queue_dir(std::string_view path, mode_t mode, const logging_handler::ptr& p_logger) noexcept
 {
-    namespace fs = std::filesystem;
-
-    std::error_code error;
-    fs::create_directories(path, error);
-    if (error) {
-        GUT_LOG_ERROR(p_logger, "Failed to create stage queue directory %s", path.c_str());
+    if (path.empty() || path.size() >= PATH_MAX) {
+        GUT_LOG_ERROR(p_logger, "Invalid stage queue directory path length");
         return false;
     }
-    fs::perms perms = fs::perms::owner_all | fs::perms::group_all | fs::perms::others_read;
-    fs::permissions(path, perms, error);
-    if (error) {
-        GUT_LOG_ERROR(p_logger, "Failed to set permissions for stage queue directory %s", path.c_str());
+
+    char buf[PATH_MAX];
+    std::memcpy(buf, path.data(), path.size());
+    buf[path.size()] = '\0';
+
+    // Strip trailing slashes (except root "/")
+    size_t len = path.size();
+    while (len > 1 && buf[len - 1] == '/') {
+        buf[--len] = '\0';
+    }
+
+    for (size_t i = 1; i < len; ++i) {
+        if (buf[i] == '/') {
+            buf[i] = '\0';
+            if (::mkdir(buf, mode) != 0 && errno != EEXIST) {
+                GUT_LOG_ERROR(p_logger, "Failed to create intermediate directory %s (errno=%d)", buf, errno);
+                return false;
+            }
+            buf[i] = '/';
+        }
+    }
+
+    if (::mkdir(buf, mode) != 0 && errno != EEXIST) {
+        GUT_LOG_ERROR(p_logger, "Failed to create stage queue directory %s (errno=%d)", buf, errno);
+        return false;
+    }
+
+    if (::chmod(buf, mode) != 0) {
+        GUT_LOG_ERROR(p_logger, "Failed to set permissions for stage queue directory %s (errno=%d)", buf, errno);
         return false;
     }
     return true;
 }
 
-std::string make_queue_path(const std::string_view& root_path, const std::string_view& queue_name)
+[[nodiscard]] std::pmr::string make_queue_path(std::string_view root_path, std::string_view queue_name, std::pmr::memory_resource* p_mem_res)
 {
-    assert(root_path.size() > 0);
+    assert(! root_path.empty());
+    assert(! queue_name.empty());
+    assert(p_mem_res != nullptr);
 
-    std::filesystem::path path = root_path;
-    path = path / queue_name;
-    return path.string();
+    std::pmr::string result(p_mem_res);
+    result.reserve(root_path.size() + 1 + queue_name.size());
+    result.append(root_path);
+
+    if (result.back() != '/') {
+        result.push_back('/');
+    }
+
+    result.append(queue_name);
+    return result;
 }
+
 
 } // <anonymous> namespace
 
@@ -74,9 +106,9 @@ struct stagequeue::private_data final
                  const logging_handler::ptr& p_logger, std::pmr::memory_resource* p_mem_res)
         : dir_pool(std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}, p_mem_res)
         , cleaner(dir_pool, p_mem_res, is_stop_fn)
-        , input(make_queue_path(path, "input"), cleaner, dir_pool, p_mem_res, p_logger, is_stop_fn)
-        , proc(make_queue_path(path, "proc"), dir_pool, p_logger, is_stop_fn)
-        , output(make_queue_path(path, "output"), dir_pool, p_logger, is_stop_fn)
+        , input(make_queue_path(path, "input", p_mem_res), cleaner, dir_pool, p_mem_res, p_logger, is_stop_fn)
+        , proc(make_queue_path(path, "proc", p_mem_res), dir_pool, p_mem_res, p_logger, is_stop_fn)
+        , output(make_queue_path(path, "output", p_mem_res), dir_pool, p_mem_res, p_logger, is_stop_fn)
     {}
 
     private_data(const std::string_view& path, const std::string_view& out_path,
@@ -84,9 +116,9 @@ struct stagequeue::private_data final
                  std::pmr::memory_resource* p_mem_res)
         : dir_pool(std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}, p_mem_res)
         , cleaner(dir_pool, p_mem_res, is_stop_fn)
-        , input(make_queue_path(path, "input"), cleaner, dir_pool, p_mem_res, p_logger, is_stop_fn)
-        , proc(make_queue_path(path, "proc"), dir_pool, p_logger, is_stop_fn)
-        , output(make_queue_path(out_path, "input"), dir_pool, p_logger, is_stop_fn)
+        , input(make_queue_path(path, "input", p_mem_res), cleaner, dir_pool, p_mem_res, p_logger, is_stop_fn)
+        , proc(make_queue_path(path, "proc", p_mem_res), dir_pool, p_mem_res, p_logger, is_stop_fn)
+        , output(make_queue_path(out_path, "input", p_mem_res), dir_pool, p_mem_res, p_logger, is_stop_fn)
     {}
 
     std::pmr::synchronized_pool_resource dir_pool;
@@ -172,12 +204,12 @@ bool stagequeue::cleanup_garbage(int secs_offset, const std::string_view& path, 
     }
 
     bool is_ok = true;
-    is_ok &= details::fq::cleaner::cleanup(make_queue_path(path, "input"), 0, secs_offset, false, p_mem_res, is_stop_fn);
-    is_ok &= details::fq::cleaner::cleanup(make_queue_path(path, "proc"), 0, secs_offset, true, p_mem_res, is_stop_fn);
+    is_ok &= details::fq::cleaner::cleanup(make_queue_path(path, "input", p_mem_res), 0, secs_offset, false, p_mem_res, is_stop_fn);
+    is_ok &= details::fq::cleaner::cleanup(make_queue_path(path, "proc", p_mem_res), 0, secs_offset, true, p_mem_res, is_stop_fn);
     if (! out_path.empty()) {
-        is_ok &= details::fq::cleaner::cleanup(make_queue_path(out_path, "input"), 0, secs_offset, false, p_mem_res, is_stop_fn);
+        is_ok &= details::fq::cleaner::cleanup(make_queue_path(out_path, "input", p_mem_res), 0, secs_offset, false, p_mem_res, is_stop_fn);
     } else {
-        is_ok &= details::fq::cleaner::cleanup(make_queue_path(path, "output"), 0, secs_offset, false, p_mem_res, is_stop_fn);
+        is_ok &= details::fq::cleaner::cleanup(make_queue_path(path, "output", p_mem_res), 0, secs_offset, false, p_mem_res, is_stop_fn);
     }
     return is_ok;
 }
@@ -217,7 +249,8 @@ stagequeue::ptr stagequeue::create_queue(const std::string_view& path, const std
         return nullptr;
     }
 
-    if (! create_queue_dir(path, p_logger)) {
+    constexpr mode_t k_dir_perms = S_IRWXU | S_IRWXG | S_IROTH; // 0774 (owner_all | group_all | others_read)
+    if (! create_queue_dir(path, k_dir_perms, p_logger)) {
         return nullptr;
     }
     if (! p_mem_res) {
@@ -244,8 +277,6 @@ stagequeue::ptr stagequeue::create_queue(const std::string_view& path, const std
                                          const std::function<bool()>& is_stop_fn, logging_handler::ptr p_logger,
                                          std::pmr::memory_resource* p_mem_res)
 {
-    namespace fs = std::filesystem;
-
     if (p_logger && (! p_logger->can_log_fn || ! p_logger->log_fn)) {
         p_logger.reset();
     }
@@ -255,24 +286,29 @@ stagequeue::ptr stagequeue::create_queue(const std::string_view& path, const std
         return nullptr;
     }
 
-    if (! create_queue_dir(path, p_logger)) {
+    if (! p_mem_res) {
+        p_mem_res = std::pmr::get_default_resource();
+    }
+
+    constexpr mode_t k_dir_perms = S_IRWXU | S_IRWXG | S_IROTH; // 0774 (owner_all | group_all | others_read)
+    if (! create_queue_dir(path, k_dir_perms, p_logger)) {
         return nullptr;
     }
 
     // Create output dirs
-    std::error_code error;
-    fs::permissions(out_path, fs::perms::owner_all | fs::perms::group_read | fs::perms::group_exec | fs::perms::others_read, error);
-    if (error) {
-        GUT_LOG_ERROR(p_logger, "Failed to set permissions for stage queue output directory %s", out_path.data());
-        return nullptr;
-    }
-    if (! create_queue_dir(fs::path(out_path) / "input", p_logger)) {
+    const std::pmr::string out_input_path = make_queue_path(out_path, "input", p_mem_res);
+    if (! create_queue_dir(out_input_path, k_dir_perms, p_logger)) {
         return nullptr;
     }
 
-    if (! p_mem_res) {
-        p_mem_res = std::pmr::get_default_resource();
+    constexpr mode_t k_out_root_perms = S_IRWXU | S_IRGRP | S_IXGRP | S_IROTH; // 0754
+    const std::pmr::string out_root_str(out_path, p_mem_res);
+    if (::chmod(out_root_str.c_str(), k_out_root_perms) != 0) {
+        GUT_LOG_ERROR(p_logger, "Failed to set permissions for stage queue output directory %s (errno=%d)",
+                      out_root_str.c_str(), errno);
+        return nullptr;
     }
+
     ptr p_queue = allocate_queue(p_mem_res, path, out_path, is_stop_fn, std::move(p_logger), p_mem_res);
     if (! p_queue->open()) {
         GUT_LOG_ERROR(p_queue->m_p_logger, "Failed to open stage queue directory %s", p_queue->m_path.c_str());
@@ -356,9 +392,9 @@ bool stagequeue::rollback(const std::string_view& path, const std::function<bool
 
     details::fq::cleaner cleaner(dir_pool, p_mem_res, is_stop_fn);
 
-    details::fq::queue input(make_queue_path(path, "input"), cleaner, dir_pool, p_mem_res, p_logger, is_stop_fn);
-    details::fq::sink_queue dead(make_queue_path(path, "dead"), dir_pool, p_logger, is_stop_fn);
-    details::fq::queue proc(make_queue_path(path, "proc"), cleaner, dir_pool, p_mem_res, p_logger, is_stop_fn);
+    details::fq::queue input(make_queue_path(path, "input", p_mem_res), cleaner, dir_pool, p_mem_res, p_logger, is_stop_fn);
+    details::fq::sink_queue dead(make_queue_path(path, "dead", p_mem_res), dir_pool, p_mem_res, p_logger, is_stop_fn);
+    details::fq::queue proc(make_queue_path(path, "proc", p_mem_res), cleaner, dir_pool, p_mem_res, p_logger, is_stop_fn);
 
     if (! input.open() || ! proc.open() || ! dead.open()) {
         GUT_LOG_ERROR(p_logger, "Failed to open input, proc or dead directory");

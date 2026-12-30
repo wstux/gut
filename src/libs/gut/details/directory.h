@@ -25,6 +25,7 @@
 #ifndef _LIBS_GUT_DETAILS_DIRECTORY_H_
 #define _LIBS_GUT_DETAILS_DIRECTORY_H_
 
+#include <memory_resource>
 #include <string>
 #include <string_view>
 
@@ -35,61 +36,69 @@ namespace details {
 /**
  *  \brief  RAII handle for a persistent nook stage directory.
  *
- *  \details    Manages the lifecycle and file descriptor of a top-level directory path
- *      on disk. Automatically creates missing directories on open() and provides
- *      low-level static helpers (::openat(), ::open_dir()) for descriptor-relative
- *      traversal.
+ *  \details    Manages the lifecycle and POSIX file descriptor of a top-level stage
+ *      directory on disk. Automatically creates missing leaf directories on open()
+ *      and provides low-level descriptor-relative helpers (openat(), open_dir())
+ *      with compatibility fallbacks for legacy kernels and restricted filesystems.
+ *
+ *  \warning    Not copyable or movable because it owns a raw POSIX file descriptor.
  */
 class directory final
 {
 public:
     /// \brief  Constructs a directory handle.
     /// \param  dir_path - absolute path to the directory.
-    explicit directory(std::string_view dir_path);
+    /// \param  p_mem_res - polymorphic memory resource used to store the resolved path.
+    explicit directory(std::string_view dir_path, std::pmr::memory_resource* p_mem_res);
 
     /// \brief  Closes the underlying directory file descriptor if open.
-    ~directory();
+    ~directory() noexcept;
+
+    directory(const directory&) = delete;
+    directory& operator=(const directory&) = delete;
+    directory(directory&&) = delete;
+    directory& operator=(directory&&) = delete;
 
     /// \brief  Returns the underlying file descriptor of the directory.
     /// \return Valid directory file descriptor, or -1 if not open.
-    int fd() const { return m_fd; }
+    [[nodiscard]] int fd() const noexcept { return m_fd; }
 
     /// \brief  Checks whether the directory currently holds an open file descriptor.
     /// \return true if open; false otherwise.
-    bool is_open() const;
+    [[nodiscard]] bool is_open() const noexcept;
 
     /// \brief  Acquires a non-blocking advisory lock (::flock) on the directory.
     /// \param  is_exclusive - exclusive (LOCK_EX | LOCK_NB) or shared (LOCK_SH | LOCK_NB) lock.
     /// \return true if the lock was acquired; false on error.
-    bool lock(bool is_exclusive) const;
+    bool lock(bool is_exclusive) const noexcept;
 
     /// \brief  Ensures the directory exists on disk (creating it if necessary) and opens it.
     /// \return true if the directory was opened; false on error.
-    bool open();
+    bool open() noexcept;
 
     /// \brief  Returns the stored filesystem path of this directory.
     /// \return A string view of path.
-    std::string_view path() const { return m_path; }
+    [[nodiscard]] std::string_view path() const noexcept { return m_path; }
 
     /// \brief  Releases any advisory lock held on the directory descriptor.
-    void unlock() const;
+    void unlock() const noexcept;
 
     /// \brief  Low-level wrapper around ::openat().
     /// \param  parent_fd - open file descriptor of the parent directory (or AT_FDCWD).
     /// \param  dir_name - relative name of the target entry.
     /// \param  flags - open flags.
     /// \return Opened file descriptor on success, or -1 on error.
-    static int openat(int parent_fd, const std::string_view& dir_name, int flags);
+    [[nodiscard]] static int openat(int parent_fd, const std::string_view& dir_name, int flags) noexcept;
 
     /// \brief  Opens a subdirectory relative to parent descriptor with standard directory flags.
     /// \param  fd - output reference populated with the newly opened descriptor on success.
     /// \param  parent_fd - open file descriptor of the parent directory.
     /// \param  dir_name - name of the subdirectory to open.
     /// \return true if the subdirectory was opened; false on error.
-    static bool open_dir(int& fd, const int parent_fd, const std::string_view& dir_name);
+    static bool open_dir(int& fd, int parent_fd, const std::string_view& dir_name) noexcept;
 
 private:
-    std::string m_path;
+    const std::pmr::string m_path;
     int m_fd = -1;
 };
 

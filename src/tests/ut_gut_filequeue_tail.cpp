@@ -61,7 +61,7 @@ public:
         m_work_path = m_root_path / "queue";
         ASSERT_TRUE(std::filesystem::create_directory(m_work_path)) << "Failed to create work directory '" << m_work_path << "'";
 
-        m_p_work_dir = std::make_shared<details::directory>(m_work_path.string());
+        m_p_work_dir = std::make_shared<details::directory>(m_work_path.string(), std::pmr::get_default_resource());
         ASSERT_TRUE(m_p_work_dir->open());
         //m_p_cleaner = std::make_shared<details::fq::cleaner>([]() -> bool { return false; });
     }

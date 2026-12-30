@@ -56,10 +56,12 @@ class sink_queue final
 public:
     /// \brief  Constructs a write-only queue stage bound to nook_dir.
     /// \param  nook_dir - absolute path to the target stage directory.
+    /// \param  p_mem_res - upstream memory resource backing internal pools.
     /// \param  p_logger - the logging handler pointer.
     /// \param  is_stop_fn - a functor for interrupting operations when an application shuts down.
     sink_queue(const std::string_view& nook_dir, std::pmr::synchronized_pool_resource& dir_pool,
-               const logging_handler::ptr& p_logger, const std::function<bool()>& is_stop_fn);
+               std::pmr::memory_resource* p_mem_res, const logging_handler::ptr& p_logger,
+               const std::function<bool()>& is_stop_fn);
 
     /// \brief  Closes the underlying directory descriptor and releases head resources.
     ~sink_queue();

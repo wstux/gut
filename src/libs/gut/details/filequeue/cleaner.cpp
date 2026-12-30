@@ -253,7 +253,7 @@ bool cleaner::cleanup(int dir_gap_seconds, int file_gap_seconds)
 bool cleaner::cleanup(const std::string_view& nook_path, int dir_gap_seconds, int file_gap_seconds,
                       bool remove_files, std::pmr::memory_resource* p_mem_res, const std::function<bool()>& is_stop_fn)
 {
-    directory root_dir(nook_path);
+    directory root_dir(nook_path, p_mem_res);
     if (! root_dir.open()) {
         return (errno == ENOENT);
     }
