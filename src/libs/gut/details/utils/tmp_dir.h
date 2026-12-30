@@ -56,39 +56,44 @@ public:
 public:
     /// \brief  Creates a new temporary directory descriptor relative to a parent directory descriptor.
     /// \param  parent_fd - open file descriptor of the parent directory (must remain valid until opened).
-    explicit tmp_dir(int parent_fd);
+    explicit tmp_dir(int parent_fd) noexcept;
 
     /// \brief  Creates a new temporary directory descriptor relative to a managed parent directory.
     /// \param  p_parent - the parent directory (keeps parent descriptor alive).
-    explicit tmp_dir(const ptr& p_parent);
+    explicit tmp_dir(const ptr& p_parent) noexcept;
 
     /// \brief  Creates a new temporary directory descriptor relative to a parent directory descriptor.
     /// \param  name - directory name.
     /// \param  parent_fd - open file descriptor of the parent directory (must remain valid until opened).
-    tmp_dir(const std::string_view& name, int parent_fd);
+    tmp_dir(const std::string_view& name, int parent_fd) noexcept;
 
     /// \brief  Creates a new temporary directory descriptor relative to a managed parent directory.
     /// \param  name - directory name.
     /// \param  p_parent - the parent directory (keeps parent descriptor alive).
-    tmp_dir(const std::string_view& name, const ptr& p_parent);
+    tmp_dir(const std::string_view& name, const ptr& p_parent) noexcept;
 
-    /// \brief  Closes the underlying directory file descriptor if open and releases the parent reference.
-    ~tmp_dir();
+    /// \brief  Attempts exclusive lock + removal if empty, closes the file descriptor, and releases the parent reference.
+    ~tmp_dir() noexcept;
+
+    tmp_dir(const tmp_dir&) = delete;
+    tmp_dir& operator=(const tmp_dir&) = delete;
+    tmp_dir(tmp_dir&&) = delete;
+    tmp_dir& operator=(tmp_dir&&) = delete;
 
     /// \brief  Closes the directory file descriptor and resets it to -1.
     void close() noexcept;
 
-    /// \brief  Creates the directory on disk relative to its parent (::mkdirat) and opens it.
+    /// \brief  Generates a unique name, creates the directory via ::mkdirat(), and opens it.
     /// \return true if the directory was created and opened; false on error.
     bool create() noexcept;
 
     /// \brief  Returns the underlying POSIX file descriptor of the opened directory.
     /// \return Valid directory file descriptor, or -1 if not open.
-    int fd() const noexcept { return m_fd; }
+    [[nodiscard]] int fd() const noexcept { return m_fd; }
 
     /// \brief  Checks whether the directory currently holds an open file descriptor.
     /// \return true if directory file descriptor more then -1; false otherwise.
-    bool is_open() const noexcept;
+    [[nodiscard]] bool is_open() const noexcept;
 
     /// \brief  Acquires a non-blocking advisory lock (::flock) on the directory.
     /// \param  is_exclusive - exclusive (LOCK_EX | LOCK_NB) or shared (LOCK_SH | LOCK_NB) lock.
@@ -96,19 +101,19 @@ public:
     bool lock(bool is_exclusive) const noexcept;
 
     /// \brief  Queries the last modification timestamp of the directory via ::fstat64().
-    /// \return Last modification time in seconds since the Epoch, or 0 on error.
-    ::time_t mtime() const noexcept;
+    /// \return Last modification time in seconds since the Epoch, or -1 on error.
+    [[nodiscard]] ::time_t mtime() const noexcept;
 
-    /// \brief  Returns the fixed-length Base64 name of this directory.
+    /// \brief  Returns the fixed-length name of this directory.
     /// \return A string view of name.
-    std::string_view name() const noexcept { return m_name; }
+    [[nodiscard]] std::string_view name() const noexcept { return m_name; }
 
     /// \brief  Opens the existing directory on disk relative to its parent via ::openat().
     /// \return true if opened successfully; false on error.
     bool open() noexcept;
 
     /// \brief  Provides access to the intrusive reference counter for intrusive_ptr.
-    const pmr::intrusive_pmr_ref_counter& ref_counter() const noexcept { return m_ref_counter; }
+    [[nodiscard]] const pmr::intrusive_pmr_ref_counter& ref_counter() const noexcept { return m_ref_counter; }
 
     /// \brief  Unlinks the empty directory from its parent via ::unlinkat.
     /// \return true if removed or already absent (ENOENT); false on error.
@@ -116,9 +121,11 @@ public:
 
     /// \brief  Returns the current metadata size of the directory in bytes via ::fstat64().
     /// \return Directory size in bytes, or 0 on error.
-    size_t size() const noexcept;
+    [[nodiscard]] size_t size() const noexcept;
 
-    unsigned int use_count() const noexcept { return m_ref_counter.use_count(); }
+    /// \brief  Returns the current intrusive reference count.
+    /// \return Intrusive reference count.
+    [[nodiscard]] unsigned int use_count() const noexcept { return m_ref_counter.use_count(); }
 
 private:
     friend void intrusive_ptr_add_ref(const tmp_dir* p) noexcept { p->m_ref_counter.add_ref(); }
@@ -135,16 +142,24 @@ private:
 };
 
 /**
- *  \brief  Movable RAII wrapper around POSIX directory streams.
+ *  \brief  RAII wrapper around POSIX directory streams.
  *
  *  \details    Provides safe, leak-free iteration over directory entries using ::opendir(),
  *      ::fdopendir(), and ::readdir().
+ */
+/**
+ *  \brief  Non-copyable, non-movable RAII wrapper around POSIX DIR* directory streams.
+ *
+ *  \details    Duplicates the caller's directory file descriptor via F_DUPFD_CLOEXEC
+ *      before calling ::fdopendir(), ensuring the caller retains ownership of the
+ *      original descriptor. Automatically resolves DT_UNKNOWN entry types via
+ *      ::fstatat().
  */
 class dir_reader final
 {
 public:
     /// \brief  Constructs an unopened directory reader.
-    dir_reader() = default;
+    dir_reader() noexcept = default;
 
     dir_reader(const dir_reader&) = delete;
     dir_reader& operator=(const dir_reader&) = delete;
@@ -152,18 +167,18 @@ public:
     dir_reader& operator=(dir_reader&& other) noexcept = delete;
 
     /// \brief  Closes the underlying directory stream if open.
-    ~dir_reader() { close(); }
+    ~dir_reader() noexcept { close(); }
 
     /// \brief  Closes the active directory stream.
     void close() noexcept;
 
-    /// \brief  Returns the underlying file descriptor associated with the open directory stream.
-    /// \return Directory file descriptor via ::dirfd(), or -1 if not opened.
-    int dirfd() const noexcept { return m_p_scanner ? ::dirfd(m_p_scanner) : -1; }
+    /// \brief  Returns the file descriptor associated with the open directory stream.
+    /// \return Duplicated directory file descriptor via ::dirfd(), or -1 if not opened.
+    [[nodiscard]] int dirfd() const noexcept { return m_p_scanner ? ::dirfd(m_p_scanner) : -1; }
 
     /// \brief  Checks whether a directory stream is currently open.
     /// \return true if open; false otherwise.
-    bool is_opened() const noexcept { return m_p_scanner != nullptr; }
+    [[nodiscard]] bool is_opened() const noexcept { return m_p_scanner != nullptr; }
 
     /// \brief  Opens a directory stream from an existing open directory file descriptor.
     /// \param  fd - valid open directory file descriptor.
@@ -172,7 +187,7 @@ public:
 
     /// \brief  Reads the next entry from the open directory stream.
     /// \return Pointer to the next ::dirent, or nullptr on end-of-stream or error.
-    struct ::dirent* readdir() const noexcept;
+    [[nodiscard]] struct ::dirent* readdir() const noexcept;
 
 private:
     DIR* m_p_scanner = nullptr;

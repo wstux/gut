@@ -27,38 +27,70 @@
 
 #include <cerrno>
 
+/**
+ *  \brief  R-executes a POSIX system call expression while it fails with EINTR.
+ *  \param  expr - system call expression returning a signed integral status (-1 on error).
+ *  \return The final non-EINTR result of expr cast to long int.
+ *
+ *  \warning    Do **not** wrap ::close() in RETRY_EINTR on Linux: the kernel
+ *      unconditionally releases the file descriptor before returning EINTR, so
+ *      retrying close() risks closing a descriptor newly acquired by another
+ *      thread.
+ */
 #define RETRY_EINTR(expr)                                                       \
     __extension__ ({                                                            \
         long int __rc;                                                          \
         do {                                                                    \
-            __rc = (long int)(expr);                                            \
+            __rc = static_cast<long int>(expr);                                 \
         } while (__rc == -1L && errno == EINTR);                                \
         __rc;                                                                   \
     })
 
-#define __GUT_IS_OPEN_FD(fd)        (fd >= 0)
+/**
+ *  \brief  Evaluates to true if fd represents a valid non-negative file descriptor.
+ */
+#define __GUT_IS_OPEN_FD(fd)        ((fd) >= 0)
 
+/**
+ *  \brief  Closes an open file descriptor and resets it to -1.
+ *  \param  fd - lvalue file descriptor variable to close.
+ *  \return true if ::close() succeeded; false if fd was already closed or
+ *      ::close() reported an I/O error.
+ *
+ *  \note   On POSIX/Linux, the descriptor is invalidated by the kernel even when
+ *      ::close() returns -1, so fd is unconditionally reset to -1.
+ */
 #define __GUT_CLOSE_FD(fd)                                                      \
     __extension__ ({                                                            \
         bool __rc = false;                                                      \
         if (__GUT_IS_OPEN_FD(fd)) {                                             \
-            if (::close(fd) == 0) {                                             \
-                fd = -1;                                                        \
-                __rc = true;                                                    \
-            }                                                                   \
+            __rc = (::close(fd) == 0);                                          \
+            (fd) = -1;                                                          \
         }                                                                       \
         __rc;                                                                   \
     })
 
+/**
+ *  \brief  Attempts to acquire a non-blocking advisory ::flock on fd.
+ *  \param  fd - open file descriptor to lock.
+ *  \param  is_exclusive - true for LOCK_EX, false for LOCK_SH.
+ *  \return true if the lock was acquired; false otherwise (e.g., EWOULDBLOCK).
+ */
 #define __GUT_LOCK_FD(fd, is_exclusive)                                         \
     __extension__ ({                                                            \
-        bool __rc = RETRY_EINTR(::flock(fd, LOCK_NB | (is_exclusive ? LOCK_EX : LOCK_SH))) == 0; \
+        bool __rc = (RETRY_EINTR(::flock((fd), LOCK_NB |                        \
+            ((is_exclusive) ? LOCK_EX : LOCK_SH))) == 0);                       \
         __rc;                                                                   \
     })
 
+/**
+ *  \brief  Releases an advisory ::flock held on fd.
+ *  \param  fd - open file descriptor to unlock.
+ *  \return true if the lock was released; false on error.
+ */
 #define __GUT_UNLOCK_FD(fd)                                                     \
     __extension__ ({                                                            \
-        bool __rc = RETRY_EINTR(::flock(fd, LOCK_NB | LOCK_UN)) == 0;           \
+        bool __rc = (RETRY_EINTR(::flock((fd), LOCK_NB | LOCK_UN)) == 0);       \
         __rc;                                                                   \
     })
 
