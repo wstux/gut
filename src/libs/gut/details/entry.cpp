@@ -43,7 +43,7 @@ namespace wstux {
 namespace gut {
 namespace details {
 
-entry::entry(const logging_handler::ptr& p_logger)
+entry::entry(const logging_handler::ptr& p_logger) noexcept
     : m_p_logger(p_logger)
 {
     m_name[0] = '\0';
@@ -61,19 +61,27 @@ entry::entry(entry&& other) noexcept
     other.m_name[0] = '\0';
 }
 
-entry::~entry()
+entry::~entry() noexcept
 {
     close();
 }
 
-void entry::close()
+void entry::close() noexcept
 {
     unmap();
     __GUT_CLOSE_FD(m_fd);
+    m_name[0] = '\0';
     atomic_store(&m_p_parent_dir, tmp_dir::ptr());
 }
 
-bool entry::create(const tmp_dir::ptr& p_dir, const std::string_view& name)
+/**
+ *  \details    Creates a new file exclusively (O_CREAT | O_EXCL) relative to p_dir.
+ *      When name is empty, generates a chronologically sortable Base64 name with a
+ *      .dat suffix and retries up to 8 times on EEXIST collisions. Immediately
+ *      acquires a non-blocking LOCK_EX before returning so concurrent cleaners or
+ *      consumers cannot touch the uncommitted file.
+ */
+bool entry::create(const tmp_dir::ptr& p_dir, const std::string_view& name) noexcept
 {
     if (__GUT_IS_OPEN_FD(m_fd)) {
         return false;
@@ -83,18 +91,19 @@ bool entry::create(const tmp_dir::ptr& p_dir, const std::string_view& name)
     }
     for (size_t i = 0; i < 8 && ! __GUT_IS_OPEN_FD(m_fd); ++i) {
         if (! name.empty()) {
-            ::strncpy(m_name, name.data(), gk_filename_length);
+            std::memcpy(m_name, name.data(), gk_filename_length);
         } else {
             generate_name(m_name, gk_filename_buffer_size);
-            ::memcpy(m_name + gk_name_length, ".dat", 4);
+            std::memcpy(m_name + gk_name_length, ".dat", gk_filename_ext_length);
         }
         m_name[gk_filename_buffer_size - 1] = '\0';
 
         constexpr int flags = O_CREAT | O_EXCL | O_RDWR | O_NOCTTY | O_CLOEXEC | O_LARGEFILE | O_NOFOLLOW | O_NOATIME;
         constexpr int mode = S_IRUSR | S_IWUSR; // 0600
         m_fd = RETRY_EINTR(::openat(p_dir->fd(), m_name, flags, mode));
-        if (m_fd == -1) {
+        if (! __GUT_IS_OPEN_FD(m_fd)) {
             if (errno != EEXIST) {
+                m_name[0] = '\0';
                 return false;
             }
         } else {
@@ -107,10 +116,11 @@ bool entry::create(const tmp_dir::ptr& p_dir, const std::string_view& name)
         }
     }
 
+    m_name[0] = '\0';
     return false;
 }
 
-bool entry::is_alive() const
+bool entry::is_alive() const noexcept
 {
     if (! __GUT_IS_OPEN_FD(m_fd)) {
         return false;
@@ -125,9 +135,14 @@ bool entry::is_open() const noexcept
     return __GUT_IS_OPEN_FD(m_fd);
 }
 
-const void* entry::map(const off64_t offset, const size_t size)
+/**
+ *  \details    Reuses an existing read-only mapping if both offset and size match
+ *      the active mapping; otherwise unmaps the previous region and invokes mmap.
+ */
+const void* entry::map(const off64_t offset, const size_t size) noexcept
 {
     assert(__GUT_IS_OPEN_FD(m_fd));
+    assert(size > 0);
     if (m_map_addr && (m_map_offset == offset) && (m_map_size == size)) {
         return m_map_addr;
     }
@@ -146,7 +161,12 @@ const void* entry::map(const off64_t offset, const size_t size)
     return m_map_addr;
 }
 
-bool entry::move(const tmp_dir::ptr& p_new_parent_dir)
+/**
+ *  \details    Performs an atomic POSIX ::renameat() from the current parent directory
+ *      to new directory while keeping the file descriptor and its LOCK_EX advisory
+ *      lock intact. Updates parent directory atomically upon success.
+ */
+bool entry::move(const tmp_dir::ptr& p_new_parent_dir) noexcept
 {
     assert(m_name[0] != '\0');
 
@@ -174,7 +194,12 @@ bool entry::move(const tmp_dir::ptr& p_new_parent_dir)
     return false;
 }
 
-bool entry::open(const tmp_dir::ptr& p_parent_dir, const std::string_view& name)
+/**
+ *  \details    Opens name relative to parent directory and immediately attempts to
+ *      acquire a non-blocking exclusive lock (LOCK_EX | LOCK_NB). If another consumer
+ *      or committing writer currently holds the lock, closes the descriptor.
+ */
+bool entry::open(const tmp_dir::ptr& p_parent_dir, const std::string_view& name) noexcept
 {
     assert(m_name[0] == '\0');
     assert(p_parent_dir);
@@ -190,51 +215,55 @@ bool entry::open(const tmp_dir::ptr& p_parent_dir, const std::string_view& name)
     constexpr int mode = S_IRUSR | S_IWUSR; // 0600
     m_fd = RETRY_EINTR(::openat(p_parent_dir->fd(), name.data(), flags, mode));
     if (! __GUT_IS_OPEN_FD(m_fd)) {
-        GUT_LOG_WARN(m_p_logger, "Failed to open entry '%s'. Errno %d", m_name, errno);
+        GUT_LOG_WARN(m_p_logger, "Failed to open entry '%.*s'. Errno %d", static_cast<int>(name.size()), name.data(), errno);
         return false;
     }
     if (! __GUT_LOCK_FD(m_fd, true)) {
-        GUT_LOG_WARN(m_p_logger, "Failed to lock entry '%s'. Errno %d", m_name, errno);
+        GUT_LOG_WARN(m_p_logger, "Failed to lock entry '%.*s'. Errno %d", static_cast<int>(name.size()), name.data(), errno);
         __GUT_CLOSE_FD(m_fd);
         return false;
     }
     atomic_store(&m_p_parent_dir, p_parent_dir);
-    ::strncpy(m_name, name.data(), gk_filename_length);
-    m_name[gk_filename_buffer_size - 1] = '\0';
+    std::memcpy(m_name, name.data(), gk_filename_length);
+    m_name[gk_filename_length] = '\0';
     return true;
 }
 
-ssize_t entry::read(const off64_t offset, char* p_buffer, size_t size)
+/**
+ *  \details    Reads sequentially from offset using positional ::pread64 (avoiding
+ *      a separate ::lseek syscall and redundant ::fstat64 size check) until size
+ *      bytes are read or EOF is reached.
+ */
+ssize_t entry::read(const off64_t offset, char* __restrict__ p_buffer, size_t size) noexcept
 {
-    assert(p_buffer && size);
+    assert(__GUT_IS_OPEN_FD(m_fd));
+    assert(p_buffer != nullptr);
 
-    if (offset > entry::size()) {
+    if (! __GUT_IS_OPEN_FD(m_fd) || ! p_buffer || (offset < 0)) {
         return -1;
     }
-
-    if (::lseek(m_fd, offset, SEEK_SET) < 0) {
-        GUT_LOG_WARN(m_p_logger, "Failed to seek offset for entry '%s' reading. Errno %d", m_name, errno);
-        return -1;
+    if (size == 0) {
+        return 0;
     }
 
-    ssize_t chunk_size = 0;
     ssize_t read_size = 0;
-    do {
-        chunk_size = ::read(m_fd, &p_buffer[read_size], size);
-        if ((chunk_size < 0) && (errno != EINTR)) {
+    while (size > 0) {
+        const ssize_t chunk_size = RETRY_EINTR(::pread64(m_fd, p_buffer + read_size, size, offset + read_size));
+        if (chunk_size < 0) {
             GUT_LOG_WARN(m_p_logger, "Failed to read data for entry '%s'. Errno %d", m_name, errno);
-            return chunk_size;
+            return -1;
+        }
+        if (chunk_size == 0) {
+            break;
         }
 
-        if (chunk_size > 0) {
-            size -= chunk_size;
-            read_size += chunk_size;
-        }
-    } while ((chunk_size > 0) && (size > 0));
+        size -= static_cast<size_t>(chunk_size);
+        read_size += chunk_size;
+    }
     return read_size;
 }
 
-bool entry::remove()
+bool entry::remove() noexcept
 {
     if (m_name[0] == '\0') {
         return false;
@@ -251,11 +280,10 @@ bool entry::remove()
         return false;
     }
     close();
-
     return true;
 }
 
-ssize_t entry::size() const
+ssize_t entry::size() const noexcept
 {
     assert(__GUT_IS_OPEN_FD(m_fd));
 
@@ -264,7 +292,7 @@ ssize_t entry::size() const
     return (rc == 0) ? info.st_size : -1;
 }
 
-bool entry::truncate(const size_t size)
+bool entry::truncate(const size_t size) noexcept
 {
     assert(__GUT_IS_OPEN_FD(m_fd));
     if (! is_alive()) {
@@ -281,7 +309,7 @@ bool entry::truncate(const size_t size)
     return false;
 }
 
-void entry::unmap()
+void entry::unmap() noexcept
 {
     if (m_map_addr) {
         const int rc = RETRY_EINTR(::munmap((void*)m_map_addr, m_map_size));
@@ -296,33 +324,29 @@ void entry::unmap()
     }
 }
 
-ssize_t entry::write(const off64_t offset, const char* p_data, const ssize_t size)
+ssize_t entry::write(const off64_t offset, const char* __restrict__ p_data, const ssize_t size) noexcept
 {
-    ssize_t total = 0;
+    assert(__GUT_IS_OPEN_FD(m_fd));
+    assert(p_data != nullptr);
+    assert(offset >= 0);
+    assert(size >= 0);
 
-    if (! __GUT_IS_OPEN_FD(m_fd)) {
-        assert(__GUT_IS_OPEN_FD(m_fd));
+    if (! __GUT_IS_OPEN_FD(m_fd) || ! p_data || (offset < 0) || (size < 0)) {
         return -1;
     }
-
-    if (offset >= 0) {
-        if (::lseek(m_fd, offset, SEEK_SET) < 0) {
-            GUT_LOG_WARN(m_p_logger, "Failed to seek offset for entry '%s' writing. Errno %d", m_name, errno);
-            return  -1;
-        }
+    if (size == 0) {
+        return 0;
     }
 
-    do {
-        const ssize_t written = ::write(m_fd, p_data + total, size - total);
+    ssize_t total = 0;
+    while (total < size) {
+        const ssize_t written = RETRY_EINTR(::pwrite64(m_fd, p_data + total, static_cast<size_t>(size - total), offset + total));
         if (written < 0) {
-            if (errno == EINTR) {
-                continue;
-            }
             GUT_LOG_WARN(m_p_logger, "Failed to write data for entry '%s'. Errno %d", m_name, errno);
-            return total;
+            return (total > 0) ? total : -1;
         }
         total += written;
-    } while (total < size);
+    }
     assert(total == size);
     return total;
 }
