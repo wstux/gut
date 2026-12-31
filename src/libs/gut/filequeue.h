@@ -38,6 +38,20 @@
 namespace wstux {
 namespace gut {
 
+/**
+ *  \brief  Write-only, thread-safe and inter-process persistent file queue.
+ *
+ *  \details    Provides a producer-only handle to a single queue directory on
+ *      disk without maintaining a reading '::inotify' tail. Supports creating
+ *      exclusively locked items (create) and atomically moving existing item
+ *      instances into the queue (push).
+ *
+ *      Automatically rotates subdirectories (primary/active directories) once
+ *      directory metadata reaches 64 KiB (~1500-2000 entries) to prevent filesystem
+ *      lookup degradation.
+ *
+ *  \note   All public member functions of queue are **thread-safe** and **process-safe**.
+ */
 class GUT_API sink_filequeue final
 {
 private:
@@ -52,38 +66,36 @@ public:
     using ptr = std::unique_ptr<sink_filequeue, deleter>;
 
 public:
-    ~sink_filequeue();
+    /// \brief  Destroys the sink queue and releases its shared directory lock.
+    ~sink_filequeue() noexcept;
 
     sink_filequeue(const sink_filequeue& other) = delete;
-    sink_filequeue& operator=(const sink_filequeue& other) = delete;
-
     sink_filequeue(sink_filequeue&& other) noexcept = delete;
+    sink_filequeue& operator=(const sink_filequeue& other) = delete;
     sink_filequeue& operator=(sink_filequeue&& other) noexcept = delete;
 
-    /// \brief  Creates a new, empty item in the queue's working directory (`proc`).
-    /// \return a pointer to the created element, or nullptr in the event of a file
-    ///     system error or if the stop flag is triggered.
-    item::ptr create();
+    /// \brief  Creates a new, empty, exclusively locked item inside the queue's active directory.
+    /// \return Handle to the created item, or nullopt on filesystem error or stop signal.
+    [[nodiscard]] item::ptr create();
 
     /// \brief  Returns the root path of the current queue on the file system.
     /// \return Thre current queue root path.
-    const std::string& path() const { return m_path; }
+    [[nodiscard]] const std::string& path() const noexcept { return m_path; }
 
-    /// \brief  Add an element to the queue.
-    /// \param  p_item - an element that needs to be placed into the queue.
-    /// \return true if the element was successfully pushed, otherwise false.
+    /// \brief  Atomically moves an existing item into this queue.
+    /// \param  p_item - item handle to be transferred into the queue.
+    /// \return true if the element was successfully pushed; false otherwise.
     bool push(item::ptr& p_item);
 
-    /// \brief  Creating a queue.
-    /// \param  path - the path to the queue's root directory.
-    /// \param  is_stop_fn - a functor for interrupting blocking operations when an application shuts down.
+    /// \brief  Creates and opens a write-only sink file queue at path.
+    /// \param  path - path to the queue's root directory.
+    /// \param  is_stop_fn - functor for interrupting operations when an application shuts down.
+    /// \param  p_logger - optional logging handler pointer.
     /// \param  p_mem_res - upstream memory resource for internal pools.
-    /// \return A pointer to an initialized queue, or nullptr in case of an error.
-    /// \details    Creates a directory structure at the specified path, configures
-    ///     access permissions, and opens them.
-    static ptr create_queue(const std::string_view& path, const std::function<bool()>& is_stop_fn,
-                            logging_handler::ptr p_logger = logging_handler::ptr(),
-                            std::pmr::memory_resource* p_mem_res = std::pmr::get_default_resource());
+    /// \return Owning pointer to an initialized queue, or nullptr on error.
+    [[nodiscard]] static ptr create_queue(const std::string_view& path, const std::function<bool()>& is_stop_fn,
+                                          logging_handler::ptr p_logger = logging_handler::ptr(),
+                                          std::pmr::memory_resource* p_mem_res = std::pmr::get_default_resource());
 
 private:
     struct private_data;
@@ -91,7 +103,7 @@ private:
 #if defined(GUT_QUEUE_SINK_FILEQUEUE_SIZE)
     static constexpr std::size_t k_queue_size = GUT_QUEUE_SINK_FILEQUEUE_SIZE;
 #else
-    static constexpr std::size_t k_queue_size = 296;
+    static constexpr std::size_t k_queue_size = 304;
 #endif
 
 private:
@@ -118,6 +130,38 @@ private:
     alignas(std::max_align_t) std::byte m_private_data[k_queue_size];
 };
 
+/**
+ *  \brief  Thread-safe and inter-process read-write persistent file queue.
+ *
+ *  \details    Combines a rotating directory writer, a K-way merging consumer backed
+ *      by Linux '::inotify', and incremental garbage collection. Unlike 'stagequeue'
+ *      (which manages fixed 'input'/'proc'/'output' stages), 'filequeue' operates on
+ *      a single directory tree and lets the caller specify the destination working
+ *      queue on each 'pop' call.
+ *
+ *  Example usage:
+ *  \code{.cpp}
+ *  std::function<bool()> stop_fn = []() { return false; };
+ *  wstux::gut::filequeue::ptr inbox = wstux::gut::filequeue::create_queue("/var/spool/app/inbox", stop_fn);
+ *  wstux::gut::sink_filequeue::ptr wip = wstux::gut::sink_filequeue::create_queue("/var/spool/app/wip", stop_fn);
+ *
+ *  // Produce an item
+ *  if (wstux::gut::fileqitem::ptr p_item = inbox->create()) {
+ *      const std::string msg = "payload";
+ *      if (p_item->write(0, msg.data(), static_cast<ssize_t>(msg.size())) == static_cast<ssize_t>(msg.size())) {
+ *          inbox->push(p_item);
+ *      }
+ *  }
+ *
+ *  // Pop an item atomically into 'wip'
+ *  if (wstux::gut::fileqitem::ptr p_item = inbox->pop(*wip, 500)) {
+ *      // Process r_item...
+ *      p_item->remove();
+ *  }
+ *  \endcode
+ *
+ *  \note   All public member functions of queue are **thread-safe** and **process-safe**.
+ */
 class GUT_API filequeue final
 {
 private:
@@ -132,63 +176,58 @@ public:
     using ptr = std::unique_ptr<filequeue, deleter>;
 
 public:
-    ~filequeue();
+    /// \brief  Destroys the queue, unregisters '::inotify' watches, and unlocks the directory.
+    ~filequeue() noexcept;
 
     filequeue(const filequeue& other) = delete;
-    filequeue& operator=(const filequeue& other) = delete;
-
     filequeue(filequeue&& other) noexcept = delete;
+    filequeue& operator=(const filequeue& other) = delete;
     filequeue& operator=(filequeue&& other) noexcept = delete;
 
-    /// \brief  Creates a new, empty item in the queue's working directory (`proc`).
-    /// \return a pointer to the created element, or nullptr in the event of a file
-    ///     system error or if the stop flag is triggered.
-    item::ptr create();
+    /// \brief  Creates a new, empty, exclusively locked item inside the queue's active directory.
+    /// \return Handle to the created item, or nullopt on filesystem error or stop signal.
+    [[nodiscard]] item::ptr create();
 
     /// \brief  Returns the root path of the current queue on the file system.
     /// \return Thre current queue root path.
-    const std::string& path() const { return m_path; }
+    [[nodiscard]] const std::string& path() const noexcept { return m_path; }
 
-    /// \brief  Retrieves the next available item from the incoming queue.
-    /// \param  queue - target queue to which the element will be moved.
-    /// \param  wait_ms - the maximum time to wait for a new element to appear, in
-    ///     milliseconds. Pass `0` for a non-blocking check.
-    /// \return A pointer to the retrieved element, or nullptr if the queue is empty
-    ///     upon expiration of the timeout or if a stop signal is received.
-    /// \details    Atomically moves a file from input directory to the working directory
-    ///     and acquires an exclusive lock on the file. If the incoming queue is empty,
-    ///     the current thread blocks until a new file appears or a timeout occurs.
-    item::ptr pop(filequeue& queue, size_t wait_ms);
+    /// \brief  Retrieves the oldest available item and atomically moves it into queue.
+    /// \param  queue - target queue to which the element will be moved during processing.
+    /// \param  wait_ms - maximum time to wait for a new element to appear, in milliseconds ('0' for non-blocking poll).
+    /// \return Handle to the retrieved item, or nullopt on timeout, stop signal, or error.
+    [[nodiscard]] item::ptr pop(filequeue& queue, size_t wait_ms);
 
-    /// \brief  Retrieves the next available item from the incoming queue.
-    /// \param  queue - target queue to which the element will be moved.
-    /// \param  wait_ms - the maximum time to wait for a new element to appear, in
-    ///     milliseconds. Pass `0` for a non-blocking check.
-    /// \return A pointer to the retrieved element, or nullptr if the queue is empty
-    ///     upon expiration of the timeout or if a stop signal is received.
-    /// \details    Atomically moves a file from input directory to the working directory
-    ///     and acquires an exclusive lock on the file. If the incoming queue is empty,
-    ///     the current thread blocks until a new file appears or a timeout occurs.
-    item::ptr pop(sink_filequeue& queue, size_t wait_ms);
+    /// \brief  Retrieves the oldest available item and atomically moves it into queue.
+    /// \param  queue - target queue to which the element will be moved during processing.
+    /// \param  wait_ms - maximum time to wait for a new element to appear, in milliseconds ('0' for non-blocking poll).
+    /// \return Handle to the retrieved item, or nullopt on timeout, stop signal, or error.
+    [[nodiscard]] item::ptr pop(sink_filequeue& queue, size_t wait_ms);
 
-    /// \brief  Add an element to the queue.
-    /// \param  p_item - an element that needs to be placed into the queue.
-    /// \return true if the element was successfully pushed, otherwise false.
+    /// \brief  Atomically moves an existing item into this queue.
+    /// \param  p_item - valid, locked item handle to be transferred into the queue.
+    /// \return true if the element was successfully pushed; false otherwise.
     bool push(item::ptr& p_item);
 
+    /// \brief  Performs deep recursive garbage collection on a queue directory.
+    /// \param  secs_offset - minimum age in seconds before an unlocked directory can be purged.
+    /// \param  path - path to the queue's root directory.
+    /// \param  is_stop_fn - functor for interrupting operations when an application shuts down.
+    /// \param  remove_files - 'true' to delete unlocked stale files, 'false' to remove only empty/malformed directories.
+    /// \param  p_mem_res - upstream memory resource for internal pools.
+    /// \return true if all eligible garbage was removed; 'false' otherwise.
     static bool cleanup_garbage(int secs_offset, const std::string_view& path, const std::function<bool()>& is_stop_fn,
                                 bool remove_files, std::pmr::memory_resource* p_mem_res = std::pmr::get_default_resource());
 
-    /// \brief  Creating a queue.
-    /// \param  path - the path to the queue's root directory.
-    /// \param  is_stop_fn - a functor for interrupting blocking operations when an application shuts down.
+    /// \brief  Creates and opens a read-write file queue at path.
+    /// \param  path - path to the queue's root directory.
+    /// \param  is_stop_fn - functor for interrupting operations when an application shuts down.
+    /// \param  p_logger - optional logging handler pointer.
     /// \param  p_mem_res - upstream memory resource for internal pools.
-    /// \return A pointer to an initialized queue, or nullptr in case of an error.
-    /// \details    Creates a directory structure at the specified path, configures
-    ///     access permissions, and opens them.
-    static ptr create_queue(const std::string_view& path, const std::function<bool()>& is_stop_fn,
-                            logging_handler::ptr p_logger = logging_handler::ptr(),
-                            std::pmr::memory_resource* p_mem_res = std::pmr::get_default_resource());
+    /// \return Owning pointer to an initialized queue, or nullptr on error.
+    [[nodiscard]] static ptr create_queue(const std::string_view& path, const std::function<bool()>& is_stop_fn,
+                                          logging_handler::ptr p_logger = logging_handler::ptr(),
+                                          std::pmr::memory_resource* p_mem_res = std::pmr::get_default_resource());
 
 private:
     struct private_data;
@@ -196,7 +235,7 @@ private:
 #if defined(GUT_QUEUE_FILEQUEUE_SIZE)
     static constexpr std::size_t k_queue_size = GUT_QUEUE_FILEQUEUE_SIZE;
 #else
-    static constexpr std::size_t k_queue_size = 2656;
+    static constexpr std::size_t k_queue_size = 2664;
 #endif
 
 private:

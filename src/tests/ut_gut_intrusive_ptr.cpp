@@ -312,7 +312,7 @@ TEST_F(intrusive_ptr_fixture, custom_allocator)
     EXPECT_TRUE(stats.destructions == 1);
     EXPECT_TRUE(stats.deallocations == 1);
 
-    EXPECT_THROW(gut::allocate_intrusive<custom_obj>(alloc, 888, true, alloc), std::runtime_error);
+    EXPECT_THROW(static_cast<void>(gut::allocate_intrusive<custom_obj>(alloc, 888, true, alloc)), std::runtime_error);
 
     EXPECT_TRUE(stats.allocations == 2);
     EXPECT_TRUE(stats.constructions == 2);

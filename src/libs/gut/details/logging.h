@@ -40,7 +40,7 @@ namespace details {
  *  \param  lvl - severity level to query.
  *  \return true if handler is valid and can_log_fn returns true; false otherwise.
  */
-inline bool can_log(const logging_handler::ptr& p_hdlr, logging_handler::severity_level lvl)
+[[nodiscard]] inline bool can_log(const logging_handler::ptr& p_hdlr, logging_handler::severity_level lvl) noexcept
 {
     return p_hdlr && p_hdlr->can_log_fn(p_hdlr->p_this, lvl);
 }
@@ -58,9 +58,9 @@ inline bool can_log(const logging_handler::ptr& p_hdlr, logging_handler::severit
 #if defined(__GNUC__) || defined(__clang__)
 __attribute__((format(printf, 3, 4)))
 #endif
-inline void log(const logging_handler::ptr& p_hdlr, logging_handler::severity_level lvl, const char* p_fmt, ...)
+inline void log(const logging_handler::ptr& p_hdlr, logging_handler::severity_level lvl, const char* __restrict__ p_fmt, ...) noexcept
 {
-    char buffer[256];
+    char buffer[512];
 
     va_list args;
     va_start(args, p_fmt);

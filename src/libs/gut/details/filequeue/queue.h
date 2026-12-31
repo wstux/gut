@@ -56,28 +56,36 @@ class sink_queue final
 public:
     /// \brief  Constructs a write-only queue stage bound to nook_dir.
     /// \param  nook_dir - absolute path to the target stage directory.
+    /// \param  dir_pool - synchronized pool resource used to allocate tmp_dir instances.
+    /// \param  p_mem_res - upstream memory resource backing internal pools.
     /// \param  p_logger - the logging handler pointer.
     /// \param  is_stop_fn - a functor for interrupting operations when an application shuts down.
     sink_queue(const std::string_view& nook_dir, std::pmr::synchronized_pool_resource& dir_pool,
-               const logging_handler::ptr& p_logger, const std::function<bool()>& is_stop_fn);
+               std::pmr::memory_resource* p_mem_res, const logging_handler::ptr& p_logger,
+               const std::function<bool()>& is_stop_fn);
 
     /// \brief  Closes the underlying directory descriptor and releases head resources.
-    ~sink_queue();
+    ~sink_queue() noexcept;
+
+    sink_queue(const sink_queue&) = delete;
+    sink_queue& operator=(const sink_queue&) = delete;
+    sink_queue(sink_queue&&) = delete;
+    sink_queue& operator=(sink_queue&&) = delete;
 
     /// \brief  Creates a new empty, exclusively locked file inside the active directory.
     /// \param  e - output entry handle initialized with the newly created file descriptor.
     /// \param  name - optional explicit filename; if empty, a unique chronological name is generated.
     /// \return true if the file was created and locked; false on error or shutdown.
-    bool create_item(entry& e, const std::string_view& name = std::string_view());
+    [[nodiscard]] bool create_item(entry& e, const std::string_view& name = std::string_view());
 
     /// \brief  Opens or creates the root stage directory and initializes its writing head.
     /// \return true if the directory and head are ready for writes; false on error.
-    bool open();
+    [[nodiscard]] bool open();
 
     /// \brief  Atomically moves an existing entry from another stage into this queue.
     /// \param  e - valid, locked entry handle to be transferred.
     /// \return true if the item was successfully moved; false on error.
-    bool push_item(entry& e);
+    [[nodiscard]] bool push_item(entry& e);
 
 private:
     directory m_nook_dir;
@@ -100,7 +108,8 @@ class queue final
 public:
     /// \brief  Constructs a read-write queue stage.
     /// \param  nook_dir - absolute path to the target stage directory.
-    /// \param  cleaner - shared cleaner instance for removing exhausted rotation directories.
+    /// \param  clnr - shared cleaner instance for removing exhausted rotation directories.
+    /// \param  dir_pool - synchronized pool resource used to allocate tmp_dir instances.
     /// \param  p_mem_res - upstream memory resource backing internal pools.
     /// \param  p_logger - the logging handler pointer.
     /// \param  is_stop_fn - a functor for interrupting operations when an application shuts down.
@@ -109,17 +118,22 @@ public:
           const std::function<bool()>& is_stop_fn);
 
     /// \brief  Shuts down the reading tail and closes the underlying stage directory.
-    ~queue();
+    ~queue() noexcept;
+
+    queue(const queue&) = delete;
+    queue& operator=(const queue&) = delete;
+    queue(queue&&) = delete;
+    queue& operator=(queue&&) = delete;
 
     /// \brief  Creates a new empty, exclusively locked file inside the active directory.
     /// \param  e - output entry handle initialized with the newly created file descriptor.
     /// \param  name - optional explicit filename; if empty, a unique chronological name is generated.
     /// \return true if the file was created and locked; false on error or shutdown.
-    bool create_item(entry& e, const std::string_view& name = std::string_view());
+    [[nodiscard]] bool create_item(entry& e, const std::string_view& name = std::string_view());
 
     /// \brief  Opens or creates the root stage directory and initializes its writing head and reading tail.
     /// \return true if the directory and head are ready for writes; false on error.
-    bool open();
+    [[nodiscard]] bool open();
 
     /// \brief  Pops the oldest available item and atomically moves it into target.
     /// \param  e - output entry handle populated with the popped and locked item.
@@ -128,12 +142,12 @@ public:
     /// \return true if an item was popped and moved to target; false on timeout, shutdown, or error.
     /// \tparam TTargetQueue - destination queue type (queue or sink_queue).
     template<typename TTargetQueue>
-    bool pop_item(entry& e, TTargetQueue& target, const size_t wait_ms);
+    [[nodiscard]] bool pop_item(entry& e, TTargetQueue& target, const size_t wait_ms);
 
     /// \brief  Atomically moves an existing entry from another stage into this queue.
     /// \param  e - valid, locked entry handle to be transferred.
     /// \return true if the item was successfully moved; false on error.
-    bool push_item(entry& e);
+    [[nodiscard]] bool push_item(entry& e);
 
 private:
     const std::function<bool()> m_is_stop_fn;

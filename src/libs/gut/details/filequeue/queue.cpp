@@ -37,7 +37,11 @@ namespace details {
 namespace fq {
 namespace {
 
-bool create_queue_item(entry& e, const std::string_view& name, head& queue_head)
+/**
+ *  \brief  Obtains the current active subdirectory from queue_head and creates a
+ *      new locked entry inside it.
+ */
+[[nodiscard]] bool create_queue_item(entry& e, const std::string_view& name, head& queue_head)
 {
     assert(! e.is_alive());
     tmp_dir::ptr p_active_dir = queue_head.get_active_dir(false);
@@ -48,7 +52,10 @@ bool create_queue_item(entry& e, const std::string_view& name, head& queue_head)
     return e.create(p_active_dir, name);
 }
 
-size_t monotime()
+/**
+ *  \brief  Returns a monotonic timestamp in milliseconds for elapsed-timeout tracking.
+ */
+[[nodiscard]] size_t monotime() noexcept
 {
     struct ::timespec tv;
     if (::clock_gettime(CLOCK_MONOTONIC, &tv) == 0) {
@@ -58,7 +65,11 @@ size_t monotime()
     return static_cast<size_t>(::time(nullptr));
 }
 
-bool open_queue(directory& nook_dir, const logging_handler::ptr& p_logger)
+/**
+ *  \brief  Opens (or creates) nook_dir and acquires a shared advisory lock to mark
+ *      the stage directory as actively in use.
+ */
+[[nodiscard]] bool open_queue(directory& nook_dir, const logging_handler::ptr& p_logger) noexcept
 {
     assert(! nook_dir.is_open());
 
@@ -73,7 +84,11 @@ bool open_queue(directory& nook_dir, const logging_handler::ptr& p_logger)
     return true;
 }
 
-bool push_queue_item(entry& e, head& queue_head)
+/**
+ *  \brief  Atomically moves entry into the active directory of queue_head, forcing
+ *      a directory rotation and retrying once on EEXIST filename collisions.
+ */
+[[nodiscard]] bool push_queue_item(entry& e, head& queue_head)
 {
     assert(e.is_alive());
     tmp_dir::ptr p_dir = queue_head.get_active_dir(false);
@@ -96,13 +111,14 @@ bool push_queue_item(entry& e, head& queue_head)
 // class sink_queue
 
 sink_queue::sink_queue(const std::string_view& nook_dir, std::pmr::synchronized_pool_resource& dir_pool,
-                       const logging_handler::ptr& p_logger, const std::function<bool()>& is_stop_fn)
-    : m_nook_dir(nook_dir)
+                       std::pmr::memory_resource* p_mem_res, const logging_handler::ptr& p_logger,
+                       const std::function<bool()>& is_stop_fn)
+    : m_nook_dir(nook_dir, p_mem_res)
     , m_p_logger(p_logger)
     , m_queue_head(m_nook_dir, dir_pool, m_p_logger, is_stop_fn)
 {}
 
-sink_queue::~sink_queue()
+sink_queue::~sink_queue() noexcept
 {
     if (m_nook_dir.is_open()) {
         m_nook_dir.unlock();
@@ -136,14 +152,14 @@ queue::queue(const std::string_view& nook_dir, cleaner& clnr, std::pmr::synchron
              std::pmr::memory_resource* p_mem_res, const logging_handler::ptr& p_logger,
              const std::function<bool()>& is_stop_fn)
     : m_is_stop_fn(is_stop_fn)
-    , m_nook_dir(nook_dir)
+    , m_nook_dir(nook_dir, p_mem_res)
     , m_p_logger(p_logger)
     , m_cleaner(clnr)
     , m_queue_head(m_nook_dir, dir_pool, m_p_logger, m_is_stop_fn)
     , m_queue_tail(m_nook_dir, m_cleaner, dir_pool, p_mem_res, m_p_logger, m_is_stop_fn)
 {}
 
-queue::~queue()
+queue::~queue() noexcept
 {
     if (m_nook_dir.is_open()) {
         m_nook_dir.unlock();
@@ -172,6 +188,18 @@ bool queue::open()
  *  \details    Retrieves the next chronological file via m_queue_tail, acquires an
  *      exclusive lock, and transfers it into target using ::renameat(). Periodically
  *      triggers incremental cleaner steps.
+ *
+ *      Claims and transfers the oldest available item into target queue:
+ *      1. Queries get queue tail for the next chronological filename.
+ *      2. Opens and exclusively locks the file. Because a committing writer executes
+ *         ::renameat() (triggering IN_MOVED_TO) slightly before releasing its LOCK_EX
+ *         and closing its descriptor, entry opens may momentarily fail with
+ *         EWOULDBLOCK/EAGAIN. A two-phase backoff (20 scheduler yields followed
+ *         by 1 ms sleeps up to 200 attempts) bridges this commit window without
+ *         losing the entry from the tail cache.
+ *      3. Atomically moves the locked file into target queue.
+ *      4. When the queue is drained, triggers at most one incremental cleaner step
+ *         per second across all consumer threads via atomic CAS on cleaner time stamp.
  */
 template<typename TTargetQueue>
 bool queue::pop_item(entry& e, TTargetQueue& target, const size_t wait_ms)

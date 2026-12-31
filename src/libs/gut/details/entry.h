@@ -38,48 +38,106 @@ namespace wstux {
 namespace gut {
 namespace details {
 
+/**
+ *  \brief  Low-level RAII handle representing a single locked file entry inside a
+ *      queue directory.
+ *
+ *  \details    Encapsulates an open POSIX file descriptor protected by an exclusive
+ *      advisory lock (LOCK_EX | LOCK_NB), its fixed-length filename, a reference to
+ *      its parent directory and an optional read-only memory mapping.
+ *
+ *      State lifecycle:
+ *      \code
+ *      [ closed ] ──create() / open()──► [ open + LOCK_EX ] ──move()──► [ moved (still open) ]
+ *          ▲                                     │                              │
+ *          └─────────── close() / remove() ◄─────┴──────────────────────────────┘
+ *      \endcode
+ *
+ *  \warning    Not thread-safe. A single entry instance must only be accessed by
+ *      one thread at a time.
+ */
 class entry final
 {
 public:
-    explicit entry(const logging_handler::ptr& p_logger);
+    /// \brief  Constructs an empty, closed entry bound to logger.
+    explicit entry(const logging_handler::ptr& p_logger)  noexcept;
 
-    ~entry();
+    /// \brief  Unmaps any active region, closes the file descriptor, and releases the parent directory.
+    ~entry() noexcept;
 
-    entry(const entry&) = delete;
+    /// \brief  Move constructor; transfers descriptor, mapping, and parent ownership from other.
     entry(entry&& other) noexcept;
 
+    entry(const entry&) = delete;
     entry& operator=(const entry&) = delete;
     entry& operator=(entry&&) = delete;
 
-    void close();
+    /// \brief  Unmaps any mapped region, closes the file descriptor, and resets the entry to closed state.
+    void close() noexcept;
 
-    bool create(const tmp_dir::ptr& p_dir, const std::string_view& name);
+    /// \brief  Creates a new exclusively locked file inside directory.
+    /// \param  p_dir - target directory handle (must be open).
+    /// \param  name - explicit filename, or empty to auto-generate a *.dat name.
+    /// \return true if the file was created, opened, and locked; false on error.
+    bool create(const tmp_dir::ptr& p_dir, const std::string_view& name) noexcept;
 
-    bool is_alive() const;
+    /// \brief  Checks whether the file descriptor is open and still has at least one hard link.
+    [[nodiscard]] bool is_alive() const noexcept;
 
-    bool is_open() const noexcept;
+    /// \brief  Checks whether the entry currently holds an open file descriptor.
+    [[nodiscard]] bool is_open() const noexcept;
 
-    bool is_mapped() const { return (m_map_addr != nullptr); }
+    /// \brief  Checks whether a mmap region is currently active.
+    [[nodiscard]] bool is_mapped() const noexcept { return m_map_addr != nullptr; }
 
-    const void* map(const off64_t offset, const size_t size);
+    /// \brief  Maps a byte range into read-only virtual memory.
+    /// \param  offset - byte offset within the file.
+    /// \param  size - number of bytes to map (must be greater than 0).
+    /// \return Pointer to the mapped memory region, or nullptr on failure.
+    [[nodiscard]] const void* map(const off64_t offset, const size_t size) noexcept;
 
-    bool move(const tmp_dir::ptr& p_new_parent_dir);
+    /// \brief  Atomically moves the file into  new directory.
+    /// \param  p_new_parent_dir - destination directory handle (must differ from the current parent).
+    /// \return true if moved successfully; false on error (e.g., EEXIST).
+    bool move(const tmp_dir::ptr& p_new_parent_dir) noexcept;
 
-    std::string_view name() const { return std::string_view(m_name, sizeof(m_name) - 1); }
+    /// \brief  Returns the filename of this entry.
+    [[nodiscard]] std::string_view name() const noexcept { return std::string_view(m_name, gk_filename_length); }
 
-    bool open(const tmp_dir::ptr& p_parent_dir, const std::string_view& name);
+    /// \brief  Opens an existing file and acquires an exclusive lock.
+    /// \param  p_parent_dir - directory containing the file.
+    /// \param  name - null-terminated filename.
+    /// \return true if opened and exclusively locked; false if locked by another worker or on error.
+    bool open(const tmp_dir::ptr& p_parent_dir, const std::string_view& name) noexcept;
 
-    ssize_t read(const off64_t offset, char* p_buffer, size_t size);
+    /// \brief  Reads up to size bytes starting at offset into buffer.
+    /// \param  offset - non-negative byte offset in the file.
+    /// \param  p_buffer - destination buffer (must not be nullptr).
+    /// \param  size - maximum number of bytes to read.
+    /// \return Number of bytes read (0 on EOF), or -1 on error.
+    [[nodiscard]] ssize_t read(const off64_t offset, char* __restrict__ p_buffer, size_t size) noexcept;
 
-    bool remove();
+    /// \brief  Unlinks the file from its parent directory and closes the entry.
+    /// \return true if unlinked and closed; false on error.
+    bool remove() noexcept;
 
-    ssize_t size() const;
+    /// \brief  Returns the current file size in bytes.
+    /// \return The current file size in bytes or -1 on error.
+    [[nodiscard]] ssize_t size() const noexcept;
 
-    bool truncate(const size_t size);
+    /// \brief  Resizes the file to size bytes, invalidating any active mapping.
+    /// \return true on success; false on error.
+    bool truncate(const size_t size) noexcept;
 
-    void unmap();
+    /// \brief  Releases any active mapping.
+    void unmap() noexcept;
 
-    ssize_t write(const off64_t offset, const char* p_data, const ssize_t size);
+    /// \brief  Writes size bytes from buffer into the file at offset.
+    /// \param  offset - non-negative byte offset for positional write, or less then 0 for current offset.
+    /// \param  p_data - source buffer (must not be nullptr).
+    /// \param  size - number of bytes to write.
+    /// \return Total number of bytes written, or -1 on error.
+    [[nodiscard]] ssize_t write(const off64_t offset, const char* __restrict__ p_data, const ssize_t size) noexcept;
 
 private:
     const logging_handler::ptr& m_p_logger;

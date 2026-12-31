@@ -23,11 +23,11 @@
  */
 
 #include <unistd.h>
+#include <linux/limits.h> // for PATH_MAX
 #include <sys/file.h>
 #include <sys/stat.h>
 
 #include <cassert>
-#include <filesystem>
 
 #include "gut/details/directory.h"
 #include "gut/details/retry_eintr.h"
@@ -35,34 +35,74 @@
 namespace wstux {
 namespace gut {
 namespace details {
+namespace {
 
-directory::directory(std::string_view dir_path)
-    : m_path(std::filesystem::absolute(dir_path).string())
+[[nodiscard]] std::pmr::string absolute_path(std::string_view dir_path, std::pmr::memory_resource* p_mem_res)
+{
+    assert(p_mem_res != nullptr);
+
+    std::pmr::string result(p_mem_res);
+    if (! dir_path.empty() && dir_path.front() == '/') {
+        result.assign(dir_path.data(), dir_path.size());
+        return result;
+    }
+
+    char cwd[PATH_MAX];
+    if (::getcwd(cwd, sizeof(cwd)) != nullptr) {
+        const std::string_view cwd_sv(cwd);
+        result.reserve(cwd_sv.size() + 1 + dir_path.size());
+        result.append(cwd_sv.data(), cwd_sv.size());
+        if (! dir_path.empty()) {
+            if (result.back() != '/') {
+                result.push_back('/');
+            }
+            result.append(dir_path.data(), dir_path.size());
+        }
+    } else {
+        result.assign(dir_path.data(), dir_path.size());
+    }
+    return result;
+}
+
+} // <anonymous> namespace
+
+directory::directory(std::string_view dir_path, std::pmr::memory_resource* p_mem_res)
+    : m_path(absolute_path(dir_path, p_mem_res))
     , m_fd(-1)
 {}
 
-directory::~directory()
+directory::~directory() noexcept
 {
     __GUT_CLOSE_FD(m_fd);
 }
 
-bool directory::is_open() const
+bool directory::is_open() const noexcept
 {
     return __GUT_IS_OPEN_FD(m_fd);
 }
 
-bool directory::lock(bool is_exclusive) const
+bool directory::lock(bool is_exclusive) const noexcept
 {
     return __GUT_LOCK_FD(m_fd, is_exclusive);
 }
 
-bool directory::open()
+bool directory::open() noexcept
 {
     return open_dir(m_fd, AT_FDCWD, m_path.c_str());
 }
 
-int directory::openat(int parent_fd, const std::string_view& dir_name, int flags)
+/**
+ *  \details    Wraps ::openat() with RETRY_EINTR and handles two platform fallbacks:
+ *      - EINVAL with O_CLOEXEC: older kernels that do not support O_CLOEXEC directly
+ *        in openat() fall back to opening without the flag and setting FD_CLOEXEC via
+ *        ::fcntl(). If fcntl() fails, the descriptor is closed and -1 is returned.
+ *      - EPERM with O_NOATIME: if the calling process does not own the directory and
+ *        lacks CAP_FOWNER, retries without O_NOATIME.
+ */
+int directory::openat(int parent_fd, const std::string_view& dir_name, int flags) noexcept
 {
+    assert(! dir_name.empty());
+
     int dir_fd = RETRY_EINTR(::openat(parent_fd, dir_name.data(), flags, 0));
     if (! __GUT_IS_OPEN_FD(dir_fd)) {
         switch (errno) {
@@ -73,30 +113,31 @@ int directory::openat(int parent_fd, const std::string_view& dir_name, int flags
                 if (__GUT_IS_OPEN_FD(dir_fd)) {
                     flags = RETRY_EINTR(::fcntl(dir_fd, F_GETFD));
                     if ((flags == -1) || RETRY_EINTR(::fcntl(dir_fd, F_SETFD, FD_CLOEXEC | flags))) {
-                        close(dir_fd);
+                        __GUT_CLOSE_FD(dir_fd);
                     }
                 }
-                return dir_fd;
-            } else {
-                return dir_fd;
             }
             break;
         case EPERM:
             if (flags & O_NOATIME) {
                 flags &= ~O_NOATIME;
                 return directory::openat(parent_fd, dir_name, flags);
-            } else {
-                return dir_fd;
             }
             break;
         default:
-            return dir_fd;
+            break;
         }
     }
     return dir_fd;
 }
 
-bool directory::open_dir(int& fd, const int parent_fd, const std::string_view& dir_name)
+/**
+ *  \details    Idempotently opens directory name relative to parent directory using
+ *      standard directory flags (O_RDONLY | O_CLOEXEC | O_DIRECTORY | O_NOATIME | O_NOCTTY).
+ *      If the target directory does not exist (ENOENT), creates it via ::mkdirat()
+ *      and retries, tolerating concurrent EEXIST races from sibling workers.
+ */
+bool directory::open_dir(int& fd, const int parent_fd, const std::string_view& dir_name) noexcept
 {
     if(__GUT_IS_OPEN_FD(fd)) {
         return true;
@@ -122,7 +163,7 @@ bool directory::open_dir(int& fd, const int parent_fd, const std::string_view& d
     return true;
 }
 
-void directory::unlock() const
+void directory::unlock() const noexcept
 {
     __GUT_UNLOCK_FD(m_fd);
 }

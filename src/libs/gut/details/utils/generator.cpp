@@ -54,7 +54,9 @@ namespace {
  */
 void encode_base64(uint64_t value, char* p_buffer, size_t length)
 {
-    static constexpr std::string_view k_alphabet = "-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz";
+    static constexpr std::string_view k_alphabet =
+        "-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz";
+    static_assert(k_alphabet.size() == 64, "Base64 alphabet must contain exactly 64 characters");
 
     char* s = p_buffer + length;
     *s = '\0';
@@ -112,7 +114,12 @@ uint64_t time_token()
 
 void generate_name(char* p_buffer, size_t size)
 {
-    if (size < gk_name_length) {
+    assert(p_buffer != nullptr);
+    if (! p_buffer) {
+        return;
+    }
+
+    if (size < gk_name_buffer_size) {
         if (size > 0) {
             *p_buffer = '\0';
         }

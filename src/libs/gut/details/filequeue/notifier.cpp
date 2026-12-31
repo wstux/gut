@@ -39,7 +39,7 @@ namespace gut {
 namespace details {
 namespace fq {
 
-notifier::notifier()
+notifier::notifier() noexcept
     : m_inotify_fd(-1)
     , m_handlers()
 {
@@ -47,20 +47,14 @@ notifier::notifier()
     assert(m_inotify_fd >= 0);
 }
 
-notifier::~notifier()
+notifier::~notifier() noexcept
 {
-    if (m_inotify_fd >= 0) {
-        ::close(m_inotify_fd);
-        m_inotify_fd = -1;
-    }
+    __GUT_CLOSE_FD(m_inotify_fd);
 }
 
-int notifier::add_watch(const std::string_view& path, uint32_t mask, void* p_this, callback_fn_t cb)
+int notifier::add_watch(const std::string_view& path, uint32_t mask, void* p_this, callback_fn_t cb) noexcept
 {
-    if (m_inotify_fd < 0 || path.empty()) {
-        return -1;
-    }
-    if (cb == nullptr) {
+    if (! __GUT_IS_OPEN_FD(m_inotify_fd) || path.empty() || (cb == nullptr)) {
         return -1;
     }
 
@@ -72,6 +66,8 @@ int notifier::add_watch(const std::string_view& path, uint32_t mask, void* p_thi
 
     const int wd = RETRY_EINTR(::inotify_add_watch(m_inotify_fd, path.data(), mask));
     if (wd >= 0) {
+        assert(m_handlers.end() == std::find_if(m_handlers.begin(), m_handlers.end(),
+            [wd](const watch_callback& w) noexcept { return w.wd == wd; }));
         free_slot->wd = wd;
         free_slot->p_this = p_this;
         free_slot->p_cb_fn = cb;
@@ -79,9 +75,15 @@ int notifier::add_watch(const std::string_view& path, uint32_t mask, void* p_thi
     return wd;
 }
 
-bool notifier::fetch()
+/**
+ *  \details    Reads variable-length struct inotify_event records into a 64 KiB
+ *      aligned stack buffer until EAGAIN/EWOULDBLOCK is reached. Dispatches valid
+ *      filename events to the matching watch callback and triggers skip_all() on
+ *      IN_Q_OVERFLOW or read errors.
+ */
+bool notifier::fetch() noexcept
 {
-    if (m_inotify_fd < 0) {
+    if (! __GUT_IS_OPEN_FD(m_inotify_fd)) {
         return false;
     }
 
@@ -122,7 +124,7 @@ bool notifier::fetch()
     return true;
 }
 
-bool notifier::fetch(const size_t wait_ms)
+bool notifier::fetch(const size_t wait_ms) noexcept
 {
     if (! wait(wait_ms)) {
         return false;
@@ -130,7 +132,7 @@ bool notifier::fetch(const size_t wait_ms)
     return fetch();
 }
 
-notifier::handlers_list::iterator notifier::find_wd(int wd)
+notifier::handlers_list::iterator notifier::find_wd(int wd) noexcept
 {
     if (wd < 0) {
         return m_handlers.end();
@@ -143,9 +145,9 @@ notifier::handlers_list::iterator notifier::find_wd(int wd)
     return m_handlers.end();
 }
 
-void notifier::remove_watch(int wd)
+void notifier::remove_watch(int wd) noexcept
 {
-    if (m_inotify_fd < 0 || wd < 0) {
+    if (! __GUT_IS_OPEN_FD(m_inotify_fd) || wd < 0) {
         return;
     }
 
@@ -159,7 +161,7 @@ void notifier::remove_watch(int wd)
     RETRY_EINTR(::inotify_rm_watch(m_inotify_fd, wd));
 }
 
-void notifier::skip_all()
+void notifier::skip_all() noexcept
 {
     for (const watch_callback& w : m_handlers) {
         if (w.wd >= 0) {
@@ -168,9 +170,15 @@ void notifier::skip_all()
     }
 }
 
-bool notifier::wait(const size_t wait_ms)
+/**
+ *  \details    First queries unread byte count via ::ioctl(..., FIONREAD) to avoid
+ *      a blocking ::poll() syscall when events are already queued in the kernel
+ *      buffer. If the buffer is empty and wait_ms > 0, blocks in ::poll() for up
+ *      to wait_ms.
+ */
+bool notifier::wait(const size_t wait_ms) noexcept
 {
-    if (m_inotify_fd < 0) {
+    if (! __GUT_IS_OPEN_FD(m_inotify_fd)) {
         return false;
     }
 
@@ -180,7 +188,7 @@ bool notifier::wait(const size_t wait_ms)
             return false;
         }
 
-        if (events_count >= (int)sizeof(struct ::inotify_event)) {
+        if (events_count >= static_cast<int>(sizeof(struct ::inotify_event))) {
             break;
         }
 
@@ -192,9 +200,7 @@ bool notifier::wait(const size_t wait_ms)
         struct ::pollfd wt;
         wt.fd = m_inotify_fd;
         wt.events = POLLIN | POLLPRI;
-        if (::poll(&wt, 1, wait_ms) < 1) {
-            return false;
-        }
+        return (::poll(&wt, 1, wait_ms) >= 1);
     } while (false);
     return true;
 }

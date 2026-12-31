@@ -36,10 +36,13 @@ namespace gut {
 namespace details {
 namespace pmr {
 
+/**
+ *  \brief  Backing buffer allocation strategy for unsynchronized_pool_resource.
+ */
 enum class pool_storage_policy
 {
-    array,
-    vector
+    array,  ///< Embeds the buffer inline inside the resource object (zero dynamic allocations).
+    vector  ///< Allocates the buffer once from an upstream std::pmr::memory_resource.
 };
 
 /**
@@ -54,6 +57,12 @@ enum class pool_storage_policy
  *      maintaining an intrusive free list for O(1) allocation and deallocation.
  *      Does not fall back to an upstream resource; throws std::bad_alloc if the pool
  *      is exhausted or if requested parameters exceed the slot constraints.
+ *
+ *      Intrusive free-list layout:
+ *      \code
+ *      available_list --> [ next* | ... ] --> [ next* | ... ] --> [ nullptr | ... ]
+ *                         slot 0              slot 1              slot N-1
+ *      \endcode
  *
  *      Supports two storage strategies via pool_storage_policy:
  *      - pool_storage_policy::array: embeds the storage buffer directly inside the object.
@@ -92,10 +101,7 @@ private:
 public:
     /// \brief  Constructs the pool and initializes the intrusive free list of N slots.
     template<pool_storage_policy P = Policy, std::enable_if_t<P == pool_storage_policy::array, int> = 0>
-    unsynchronized_pool_resource()
-    {
-        init();
-    }
+    unsynchronized_pool_resource() noexcept { init(); }
 
     /// \brief  Constructs the pool and initializes the intrusive free list of N slots.
     /// \param  p_upstream - upstream memory resource used to allocate the backing vector.
@@ -109,7 +115,7 @@ public:
 
     /// \brief  Destroys the memory resource.
     /// \warning    All objects allocated from this resource must be destroyed before the resource destructor runs.
-    ~unsynchronized_pool_resource()  override
+    virtual ~unsynchronized_pool_resource() noexcept override final
     {
         assert(m_active_count == 0 && "unsynchronized_pool_resource destroyed while blocks are still allocated");
     }
@@ -123,10 +129,10 @@ public:
     [[nodiscard]] size_t active_count() const noexcept { return m_active_count; }
 
     /// \brief  Returns the aligned size of a single slot in bytes.
-    [[nodiscard]] size_t block_size() const noexcept { return k_block_size; }
+    [[nodiscard]] constexpr size_t block_size() const noexcept { return k_block_size; }
 
     /// \brief  Returns the maximum number of slots in the pool.
-    [[nodiscard]] size_t capacity() const noexcept { return N; }
+    [[nodiscard]] constexpr size_t capacity() const noexcept { return N; }
 
 protected:
     /// \brief  Allocates a block of memory of a specified size and alignment.
@@ -134,7 +140,7 @@ protected:
     /// \param  alignment - the required alignment in bytes.
     /// \return A pointer to the allocated memory block.
     /// \throws std::bad_alloc if the pool is exhausted or requested size/alignment exceeds slot bounds.
-    virtual void* do_allocate(size_t bytes, size_t alignment) override
+    [[nodiscard]] virtual void* do_allocate(size_t bytes, size_t alignment) override final
     {
         assert(bytes == sizeof(T));
         assert(bytes <= k_block_size && alignment <= k_alignment && "Requested allocation exceeds pool block parameters");
@@ -145,7 +151,7 @@ protected:
         }
 
         void* block = m_available_list;
-        std::memcpy(&m_available_list, block, sizeof(void*));
+        std::memcpy(&m_available_list, block, sizeof(m_available_list));
         ++m_active_count;
         return block;
     }
@@ -154,7 +160,7 @@ protected:
     /// \param  p - pointer to the memory to be freed.
     /// \param  bytes - size of the memory block to be freed, in bytes.
     /// \param  alignment - alignment of the memory block to be freed, in bytes.
-    virtual void do_deallocate(void* p, [[maybe_unused]] size_t bytes, [[maybe_unused]] size_t alignment) override
+    virtual void do_deallocate(void* p, [[maybe_unused]] size_t bytes, [[maybe_unused]] size_t alignment) noexcept override final
     {
         if (! p) {
             return;
@@ -165,7 +171,7 @@ protected:
         assert(bytes == sizeof(T));
         assert(alignment <= k_alignment);
 
-        std::memcpy(p, &m_available_list, sizeof(void*));
+        std::memcpy(p, &m_available_list, sizeof(m_available_list));
         m_available_list = p;
         --m_active_count;
     }
@@ -176,7 +182,7 @@ protected:
     /// \details    Two 'pool_memory_resource' instances are considered equal only if
     ///     they are the same object (identity comparison), since each pool owns its
     ///     own isolated memory buffer.
-    bool do_is_equal(const std::pmr::memory_resource& other) const noexcept override { return this == &other; }
+    [[nodiscard]] bool do_is_equal(const std::pmr::memory_resource& other) const noexcept override final { return this == &other; }
 
 private:
     [[nodiscard]] bool contains(const void* ptr) const noexcept
@@ -187,7 +193,7 @@ private:
         return addr >= begin && addr < end;
     }
 
-    void init()
+    void init() noexcept
     {
         static_assert(sizeof(std::uintptr_t) == sizeof(void*));
 
@@ -209,16 +215,6 @@ private:
         m_available_list = m_buffer;
     }
 
-    static storage_type create_storage([[maybe_unused]] std::pmr::memory_resource* p_upstream)
-    {
-        if constexpr (Policy == pool_storage_policy::vector) {
-            assert(p_upstream != nullptr && "Upstream memory_resource must not be null");
-            return std::pmr::vector<std::byte>(k_required_bytes, p_upstream);
-        } else {
-            return storage_type{};
-        }
-    }
-
 private:
     storage_type m_pool;
     std::byte* m_buffer = nullptr;
@@ -228,23 +224,24 @@ private:
 
 /**
  *  \brief  A deleter for 'std::unique_ptr' that deallocates memory via 'std::pmr::memory_resource'.
+ *  \tparam T - managed object type (may be const-qualified; array types are not supported).
  *
  *  \details    When the 'std::unique_ptr' is destroyed, the deleter invokes the destructor
  *      of the object of type T and returns the raw memory-with a size of 'sizeof(T)' and
  *      an alignment of 'alignof(T)' - to the specified polymorphic memory resource.
  *
  *      Implementation details:
- *      1. Conversion to a base class ('Derived*' -> 'Base*'). The deleter’s template
- *         constructor allows for the safe conversion of 'unique_ptr<Derived>' to
- *         'unique_ptr<Base>' (provided that 'Base' has a virtual destructor).
- *      2. 'nullptr' safety. If 'resource == nullptr' (for instance, in the case of
+ *      1. 'nullptr' safety. If 'resource == nullptr' (for instance, in the case of
  *         an empty 'unique_ptr'), the deleter correctly skips the memory deallocation step.
  */
 template<typename T>
 class pmr_unique_deleter final
 {
+private:
+    static_assert(! std::is_array_v<T>, "pmr_unique_deleter does not support array types");
+
 public:
-    /// \brief Default constructor.
+    /// \brief  Constructs an empty deleter unbound from any memory resource.
     constexpr pmr_unique_deleter() noexcept = default;
 
     /// \brief  Constructs a deleter bound to a polymorphic memory resource.
@@ -278,9 +275,8 @@ private:
     std::pmr::memory_resource* m_resource = nullptr; ///< Memory resource
 };
 
-/// Alias ​​for 'std::unique_ptr' managed via 'std::pmr::memory_resource'
-template<typename T>
-using unique_ptr = std::unique_ptr<T, pmr_unique_deleter<T>>;
+/// \brief  Alias for 'std::unique_ptr' managed via 'std::pmr::memory_resource'.
+template<typename T> using unique_ptr = std::unique_ptr<T, pmr_unique_deleter<T>>;
 
 /**
  *  \brief  Allocates memory from a 'std::pmr::memory_resource', constructs an object
@@ -291,9 +287,9 @@ using unique_ptr = std::unique_ptr<T, pmr_unique_deleter<T>>;
  *  \tparam T - the type of the object to be created (arrays are not supported).
  *  \tparam TArgs - the types of the arguments for the constructor of T.
  *
- *  \details    This is a PMR-based equivalent of 'std::make_unique'. It provides a
- *      strong exception safety guarantee: if the constructor of T throws an exception,
- *      the allocated raw memory is immediately returned to the resource.
+ *  \details    Provides a strong exception safety guarantee: if the constructor of
+ *      T throws an exception, the allocated raw storage is immediately returned to
+ *      resource before rethrowing.
  */
 template<typename T, typename... TArgs>
 [[nodiscard]] unique_ptr<T> allocate_unique(std::pmr::memory_resource* resource, TArgs&&... args)
@@ -324,16 +320,37 @@ template<typename T, typename U, typename... TArgs>
     return allocate_unique<T>(alloc.resource(), std::forward<TArgs>(args)...);
 }
 
+/**
+ *  \brief  Thread-safe intrusive reference counter bound to a std::pmr::memory_resource.
+ *
+ *  \details    Embeds an atomic reference counter and a pointer to the originating
+ *      std::pmr::memory_resource directly inside a managed object. When the last
+ *      reference is released, the object's destructor is invoked and its storage is
+ *      returned to the bound resource via deallocate().
+ *
+ *      Memory ordering:
+ *      - add_ref() uses memory_order_relaxed.
+ *      - release() uses memory_order_release paired with an acquire fence (or
+ *        memory_order_acq_rel under ThreadSanitizer) to ensure all prior writes
+ *        to the managed object are visible before its destructor executes.
+ */
 class intrusive_pmr_ref_counter final
 {
 public:
+    /// \brief  Constructs a zero-initialized reference counter unbound from any resource.
     intrusive_pmr_ref_counter() noexcept = default;
 
-    intrusive_pmr_ref_counter(const intrusive_pmr_ref_counter&) noexcept {}
-    intrusive_pmr_ref_counter& operator=(const intrusive_pmr_ref_counter&) noexcept { return *this; }
+    intrusive_pmr_ref_counter(const intrusive_pmr_ref_counter&) = delete;
+    intrusive_pmr_ref_counter& operator=(const intrusive_pmr_ref_counter&) = delete;
+    intrusive_pmr_ref_counter(intrusive_pmr_ref_counter&&) = delete;
+    intrusive_pmr_ref_counter& operator=(intrusive_pmr_ref_counter&&) = delete;
 
+    /// \brief  Atomically increments the reference count.
     void add_ref() const noexcept { m_ref_count.fetch_add(1, std::memory_order_relaxed); }
 
+    /// \brief  Atomically decrements the reference count and destroys p_owner on zero.
+    /// \param  p_owner - pointer to the owning object (must not be nullptr).
+    /// \tparam T - managed object type (must be nothrow-destructible).
     template<typename T>
     void release(const T* p_owner) const noexcept
     {
@@ -366,8 +383,10 @@ public:
         }
     }
 
+    /// \brief  Returns the current reference count.
     [[nodiscard]] unsigned int use_count() const noexcept { return m_ref_count.load(std::memory_order_relaxed); }
 
+    /// \brief  Associates resource with this counter for subsequent deallocation.
     void bind_resource(std::pmr::memory_resource* resource) const noexcept { m_resource = resource; }
 
 private:
@@ -375,6 +394,16 @@ private:
     mutable std::pmr::memory_resource* m_resource = nullptr;
 };
 
+/**
+ *  \brief  Allocates storage via a std::pmr::polymorphic_allocator, constructs an object
+ *      of type T in place, binds its pmr reference counter, and returns an intrusive_ptr<T>.
+ *  \param  alloc - polymorphic allocator providing the target std::pmr::memory_resource.
+ *  \param  args - arguments forwarded to the constructor of T.
+ *  \tparam T - object type to construct (must expose ref_counter(), arrays not supported).
+ *  \tparam U - allocator value type (rebound internally to std::remove_const_t<T>).
+ *  \tparam TArgs - constructor argument types.
+ *  \return An intrusive_ptr<T> with reference count initialized to 1.
+ */
 template<typename T, typename U, typename... TArgs>
 [[nodiscard]] intrusive_ptr<T> allocate_intrusive(const std::pmr::polymorphic_allocator<U>& alloc, TArgs&&... args)
 {
@@ -397,6 +426,12 @@ template<typename T, typename U, typename... TArgs>
     return intrusive_ptr<T>(raw_ptr);
 }
 
+/**
+ *  \brief  Overload of allocate_intrusive accepting a raw std::pmr::memory_resource*.
+ *  \param  resource - non-null std::pmr::memory_resource used for allocation and deallocation.
+ *  \param  args - arguments forwarded to the constructor of T.
+ *  \return An intrusive_ptr<T> owning the newly constructed object.
+ */
 template<typename T, typename... TArgs>
 [[nodiscard]] intrusive_ptr<T> allocate_intrusive(std::pmr::memory_resource* resource, TArgs&&... args)
 {

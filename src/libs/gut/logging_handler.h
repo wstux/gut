@@ -36,8 +36,8 @@ namespace gut {
  *  \brief  Callback-based adapter interface for routing internal library logs to an
  *      external logger.
  *
- *  \details    Decouples **Gut File Queue** from any specific logging framework plain
- *      function pointers and an opaque user context pointer.
+ *  \details    Decouples **Gut File Queue** from any specific logging framework via
+ *      plain function pointers and an opaque user context pointer.
  *
  *  Example usage
  *  \code{.cpp}
@@ -54,7 +54,7 @@ namespace gut {
  *      };
  *
  *  wstux::gut::stagequeue::ptr p_queue =
- *      wstux::gut::stagequeue::create_queue("/var/spool/app/q", stop_fn, std::move(logger));
+ *      wstux::gut::stagequeue::create_queue("/var/spool/app/q", stop_fn, std::move(p_logger));
  *  \endcode
  *
  *  \warning    Both can_log_fn and log_fn callbacks **must be thread-safe**, as multiple
@@ -91,7 +91,7 @@ struct GUT_API logging_handler
     using log_fn_t     = void (*)(void* p_this, severity_level lvl, const char* p_msg);
 
     /// \brief  Virtual destructor.
-    virtual ~logging_handler() {}
+    virtual ~logging_handler() noexcept = default;
 
     void* p_this = nullptr;            //!< Pointer to the user logger context (the 'this' equivalent).
     can_log_fn_t can_log_fn = nullptr; //!< Pointer to the log level filtering function.

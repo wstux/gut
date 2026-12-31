@@ -43,14 +43,14 @@ namespace details {
 ////////////////////////////////////////////////////////////////////////////////
 // class tmp_dir
 
-tmp_dir::tmp_dir(int parent_fd)
+tmp_dir::tmp_dir(int parent_fd) noexcept
     : m_parent_fd(parent_fd)
 {
     assert(__GUT_IS_OPEN_FD(m_parent_fd));
     m_name[0] = '\0';
 }
 
-tmp_dir::tmp_dir(const ptr& p_parent)
+tmp_dir::tmp_dir(const ptr& p_parent) noexcept
     : m_p_parent(p_parent)
     , m_parent_fd(m_p_parent->fd())
 {
@@ -58,7 +58,7 @@ tmp_dir::tmp_dir(const ptr& p_parent)
     m_name[0] = '\0';
 }
 
-tmp_dir::tmp_dir(const std::string_view& name, int parent_fd)
+tmp_dir::tmp_dir(const std::string_view& name, int parent_fd) noexcept
     : m_parent_fd(parent_fd)
 {
     assert(name.size() == gk_name_length);
@@ -66,7 +66,7 @@ tmp_dir::tmp_dir(const std::string_view& name, int parent_fd)
     m_name[gk_name_length] = '\0';
 }
 
-tmp_dir::tmp_dir(const std::string_view& name, const ptr& p_parent)
+tmp_dir::tmp_dir(const std::string_view& name, const ptr& p_parent) noexcept
     : m_p_parent(p_parent)
     , m_parent_fd(m_p_parent->fd())
 {
@@ -76,7 +76,14 @@ tmp_dir::tmp_dir(const std::string_view& name, const ptr& p_parent)
     m_name[gk_name_length] = '\0';
 }
 
-tmp_dir::~tmp_dir()
+/**
+ *  \details    Attempts a fast-path eager cleanup before closing the descriptor:
+ *      acquires a non-blocking exclusive lock (LOCK_EX | LOCK_NB) to verify that
+ *      no concurrent writer or consumer still holds a shared lock (LOCK_SH), and
+ *      unlinks the directory if empty. If locked by peers or non-empty, releases
+ *      the lock and leaves deferred removal to the background cleaner.
+ */
+tmp_dir::~tmp_dir() noexcept
 {
     if (__GUT_LOCK_FD(m_fd, true)) {
         if (! remove() ) {
@@ -91,6 +98,16 @@ void tmp_dir::close() noexcept
     __GUT_CLOSE_FD(m_fd);
 }
 
+/**
+ *  \details    Generates a chronologically sortable name and creates the directory
+ *      relative to parent directory via ::mkdirat(). Handles two benign concurrency
+ *      races:
+ *      - EEXIST: another thread generated the same name within the same tick; retries
+ *        or opens the existing directory.
+ *      - ENOENT on ::openat(): a concurrent garbage collector unlinked the empty
+ *        directory in the brief window between ::mkdirat() and ::openat(); regenerates
+ *        a fresh name and retries.
+ */
 bool tmp_dir::create() noexcept
 {
     assert(! __GUT_IS_OPEN_FD(m_fd));
@@ -100,10 +117,8 @@ bool tmp_dir::create() noexcept
 
         constexpr int mkdirat_flags = S_IRWXU | S_IRGRP | S_IXGRP | S_IROTH | S_IXOTH; // 0755
         const int rc = RETRY_EINTR(::mkdirat(m_parent_fd, m_name, mkdirat_flags));
-        if (rc != 0) {
-            if (errno != EEXIST) {
-                return false;
-            }
+        if ((rc != 0) && (errno != EEXIST)) {
+            return false;
         }
 
         constexpr int openat_flags = O_RDONLY | O_CLOEXEC | O_DIRECTORY | O_NOATIME | O_NOCTTY;
@@ -144,6 +159,13 @@ bool tmp_dir::open() noexcept
     return directory::open_dir(m_fd, m_parent_fd, m_name);
 }
 
+/**
+ *  \details    Atomically removes the directory entry from parent directory via
+ *      ::unlinkat(..., AT_REMOVEDIR). Treats ENOENT as success (already removed
+ *      by a peer), and clears name so subsequent remove() or destructor calls
+ *      become no-ops. Returns false if the directory still contains entries
+ *      (ENOTEMPTY) or is busy (EBUSY).
+ */
 bool tmp_dir::remove() noexcept
 {
     if (m_name[0] == '\0') {
@@ -154,7 +176,7 @@ bool tmp_dir::remove() noexcept
     const int rc = RETRY_EINTR(::unlinkat(m_parent_fd, m_name, AT_REMOVEDIR));
     if ((rc != 0) && (errno != ENOENT)) {
         if ((errno == ENOTEMPTY) || (errno == EBUSY)) {
-            // \todo Need to do something
+            // Directory still contains entries or is busy; caller will retry on a subsequent pass.
         }
         return false;
     }
@@ -184,9 +206,16 @@ void dir_reader::close() noexcept
     }
 }
 
+/**
+ *  \details    Duplicates file descriptor using F_DUPFD_CLOEXEC before passing it to
+ *      ::fdopendir(). Because POSIX ::fdopendir() assumes ownership of the descriptor
+ *      and ::closedir() closes it, duplicating ensures the caller's original directory
+ *      descriptor (along with any advisory ::flock held on it) remains valid across
+ *      repeated scans.
+ */
 bool dir_reader::opendir(int fd) noexcept
 {
-    if (is_opened()) {
+    if (is_opened() || ! __GUT_IS_OPEN_FD(fd)) {
         return false;
     }
 
@@ -204,6 +233,12 @@ bool dir_reader::opendir(int fd) noexcept
     return true;
 }
 
+/**
+ *  \details    Advances the POSIX directory stream via ::readdir(). On filesystems
+ *      that leave d_type as DT_UNKNOWN (e.g., XFS without ftype=1, NFS, or older
+ *      overlayfs mounts), falls back to ::fstatat(..., AT_SYMLINK_NOFOLLOW) to
+ *      resolve DT_DIR and DT_REG reliably without following symlinks.
+ */
 struct ::dirent* dir_reader::readdir() const noexcept
 {
     if (! is_opened()) {

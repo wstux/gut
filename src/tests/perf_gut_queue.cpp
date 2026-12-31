@@ -188,7 +188,7 @@ BENCHMARK_DEFINE_F(queue_fixture, perf_queue_move)(benchmark::State& state)
                 if (! item) {
                     for (size_t i = 0; i < k_batch_size; ++i) {
                         if (gut::stageitem::ptr new_item = iq->create()) {
-                            new_item->commit();
+                            [[maybe_unused]] const bool rc = new_item->commit();
                         }
                     }
                     item = pq->pop(0);

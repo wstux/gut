@@ -61,7 +61,7 @@ struct stageitem::private_data final
 ////////////////////////////////////////////////////////////////////////////////
 // class stageitem
 
-stageitem::stageitem(details::fq::sink_queue& commit_queue, details::fq::queue& rollback_queue, const logging_handler::ptr& p_logger)
+stageitem::stageitem(details::fq::sink_queue& commit_queue, details::fq::queue& rollback_queue, const logging_handler::ptr& p_logger) noexcept
 {
     static_assert(sizeof(private_data) == k_private_data_size, "Size mismatch");
     static_assert(alignof(private_data) <= alignof(std::max_align_t), "Over-aligned type!");
@@ -74,7 +74,7 @@ stageitem::stageitem(stageitem&& other) noexcept
     ::new (m_private_data) private_data(std::move(other.impl()));
 }
 
-stageitem::~stageitem()
+stageitem::~stageitem() noexcept
 {
     impl().~private_data();
 }
@@ -89,11 +89,11 @@ stageitem& stageitem::operator=(stageitem&& other) noexcept
 }
 
 /**
- *  \details    Atomically moves a file from the working directory to the target output
- *      directory and releases the resources being used. Following a successful call,
- *      the object becomes inactive.
+ *  \details    Atomically moves a file from the working directory to the target
+ *      output directory and releases the resources being used. Following a
+ *      successful call, the object becomes inactive.
  */
-bool stageitem::commit()
+bool stageitem::commit() noexcept
 {
     assert(entry().is_alive());
 
@@ -102,8 +102,7 @@ bool stageitem::commit()
         return false;
     }
 
-    const bool rc = impl().commit_queue.push_item(entry());
-    if (rc) {
+    if (impl().commit_queue.push_item(entry())) {
         entry().close();
         return true;
     }
@@ -131,54 +130,66 @@ const stageitem::private_data& stageitem::impl() const noexcept
     return *std::launder(reinterpret_cast<const private_data*>(m_private_data));
 }
 
-bool stageitem::is_alive() const
+bool stageitem::is_alive() const noexcept
 {
     return entry().is_alive();
 }
 
-bool stageitem::is_mapped() const
+bool stageitem::is_mapped() const noexcept
 {
     assert(entry().is_alive());
     return entry().is_mapped();
 }
 
 /**
- *  \details    Convenience overload that maps size() bytes starting at offset 0. If a
- *      mapping already exists, it is replaced or reused depending on implementation.
+ *  \details    Convenience overload that maps size() bytes starting at offset 0.
+ *      If a mapping already exists, it is replaced or reused depending on
+ *      implementation.
  *
  *  \note   The returned pointer remains valid until unmap(), commit(), rollback(),
  *      remove(), or the destructor is called.
  */
-const void* stageitem::map()
+const void* stageitem::map() noexcept
 {
     assert(entry().is_alive());
     const off64_t file_size = size();
     if (file_size > 0) {
-        return entry().map(0, file_size);
+        return entry().map(0, static_cast<size_t>(file_size));
     }
     return nullptr;
 }
 
-const void* stageitem::map(const off64_t offset, const size_t size)
+/**
+ *  \details    Validates that [offset, offset + size) lies within the current file
+ *      bounds without signed integer overflow before delegating to 'entry::map'.
+ */
+const void* stageitem::map(const off64_t offset, const size_t size) noexcept
 {
     assert(entry().is_alive());
-    if (size > 0 && ((off64_t)(offset + size) > 0) && (stageitem::size() >= (off64_t)(offset + size))) {
-        return entry().map(offset, size);
+    if ((offset < 0) || (size == 0)) {
+        return nullptr;
     }
-    return nullptr;
+    const ssize_t file_size = stageitem::size();
+    if ((file_size <= 0) || (offset > file_size)) {
+        return nullptr;
+    }
+    if (static_cast<size_t>(file_size - offset) < size) {
+        return nullptr;
+    }
+    return entry().map(offset, size);
 }
 
-ssize_t stageitem::read(const off64_t offset, char* p_buffer, const size_t size)
+ssize_t stageitem::read(const off64_t offset, char* __restrict__ p_buffer, const size_t size) noexcept
 {
     assert(entry().is_alive());
     return entry().read(offset, p_buffer, size);
 }
 
 /**
- *  \details    Unlinks the file from 'proc', and closes the descriptor. After a successful
- *      call, is_alive() becomes 'false'.
+ *  \details    Unlinks the file from 'proc', and closes the descriptor. After a
+ *      successful call, is_alive() becomes 'false'.
  */
-bool stageitem::remove()
+bool stageitem::remove() noexcept
 {
     assert(entry().is_alive());
     if (is_mapped()) {
@@ -191,7 +202,7 @@ bool stageitem::remove()
  *  \details    Returns a file from the working directory back to the incoming directory
  *      of the current queue, making it available for retrieval once again.
  */
-bool stageitem::rollback()
+bool stageitem::rollback() noexcept
 {
     assert(entry().is_alive());
 
@@ -208,7 +219,7 @@ bool stageitem::rollback()
     return false;
 }
 
-ssize_t stageitem::size() const
+ssize_t stageitem::size() const noexcept
 {
     assert(entry().is_alive());
     return entry().size();
@@ -219,7 +230,7 @@ ssize_t stageitem::size() const
  *      smaller, it is extended and zero-filled. Any active memory mapping is unmapped
  *      prior to resizing.
  */
-bool stageitem::truncate(const size_t size)
+bool stageitem::truncate(const size_t size) noexcept
 {
     assert(entry().is_alive());
     return entry().truncate(size);
@@ -228,13 +239,17 @@ bool stageitem::truncate(const size_t size)
 /**
  *  \details    Safe to call even if is_mapped() is false (no-op in that case).
  */
-void stageitem::unmap()
+/**
+ *  \details    Safe to call even if is_mapped() is false (no-op in that case).
+ *      Requires the item to still be alive ('is_alive() == true').
+ */
+void stageitem::unmap() noexcept
 {
     assert(entry().is_alive());
     entry().unmap();
 }
 
-ssize_t stageitem::write(const off64_t offset, const char* p_data, const ssize_t size)
+ssize_t stageitem::write(const off64_t offset, const char* __restrict__ p_data, const ssize_t size) noexcept
 {
     assert(entry().is_alive());
     return entry().write(offset, p_data, size);

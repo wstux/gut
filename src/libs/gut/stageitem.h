@@ -47,20 +47,22 @@ namespace fq { class queue; class sink_queue; } // namespace fq
 class stagequeue;
 
 /**
- *  \brief  Transactional item of a file queue.
+ *  \brief  Transactional item of a staged file queue.
  *
  *  \details    An item encapsulates an open file descriptor locked exclusively inside
- *      the 'proc' stage. It guarantees atomic state transitions via POSIX 'renameat'.
+ *      the 'proc' stage. State transitions (commit, rollback) are performed atomically
+ *      via POSIX 'renameat', ensuring consumers never observe partially written files.
  *
- *      If an item instance is destroyed without an explicit call to the commit() or
- *      rollback() methods, it will remain in the 'proc' directory.
+ *      If a stageitem is destroyed without an explicit call to 'commit', 'rollback',
+ *      or 'remove', its file descriptor is closed and the file remains inside 'proc'
+ *      for crash recovery via 'stagequeue::rollback' or 'stagequeue::cleanup_garbage'.
  *
  *  Example usage
  *  \code{.cpp}
  *  // Writing data to a new item
  *  if (stageitem::ptr p_item = input_queue->create()) {
  *      const std::string payload = "Hello, FileQueue!";
- *      if (p_item->write(payload.data(), payload.size(), 0) == static_cast<ssize_t>(payload.size())) {
+ *      if (p_item->write(0, payload.data(), static_cast<ssize_t>(payload.size())) == static_cast<ssize_t>(payload.size())) {
  *          p_item->commit();
  *      }
  *  }
@@ -68,8 +70,8 @@ class stagequeue;
  *  // Reading data via memory mapping
  *  if (stageitem::ptr p_item = output_queue->pop(500)) {
  *      if (const void* ptr = p_item->map()) {
- *          // Process r_item->size() bytes at ptr...
- *          r_item->commit();
+ *          // Process p_item->size() bytes at ptr...
+ *          p_item->commit();
  *      }
  *  }
  *  \endcode
@@ -83,70 +85,72 @@ public:
     using ptr = std::optional<stageitem>;
 
 public:
-    ~stageitem();
+    /// \brief  Releases any active memory mapping and closes the underlying file descriptor.
+    ~stageitem() noexcept;
 
     stageitem(const stageitem& other) = delete;
     stageitem(stageitem&& other) noexcept;
 
-    stageitem& operator=(const stageitem& other) = delete;
     stageitem& operator=(stageitem&& other) noexcept;
+    stageitem& operator=(const stageitem& other) = delete;
 
-    /// \brief  Commits the item and moves it to the target output stage.
-    /// \return true if the element was successfully committed, otherwise false.
-    bool commit();
+    /// \brief  Atomically commits the item to the target output stage and closes handle.
+    /// \return true if the element was successfully committed; false otherwise.
+    [[nodiscard]] bool commit() noexcept;
 
-    /// \brief  Checks whether the item still holds an active.
-    /// \return true if the item is alive and has not been removed; false otherwise.
-    bool is_alive() const;
+    /// \brief  Checks whether the item holds an open, unlinked-free file descriptor.
+    /// \return true if the item is alive and has not been committed, rolled back, or removed; false otherwise.
+    [[nodiscard]] bool is_alive() const noexcept;
 
-    /// \brief  Checks whether the item's file is currently mapped into memory.
-    /// \return true if a memory mapping created by map() is active; false otherwise.
-    bool is_mapped() const;
+    /// \brief  Checks whether a read-only memory mapping created by map is currently active.
+    /// \return true if a memory mapping created by map is active; false otherwise.
+    [[nodiscard]] bool is_mapped() const noexcept;
 
     /// \brief  Maps the entire contents of the item's file into read-only virtual memory.
-    /// \return Pointer to the mapped memory region on success, or nullptr if 'mmap()' failed.
-    const void* map();
+    /// \return Pointer to the mapped memory region on success, or nullptr if empty or 'mmap()' failed.
+    [[nodiscard]] const void* map() noexcept;
 
-    /// \brief  Maps a specific byte range of the item's file into read-only virtual memory.
-    /// \param  offset - starting byte offset within the file.
-    /// \param  size - number of bytes to map.
-    /// \return Pointer to the mapped memory region on success, or nullptr if 'mmap()' failed.
-    const void* map(const off64_t offset, const size_t size);
+    /// \brief  Maps a specific byte range into read-only virtual memory.
+    /// \param  offset - non-negative starting byte offset within the file.
+    /// \param  size - number of bytes to map (must be greater than 0 and within file bounds).
+    /// \return Pointer to the mapped memory region on success, or nullptr on invalid range or error.
+    [[nodiscard]] const void* map(const off64_t offset, const size_t size) noexcept;
 
     /// \brief  Reads up to size bytes from the item's file starting at offset.
-    /// \param  offset - byte offset in the file from which to begin reading.
+    /// \param  offset - non-negative byte offset in the file from which to begin reading..
     /// \param  p_buffer - destination buffer to receive the data (must not be nullptr).
     /// \param  size - maximum number of bytes to read.
-    /// \return Number of bytes actually read, or -1 on error.
-    ssize_t read(const off64_t offset, char* p_buffer, const size_t size);
+    /// \return Number of bytes actually read (0 on EOF), or '-1' on error.
+    [[nodiscard]] ssize_t read(const off64_t offset, char* __restrict__ p_buffer, const size_t size) noexcept;
 
-    /// \brief  Permanently deletes the item's underlying file from disk.
-    /// \return true if the file was successfully removed; false on error.
-    bool remove();
+    /// \brief  Permanently unlinks the item's underlying file from disk and closes the handle.
+    /// \return true if the file was successfully removed; false if still mapped or on error.
+    [[nodiscard]] bool remove() noexcept;
 
-    /// \brief  Rollbacks the processing of an element.
-    /// \return true if the element was successfully rolled back, otherwise false.
-    bool rollback();
+    /// \brief  Atomically rolls back the item to the incoming stage so it can be re-consumed.
+    /// \return true if the element was successfully rolled back; false otherwise.
+    [[nodiscard]] bool rollback() noexcept;
 
     /// \brief  Returns the current size of the item's file in bytes.
-    /// \return File size in bytes on success, or -1 if the item is not alive or 'fstat()' failed.
-    ssize_t size() const;
+    /// \return File size in bytes on success, or '-1' if the item is not alive or fstat failed.
+    [[nodiscard]] ssize_t size() const noexcept;
 
-    /// \brief  Resizes the item's file to exactly size bytes.
+    /// \brief  Resizes the item's file to exactly size bytes, unmapping any active region first.
     /// \param  size - desired file size in bytes.
     /// \return true if the file was successfully resized; false on error.
-    bool truncate(const size_t size);
+    [[nodiscard]] bool truncate(const size_t size) noexcept;
 
-    /// \brief  Releases the active memory mapping created by map().
-    /// \see map(), is_mapped()
-    void unmap();
+    /// \brief  Releases any active memory mapping created by 'map()' (no-op if not mapped).
+    /// \pre    'is_alive()' must be true.
+    /// \see    map(), is_mapped()
+    void unmap() noexcept;
 
-    /// \brief  Writes size bytes from p_data into the item's file starting at offset.
-    /// \param  offset - byte offset in the file at which to begin writing.
+    /// \brief  Writes size bytes from buffer into the item's file starting at offset.
+    /// \param  offset - non-negative byte offset in the file at which to begin writing.
     /// \param  p_data - the source data buffer (must not be nullptr).
     /// \param  size - number of bytes to write.
-    /// \return Number of bytes actually written on success, or -1 on error.
-    ssize_t write(const off64_t offset, const char* p_data, const ssize_t size);
+    /// \return Number of bytes actually written on success, or '-1' on error.
+    [[nodiscard]] ssize_t write(const off64_t offset, const char* __restrict__ p_data, const ssize_t size) noexcept;
 
 private:
     struct private_data;
@@ -160,7 +164,7 @@ private:
 private:
     friend class stagequeue;
 
-    stageitem(details::fq::sink_queue& commit_queue, details::fq::queue& rollback_queue, const logging_handler::ptr& p_logger);
+    stageitem(details::fq::sink_queue& commit_queue, details::fq::queue& rollback_queue, const logging_handler::ptr& p_logger) noexcept;
 
     details::entry& entry() noexcept;
 

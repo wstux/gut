@@ -31,11 +31,19 @@ namespace wstux {
 namespace gut {
 namespace details {
 
+/// \brief  Character length of a Base64-encoded directory or base item name.
 constexpr size_t gk_name_length = 9;
+
+/// \brief  Minimum buffer size in bytes required to hold a null-terminated base name.
 constexpr size_t gk_name_buffer_size = gk_name_length + 1;
 
+/// \brief  Character length of the file extension suffix (e.g., '.dat').
 constexpr size_t gk_filename_ext_length = 4;
+
+/// \brief  Total character length of a full queue entry filename ([9-ch name][4-ch ext]).
 constexpr size_t gk_filename_length = gk_name_length + gk_filename_ext_length;
+
+/// \brief  Minimum buffer size in bytes required to hold a null-terminated full queue entry filename.
 constexpr size_t gk_filename_buffer_size = gk_filename_length + 1;
 
 } // namespace details

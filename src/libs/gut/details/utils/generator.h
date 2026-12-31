@@ -36,9 +36,18 @@ namespace details {
  *  \param  p_buffer - the destination character buffer (must not be nullptr).
  *  \param  size - capacity of buffer in bytes.
  *
- *  \details    This algorithm generates compact, fixed-length names that are strictly
- *      time-ordered (lexicographically sortable) and safe from collisions in highly
- *      concurrent multi-threaded environments.
+ *  \details    Generates compact, fixed-length names that are strictly that are
+ *      time-ordered (lexicographically sortable  by ASCII code) and safe from
+ *      collisions in highly concurrent multi-threaded environments.
+ *
+ *      Token bit layout (54 bits = 9 Base64 characters x 6 bits):
+ *      \code
+ *       53                         12 11          0
+ *      +-----------------------------+----------------+
+ *      |  microseconds since 2026    |  seq (0..4095) |
+ *      |          (42 bits)          |    (12 bits)   |
+ *      +-----------------------------+----------------+
+ *      \endcode
  *
  *      The capacity of 9 Base64 characters provides (64^9 approx 1.8 times 10^16)
  *      combinations. Accounting for the 12-bit shift, this setup provides a lifespan
@@ -54,6 +63,9 @@ namespace details {
  *
  *      Since our custom epoch starts on January 1st, 2026, a 9-character buffer provides
  *      a flawless operational lifespan up until May 2165 before integer overflow occurs.
+ *
+ *  \note   Thread-safe and lock-free. If size is insufficient (size <= gk_name_length),
+ *      an empty string is written (when size > 0) and no name is generated.
  */
 void generate_name(char* p_bufer, size_t size);
 

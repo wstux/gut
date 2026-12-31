@@ -80,22 +80,24 @@ namespace gut {
  *
  *  Example usage
  *  \code{.cpp}
- *  auto stop_fn = []() { return false; };
- *  auto rx = wstux::gut::stagequeue::create_queue("/var/spool/app/rx", stop_fn);
- *  auto tx = wstux::gut::stagequeue::create_queue("/var/spool/app/tx", rx->path(), stop_fn);
+ *  const std::function<bool()> stop_fn = []() { return false; };
+ *  wstux::gut::stagequeue::ptr rx =
+ *      wstux::gut::stagequeue::create_queue("/var/spool/app/rx", stop_fn);
+ *  wstux::gut::stagequeue::ptr tx =
+ *      wstux::gut::stagequeue::create_queue("/var/spool/app/tx", rx->path(), stop_fn);
  *
  *  // Produce an item
- *  if (auto w_item = tx->create()) {
+ *  if (wstux::gut::stageitem::ptr p_item = tx->create()) {
  *      // Write payload to w_item...
- *      w_item->commit(); // Atomically moves item into rx/input
+ *      p_item->commit(); // Atomically moves item into rx/input
  *  }
  *
  *  // Consume an item (wait up to 500 ms)
- *  if (auto r_item = rx->pop(500)) {
- *      if (process(*r_item)) {
- *          r_item->commit();
+ *  if (wstux::gut::stageitem::ptr p_item = rx->pop(500)) {
+ *      if (process(*p_item)) {
+ *          p_item->commit();
  *      } else {
- *          r_item->rollback(); // Returns item back to rx/input
+ *          p_item->rollback(); // Returns item back to rx/input
  *      }
  *  }
  *  \endcode
@@ -121,68 +123,69 @@ public:
     using ptr = std::unique_ptr<stagequeue, deleter>;
 
 public:
-    ~stagequeue();
+    /// \brief  Destroys the queue, unregisters watches, and unlocks stage directories.
+    ~stagequeue() noexcept;
 
-    stagequeue(const stagequeue& other) = delete;
-    stagequeue& operator=(const stagequeue& other) = delete;
+    stagequeue(const stagequeue&) = delete;
+    stagequeue(stagequeue&&) noexcept = delete;
+    stagequeue& operator=(const stagequeue&) = delete;
+    stagequeue& operator=(stagequeue&&) noexcept = delete;
 
-    stagequeue(stagequeue&& other) noexcept = delete;
-    stagequeue& operator=(stagequeue&& other) noexcept = delete;
+    /// \brief  Creates a new, empty, exclusively locked item in the queue's working directory (`proc`).
+    /// \return Handle to the created item, or nullopt on filesystem error or stop signal.
+    [[nodiscard]] item::ptr create();
 
-    /// \brief  Creates a new, empty item in the queue's working directory ('proc').
-    /// \return A pointer to the created element, or nullptr in the event of a file
-    ///     system error or if the stop flag is triggered.
-    item::ptr create();
+    /// \brief  Returns the root path of the current queue on the filesystem.
+    /// \return The current queue root path.
+    [[nodiscard]] const std::string& path() const noexcept { return m_path; }
 
-    /// \brief  Returns the root path of the current queue on the file system.
-    /// \return Thre current queue root path.
-    const std::string& path() const { return m_path; }
+    /// \brief  Retrieves the oldest available item from the input stage and moves it into proc.
+    /// \param  wait_ms - maximum time to wait for a new element to appear, in milliseconds (0 for non-blocking poll).
+    /// \return Handle to the retrieved item, or nullopt on timeout, stop signal, or error.
+    [[nodiscard]] item::ptr pop(size_t wait_ms);
 
-    /// \brief  Retrieves the oldest available item from the input stage.
-    /// \param  wait_ms - the time to wait for a new element to appear, in milliseconds.
-    ///     Pass '0' for a non-blocking check.
-    /// \return A pointer to the retrieved element, or nullptr if the queue is empty
-    ///     upon expiration of the timeout or if a stop signal is received.
-    item::ptr pop(size_t wait_ms);
-
-    /// \brief  Performs deep garbage collection across the queue's directory hierarchy.
+    /// \brief  Performs deep recursive garbage collection across the queue's directory hierarchy.
     /// \param  secs_offset - minimum age in seconds before an unlocked file in 'proc' can be purged.
-    /// \param  path - the path to the queue's root directory.
-    /// \param  is_stop_fn - a functor for interrupting operations when an application shuts down.
+    /// \param  path - path to the queue's root directory.
+    /// \param  is_stop_fn - functor for interrupting operations when an application shuts down.
+    /// \param  out_path - optional path to a chained downstream queue (cleans 'out_path/input' instead of 'path/output').
     /// \param  p_mem_res - upstream memory resource for internal pools.
     /// \return true if all eligible garbage was removed; false otherwise.
     static bool cleanup_garbage(int secs_offset, const std::string_view& path,
                                 const std::function<bool()>& is_stop_fn, const std::string_view& out_path = std::string_view(),
                                 std::pmr::memory_resource* p_mem_res = std::pmr::get_default_resource());
 
-    /// \brief  Creates a queue.
-    /// \param  path - the path to the queue's root directory.
-    /// \param  is_stop_fn - a functor for interrupting operations when an application shuts down.
-    /// \param  p_logger - a pointer to a logging handler.
-    /// \param  p_mem_res - upstream memory resource for internal pools.
-    /// \return A pointer to an initialized queue, or nullptr in case of an error.
-    static ptr create_queue(const std::string_view& path, const std::function<bool()>& is_stop_fn,
-                            logging_handler::ptr p_logger = logging_handler::ptr(),
-                            std::pmr::memory_resource* p_mem_res = std::pmr::get_default_resource());
 
-    /// \brief  Creating a queue associated with a destination output queue.
-    /// \param  path - the path to the queue's root directory.
-    /// \param  out_path - the path to the root directory of the target recipient queue.
-    /// \param  is_stop_fn - a functor for interrupting operations when an application shuts down.
-    /// \param  p_logger - a pointer to a logging handler.
+    /// \brief  Creates and opens a standalone queue with local 'input', 'proc', and 'output' stages.
+    /// \param  path - path to the queue's root directory.
+    /// \param  is_stop_fn - functor for interrupting operations when an application shuts down.
+    /// \param  p_logger - optional logging handler pointer.
     /// \param  p_mem_res - upstream memory resource for internal pools.
-    /// \return A pointer to an initialized queue, or nullptr in case of an error.
-    static ptr create_queue(const std::string_view& path, const std::string_view& out_path,
-                            const std::function<bool()>& is_stop_fn, logging_handler::ptr p_logger = logging_handler::ptr(),
-                            std::pmr::memory_resource* p_mem_res = std::pmr::get_default_resource());
+    /// \return Owning pointer to an initialized queue, or nullptr on error.
+    [[nodiscard]] static ptr create_queue(const std::string_view& path, const std::function<bool()>& is_stop_fn,
+                                          logging_handler::ptr p_logger = logging_handler::ptr(),
+                                          std::pmr::memory_resource* p_mem_res = std::pmr::get_default_resource());
 
-    /// \brief  Restores dangling items from the proc directory back to input.
-    /// \param  path - the root path of the queue.
-    /// \param  rollback_fn - predicate for processing the element before rolling back.
-    /// \param  p_logger - a pointer to a logging handler.
-    /// \param  is_stop_fn - a functor for interrupting operations when an application shuts down.
+
+    /// \brief  Creates and opens a chained queue whose commit delivers items directly to 'out_path/input'.
+    /// \param  path - path to the queue's root directory.
+    /// \param  out_path - path to the root directory of the downstream recipient queue.
+    /// \param  is_stop_fn - functor for interrupting operations when an application shuts down.
+    /// \param  p_logger - optional logging handler pointer.
     /// \param  p_mem_res - upstream memory resource for internal pools.
-    /// \return true if all found elements were successfully rolled back, otherwise, false.
+    /// \return Owning pointer to an initialized queue, or nullptr on error.
+    [[nodiscard]] static ptr create_queue(const std::string_view& path, const std::string_view& out_path,
+                                          const std::function<bool()>& is_stop_fn, logging_handler::ptr p_logger = logging_handler::ptr(),
+                                          std::pmr::memory_resource* p_mem_res = std::pmr::get_default_resource());
+
+
+    /// \brief  Recovers abandoned unlocked items from 'proc' back to 'input' (or quarantines them in 'dead').
+    /// \param  path - root path of the queue.
+    /// \param  rollback_fn - predicate invoked on each recovered item ('true' -> rollback to 'input', 'false' -> move to 'dead').
+    /// \param  p_logger - optional logging handler pointer.
+    /// \param  is_stop_fn - functor for interrupting operations when an application shuts down.
+    /// \param  p_mem_res - upstream memory resource for internal pools.
+    /// \return true if all found elements were rolled back to 'input'; 'false' if any were quarantined or on error.
     static bool rollback(const std::string_view& path, const std::function<bool(item::ptr&)>& rollback_fn,
                          const logging_handler::ptr& p_logger, const std::function<bool()>& is_stop_fn,
                          std::pmr::memory_resource* p_mem_res = std::pmr::get_default_resource());
@@ -193,7 +196,7 @@ private:
 #if defined(GUT_QUEUE_STAGEQUEUE_SIZE)
     static constexpr std::size_t k_private_data_size = GUT_QUEUE_STAGEQUEUE_SIZE;
 #else
-    static constexpr std::size_t k_private_data_size = 2976;
+    static constexpr std::size_t k_private_data_size = 3000;
 #endif
 
 private:
