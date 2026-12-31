@@ -38,8 +38,6 @@
 namespace {
 
 namespace gut = ::wstux::gut;
-namespace details = gut::details;
-namespace fq = gut::details::fq;
 
 static constexpr size_t k_write_threads = 4;
 static constexpr size_t k_read_threads = 2;

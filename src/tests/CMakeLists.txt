@@ -84,27 +84,36 @@ TestTarget(ut_gut_filequeue
         googletest
 )
 
-TestTarget(ut_gut_filequeue_notifier
-    SOURCES
-        ut_gut_filequeue_notifier.cpp
-    LIBRARIES
-        gut
-    DEPENDS
-        googletest
-)
-
-TestTarget(ut_gut_filequeue_tail
-    SOURCES
-        ut_gut_filequeue_tail.cpp
-    LIBRARIES
-        gut
-    DEPENDS
-        googletest
-)
-
 TestTarget(ut_gut_flat_map
     SOURCES
         ut_gut_flat_map.cpp
+    LIBRARIES
+        gut
+    DEPENDS
+        googletest
+)
+
+TestTarget(ut_gut_fq_notifier
+    SOURCES
+        ut_gut_fq_notifier.cpp
+    LIBRARIES
+        gut
+    DEPENDS
+        googletest
+)
+
+TestTarget(ut_gut_fq_queue
+    SOURCES
+        ut_gut_fq_queue.cpp
+    LIBRARIES
+        gut
+    DEPENDS
+        googletest
+)
+
+TestTarget(ut_gut_fq_tail
+    SOURCES
+        ut_gut_fq_tail.cpp
     LIBRARIES
         gut
     DEPENDS
@@ -138,18 +147,18 @@ TestTarget(ut_gut_memory
         googletest
 )
 
-TestTarget(ut_gut_queue
+TestTarget(ut_gut_stageitem
     SOURCES
-        ut_gut_queue.cpp
+        ut_gut_stageitem.cpp
     LIBRARIES
         gut
     DEPENDS
         googletest
 )
 
-TestTarget(ut_gut_stageitem
+TestTarget(ut_gut_stagequeue
     SOURCES
-        ut_gut_stageitem.cpp
+        ut_gut_stagequeue.cpp
     LIBRARIES
         gut
     DEPENDS
