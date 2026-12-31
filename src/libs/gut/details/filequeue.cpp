@@ -36,6 +36,10 @@ namespace wstux {
 namespace gut {
 namespace {
 
+/**
+ *  \brief  Recursively creates path and applies mode permissions via POSIX syscalls
+ *      without dynamic memory allocations.
+ */
 bool create_queue_dir(std::string_view path, mode_t mode, const logging_handler::ptr& p_logger) noexcept
 {
     if (path.empty() || path.size() >= PATH_MAX) {
@@ -119,7 +123,7 @@ sink_filequeue::sink_filequeue(const std::string_view& path, const std::function
     ::new (m_private_data) private_data(path, m_is_stop_fn, m_p_logger, p_mem_res);
 }
 
-sink_filequeue::~sink_filequeue()
+sink_filequeue::~sink_filequeue() noexcept
 {
     impl().~private_data();
 }
@@ -194,6 +198,9 @@ bool sink_filequeue::open()
 bool sink_filequeue::push(item::ptr& p_item)
 {
     assert(p_item);
+    if (! p_item) {
+        return false;
+    }
 
     const bool rc = impl().queue.push_item(p_item->entry());
     if (rc) {
@@ -257,7 +264,7 @@ filequeue::filequeue(const std::string_view& path, const std::function<bool()>& 
     ::new (m_private_data) private_data(path, m_is_stop_fn, m_p_logger, p_mem_res);
 }
 
-filequeue::~filequeue()
+filequeue::~filequeue() noexcept
 {
     impl().~private_data();
 }
@@ -281,6 +288,9 @@ filequeue::ptr filequeue::allocate_queue(std::pmr::memory_resource* p_mem_res, T
 bool filequeue::cleanup_garbage(int secs_offset, const std::string_view& path, const std::function<bool()>& is_stop_fn,
                                 bool remove_files, std::pmr::memory_resource* p_mem_res)
 {
+    if (path.empty()) {
+        return false;
+    }
     if (! p_mem_res) {
         p_mem_res = std::pmr::get_default_resource();
     }

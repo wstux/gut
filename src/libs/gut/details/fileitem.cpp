@@ -52,7 +52,7 @@ struct fileitem::private_data final
 ////////////////////////////////////////////////////////////////////////////////
 // class fileitem
 
-fileitem::fileitem(const logging_handler::ptr& p_logger)
+fileitem::fileitem(const logging_handler::ptr& p_logger) noexcept
 {
     static_assert(sizeof(private_data) == k_private_data_size, "Size mismatch");
     static_assert(alignof(private_data) <= alignof(std::max_align_t), "Over-aligned type!");
@@ -65,7 +65,7 @@ fileitem::fileitem(fileitem&& other) noexcept
     ::new (m_private_data) private_data(std::move(other.impl()));
 }
 
-fileitem::~fileitem()
+fileitem::~fileitem() noexcept
 {
     impl().~private_data();
 }
@@ -99,17 +99,24 @@ const fileitem::private_data& fileitem::impl() const noexcept
     return *std::launder(reinterpret_cast<const private_data*>(m_private_data));
 }
 
-bool fileitem::is_alive() const
+bool fileitem::is_alive() const noexcept
 {
     return entry().is_alive();
 }
 
-bool fileitem::is_mapped() const
+bool fileitem::is_mapped() const noexcept
 {
     return entry().is_mapped();
 }
 
-const void* fileitem::map()
+/**
+ *  \details    Convenience overload that maps the entire file into read-only
+ *      memory. Returns nullptr if the file is empty or mmap fails.
+ *
+ *  \note   The returned pointer remains valid until unmap, truncate, remove, or
+ *      the destructor is called.
+ */
+const void* fileitem::map() noexcept
 {
     const off64_t file_size = size();
     if (file_size > 0) {
@@ -118,20 +125,38 @@ const void* fileitem::map()
     return nullptr;
 }
 
-const void* fileitem::map(const off64_t offset, const size_t size)
+/**
+ *  \details    Validates that [offset, offset + size) lies within the current
+ *      file bounds without signed integer overflow before delegating to
+ *      entry::map().
+ */
+const void* fileitem::map(const off64_t offset, const size_t size) noexcept
 {
-    if (size > 0 && ((off64_t)(offset + size) > 0) && (fileitem::size() >= (off64_t)(offset + size))) {
-        return entry().map(offset, size);
+    assert(entry().is_alive());
+    if ((offset < 0) || (size == 0)) {
+        return nullptr;
     }
-    return nullptr;
+    const ssize_t file_size = fileitem::size();
+    if ((file_size <= 0) || (offset > file_size)) {
+        return nullptr;
+    }
+    if (static_cast<size_t>(file_size - offset) < size) {
+        return nullptr;
+    }
+    return entry().map(offset, size);
 }
 
-ssize_t fileitem::read(const off64_t offset, char* p_buffer, const size_t size)
+ssize_t fileitem::read(const off64_t offset, char* __restrict__ p_buffer, const size_t size) noexcept
 {
+    assert(entry().is_alive());
     return entry().read(offset, p_buffer, size);
 }
 
-bool fileitem::remove()
+/**
+ *  \details    Unlinks the file from disk and closes the descriptor. Refuses to
+ *      remove the file while a memory mapping is still active.
+ */
+bool fileitem::remove() noexcept
 {
     if (is_mapped()) {
         return false;
@@ -139,23 +164,35 @@ bool fileitem::remove()
     return entry().remove();
 }
 
-ssize_t fileitem::size() const
+ssize_t fileitem::size() const noexcept
 {
+    assert(entry().is_alive());
     return entry().size();
 }
 
-bool fileitem::truncate(const size_t size)
+/**
+ *  \details    If the file was larger than size, extra trailing data is discarded.
+ *      If it was smaller, it is extended and zero-filled. Any active memory mapping
+ *      is unmapped prior to resizing.
+ */
+bool fileitem::truncate(const size_t size) noexcept
 {
+    assert(entry().is_alive());
     return entry().truncate(size);
 }
 
-void fileitem::unmap()
+/**
+ *  \details    Safe to call even if 'is_mapped' is false (no-op in that case).
+ *      Requires the item to still be alive.
+ */
+void fileitem::unmap() noexcept
 {
     entry().unmap();
 }
 
-ssize_t fileitem::write(const off64_t offset, const char* p_data, const ssize_t size)
+ssize_t fileitem::write(const off64_t offset, const char* __restrict__ p_data, const ssize_t size) noexcept
 {
+    assert(entry().is_alive());
     return entry().write(offset, p_data, size);
 }
 
