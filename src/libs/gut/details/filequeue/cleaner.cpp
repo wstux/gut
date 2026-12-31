@@ -43,7 +43,11 @@ namespace details {
 namespace fq {
 namespace {
 
-bool remove_dir(int parent_fd, const std::string_view& dir_name, const std::function<bool()>& is_stop_fn)
+/**
+ *  \brief  Recursively removes an exclusively locked directory subtree relative
+ *      to parent directory.
+ */
+bool remove_dir(int parent_fd, const std::string_view& dir_name, const std::function<bool()>& is_stop_fn) noexcept
 {
     assert(__GUT_IS_OPEN_FD(parent_fd));
 
@@ -52,11 +56,11 @@ bool remove_dir(int parent_fd, const std::string_view& dir_name, const std::func
     }
 
     int dir_fd = RETRY_EINTR(::openat(parent_fd, dir_name.data(), O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC));
-    if (dir_fd < 0) {
+    if (! __GUT_IS_OPEN_FD(dir_fd)) {
         return (errno == ENOENT);
     }
     if (! __GUT_LOCK_FD(dir_fd, true)) {
-        ::close(dir_fd);
+        __GUT_CLOSE_FD(dir_fd);
         return false;
     }
 
@@ -70,9 +74,9 @@ bool remove_dir(int parent_fd, const std::string_view& dir_name, const std::func
             }
 
             if (p_ent->d_type == DT_DIR) {
-                ok &= remove_dir(dir_fd, p_ent->d_name, is_stop_fn);
+                ok &= remove_dir(dir_fd, sub_dir_name, is_stop_fn);
             } else {
-                if (::unlinkat(dir_fd, p_ent->d_name, 0) != 0 && errno != ENOENT) {
+                if ((::unlinkat(dir_fd, p_ent->d_name, 0) != 0) && (errno != ENOENT)) {
                     ok = false;
                 }
             }
@@ -82,59 +86,64 @@ bool remove_dir(int parent_fd, const std::string_view& dir_name, const std::func
     }
 
     __GUT_UNLOCK_FD(dir_fd);
-    ::close(dir_fd);
+    __GUT_CLOSE_FD(dir_fd);
 
-    if (ok && ::unlinkat(parent_fd, dir_name.data(), AT_REMOVEDIR) != 0 && errno != ENOENT) {
+    if (ok && (::unlinkat(parent_fd, dir_name.data(), AT_REMOVEDIR) != 0) && (errno != ENOENT)) {
         ok = false;
     }
     return ok;
 }
 
-bool remove_file(int parent_fd, const std::string_view& file_name, int file_gap_seconds)
+/**
+ *  \brief  Unlinks a single file relative to parent directory if unlocked and older
+ *      than file_gap_seconds.
+ */
+bool remove_file(int parent_fd, const std::string_view& file_name, int file_gap_seconds) noexcept
 {
     assert(__GUT_IS_OPEN_FD(parent_fd));
 
     int file_fd = RETRY_EINTR(::openat(parent_fd, file_name.data(), O_RDONLY | O_NONBLOCK | O_CLOEXEC));
-    if (file_fd < 0) {
+    if (! __GUT_IS_OPEN_FD(file_fd)) {
         if (errno == ENOENT) {
             return true;
         }
-        if (errno == EMFILE || errno == ENFILE || errno == ENOMEM) {
+        if ((errno == EMFILE) || (errno == ENFILE) || (errno == ENOMEM)) {
             return false;
         }
-        return (::unlinkat(parent_fd, file_name.data(), 0) == 0 || errno == ENOENT);
+        return ((::unlinkat(parent_fd, file_name.data(), 0) == 0) || (errno == ENOENT));
     }
 
     if (! __GUT_LOCK_FD(file_fd, true)) {
-        if (errno == EWOULDBLOCK || errno == EAGAIN) {
-            ::close(file_fd);
+        const int saved_errno = errno;
+        __GUT_CLOSE_FD(file_fd);
+        if ((saved_errno == EWOULDBLOCK) || (saved_errno == EAGAIN)) {
             return false;
         }
-        ::close(file_fd);
-        return (::unlinkat(parent_fd, file_name.data(), 0) == 0 || errno == ENOENT);
+        return ((::unlinkat(parent_fd, file_name.data(), 0) == 0) || (errno == ENOENT));
     }
 
     struct ::stat64 info;
     if (RETRY_EINTR(::fstat64(file_fd, &info)) != 0) {
         __GUT_UNLOCK_FD(file_fd);
-        ::close(file_fd);
+        __GUT_CLOSE_FD(file_fd);
         return false;
     }
 
-    if (info.st_nlink < 1 || (::time(nullptr) - info.st_mtime < file_gap_seconds)) {
+    if ((info.st_nlink < 1) || (::time(nullptr) - info.st_mtime < file_gap_seconds)) {
         __GUT_UNLOCK_FD(file_fd);
-        ::close(file_fd);
+        __GUT_CLOSE_FD(file_fd);
         return (info.st_nlink < 1);
     }
 
     __GUT_UNLOCK_FD(file_fd);
-    ::close(file_fd);
-    return (::unlinkat(parent_fd, file_name.data(), 0) == 0 || errno == ENOENT);
+    __GUT_CLOSE_FD(file_fd);
+    return ((::unlinkat(parent_fd, file_name.data(), 0) == 0) || (errno == ENOENT));
 }
 
-bool cleanup_active_dir(const tmp_dir::ptr& p_parent, bool remove_files, int file_gap_seconds, const std::function<bool()>& is_stop_fn)
+bool cleanup_active_dir(const tmp_dir::ptr& p_parent, bool remove_files, int file_gap_seconds,
+                        const std::function<bool()>& is_stop_fn) noexcept
 {
-    assert(p_parent->is_open());
+    assert(p_parent && p_parent->is_open());
 
     if (is_stop_fn()) {
         return false;
@@ -163,7 +172,7 @@ bool cleanup_active_dir(const tmp_dir::ptr& p_parent, bool remove_files, int fil
                 can_cleanup = false;
             }
         } else {
-            can_cleanup &= ::unlinkat(p_parent->fd(), entry_name.data(), 0) == 0 || errno == ENOENT;
+            can_cleanup &= ((::unlinkat(p_parent->fd(), entry_name.data(), 0) == 0) || (errno == ENOENT));
         }
     }
     return can_cleanup;
@@ -172,7 +181,7 @@ bool cleanup_active_dir(const tmp_dir::ptr& p_parent, bool remove_files, int fil
 bool cleanup_primary_dir(cleaner& clnr, const tmp_dir::ptr& p_parent, bool remove_files, int file_gap_seconds,
                          std::pmr::synchronized_pool_resource& dir_pool, const std::function<bool()>& is_stop_fn)
 {
-    assert(p_parent->is_open());
+    assert(p_parent && p_parent->is_open());
 
     if (is_stop_fn()) {
         return false;
@@ -206,7 +215,7 @@ bool cleanup_primary_dir(cleaner& clnr, const tmp_dir::ptr& p_parent, bool remov
                 }
             }
         } else {
-            can_cleanup &= ::unlinkat(p_parent->fd(), entry_name.data(), 0) == 0 || errno == ENOENT;
+            can_cleanup &= ((::unlinkat(p_parent->fd(), entry_name.data(), 0) == 0) || (errno == ENOENT));
         }
     }
     return can_cleanup;
@@ -266,7 +275,7 @@ bool cleaner::cleanup(const std::string_view& nook_path, int dir_gap_seconds, in
     bool is_cleaned = true;
 
     std::pmr::synchronized_pool_resource dir_pool{
-        std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}
+        std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}, p_mem_res
     };
 
     cleaner clnr(dir_pool, p_mem_res, is_stop_fn);
@@ -294,15 +303,26 @@ bool cleaner::cleanup(const std::string_view& nook_path, int dir_gap_seconds, in
         } else if (p_ent->d_type == DT_REG) {
             is_cleaned &= fq::remove_file(root_dir.fd(), entry_name, 0);
         } else {
-            is_cleaned &= ::unlinkat(root_dir.fd(), entry_name.data(), 0) == 0 || errno == ENOENT;
+            is_cleaned &= ((::unlinkat(root_dir.fd(), entry_name.data(), 0) == 0) || (errno == ENOENT));
         }
     }
+
     if (! clnr.m_dir_queue.empty()) {
         is_cleaned &= clnr.cleanup(dir_gap_seconds, file_gap_seconds);
     }
     return is_cleaned;
 }
 
+/**
+ *  \details    Iterates over entries inside p_dir:
+ *      - Subdirectories are wrapped in tmp_dir and pushed back into cleaner for
+ *        subsequent steps, marking p_dir as not yet removable (done = false).
+ *      - Regular files are exclusively locked (LOCK_EX | LOCK_NB) and unlinked
+ *        if their modification timestamp is at least file_gap_seconds old. Locked
+ *        or recent files are skipped (done = false).
+ *      - If all entries were removed and no peer holds a reference (use_count() == 1),
+ *        acquires LOCK_EX on p_dir and unlinks it.
+ */
 bool cleaner::perform(const tmp_dir::ptr& p_dir, int file_gap_seconds)
 {
     dir_reader reader;
@@ -322,7 +342,7 @@ bool cleaner::perform(const tmp_dir::ptr& p_dir, int file_gap_seconds)
         }
 
         if (p_ent->d_type == DT_DIR) {
-            if (::strcmp(p_ent->d_name, ".") == 0 || ::strcmp(p_ent->d_name, "..") == 0) {
+            if ((::strcmp(p_ent->d_name, ".") == 0) || (::strcmp(p_ent->d_name, "..") == 0)) {
                 continue;
             }
 
@@ -333,8 +353,8 @@ bool cleaner::perform(const tmp_dir::ptr& p_dir, int file_gap_seconds)
             done = false;
         } else if (p_ent->d_type == DT_REG) {
             int file_fd = RETRY_EINTR(::openat(p_dir->fd(), p_ent->d_name, O_RDONLY | O_NONBLOCK | O_CLOEXEC));
-            if (file_fd < 0) {
-                if (errno == EMFILE || errno == ENFILE || errno == ENOMEM) {
+            if (! __GUT_IS_OPEN_FD(file_fd)) {
+                if ((errno == EMFILE) || (errno == ENFILE) || (errno == ENOMEM)) {
                     return false;
                 }
                 if (errno != ENOENT) {
@@ -345,9 +365,9 @@ bool cleaner::perform(const tmp_dir::ptr& p_dir, int file_gap_seconds)
 
             if (! __GUT_LOCK_FD(file_fd, true)) {
                 const int saved_errno = errno;
-                ::close(file_fd);
+                __GUT_CLOSE_FD(file_fd);
 
-                if (saved_errno == EWOULDBLOCK || saved_errno == EAGAIN) {
+                if ((saved_errno == EWOULDBLOCK) || (saved_errno == EAGAIN)) {
                     done = false;
                 } else {
                     done &= remove_file(reader, p_ent->d_name);
@@ -358,22 +378,22 @@ bool cleaner::perform(const tmp_dir::ptr& p_dir, int file_gap_seconds)
             struct ::stat64 info;
             if (RETRY_EINTR(::fstat64(file_fd, &info)) != 0) {
                 __GUT_UNLOCK_FD(file_fd);
-                ::close(file_fd);
+                __GUT_CLOSE_FD(file_fd);
                 done &= remove_file(reader, p_ent->d_name);
                 continue;
             }
 
-            if (info.st_nlink < 1 || (::time(nullptr) - info.st_mtime < file_gap_seconds)) {
+            if ((info.st_nlink < 1) || (::time(nullptr) - info.st_mtime < file_gap_seconds)) {
                 if (info.st_nlink >= 1) {
                     done = false;
                 }
                 __GUT_UNLOCK_FD(file_fd);
-                ::close(file_fd);
+                __GUT_CLOSE_FD(file_fd);
                 continue;
             }
 
             __GUT_UNLOCK_FD(file_fd);
-            ::close(file_fd);
+            __GUT_CLOSE_FD(file_fd);
 
             done &= remove_file(reader, p_ent->d_name);
         } else {
@@ -424,8 +444,8 @@ bool cleaner::step(int dir_gap_seconds, int file_gap_seconds)
         if (m_dir_queue.empty()) {
             return true;
         }
-        std::pmr::set<tmp_dir::ptr, dir_less>::iterator it = m_dir_queue.begin();
-        p_dir = std::move(*it);
+        const std::pmr::set<tmp_dir::ptr, dir_less>::iterator it = m_dir_queue.begin();
+        p_dir = *it;
         m_dir_queue.erase(it);
     }
 

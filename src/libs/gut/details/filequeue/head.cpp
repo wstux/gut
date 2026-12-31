@@ -37,13 +37,17 @@ namespace details {
 namespace fq {
 namespace {
 
+/**
+ *  \brief  Allocates a new tmp_dir from mem_res, creates it on disk, acquires a shared
+ *      advisory lock (LOCK_SH), and atomically publishes it into p_dir.
+ */
 template<typename T>
-bool create_tmp_dir(const T& patent, tmp_dir::ptr& p_dir, std::pmr::synchronized_pool_resource& mem_res, const logging_handler::ptr& p_logger)
+bool create_tmp_dir(const T& parent, tmp_dir::ptr& p_dir, std::pmr::synchronized_pool_resource& mem_res,
+                    const logging_handler::ptr& p_logger)
 {
-    tmp_dir::ptr p_tmp_dir = pmr::allocate_intrusive<tmp_dir>(&mem_res, patent);
+    tmp_dir::ptr p_tmp_dir = pmr::allocate_intrusive<tmp_dir>(&mem_res, parent);
     if (! p_tmp_dir->create() || ! p_tmp_dir->lock(false)) {
         GUT_LOG_ERROR(p_logger, "Failed to create/lock directory '%s'. Errno %d", p_tmp_dir->name().data(), errno);
-        p_tmp_dir.reset();
         return false;
     }
 
@@ -51,6 +55,14 @@ bool create_tmp_dir(const T& patent, tmp_dir::ptr& p_dir, std::pmr::synchronized
     return true;
 }
 
+/**
+ *  \brief  Checks whether directory is valid and below the 64 KiB metadata size threshold.
+ *
+ *  \details    In Linux (ext4), directory metadata grows in 4 KiB blocks (ext4_dir_entry_2).
+ *      Capping directory size at 64 KiB (16 blocks, ~1500–2000 entries) keeps directory
+ *      entries hot in L1/L2 CPU cache, avoids linear scan degradation, and bounds inode
+ *      bloat.
+ */
 bool is_acceptable_dir(const tmp_dir::ptr& p_dir)
 {
     /**
@@ -68,11 +80,10 @@ bool is_acceptable_dir(const tmp_dir::ptr& p_dir)
      *      - limits directory inode bloat;
      *      - reduces the frequency of 'mkdir' system calls.
      */
-    //constexpr size_t k_dir_size_limt = 64 * 1024; // 64 kB
-    constexpr size_t k_dir_size_limt = 32 * 1024; // 32 kB
+    constexpr size_t k_dir_size_limit = 64 * 1024; // 64 kB
 
-    if (p_dir.get()) {
-        return (p_dir->size() < k_dir_size_limt);
+    if (p_dir) {
+        return (p_dir->size() < k_dir_size_limit);
     }
     return false;
 }
@@ -106,6 +117,13 @@ tmp_dir::ptr head::get_active_dir(bool force_rotation)
     return rotate(force_rotation);
 }
 
+/**
+ *  \details    Acquires mutex and re-checks active directory (double-checked locking)
+ *      in case a sibling writer thread already completed rotation while waiting on the
+ *      mutex. Otherwise clears active directory, rotates primary directory if it also
+ *      reached the size threshold, and retries directory creation up to 100 times with
+ *      a 50 ms backoff (releasing mutex during sleep) until successful or is_stop triggers.
+ */
 tmp_dir::ptr head::rotate(bool force_rotation)
 {
     std::unique_lock<std::mutex> lock(m_dir_mutex);
@@ -118,8 +136,7 @@ tmp_dir::ptr head::rotate(bool force_rotation)
     }
 
     atomic_store(&m_p_active_dir, tmp_dir::ptr());
-    tmp_dir::ptr p_active_dir;
-    for (size_t i = 0; ! is_acceptable_dir(p_active_dir) && i < 100 && ! m_is_stop_fn(); ++i) {
+    for (size_t i = 0; (i < 100) && ! m_is_stop_fn(); ++i) {
         assert(m_nook_dir.is_open());
 
         if (is_acceptable_dir(m_p_primary_dir) || create_tmp_dir(m_nook_dir.fd(), m_p_primary_dir, m_dir_pool, m_p_logger)) {

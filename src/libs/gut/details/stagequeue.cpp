@@ -378,6 +378,10 @@ bool stagequeue::rollback(const std::string_view& path, const std::function<bool
                           const logging_handler::ptr& p_logger, const std::function<bool()>& is_stop_fn,
                           std::pmr::memory_resource* p_mem_res)
 {
+    if (p_logger && (! p_logger->can_log_fn || ! p_logger->log_fn)) {
+        return false;
+    }
+
     if (path.empty()) {
         GUT_LOG_ERROR(p_logger, "Stage queue directory path is empty");
         return false;

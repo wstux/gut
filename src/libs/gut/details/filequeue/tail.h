@@ -52,6 +52,13 @@ namespace fq {
  *      bounded sliding window of active primary_tier instances, backed by a full sorted
  *      pool of discovered primary directory names.
  *
+ *      Two-level K-way merge hierarchy:
+ *      \code
+ *      tail (m_primary_pool + up to 4 open primary_tiers)
+ *       └── primary_tier (m_active_pool + up to 16 open active_tiers)
+ *            └── active_tier (sorted cache of <item>.dat filenames)
+ *      \endcode
+ *
  *      Merges items across active tiers in strict chronological order, automatically
  *      evicts exhausted subdirectories to cleaner, and blocks efficiently when the
  *      queue is empty until new filesystem events arrive or the wait timeout expires.
@@ -63,7 +70,8 @@ class tail final
 public:
     /// \brief  Constructs a reading tail bound to the stage nook directory.
     /// \param  nook_dir - absolute path to the target stage directory.
-    /// \param  cleaner - shared cleaner instance for removing exhausted rotation directories.
+    /// \param  clnr - shared cleaner instance for removing exhausted rotation directories.
+    /// \param  dir_pool - synchronized pool resource used to allocate `tmp_dir` instances.
     /// \param  p_mem_res - upstream memory resource backing internal pools.
     /// \param  p_logger - the logging handler pointer.
     /// \param  is_stop_fn - a functor for interrupting operations when an application shuts down.
@@ -72,7 +80,12 @@ public:
          const std::function<bool()>& is_stop_fn);
 
     /// \brief  Unregisters filesystem watches and releases all held directory handles.
-    ~tail();
+    ~tail() noexcept;
+
+    tail(const tail&) = delete;
+    tail& operator=(const tail&) = delete;
+    tail(tail&&) = delete;
+    tail& operator=(tail&&) = delete;
 
     /// \brief  Retrieves the oldest available item from the disk-based queue.
     /// \param  filename - output string populated with the name of the discovered task file.
@@ -92,7 +105,7 @@ private:
     struct fixed_name_less final
     {
         template<size_t N>
-        bool operator()(const std::array<char, N>& lhs, const std::array<char, N>& rhs) const noexcept
+        [[nodiscard]] bool operator()(const std::array<char, N>& lhs, const std::array<char, N>& rhs) const noexcept
         {
             return std::memcmp(lhs.data(), rhs.data(), N - 1) < 0;
         }
@@ -124,30 +137,36 @@ private:
         /// \param  p_parent_dir - the enclosing primary directory.
         /// \param  p_dir - the opened active directory to monitor.
         /// \param  notifier - the shared ::inotify dispatcher.
+        /// \param  p_mem_res - memory resource backing the internal filename set.
         /// \param  p_logger - a pointer to a logging handler.
         active_tier(const directory& nook_dir, const tmp_dir::ptr& p_parent_dir, const tmp_dir::ptr& p_dir,
                     notifier& notifier, std::pmr::memory_resource* p_mem_res, const logging_handler::ptr& p_logger);
 
         /// \brief  Unregisters the ::inotify watch descriptor if active.
-        ~active_tier();
+        ~active_tier() noexcept;
+
+        active_tier(const active_tier&) = delete;
+        active_tier& operator=(const active_tier&) = delete;
+        active_tier(active_tier&&) = delete;
+        active_tier& operator=(active_tier&&) = delete;
 
         /// \brief  Returns the underlying opened directory handle.
         /// \return Current active directory.
-        const tmp_dir::ptr& dir() const { return m_p_dir; }
+        [[nodiscard]] const tmp_dir::ptr& dir() const noexcept { return m_p_dir; }
 
         /// \brief  Checks whether any unconsumed filenames remain in the in-memory cache.
         /// \return true if the in-memory cache is empty; false otherwise.
-        bool empty() const { return m_files.empty(); }
+        [[nodiscard]] bool empty() const noexcept { return m_files.empty(); }
 
         /// \brief  Removes the oldest (lexicographically smallest) filename from the cache.
-        void pop();
+        void pop() noexcept;
 
         /// \brief Scans active directory and populates in-memory cache with all regular filenames.
         void reload();
 
         /// \brief  Returns the oldest available filename in this directory without removing it.
         /// \return Reference to the first filename in the in-memory cache.
-        std::string_view top() const { return std::string_view(m_files.begin()->data(), gk_filename_length); }
+        [[nodiscard]] std::string_view top() const noexcept { return std::string_view(m_files.begin()->data(), gk_filename_length); }
 
     private:
         void on_inotify_event(uint32_t mask, const std::string_view& name);
@@ -171,6 +190,9 @@ private:
      *
      *      On each get() call, merges the heads of all open active tier instances in
      *      chronological order and evicts exhausted directories to cleaner.
+     *
+     *  \warning    Not thread-safe (synchronized externally by mutex) and non-movable
+     *      because the ::inotify callback captures this.
      */
     class primary_tier final
     {
@@ -182,26 +204,28 @@ private:
         /// \param  parent_dir - reference to the parent directory.
         /// \param  p_dir - the opened primary directory.
         /// \param  notifier - the shared ::inotify dispatcher.
+        /// \param  p_mem_res - memory resource backing internal sets and child tier node pools.
+        /// \param  dir_pool - synchronized pool resource used to allocate tmp_dir instances.
         /// \param  p_logger - a pointer to a logging handler.
         primary_tier(const directory& parent_dir, const tmp_dir::ptr& p_dir, notifier& notifier,
                      std::pmr::memory_resource* p_mem_res, std::pmr::synchronized_pool_resource& dir_pool,
                      const logging_handler::ptr& p_logger);
 
         /// \brief  Unregisters the ::inotify watch descriptor and destroys all managed active instances.
-        ~primary_tier();
+        ~primary_tier() noexcept;
 
         /// \brief  Returns the underlying opened primary directory handle.
         /// \return Current primary directory.
-        const tmp_dir::ptr& dir() const { return m_p_dir; }
+        [[nodiscard]] const tmp_dir::ptr& dir() const noexcept { return m_p_dir; }
 
         /// \brief  Checks whether both the pending subdirectory pool and all active tiers are empty.
         /// \return true if no subdirectories or files remain in this primary tier; false otherwise.
-        bool empty() const { return m_active_pool.empty() && m_active_tiers.empty(); }
+        [[nodiscard]] bool empty() const noexcept { return m_active_pool.empty() && m_active_tiers.empty(); }
 
         /// \brief  Retrieves the oldest available item across all managed active subdirectories.
         /// \param  filename - output string populated with the selected item filename.
         /// \param  p_dir - output pointer populated with the open active directory containing file.
-        /// \param  p_cleaner - shared cleaner instance for removing exhausted rotation directories.
+        /// \param  clnr - shared cleaner instance for removing exhausted rotation directories.
         /// \return true if an item was retrieved; false if all active tiers are currently empty.
         bool get(std::string& filename, tmp_dir::ptr& p_dir, cleaner& clnr);
 
@@ -222,7 +246,7 @@ private:
         std::pmr::synchronized_pool_resource& m_dir_pool;
         int m_wd = -1;
 
-        std::pmr::set<dir_name_t> m_active_pool;
+        std::pmr::set<dir_name_t, fixed_name_less> m_active_pool;
         pmr::unsynchronized_pool_resource<active_tier, tail::k_active_dirs_limit, pmr::pool_storage_policy::array> m_active_tier_pool;
         active_tiers_map m_active_tiers;
     };

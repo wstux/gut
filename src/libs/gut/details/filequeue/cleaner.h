@@ -45,7 +45,14 @@ namespace fq {
  *      that directories or files actively locked by writers or consumers (::flock`),
  *      or modified too recently, are safely skipped and retried on subsequent steps.
  *
- *      Also provides a static cleanup() routine for deep, offline or startup spool maintenance.
+ *      Also provides a static cleanup() routine for deep, offline or startup spool
+ *      maintenance.
+ *
+ *      Operating modes:
+ *      - **Incremental runtime GC:** Reclaims exhausted rotation directories in bounded
+ *        steps as tiers are evicted.
+ *      - **Offline / startup maintenance:** Recursively scans an entire stage nook,
+ *        purging malformed entries, stray root files, and abandoned directory subtrees.
  *
  *  \note   All public member functions of cleaner are **thread-safe**.
  */
@@ -57,6 +64,13 @@ public:
     /// \param  p_mem_res - upstream memory resource backing the internal directory queue node pool.
     /// \param  is_stop_fn - a functor for interrupting operations when an application shuts down.
     explicit cleaner(std::pmr::synchronized_pool_resource& dir_pool, std::pmr::memory_resource* p_mem_res, std::function<bool()> is_stop_fn);
+
+    ~cleaner() noexcept = default;
+
+    cleaner(const cleaner&) = delete;
+    cleaner& operator=(const cleaner&) = delete;
+    cleaner(cleaner&&) = delete;
+    cleaner& operator=(cleaner&&) = delete;
 
     /// \brief  Executes a bounded pass over all directories currently queued in the cleaner.
     /// \param  dir_gap_seconds - minimum age in seconds before an empty directory can be removed.
@@ -86,10 +100,10 @@ public:
     static bool cleanup(const std::string_view& nook_path, int dir_gap_seconds, int file_gap_seconds,
                         bool remove_files, std::pmr::memory_resource* p_mem_res, const std::function<bool()>& is_stop_fn);
 private:
-    using busy_record_t = std::array<char, gk_name_buffer_size>;
-
-    struct dir_less final {
-        bool operator()(const tmp_dir::ptr& lhs, const tmp_dir::ptr& rhs) const noexcept {
+    struct dir_less final
+    {
+        [[nodiscard]] bool operator()(const tmp_dir::ptr& lhs, const tmp_dir::ptr& rhs) const noexcept
+        {
             return lhs->name() < rhs->name();
         }
     };
