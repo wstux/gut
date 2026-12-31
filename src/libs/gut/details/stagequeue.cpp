@@ -36,6 +36,10 @@ namespace wstux {
 namespace gut {
 namespace {
 
+/**
+ *  \brief  Recursively creates path and applies mode permissions via POSIX syscalls
+ *      without dynamic memory allocations.
+ */
 bool create_queue_dir(std::string_view path, mode_t mode, const logging_handler::ptr& p_logger) noexcept
 {
     if (path.empty() || path.size() >= PATH_MAX) {
@@ -76,6 +80,10 @@ bool create_queue_dir(std::string_view path, mode_t mode, const logging_handler:
     return true;
 }
 
+/**
+ *  \brief  Joins root_path and queue_name into a 'std::pmr::string' allocated
+ *      from memory resource.
+ */
 [[nodiscard]] std::pmr::string make_queue_path(std::string_view root_path, std::string_view queue_name, std::pmr::memory_resource* p_mem_res)
 {
     assert(! root_path.empty());
@@ -93,7 +101,6 @@ bool create_queue_dir(std::string_view path, mode_t mode, const logging_handler:
     result.append(queue_name);
     return result;
 }
-
 
 } // <anonymous> namespace
 
@@ -170,7 +177,7 @@ stagequeue::stagequeue(const std::string_view& path, const std::string_view& out
     ::new (m_private_data) private_data(path, out_path, m_is_stop_fn, m_p_logger, p_mem_res);
 }
 
-stagequeue::~stagequeue()
+stagequeue::~stagequeue() noexcept
 {
     impl().~private_data();
 }
@@ -199,6 +206,10 @@ stagequeue::ptr stagequeue::allocate_queue(std::pmr::memory_resource* p_mem_res,
 bool stagequeue::cleanup_garbage(int secs_offset, const std::string_view& path, const std::function<bool()>& is_stop_fn,
                                  const std::string_view& out_path, std::pmr::memory_resource* p_mem_res)
 {
+    if (path.empty() || ! is_stop_fn) {
+        return false;
+    }
+
     if (! p_mem_res) {
         p_mem_res = std::pmr::get_default_resource();
     }
@@ -378,12 +389,8 @@ bool stagequeue::rollback(const std::string_view& path, const std::function<bool
                           const logging_handler::ptr& p_logger, const std::function<bool()>& is_stop_fn,
                           std::pmr::memory_resource* p_mem_res)
 {
-    if (p_logger && (! p_logger->can_log_fn || ! p_logger->log_fn)) {
-        return false;
-    }
-
-    if (path.empty()) {
-        GUT_LOG_ERROR(p_logger, "Stage queue directory path is empty");
+    if (path.empty() || ! rollback_fn || ! is_stop_fn) {
+        GUT_LOG_ERROR(p_logger, "Stage queue rollback parameters are invalid");
         return false;
     }
 
