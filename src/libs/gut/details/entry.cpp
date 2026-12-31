@@ -147,6 +147,16 @@ const void* entry::map(const off64_t offset, const size_t size) noexcept
         return m_map_addr;
     }
 
+    static const off64_t k_page_size = static_cast<off64_t>(::sysconf(_SC_PAGESIZE));
+    const off64_t aligned_offset = (offset / k_page_size) * k_page_size;
+    const std::size_t page_delta = static_cast<std::size_t>(offset - aligned_offset);
+    const std::size_t aligned_size = size + page_delta;
+
+    // If the active mapping already covers the requested range, reuse it without remapping
+    if (m_map_addr && (m_map_offset == aligned_offset) && (m_map_size >= aligned_size)) {
+        return static_cast<const char*>(m_map_addr) + page_delta;
+    }
+
     unmap();
 
     m_map_addr = ::mmap64(nullptr, size, PROT_READ, MAP_SHARED | MAP_FILE, m_fd, offset);
