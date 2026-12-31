@@ -234,7 +234,7 @@ Private Attributes</h2></td></tr>
 <p class="definition">Definition at line <a class="el" href="../../df/d8a/perf__gut__filequeue__tail_8cpp_source.html#l00153">153</a> of file <a class="el" href="../../df/d8a/perf__gut__filequeue__tail_8cpp_source.html">perf_gut_filequeue_tail.cpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  154</span>    {</div>
 <div class="line"><span class="lineno">  155</span>        <a class="code hl_typedef" href="../../d4/dd1/structanonymous__namespace_02perf__gut__filequeue__tail_8cpp_03_1_1filequeue__tail__fixture_1_1tail__ctx.html#a7551c4d00296a373e349b8293c4d7994">tail_ctx::ptr</a> p_ctx = std::make_shared&lt;tail_ctx&gt;();</div>
-<div class="line"><span class="lineno">  156</span>        p_ctx-&gt;p_nook_dir = std::make_shared&lt;details::directory&gt;(nook_dir.string());</div>
+<div class="line"><span class="lineno">  156</span>        p_ctx-&gt;p_nook_dir = std::make_shared&lt;details::directory&gt;(nook_dir.string(), std::pmr::get_default_resource());</div>
 <div class="line"><span class="lineno">  157</span>        <span class="keywordflow">if</span> (! p_ctx-&gt;p_nook_dir-&gt;open()) {</div>
 <div class="line"><span class="lineno">  158</span>            <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
 <div class="line"><span class="lineno">  159</span>        }</div>

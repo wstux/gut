@@ -14,7 +14,7 @@ var structwstux_1_1gut_1_1logging__handler =
       [ "debug", "d1/d0e/structwstux_1_1gut_1_1logging__handler.html#aa193cba457bebf4047b9735d0af2d53ca5e1d37fefb681d1abb8c74221e01ecad", null ],
       [ "trace", "d1/d0e/structwstux_1_1gut_1_1logging__handler.html#aa193cba457bebf4047b9735d0af2d53cab7e55a0ec35a246021567d38679989d0", null ]
     ] ],
-    [ "~logging_handler", "d1/d0e/structwstux_1_1gut_1_1logging__handler.html#a1fe99d01aaba4fdc49b1366c0ef81fe2", null ],
+    [ "~logging_handler", "d1/d0e/structwstux_1_1gut_1_1logging__handler.html#af15ce6019305f0e86f5967bb9f83ee74", null ],
     [ "can_log_fn", "d1/d0e/structwstux_1_1gut_1_1logging__handler.html#a1ab403bd0f615f49681f6f7f31fb0f6f", null ],
     [ "log_fn", "d1/d0e/structwstux_1_1gut_1_1logging__handler.html#ab5bd150cc697bca7ec9fdf0e112beb3e", null ],
     [ "p_this", "d1/d0e/structwstux_1_1gut_1_1logging__handler.html#aed0600dd87d3470ae580d7451439c037", null ]

@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-29 22:46:01</td>
+            <td class="headerValue">2026-12-31 17:54:17</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -134,133 +134,148 @@
 <span id="L56"><span class="lineNum">      56</span>                 :             : public:</span>
 <span id="L57"><span class="lineNum">      57</span>                 :             :     /// \brief  Creates a new temporary directory descriptor relative to a parent directory descriptor.</span>
 <span id="L58"><span class="lineNum">      58</span>                 :             :     /// \param  parent_fd - open file descriptor of the parent directory (must remain valid until opened).</span>
-<span id="L59"><span class="lineNum">      59</span>                 :             :     explicit tmp_dir(int parent_fd);</span>
+<span id="L59"><span class="lineNum">      59</span>                 :             :     explicit tmp_dir(int parent_fd) noexcept;</span>
 <span id="L60"><span class="lineNum">      60</span>                 :             : </span>
 <span id="L61"><span class="lineNum">      61</span>                 :             :     /// \brief  Creates a new temporary directory descriptor relative to a managed parent directory.</span>
 <span id="L62"><span class="lineNum">      62</span>                 :             :     /// \param  p_parent - the parent directory (keeps parent descriptor alive).</span>
-<span id="L63"><span class="lineNum">      63</span>                 :             :     explicit tmp_dir(const ptr&amp; p_parent);</span>
+<span id="L63"><span class="lineNum">      63</span>                 :             :     explicit tmp_dir(const ptr&amp; p_parent) noexcept;</span>
 <span id="L64"><span class="lineNum">      64</span>                 :             : </span>
 <span id="L65"><span class="lineNum">      65</span>                 :             :     /// \brief  Creates a new temporary directory descriptor relative to a parent directory descriptor.</span>
 <span id="L66"><span class="lineNum">      66</span>                 :             :     /// \param  name - directory name.</span>
 <span id="L67"><span class="lineNum">      67</span>                 :             :     /// \param  parent_fd - open file descriptor of the parent directory (must remain valid until opened).</span>
-<span id="L68"><span class="lineNum">      68</span>                 :             :     tmp_dir(const std::string_view&amp; name, int parent_fd);</span>
+<span id="L68"><span class="lineNum">      68</span>                 :             :     tmp_dir(const std::string_view&amp; name, int parent_fd) noexcept;</span>
 <span id="L69"><span class="lineNum">      69</span>                 :             : </span>
 <span id="L70"><span class="lineNum">      70</span>                 :             :     /// \brief  Creates a new temporary directory descriptor relative to a managed parent directory.</span>
 <span id="L71"><span class="lineNum">      71</span>                 :             :     /// \param  name - directory name.</span>
 <span id="L72"><span class="lineNum">      72</span>                 :             :     /// \param  p_parent - the parent directory (keeps parent descriptor alive).</span>
-<span id="L73"><span class="lineNum">      73</span>                 :             :     tmp_dir(const std::string_view&amp; name, const ptr&amp; p_parent);</span>
+<span id="L73"><span class="lineNum">      73</span>                 :             :     tmp_dir(const std::string_view&amp; name, const ptr&amp; p_parent) noexcept;</span>
 <span id="L74"><span class="lineNum">      74</span>                 :             : </span>
-<span id="L75"><span class="lineNum">      75</span>                 :             :     /// \brief  Closes the underlying directory file descriptor if open and releases the parent reference.</span>
-<span id="L76"><span class="lineNum">      76</span>                 :             :     ~tmp_dir();</span>
+<span id="L75"><span class="lineNum">      75</span>                 :             :     /// \brief  Attempts exclusive lock + removal if empty, closes the file descriptor, and releases the parent reference.</span>
+<span id="L76"><span class="lineNum">      76</span>                 :             :     ~tmp_dir() noexcept;</span>
 <span id="L77"><span class="lineNum">      77</span>                 :             : </span>
-<span id="L78"><span class="lineNum">      78</span>                 :             :     /// \brief  Closes the directory file descriptor and resets it to -1.</span>
-<span id="L79"><span class="lineNum">      79</span>                 :             :     void close() noexcept;</span>
-<span id="L80"><span class="lineNum">      80</span>                 :             : </span>
-<span id="L81"><span class="lineNum">      81</span>                 :             :     /// \brief  Creates the directory on disk relative to its parent (::mkdirat) and opens it.</span>
-<span id="L82"><span class="lineNum">      82</span>                 :             :     /// \return true if the directory was created and opened; false on error.</span>
-<span id="L83"><span class="lineNum">      83</span>                 :             :     bool create() noexcept;</span>
-<span id="L84"><span class="lineNum">      84</span>                 :             : </span>
-<span id="L85"><span class="lineNum">      85</span>                 :             :     /// \brief  Returns the underlying POSIX file descriptor of the opened directory.</span>
-<span id="L86"><span class="lineNum">      86</span>                 :             :     /// \return Valid directory file descriptor, or -1 if not open.</span>
-<span id="L87"><span class="lineNum">      87</span>                 :<span class="tlaGNC">       98913 :     int fd() const noexcept { return m_fd; }</span></span>
-<span id="L88"><span class="lineNum">      88</span>                 :             : </span>
-<span id="L89"><span class="lineNum">      89</span>                 :             :     /// \brief  Checks whether the directory currently holds an open file descriptor.</span>
-<span id="L90"><span class="lineNum">      90</span>                 :             :     /// \return true if directory file descriptor more then -1; false otherwise.</span>
-<span id="L91"><span class="lineNum">      91</span>                 :             :     bool is_open() const noexcept;</span>
-<span id="L92"><span class="lineNum">      92</span>                 :             : </span>
-<span id="L93"><span class="lineNum">      93</span>                 :             :     /// \brief  Acquires a non-blocking advisory lock (::flock) on the directory.</span>
-<span id="L94"><span class="lineNum">      94</span>                 :             :     /// \param  is_exclusive - exclusive (LOCK_EX | LOCK_NB) or shared (LOCK_SH | LOCK_NB) lock.</span>
-<span id="L95"><span class="lineNum">      95</span>                 :             :     /// \return true if the lock was acquired; false on error.</span>
-<span id="L96"><span class="lineNum">      96</span>                 :             :     bool lock(bool is_exclusive) const noexcept;</span>
+<span id="L78"><span class="lineNum">      78</span>                 :             :     tmp_dir(const tmp_dir&amp;) = delete;</span>
+<span id="L79"><span class="lineNum">      79</span>                 :             :     tmp_dir&amp; operator=(const tmp_dir&amp;) = delete;</span>
+<span id="L80"><span class="lineNum">      80</span>                 :             :     tmp_dir(tmp_dir&amp;&amp;) = delete;</span>
+<span id="L81"><span class="lineNum">      81</span>                 :             :     tmp_dir&amp; operator=(tmp_dir&amp;&amp;) = delete;</span>
+<span id="L82"><span class="lineNum">      82</span>                 :             : </span>
+<span id="L83"><span class="lineNum">      83</span>                 :             :     /// \brief  Closes the directory file descriptor and resets it to -1.</span>
+<span id="L84"><span class="lineNum">      84</span>                 :             :     void close() noexcept;</span>
+<span id="L85"><span class="lineNum">      85</span>                 :             : </span>
+<span id="L86"><span class="lineNum">      86</span>                 :             :     /// \brief  Generates a unique name, creates the directory via ::mkdirat(), and opens it.</span>
+<span id="L87"><span class="lineNum">      87</span>                 :             :     /// \return true if the directory was created and opened; false on error.</span>
+<span id="L88"><span class="lineNum">      88</span>                 :             :     bool create() noexcept;</span>
+<span id="L89"><span class="lineNum">      89</span>                 :             : </span>
+<span id="L90"><span class="lineNum">      90</span>                 :             :     /// \brief  Returns the underlying POSIX file descriptor of the opened directory.</span>
+<span id="L91"><span class="lineNum">      91</span>                 :             :     /// \return Valid directory file descriptor, or -1 if not open.</span>
+<span id="L92"><span class="lineNum">      92</span>                 :<span class="tlaGNC">      122782 :     [[nodiscard]] int fd() const noexcept { return m_fd; }</span></span>
+<span id="L93"><span class="lineNum">      93</span>                 :             : </span>
+<span id="L94"><span class="lineNum">      94</span>                 :             :     /// \brief  Checks whether the directory currently holds an open file descriptor.</span>
+<span id="L95"><span class="lineNum">      95</span>                 :             :     /// \return true if directory file descriptor more then -1; false otherwise.</span>
+<span id="L96"><span class="lineNum">      96</span>                 :             :     [[nodiscard]] bool is_open() const noexcept;</span>
 <span id="L97"><span class="lineNum">      97</span>                 :             : </span>
-<span id="L98"><span class="lineNum">      98</span>                 :             :     /// \brief  Queries the last modification timestamp of the directory via ::fstat64().</span>
-<span id="L99"><span class="lineNum">      99</span>                 :             :     /// \return Last modification time in seconds since the Epoch, or 0 on error.</span>
-<span id="L100"><span class="lineNum">     100</span>                 :             :     ::time_t mtime() const noexcept;</span>
-<span id="L101"><span class="lineNum">     101</span>                 :             : </span>
-<span id="L102"><span class="lineNum">     102</span>                 :             :     /// \brief  Returns the fixed-length Base64 name of this directory.</span>
-<span id="L103"><span class="lineNum">     103</span>                 :             :     /// \return A string view of name.</span>
-<span id="L104"><span class="lineNum">     104</span>                 :<span class="tlaGNC">         281 :     std::string_view name() const noexcept { return m_name; }</span></span>
-<span id="L105"><span class="lineNum">     105</span>                 :             : </span>
-<span id="L106"><span class="lineNum">     106</span>                 :             :     /// \brief  Opens the existing directory on disk relative to its parent via ::openat().</span>
-<span id="L107"><span class="lineNum">     107</span>                 :             :     /// \return true if opened successfully; false on error.</span>
-<span id="L108"><span class="lineNum">     108</span>                 :             :     bool open() noexcept;</span>
-<span id="L109"><span class="lineNum">     109</span>                 :             : </span>
-<span id="L110"><span class="lineNum">     110</span>                 :             :     /// \brief  Provides access to the intrusive reference counter for intrusive_ptr.</span>
-<span id="L111"><span class="lineNum">     111</span>                 :<span class="tlaGNC">         193 :     const pmr::intrusive_pmr_ref_counter&amp; ref_counter() const noexcept { return m_ref_counter; }</span></span>
-<span id="L112"><span class="lineNum">     112</span>                 :             : </span>
-<span id="L113"><span class="lineNum">     113</span>                 :             :     /// \brief  Unlinks the empty directory from its parent via ::unlinkat.</span>
-<span id="L114"><span class="lineNum">     114</span>                 :             :     /// \return true if removed or already absent (ENOENT); false on error.</span>
-<span id="L115"><span class="lineNum">     115</span>                 :             :     bool remove() noexcept;</span>
-<span id="L116"><span class="lineNum">     116</span>                 :             : </span>
-<span id="L117"><span class="lineNum">     117</span>                 :             :     /// \brief  Returns the current metadata size of the directory in bytes via ::fstat64().</span>
-<span id="L118"><span class="lineNum">     118</span>                 :             :     /// \return Directory size in bytes, or 0 on error.</span>
-<span id="L119"><span class="lineNum">     119</span>                 :             :     size_t size() const noexcept;</span>
-<span id="L120"><span class="lineNum">     120</span>                 :             : </span>
-<span id="L121"><span class="lineNum">     121</span>                 :<span class="tlaGNC">          15 :     unsigned int use_count() const noexcept { return m_ref_counter.use_count(); }</span></span>
-<span id="L122"><span class="lineNum">     122</span>                 :             : </span>
-<span id="L123"><span class="lineNum">     123</span>                 :             : private:</span>
-<span id="L124"><span class="lineNum">     124</span>                 :<span class="tlaGNC">       91836 :     friend void intrusive_ptr_add_ref(const tmp_dir* p) noexcept { p-&gt;m_ref_counter.add_ref(); }</span></span>
-<span id="L125"><span class="lineNum">     125</span>                 :<span class="tlaGNC">       91861 :     friend void intrusive_ptr_release(const tmp_dir* p) noexcept { p-&gt;m_ref_counter.release(p); }</span></span>
-<span id="L126"><span class="lineNum">     126</span>                 :             : </span>
-<span id="L127"><span class="lineNum">     127</span>                 :             : private:</span>
-<span id="L128"><span class="lineNum">     128</span>                 :             :     pmr::intrusive_pmr_ref_counter m_ref_counter;</span>
+<span id="L98"><span class="lineNum">      98</span>                 :             :     /// \brief  Acquires a non-blocking advisory lock (::flock) on the directory.</span>
+<span id="L99"><span class="lineNum">      99</span>                 :             :     /// \param  is_exclusive - exclusive (LOCK_EX | LOCK_NB) or shared (LOCK_SH | LOCK_NB) lock.</span>
+<span id="L100"><span class="lineNum">     100</span>                 :             :     /// \return true if the lock was acquired; false on error.</span>
+<span id="L101"><span class="lineNum">     101</span>                 :             :     bool lock(bool is_exclusive) const noexcept;</span>
+<span id="L102"><span class="lineNum">     102</span>                 :             : </span>
+<span id="L103"><span class="lineNum">     103</span>                 :             :     /// \brief  Queries the last modification timestamp of the directory via ::fstat64().</span>
+<span id="L104"><span class="lineNum">     104</span>                 :             :     /// \return Last modification time in seconds since the Epoch, or -1 on error.</span>
+<span id="L105"><span class="lineNum">     105</span>                 :             :     [[nodiscard]] ::time_t mtime() const noexcept;</span>
+<span id="L106"><span class="lineNum">     106</span>                 :             : </span>
+<span id="L107"><span class="lineNum">     107</span>                 :             :     /// \brief  Returns the fixed-length name of this directory.</span>
+<span id="L108"><span class="lineNum">     108</span>                 :             :     /// \return A string view of name.</span>
+<span id="L109"><span class="lineNum">     109</span>                 :<span class="tlaGNC">         289 :     [[nodiscard]] std::string_view name() const noexcept { return m_name; }</span></span>
+<span id="L110"><span class="lineNum">     110</span>                 :             : </span>
+<span id="L111"><span class="lineNum">     111</span>                 :             :     /// \brief  Opens the existing directory on disk relative to its parent via ::openat().</span>
+<span id="L112"><span class="lineNum">     112</span>                 :             :     /// \return true if opened successfully; false on error.</span>
+<span id="L113"><span class="lineNum">     113</span>                 :             :     bool open() noexcept;</span>
+<span id="L114"><span class="lineNum">     114</span>                 :             : </span>
+<span id="L115"><span class="lineNum">     115</span>                 :             :     /// \brief  Provides access to the intrusive reference counter for intrusive_ptr.</span>
+<span id="L116"><span class="lineNum">     116</span>                 :<span class="tlaGNC">         277 :     [[nodiscard]] const pmr::intrusive_pmr_ref_counter&amp; ref_counter() const noexcept { return m_ref_counter; }</span></span>
+<span id="L117"><span class="lineNum">     117</span>                 :             : </span>
+<span id="L118"><span class="lineNum">     118</span>                 :             :     /// \brief  Unlinks the empty directory from its parent via ::unlinkat.</span>
+<span id="L119"><span class="lineNum">     119</span>                 :             :     /// \return true if removed or already absent (ENOENT); false on error.</span>
+<span id="L120"><span class="lineNum">     120</span>                 :             :     bool remove() noexcept;</span>
+<span id="L121"><span class="lineNum">     121</span>                 :             : </span>
+<span id="L122"><span class="lineNum">     122</span>                 :             :     /// \brief  Returns the current metadata size of the directory in bytes via ::fstat64().</span>
+<span id="L123"><span class="lineNum">     123</span>                 :             :     /// \return Directory size in bytes, or 0 on error.</span>
+<span id="L124"><span class="lineNum">     124</span>                 :             :     [[nodiscard]] size_t size() const noexcept;</span>
+<span id="L125"><span class="lineNum">     125</span>                 :             : </span>
+<span id="L126"><span class="lineNum">     126</span>                 :             :     /// \brief  Returns the current intrusive reference count.</span>
+<span id="L127"><span class="lineNum">     127</span>                 :             :     /// \return Intrusive reference count.</span>
+<span id="L128"><span class="lineNum">     128</span>                 :<span class="tlaGNC">          15 :     [[nodiscard]] unsigned int use_count() const noexcept { return m_ref_counter.use_count(); }</span></span>
 <span id="L129"><span class="lineNum">     129</span>                 :             : </span>
-<span id="L130"><span class="lineNum">     130</span>                 :             :     const ptr m_p_parent;</span>
-<span id="L131"><span class="lineNum">     131</span>                 :             :     const int m_parent_fd = -1;</span>
-<span id="L132"><span class="lineNum">     132</span>                 :             : </span>
-<span id="L133"><span class="lineNum">     133</span>                 :             :     int m_fd = -1;</span>
-<span id="L134"><span class="lineNum">     134</span>                 :             :     char m_name[gk_name_buffer_size];</span>
-<span id="L135"><span class="lineNum">     135</span>                 :             : };</span>
+<span id="L130"><span class="lineNum">     130</span>                 :             : private:</span>
+<span id="L131"><span class="lineNum">     131</span>                 :<span class="tlaGNC">      115898 :     friend void intrusive_ptr_add_ref(const tmp_dir* p) noexcept { p-&gt;m_ref_counter.add_ref(); }</span></span>
+<span id="L132"><span class="lineNum">     132</span>                 :<span class="tlaGNC">      115929 :     friend void intrusive_ptr_release(const tmp_dir* p) noexcept { p-&gt;m_ref_counter.release(p); }</span></span>
+<span id="L133"><span class="lineNum">     133</span>                 :             : </span>
+<span id="L134"><span class="lineNum">     134</span>                 :             : private:</span>
+<span id="L135"><span class="lineNum">     135</span>                 :             :     pmr::intrusive_pmr_ref_counter m_ref_counter;</span>
 <span id="L136"><span class="lineNum">     136</span>                 :             : </span>
-<span id="L137"><span class="lineNum">     137</span>                 :             : /**</span>
-<span id="L138"><span class="lineNum">     138</span>                 :             :  *  \brief  Movable RAII wrapper around POSIX directory streams.</span>
-<span id="L139"><span class="lineNum">     139</span>                 :             :  *</span>
-<span id="L140"><span class="lineNum">     140</span>                 :             :  *  \details    Provides safe, leak-free iteration over directory entries using ::opendir(),</span>
-<span id="L141"><span class="lineNum">     141</span>                 :             :  *      ::fdopendir(), and ::readdir().</span>
-<span id="L142"><span class="lineNum">     142</span>                 :             :  */</span>
-<span id="L143"><span class="lineNum">     143</span>                 :             : class dir_reader final</span>
-<span id="L144"><span class="lineNum">     144</span>                 :             : {</span>
-<span id="L145"><span class="lineNum">     145</span>                 :             : public:</span>
-<span id="L146"><span class="lineNum">     146</span>                 :             :     /// \brief  Constructs an unopened directory reader.</span>
-<span id="L147"><span class="lineNum">     147</span>                 :             :     dir_reader() = default;</span>
-<span id="L148"><span class="lineNum">     148</span>                 :             : </span>
-<span id="L149"><span class="lineNum">     149</span>                 :             :     dir_reader(const dir_reader&amp;) = delete;</span>
-<span id="L150"><span class="lineNum">     150</span>                 :             :     dir_reader&amp; operator=(const dir_reader&amp;) = delete;</span>
-<span id="L151"><span class="lineNum">     151</span>                 :             :     dir_reader(dir_reader&amp;&amp; other) noexcept = delete;</span>
-<span id="L152"><span class="lineNum">     152</span>                 :             :     dir_reader&amp; operator=(dir_reader&amp;&amp; other) noexcept = delete;</span>
-<span id="L153"><span class="lineNum">     153</span>                 :             : </span>
-<span id="L154"><span class="lineNum">     154</span>                 :             :     /// \brief  Closes the underlying directory stream if open.</span>
-<span id="L155"><span class="lineNum">     155</span>                 :<span class="tlaGNC">         160 :     ~dir_reader() { close(); }</span></span>
-<span id="L156"><span class="lineNum">     156</span>                 :             : </span>
-<span id="L157"><span class="lineNum">     157</span>                 :             :     /// \brief  Closes the active directory stream.</span>
-<span id="L158"><span class="lineNum">     158</span>                 :             :     void close() noexcept;</span>
-<span id="L159"><span class="lineNum">     159</span>                 :             : </span>
-<span id="L160"><span class="lineNum">     160</span>                 :             :     /// \brief  Returns the underlying file descriptor associated with the open directory stream.</span>
-<span id="L161"><span class="lineNum">     161</span>                 :             :     /// \return Directory file descriptor via ::dirfd(), or -1 if not opened.</span>
-<span id="L162"><span class="lineNum">     162</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           1 :     int dirfd() const noexcept { return m_p_scanner ? ::dirfd(m_p_scanner) : -1; }</span></span>
+<span id="L137"><span class="lineNum">     137</span>                 :             :     const ptr m_p_parent;</span>
+<span id="L138"><span class="lineNum">     138</span>                 :             :     const int m_parent_fd = -1;</span>
+<span id="L139"><span class="lineNum">     139</span>                 :             : </span>
+<span id="L140"><span class="lineNum">     140</span>                 :             :     int m_fd = -1;</span>
+<span id="L141"><span class="lineNum">     141</span>                 :             :     char m_name[gk_name_buffer_size];</span>
+<span id="L142"><span class="lineNum">     142</span>                 :             : };</span>
+<span id="L143"><span class="lineNum">     143</span>                 :             : </span>
+<span id="L144"><span class="lineNum">     144</span>                 :             : /**</span>
+<span id="L145"><span class="lineNum">     145</span>                 :             :  *  \brief  RAII wrapper around POSIX directory streams.</span>
+<span id="L146"><span class="lineNum">     146</span>                 :             :  *</span>
+<span id="L147"><span class="lineNum">     147</span>                 :             :  *  \details    Provides safe, leak-free iteration over directory entries using ::opendir(),</span>
+<span id="L148"><span class="lineNum">     148</span>                 :             :  *      ::fdopendir(), and ::readdir().</span>
+<span id="L149"><span class="lineNum">     149</span>                 :             :  */</span>
+<span id="L150"><span class="lineNum">     150</span>                 :             : /**</span>
+<span id="L151"><span class="lineNum">     151</span>                 :             :  *  \brief  Non-copyable, non-movable RAII wrapper around POSIX DIR* directory streams.</span>
+<span id="L152"><span class="lineNum">     152</span>                 :             :  *</span>
+<span id="L153"><span class="lineNum">     153</span>                 :             :  *  \details    Duplicates the caller's directory file descriptor via F_DUPFD_CLOEXEC</span>
+<span id="L154"><span class="lineNum">     154</span>                 :             :  *      before calling ::fdopendir(), ensuring the caller retains ownership of the</span>
+<span id="L155"><span class="lineNum">     155</span>                 :             :  *      original descriptor. Automatically resolves DT_UNKNOWN entry types via</span>
+<span id="L156"><span class="lineNum">     156</span>                 :             :  *      ::fstatat().</span>
+<span id="L157"><span class="lineNum">     157</span>                 :             :  */</span>
+<span id="L158"><span class="lineNum">     158</span>                 :             : class dir_reader final</span>
+<span id="L159"><span class="lineNum">     159</span>                 :             : {</span>
+<span id="L160"><span class="lineNum">     160</span>                 :             : public:</span>
+<span id="L161"><span class="lineNum">     161</span>                 :             :     /// \brief  Constructs an unopened directory reader.</span>
+<span id="L162"><span class="lineNum">     162</span>                 :             :     dir_reader() noexcept = default;</span>
 <span id="L163"><span class="lineNum">     163</span>                 :             : </span>
-<span id="L164"><span class="lineNum">     164</span>                 :             :     /// \brief  Checks whether a directory stream is currently open.</span>
-<span id="L165"><span class="lineNum">     165</span>                 :             :     /// \return true if open; false otherwise.</span>
-<span id="L166"><span class="lineNum">     166</span>                 :<span class="tlaGNC">        4209 :     bool is_opened() const noexcept { return m_p_scanner != nullptr; }</span></span>
-<span id="L167"><span class="lineNum">     167</span>                 :             : </span>
-<span id="L168"><span class="lineNum">     168</span>                 :             :     /// \brief  Opens a directory stream from an existing open directory file descriptor.</span>
-<span id="L169"><span class="lineNum">     169</span>                 :             :     /// \param  fd - valid open directory file descriptor.</span>
-<span id="L170"><span class="lineNum">     170</span>                 :             :     /// \return true if opened successfully; false on error.</span>
-<span id="L171"><span class="lineNum">     171</span>                 :             :     bool opendir(int fd) noexcept;</span>
-<span id="L172"><span class="lineNum">     172</span>                 :             : </span>
-<span id="L173"><span class="lineNum">     173</span>                 :             :     /// \brief  Reads the next entry from the open directory stream.</span>
-<span id="L174"><span class="lineNum">     174</span>                 :             :     /// \return Pointer to the next ::dirent, or nullptr on end-of-stream or error.</span>
-<span id="L175"><span class="lineNum">     175</span>                 :             :     struct ::dirent* readdir() const noexcept;</span>
-<span id="L176"><span class="lineNum">     176</span>                 :             : </span>
-<span id="L177"><span class="lineNum">     177</span>                 :             : private:</span>
-<span id="L178"><span class="lineNum">     178</span>                 :             :     DIR* m_p_scanner = nullptr;</span>
-<span id="L179"><span class="lineNum">     179</span>                 :             : };</span>
-<span id="L180"><span class="lineNum">     180</span>                 :             : </span>
-<span id="L181"><span class="lineNum">     181</span>                 :             : } // namespace details</span>
-<span id="L182"><span class="lineNum">     182</span>                 :             : } // namespace gut</span>
-<span id="L183"><span class="lineNum">     183</span>                 :             : } // namespace wstux</span>
-<span id="L184"><span class="lineNum">     184</span>                 :             : </span>
-<span id="L185"><span class="lineNum">     185</span>                 :             : #endif /* _LIBS_GUT_DETAILS_UTILS_TMP_DIR_H_ */</span>
+<span id="L164"><span class="lineNum">     164</span>                 :             :     dir_reader(const dir_reader&amp;) = delete;</span>
+<span id="L165"><span class="lineNum">     165</span>                 :             :     dir_reader&amp; operator=(const dir_reader&amp;) = delete;</span>
+<span id="L166"><span class="lineNum">     166</span>                 :             :     dir_reader(dir_reader&amp;&amp; other) noexcept = delete;</span>
+<span id="L167"><span class="lineNum">     167</span>                 :             :     dir_reader&amp; operator=(dir_reader&amp;&amp; other) noexcept = delete;</span>
+<span id="L168"><span class="lineNum">     168</span>                 :             : </span>
+<span id="L169"><span class="lineNum">     169</span>                 :             :     /// \brief  Closes the underlying directory stream if open.</span>
+<span id="L170"><span class="lineNum">     170</span>                 :<span class="tlaGNC">         200 :     ~dir_reader() noexcept { close(); }</span></span>
+<span id="L171"><span class="lineNum">     171</span>                 :             : </span>
+<span id="L172"><span class="lineNum">     172</span>                 :             :     /// \brief  Closes the active directory stream.</span>
+<span id="L173"><span class="lineNum">     173</span>                 :             :     void close() noexcept;</span>
+<span id="L174"><span class="lineNum">     174</span>                 :             : </span>
+<span id="L175"><span class="lineNum">     175</span>                 :             :     /// \brief  Returns the file descriptor associated with the open directory stream.</span>
+<span id="L176"><span class="lineNum">     176</span>                 :             :     /// \return Duplicated directory file descriptor via ::dirfd(), or -1 if not opened.</span>
+<span id="L177"><span class="lineNum">     177</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           1 :     [[nodiscard]] int dirfd() const noexcept { return m_p_scanner ? ::dirfd(m_p_scanner) : -1; }</span></span>
+<span id="L178"><span class="lineNum">     178</span>                 :             : </span>
+<span id="L179"><span class="lineNum">     179</span>                 :             :     /// \brief  Checks whether a directory stream is currently open.</span>
+<span id="L180"><span class="lineNum">     180</span>                 :             :     /// \return true if open; false otherwise.</span>
+<span id="L181"><span class="lineNum">     181</span>                 :<span class="tlaGNC">        5921 :     [[nodiscard]] bool is_opened() const noexcept { return m_p_scanner != nullptr; }</span></span>
+<span id="L182"><span class="lineNum">     182</span>                 :             : </span>
+<span id="L183"><span class="lineNum">     183</span>                 :             :     /// \brief  Opens a directory stream from an existing open directory file descriptor.</span>
+<span id="L184"><span class="lineNum">     184</span>                 :             :     /// \param  fd - valid open directory file descriptor.</span>
+<span id="L185"><span class="lineNum">     185</span>                 :             :     /// \return true if opened successfully; false on error.</span>
+<span id="L186"><span class="lineNum">     186</span>                 :             :     bool opendir(int fd) noexcept;</span>
+<span id="L187"><span class="lineNum">     187</span>                 :             : </span>
+<span id="L188"><span class="lineNum">     188</span>                 :             :     /// \brief  Reads the next entry from the open directory stream.</span>
+<span id="L189"><span class="lineNum">     189</span>                 :             :     /// \return Pointer to the next ::dirent, or nullptr on end-of-stream or error.</span>
+<span id="L190"><span class="lineNum">     190</span>                 :             :     [[nodiscard]] struct ::dirent* readdir() const noexcept;</span>
+<span id="L191"><span class="lineNum">     191</span>                 :             : </span>
+<span id="L192"><span class="lineNum">     192</span>                 :             : private:</span>
+<span id="L193"><span class="lineNum">     193</span>                 :             :     DIR* m_p_scanner = nullptr;</span>
+<span id="L194"><span class="lineNum">     194</span>                 :             : };</span>
+<span id="L195"><span class="lineNum">     195</span>                 :             : </span>
+<span id="L196"><span class="lineNum">     196</span>                 :             : } // namespace details</span>
+<span id="L197"><span class="lineNum">     197</span>                 :             : } // namespace gut</span>
+<span id="L198"><span class="lineNum">     198</span>                 :             : } // namespace wstux</span>
+<span id="L199"><span class="lineNum">     199</span>                 :             : </span>
+<span id="L200"><span class="lineNum">     200</span>                 :             : #endif /* _LIBS_GUT_DETAILS_UTILS_TMP_DIR_H_ */</span>
         </pre>
               </td>
             </tr>

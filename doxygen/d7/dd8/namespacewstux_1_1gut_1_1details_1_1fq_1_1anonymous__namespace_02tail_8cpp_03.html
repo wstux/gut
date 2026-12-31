@@ -97,6 +97,7 @@ $(function(){initNavTree('d7/dd8/namespacewstux_1_1gut_1_1details_1_1fq_1_1anony
 Functions</h2></td></tr>
 <tr class="memitem:a4c486b1f168c89473eca7fedeee78f06" id="r_a4c486b1f168c89473eca7fedeee78f06"><td class="memTemplParams" colspan="2">template&lt;size_t N&gt; </td></tr>
 <tr class="memitem:a4c486b1f168c89473eca7fedeee78f06 template"><td class="memItemLeft" align="right" valign="top">std::array&lt; char, N+1 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4c486b1f168c89473eca7fedeee78f06">make_fixed_name</a> (std::string_view sv) noexcept</td></tr>
+<tr class="memdesc:a4c486b1f168c89473eca7fedeee78f06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies a fixed-length string view of N characters into a null-terminated std::array.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a4c486b1f168c89473eca7fedeee78f06" name="a4c486b1f168c89473eca7fedeee78f06"></a>
@@ -124,14 +125,16 @@ template&lt;size_t N&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d30/tail_8cpp_source.html#l00042">42</a> of file <a class="el" href="../../d3/d30/tail_8cpp_source.html">tail.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   43</span>{</div>
-<div class="line"><span class="lineno">   44</span>    assert(sv.size() == N);</div>
-<div class="line"><span class="lineno">   45</span>    std::array&lt;char, N + 1&gt; arr{};</div>
-<div class="line"><span class="lineno">   46</span>    std::memcpy(arr.data(), sv.data(), N);</div>
-<div class="line"><span class="lineno">   47</span>    arr[N] = <span class="charliteral">&#39;\0&#39;</span>;</div>
-<div class="line"><span class="lineno">   48</span>    <span class="keywordflow">return</span> arr;</div>
-<div class="line"><span class="lineno">   49</span>}</div>
+<p>Copies a fixed-length string view of N characters into a null-terminated std::array. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../d3/d30/tail_8cpp_source.html#l00045">45</a> of file <a class="el" href="../../d3/d30/tail_8cpp_source.html">tail.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   46</span>{</div>
+<div class="line"><span class="lineno">   47</span>    assert(sv.size() == N);</div>
+<div class="line"><span class="lineno">   48</span>    std::array&lt;char, N + 1&gt; arr{};</div>
+<div class="line"><span class="lineno">   49</span>    std::memcpy(arr.data(), sv.data(), N);</div>
+<div class="line"><span class="lineno">   50</span>    arr[N] = <span class="charliteral">&#39;\0&#39;</span>;</div>
+<div class="line"><span class="lineno">   51</span>    <span class="keywordflow">return</span> arr;</div>
+<div class="line"><span class="lineno">   52</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>

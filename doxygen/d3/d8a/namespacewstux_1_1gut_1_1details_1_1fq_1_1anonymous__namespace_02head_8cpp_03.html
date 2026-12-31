@@ -95,13 +95,15 @@ $(function(){initNavTree('d3/d8a/namespacewstux_1_1gut_1_1details_1_1fq_1_1anony
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:ab9a493e4fe4d0ffc77800ed70c64c64b" id="r_ab9a493e4fe4d0ffc77800ed70c64c64b"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:ab9a493e4fe4d0ffc77800ed70c64c64b template"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab9a493e4fe4d0ffc77800ed70c64c64b">create_tmp_dir</a> (const T &amp;patent, <a class="el" href="../../d4/d53/classwstux_1_1gut_1_1details_1_1tmp__dir.html#abb2812b623df37657b8314b85dbc6b31">tmp_dir::ptr</a> &amp;p_dir, std::pmr::synchronized_pool_resource &amp;mem_res, const <a class="el" href="../../d1/d0e/structwstux_1_1gut_1_1logging__handler.html#a9e6dc47b8f2e182dc3cc1ae3b2b62806">logging_handler::ptr</a> &amp;p_logger)</td></tr>
+<tr class="memitem:ab2725894f1f9317a43766b777abe7176" id="r_ab2725894f1f9317a43766b777abe7176"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ab2725894f1f9317a43766b777abe7176 template"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab2725894f1f9317a43766b777abe7176">create_tmp_dir</a> (const T &amp;parent, <a class="el" href="../../d4/d53/classwstux_1_1gut_1_1details_1_1tmp__dir.html#abb2812b623df37657b8314b85dbc6b31">tmp_dir::ptr</a> &amp;p_dir, std::pmr::synchronized_pool_resource &amp;mem_res, const <a class="el" href="../../d1/d0e/structwstux_1_1gut_1_1logging__handler.html#a9e6dc47b8f2e182dc3cc1ae3b2b62806">logging_handler::ptr</a> &amp;p_logger)</td></tr>
+<tr class="memdesc:ab2725894f1f9317a43766b777abe7176"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates a new <a class="el" href="../../d4/d53/classwstux_1_1gut_1_1details_1_1tmp__dir.html" title="RAII handle representing a rotated temporary subdirectory inside a queue stage.">tmp_dir</a> from mem_res, creates it on disk, acquires a shared advisory lock (LOCK_SH), and atomically publishes it into p_dir.  <br /></td></tr>
 <tr class="memitem:aeab3987cd6f2e61e39af9d604184b00d" id="r_aeab3987cd6f2e61e39af9d604184b00d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeab3987cd6f2e61e39af9d604184b00d">is_acceptable_dir</a> (const <a class="el" href="../../d4/d53/classwstux_1_1gut_1_1details_1_1tmp__dir.html#abb2812b623df37657b8314b85dbc6b31">tmp_dir::ptr</a> &amp;p_dir)</td></tr>
+<tr class="memdesc:aeab3987cd6f2e61e39af9d604184b00d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether directory is valid and below the 64 KiB metadata size threshold.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="ab9a493e4fe4d0ffc77800ed70c64c64b" name="ab9a493e4fe4d0ffc77800ed70c64c64b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab9a493e4fe4d0ffc77800ed70c64c64b">&#9670;&#160;</a></span>create_tmp_dir()</h2>
+<a id="ab2725894f1f9317a43766b777abe7176" name="ab2725894f1f9317a43766b777abe7176"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab2725894f1f9317a43766b777abe7176">&#9670;&#160;</a></span>create_tmp_dir()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -111,7 +113,7 @@ template&lt;typename T&gt; </div>
         <tr>
           <td class="memname">bool wstux::gut::details::fq::anonymous_namespace{head.cpp}::create_tmp_dir </td>
           <td>(</td>
-          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>patent</em></span>, </td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>parent</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -131,26 +133,26 @@ template&lt;typename T&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d54/head_8cpp_source.html#l00041">41</a> of file <a class="el" href="../../dc/d54/head_8cpp_source.html">head.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   42</span>{</div>
-<div class="line"><span class="lineno">   43</span>    <a class="code hl_typedef" href="../../d4/d53/classwstux_1_1gut_1_1details_1_1tmp__dir.html#abb2812b623df37657b8314b85dbc6b31">tmp_dir::ptr</a> p_tmp_dir = <a class="code hl_function" href="../../dc/d1d/namespacewstux_1_1gut_1_1details_1_1pmr.html#acf7ad008fd724cb208e1e998a1778b64">pmr::allocate_intrusive&lt;tmp_dir&gt;</a>(&amp;mem_res, patent);</div>
-<div class="line"><span class="lineno">   44</span>    <span class="keywordflow">if</span> (! p_tmp_dir-&gt;<a class="code hl_function" href="../../d4/d53/classwstux_1_1gut_1_1details_1_1tmp__dir.html#a9d5aba65ea18842aa70478ee080ceac7">create</a>() || ! p_tmp_dir-&gt;<a class="code hl_function" href="../../d4/d53/classwstux_1_1gut_1_1details_1_1tmp__dir.html#afb4705784da2df3c386341d8d6537c8d">lock</a>(<span class="keyword">false</span>)) {</div>
-<div class="line"><span class="lineno">   45</span>        <a class="code hl_define" href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a>(p_logger, <span class="stringliteral">&quot;Failed to create/lock directory &#39;%s&#39;. Errno %d&quot;</span>, p_tmp_dir-&gt;<a class="code hl_function" href="../../d4/d53/classwstux_1_1gut_1_1details_1_1tmp__dir.html#ade5313be33f74d1ecbd533226d6c27fb">name</a>().data(), errno);</div>
-<div class="line"><span class="lineno">   46</span>        p_tmp_dir.<a class="code hl_function" href="../../dc/d87/classwstux_1_1gut_1_1details_1_1intrusive__ptr.html#ab2af6d6973cc32aa89e8dead63838028">reset</a>();</div>
-<div class="line"><span class="lineno">   47</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">   48</span>    }</div>
-<div class="line"><span class="lineno">   49</span> </div>
-<div class="line"><span class="lineno">   50</span>    <a class="code hl_function" href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#abc7c9ff93fd25111bfd403d66745a7de">atomic_store</a>(&amp;p_dir, p_tmp_dir);</div>
-<div class="line"><span class="lineno">   51</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno">   52</span>}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1intrusive__ptr_html_ab2af6d6973cc32aa89e8dead63838028"><div class="ttname"><a href="../../dc/d87/classwstux_1_1gut_1_1details_1_1intrusive__ptr.html#ab2af6d6973cc32aa89e8dead63838028">wstux::gut::details::intrusive_ptr::reset</a></div><div class="ttdeci">void reset()</div><div class="ttdef"><b>Definition</b> <a href="../../db/d02/intrusive__ptr_8h_source.html#l00125">intrusive_ptr.h:125</a></div></div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1tmp__dir_html_a9d5aba65ea18842aa70478ee080ceac7"><div class="ttname"><a href="../../d4/d53/classwstux_1_1gut_1_1details_1_1tmp__dir.html#a9d5aba65ea18842aa70478ee080ceac7">wstux::gut::details::tmp_dir::create</a></div><div class="ttdeci">bool create() noexcept</div><div class="ttdoc">Creates the directory on disk relative to its parent (mkdirat) and opens it.</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d9a/tmp__dir_8cpp_source.html#l00094">tmp_dir.cpp:94</a></div></div>
+<p>Allocates a new <a class="el" href="../../d4/d53/classwstux_1_1gut_1_1details_1_1tmp__dir.html" title="RAII handle representing a rotated temporary subdirectory inside a queue stage.">tmp_dir</a> from mem_res, creates it on disk, acquires a shared advisory lock (LOCK_SH), and atomically publishes it into p_dir. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d54/head_8cpp_source.html#l00045">45</a> of file <a class="el" href="../../dc/d54/head_8cpp_source.html">head.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   47</span>{</div>
+<div class="line"><span class="lineno">   48</span>    <a class="code hl_typedef" href="../../d4/d53/classwstux_1_1gut_1_1details_1_1tmp__dir.html#abb2812b623df37657b8314b85dbc6b31">tmp_dir::ptr</a> p_tmp_dir = <a class="code hl_function" href="../../dc/d1d/namespacewstux_1_1gut_1_1details_1_1pmr.html#acf7ad008fd724cb208e1e998a1778b64">pmr::allocate_intrusive&lt;tmp_dir&gt;</a>(&amp;mem_res, parent);</div>
+<div class="line"><span class="lineno">   49</span>    <span class="keywordflow">if</span> (! p_tmp_dir-&gt;<a class="code hl_function" href="../../d4/d53/classwstux_1_1gut_1_1details_1_1tmp__dir.html#a9d5aba65ea18842aa70478ee080ceac7">create</a>() || ! p_tmp_dir-&gt;<a class="code hl_function" href="../../d4/d53/classwstux_1_1gut_1_1details_1_1tmp__dir.html#afb4705784da2df3c386341d8d6537c8d">lock</a>(<span class="keyword">false</span>)) {</div>
+<div class="line"><span class="lineno">   50</span>        <a class="code hl_define" href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a>(p_logger, <span class="stringliteral">&quot;Failed to create/lock directory &#39;%s&#39;. Errno %d&quot;</span>, p_tmp_dir-&gt;<a class="code hl_function" href="../../d4/d53/classwstux_1_1gut_1_1details_1_1tmp__dir.html#ade5313be33f74d1ecbd533226d6c27fb">name</a>().data(), errno);</div>
+<div class="line"><span class="lineno">   51</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">   52</span>    }</div>
+<div class="line"><span class="lineno">   53</span> </div>
+<div class="line"><span class="lineno">   54</span>    <a class="code hl_function" href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#abc7c9ff93fd25111bfd403d66745a7de">atomic_store</a>(&amp;p_dir, p_tmp_dir);</div>
+<div class="line"><span class="lineno">   55</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">   56</span>}</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1tmp__dir_html_a9d5aba65ea18842aa70478ee080ceac7"><div class="ttname"><a href="../../d4/d53/classwstux_1_1gut_1_1details_1_1tmp__dir.html#a9d5aba65ea18842aa70478ee080ceac7">wstux::gut::details::tmp_dir::create</a></div><div class="ttdeci">bool create() noexcept</div><div class="ttdoc">Generates a unique name, creates the directory via mkdirat(), and opens it.</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d9a/tmp__dir_8cpp_source.html#l00111">tmp_dir.cpp:111</a></div></div>
 <div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1tmp__dir_html_abb2812b623df37657b8314b85dbc6b31"><div class="ttname"><a href="../../d4/d53/classwstux_1_1gut_1_1details_1_1tmp__dir.html#abb2812b623df37657b8314b85dbc6b31">wstux::gut::details::tmp_dir::ptr</a></div><div class="ttdeci">intrusive_ptr&lt; tmp_dir &gt; ptr</div><div class="ttdef"><b>Definition</b> <a href="../../d8/dce/tmp__dir_8h_source.html#l00054">tmp_dir.h:54</a></div></div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1tmp__dir_html_ade5313be33f74d1ecbd533226d6c27fb"><div class="ttname"><a href="../../d4/d53/classwstux_1_1gut_1_1details_1_1tmp__dir.html#ade5313be33f74d1ecbd533226d6c27fb">wstux::gut::details::tmp_dir::name</a></div><div class="ttdeci">std::string_view name() const noexcept</div><div class="ttdoc">Returns the fixed-length Base64 name of this directory.</div><div class="ttdef"><b>Definition</b> <a href="../../d8/dce/tmp__dir_8h_source.html#l00104">tmp_dir.h:104</a></div></div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1tmp__dir_html_afb4705784da2df3c386341d8d6537c8d"><div class="ttname"><a href="../../d4/d53/classwstux_1_1gut_1_1details_1_1tmp__dir.html#afb4705784da2df3c386341d8d6537c8d">wstux::gut::details::tmp_dir::lock</a></div><div class="ttdeci">bool lock(bool is_exclusive) const noexcept</div><div class="ttdoc">Acquires a non-blocking advisory lock (flock) on the directory.</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d9a/tmp__dir_8cpp_source.html#l00127">tmp_dir.cpp:127</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1tmp__dir_html_ade5313be33f74d1ecbd533226d6c27fb"><div class="ttname"><a href="../../d4/d53/classwstux_1_1gut_1_1details_1_1tmp__dir.html#ade5313be33f74d1ecbd533226d6c27fb">wstux::gut::details::tmp_dir::name</a></div><div class="ttdeci">std::string_view name() const noexcept</div><div class="ttdoc">Returns the fixed-length name of this directory.</div><div class="ttdef"><b>Definition</b> <a href="../../d8/dce/tmp__dir_8h_source.html#l00109">tmp_dir.h:109</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1tmp__dir_html_afb4705784da2df3c386341d8d6537c8d"><div class="ttname"><a href="../../d4/d53/classwstux_1_1gut_1_1details_1_1tmp__dir.html#afb4705784da2df3c386341d8d6537c8d">wstux::gut::details::tmp_dir::lock</a></div><div class="ttdeci">bool lock(bool is_exclusive) const noexcept</div><div class="ttdoc">Acquires a non-blocking advisory lock (flock) on the directory.</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d9a/tmp__dir_8cpp_source.html#l00142">tmp_dir.cpp:142</a></div></div>
 <div class="ttc" id="alogging_8h_html_ab0fdaff6e9b67df107f8749c356876ae"><div class="ttname"><a href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a></div><div class="ttdeci">#define GUT_LOG_ERROR(logger, ...)</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d77/logging_8h_source.html#l00090">logging.h:90</a></div></div>
-<div class="ttc" id="anamespacewstux_1_1gut_1_1details_1_1pmr_html_acf7ad008fd724cb208e1e998a1778b64"><div class="ttname"><a href="../../dc/d1d/namespacewstux_1_1gut_1_1details_1_1pmr.html#acf7ad008fd724cb208e1e998a1778b64">wstux::gut::details::pmr::allocate_intrusive</a></div><div class="ttdeci">intrusive_ptr&lt; T &gt; allocate_intrusive(const std::pmr::polymorphic_allocator&lt; U &gt; &amp;alloc, TArgs &amp;&amp;... args)</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00379">memory.h:379</a></div></div>
-<div class="ttc" id="anamespacewstux_1_1gut_1_1details_html_abc7c9ff93fd25111bfd403d66745a7de"><div class="ttname"><a href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#abc7c9ff93fd25111bfd403d66745a7de">wstux::gut::details::atomic_store</a></div><div class="ttdeci">void atomic_store(intrusive_ptr&lt; T &gt; *p_ptr, intrusive_ptr&lt; T &gt; desired) noexcept</div><div class="ttdef"><b>Definition</b> <a href="../../db/d02/intrusive__ptr_8h_source.html#l00271">intrusive_ptr.h:271</a></div></div>
+<div class="ttc" id="anamespacewstux_1_1gut_1_1details_1_1pmr_html_acf7ad008fd724cb208e1e998a1778b64"><div class="ttname"><a href="../../dc/d1d/namespacewstux_1_1gut_1_1details_1_1pmr.html#acf7ad008fd724cb208e1e998a1778b64">wstux::gut::details::pmr::allocate_intrusive</a></div><div class="ttdeci">intrusive_ptr&lt; T &gt; allocate_intrusive(const std::pmr::polymorphic_allocator&lt; U &gt; &amp;alloc, TArgs &amp;&amp;... args)</div><div class="ttdoc">Allocates storage via a std::pmr::polymorphic_allocator, constructs an object of type T in place,...</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00408">memory.h:408</a></div></div>
+<div class="ttc" id="anamespacewstux_1_1gut_1_1details_html_abc7c9ff93fd25111bfd403d66745a7de"><div class="ttname"><a href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#abc7c9ff93fd25111bfd403d66745a7de">wstux::gut::details::atomic_store</a></div><div class="ttdeci">void atomic_store(intrusive_ptr&lt; T &gt; *p_ptr, intrusive_ptr&lt; T &gt; desired) noexcept</div><div class="ttdoc">Atomically replaces the intrusive_ptr pointed to by p_ptr with desired.</div><div class="ttdef"><b>Definition</b> <a href="../../db/d02/intrusive__ptr_8h_source.html#l00343">intrusive_ptr.h:343</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -168,6 +170,9 @@ template&lt;typename T&gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Checks whether directory is valid and below the 64 KiB metadata size threshold. </p>
+<p>In Linux (ext4), directory metadata grows in 4 KiB blocks (ext4_dir_entry_2). Capping directory size at 64 KiB (16 blocks, ~1500–2000 entries) keeps directory entries hot in L1/L2 CPU cache, avoids linear scan degradation, and bounds inode bloat. </p>
 <p>Upper limit of the system directory file size to trigger rotation.</p>
 <p>In Linux (ext4), a directory is a special type of file that stores records of nested files ('ext4_dir_entry_2' structures). The size of an empty folder is a multiple of the OS memory page size (4 KB).</p>
 <p>The 64 KB limit (16 blocks of 4 KB each) is chosen as a balance for NVMe/SSD storage:</p><ul>
@@ -177,18 +182,16 @@ template&lt;typename T&gt; </div>
 <li>reduces the frequency of 'mkdir' system calls.</li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d54/head_8cpp_source.html#l00054">54</a> of file <a class="el" href="../../dc/d54/head_8cpp_source.html">head.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   55</span>{</div>
-<div class="line"><span class="lineno">   71</span>    <span class="comment">//constexpr size_t k_dir_size_limt = 64 * 1024; // 64 kB</span></div>
-<div class="line"><span class="lineno">   72</span>    <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> k_dir_size_limt = 32 * 1024; <span class="comment">// 32 kB</span></div>
-<div class="line"><span class="lineno">   73</span> </div>
-<div class="line"><span class="lineno">   74</span>    <span class="keywordflow">if</span> (p_dir.<a class="code hl_function" href="../../dc/d87/classwstux_1_1gut_1_1details_1_1intrusive__ptr.html#ac925436aaad16612d33290a36e3114de">get</a>()) {</div>
-<div class="line"><span class="lineno">   75</span>        <span class="keywordflow">return</span> (p_dir-&gt;<a class="code hl_function" href="../../d4/d53/classwstux_1_1gut_1_1details_1_1tmp__dir.html#a2e651712b6b1961012a95ddab93b8b73">size</a>() &lt; k_dir_size_limt);</div>
-<div class="line"><span class="lineno">   76</span>    }</div>
-<div class="line"><span class="lineno">   77</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">   78</span>}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1intrusive__ptr_html_ac925436aaad16612d33290a36e3114de"><div class="ttname"><a href="../../dc/d87/classwstux_1_1gut_1_1details_1_1intrusive__ptr.html#ac925436aaad16612d33290a36e3114de">wstux::gut::details::intrusive_ptr::get</a></div><div class="ttdeci">element_type * get() const noexcept</div><div class="ttdef"><b>Definition</b> <a href="../../db/d02/intrusive__ptr_8h_source.html#l00116">intrusive_ptr.h:116</a></div></div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1tmp__dir_html_a2e651712b6b1961012a95ddab93b8b73"><div class="ttname"><a href="../../d4/d53/classwstux_1_1gut_1_1details_1_1tmp__dir.html#a2e651712b6b1961012a95ddab93b8b73">wstux::gut::details::tmp_dir::size</a></div><div class="ttdeci">size_t size() const noexcept</div><div class="ttdoc">Returns the current metadata size of the directory in bytes via fstat64().</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d9a/tmp__dir_8cpp_source.html#l00166">tmp_dir.cpp:166</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../dc/d54/head_8cpp_source.html#l00066">66</a> of file <a class="el" href="../../dc/d54/head_8cpp_source.html">head.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   67</span>{</div>
+<div class="line"><span class="lineno">   83</span>    <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> k_dir_size_limit = 64 * 1024; <span class="comment">// 64 kB</span></div>
+<div class="line"><span class="lineno">   84</span> </div>
+<div class="line"><span class="lineno">   85</span>    <span class="keywordflow">if</span> (p_dir) {</div>
+<div class="line"><span class="lineno">   86</span>        <span class="keywordflow">return</span> (p_dir-&gt;<a class="code hl_function" href="../../d4/d53/classwstux_1_1gut_1_1details_1_1tmp__dir.html#a2e651712b6b1961012a95ddab93b8b73">size</a>() &lt; k_dir_size_limit);</div>
+<div class="line"><span class="lineno">   87</span>    }</div>
+<div class="line"><span class="lineno">   88</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">   89</span>}</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1tmp__dir_html_a2e651712b6b1961012a95ddab93b8b73"><div class="ttname"><a href="../../d4/d53/classwstux_1_1gut_1_1details_1_1tmp__dir.html#a2e651712b6b1961012a95ddab93b8b73">wstux::gut::details::tmp_dir::size</a></div><div class="ttdeci">size_t size() const noexcept</div><div class="ttdoc">Returns the current metadata size of the directory in bytes via fstat64().</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d9a/tmp__dir_8cpp_source.html#l00188">tmp_dir.cpp:188</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>

@@ -100,31 +100,35 @@ Classes</h2></td></tr>
 <tr class="memitem:pmr_5Funique_5Fdeleter" id="r_pmr_5Funique_5Fdeleter"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dc/d9b/classwstux_1_1gut_1_1details_1_1pmr_1_1pmr__unique__deleter.html">pmr_unique_deleter</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A deleter for 'std::unique_ptr' that deallocates memory via 'std::pmr::memory_resource'.  <a href="../../dc/d9b/classwstux_1_1gut_1_1details_1_1pmr_1_1pmr__unique__deleter.html#details">More...</a><br /></td></tr>
 <tr class="memitem:intrusive_5Fpmr_5Fref_5Fcounter" id="r_intrusive_5Fpmr_5Fref_5Fcounter"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d3/dd1/classwstux_1_1gut_1_1details_1_1pmr_1_1intrusive__pmr__ref__counter.html">intrusive_pmr_ref_counter</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Thread-safe intrusive reference counter bound to a std::pmr::memory_resource.  <a href="../../d3/dd1/classwstux_1_1gut_1_1details_1_1pmr_1_1intrusive__pmr__ref__counter.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
 <tr class="memitem:a91e4a08526f0571b663e24b484e827b1" id="r_a91e4a08526f0571b663e24b484e827b1"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a91e4a08526f0571b663e24b484e827b1 template"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a91e4a08526f0571b663e24b484e827b1">unique_ptr</a> = std::unique_ptr&lt;T, <a class="el" href="../../dc/d9b/classwstux_1_1gut_1_1details_1_1pmr_1_1pmr__unique__deleter.html">pmr_unique_deleter</a>&lt;T&gt;&gt;</td></tr>
-<tr class="memdesc:a91e4a08526f0571b663e24b484e827b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Alias ​​for 'std::unique_ptr' managed via 'std::pmr::memory_resource'.  <br /></td></tr>
+<tr class="memdesc:a91e4a08526f0571b663e24b484e827b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Alias for 'std::unique_ptr' managed via 'std::pmr::memory_resource'.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
 <tr class="memitem:aeefca13984467a9f186c9414d81bb901" id="r_aeefca13984467a9f186c9414d81bb901"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeefca13984467a9f186c9414d81bb901">pool_storage_policy</a> { <a class="el" href="#aeefca13984467a9f186c9414d81bb901af1f713c9e000f5d3f280adbd124df4f5">array</a>
 , <a class="el" href="#aeefca13984467a9f186c9414d81bb901a6ba8844da718b4a65f60dbfd0d92d6ef">vector</a>
  }</td></tr>
+<tr class="memdesc:aeefca13984467a9f186c9414d81bb901"><td class="mdescLeft">&#160;</td><td class="mdescRight">Backing buffer allocation strategy for unsynchronized_pool_resource.  <a href="#aeefca13984467a9f186c9414d81bb901">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a2d493220539c7b922bb9b11d7ca61fac" id="r_a2d493220539c7b922bb9b11d7ca61fac"><td class="memTemplParams" colspan="2">template&lt;typename T, typename... TArgs&gt; </td></tr>
 <tr class="memitem:a2d493220539c7b922bb9b11d7ca61fac template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a91e4a08526f0571b663e24b484e827b1">unique_ptr</a>&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2d493220539c7b922bb9b11d7ca61fac">allocate_unique</a> (std::pmr::memory_resource *resource, TArgs &amp;&amp;... args)</td></tr>
-<tr class="memdesc:a2d493220539c7b922bb9b11d7ca61fac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates memory from a 'std::pmr::memory_resource', constructs an object of type T, and returns it as a '<a class="el" href="#a91e4a08526f0571b663e24b484e827b1" title="Alias ​​for &#39;std::unique_ptr&#39; managed via &#39;std::pmr::memory_resource&#39;.">unique_ptr&lt;T&gt;</a>'.  <br /></td></tr>
+<tr class="memdesc:a2d493220539c7b922bb9b11d7ca61fac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates memory from a 'std::pmr::memory_resource', constructs an object of type T, and returns it as a '<a class="el" href="#a91e4a08526f0571b663e24b484e827b1" title="Alias for &#39;std::unique_ptr&#39; managed via &#39;std::pmr::memory_resource&#39;.">unique_ptr&lt;T&gt;</a>'.  <br /></td></tr>
 <tr class="memitem:ae2d1b69fe3268063d0d0be536f673358" id="r_ae2d1b69fe3268063d0d0be536f673358"><td class="memTemplParams" colspan="2">template&lt;typename T, typename U, typename... TArgs&gt; </td></tr>
 <tr class="memitem:ae2d1b69fe3268063d0d0be536f673358 template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a91e4a08526f0571b663e24b484e827b1">unique_ptr</a>&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae2d1b69fe3268063d0d0be536f673358">allocate_unique</a> (const std::pmr::polymorphic_allocator&lt; U &gt; &amp;alloc, TArgs &amp;&amp;... args)</td></tr>
 <tr class="memdesc:ae2d1b69fe3268063d0d0be536f673358"><td class="mdescLeft">&#160;</td><td class="mdescRight">Overload of 'allocate_unique' that accepts a 'std::pmr::polymorphic_allocator'.  <br /></td></tr>
 <tr class="memitem:acf7ad008fd724cb208e1e998a1778b64" id="r_acf7ad008fd724cb208e1e998a1778b64"><td class="memTemplParams" colspan="2">template&lt;typename T, typename U, typename... TArgs&gt; </td></tr>
 <tr class="memitem:acf7ad008fd724cb208e1e998a1778b64 template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../dc/d87/classwstux_1_1gut_1_1details_1_1intrusive__ptr.html">intrusive_ptr</a>&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acf7ad008fd724cb208e1e998a1778b64">allocate_intrusive</a> (const std::pmr::polymorphic_allocator&lt; U &gt; &amp;alloc, TArgs &amp;&amp;... args)</td></tr>
+<tr class="memdesc:acf7ad008fd724cb208e1e998a1778b64"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates storage via a std::pmr::polymorphic_allocator, constructs an object of type T in place, binds its pmr reference counter, and returns an <a class="el" href="../../dc/d87/classwstux_1_1gut_1_1details_1_1intrusive__ptr.html" title="Lightweight, thread-safe intrusive smart pointer.">intrusive_ptr&lt;T&gt;</a>.  <br /></td></tr>
 <tr class="memitem:af64d149f0f881821b75ea7cec9199e77" id="r_af64d149f0f881821b75ea7cec9199e77"><td class="memTemplParams" colspan="2">template&lt;typename T, typename... TArgs&gt; </td></tr>
 <tr class="memitem:af64d149f0f881821b75ea7cec9199e77 template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../dc/d87/classwstux_1_1gut_1_1details_1_1intrusive__ptr.html">intrusive_ptr</a>&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af64d149f0f881821b75ea7cec9199e77">allocate_intrusive</a> (std::pmr::memory_resource *resource, TArgs &amp;&amp;... args)</td></tr>
+<tr class="memdesc:af64d149f0f881821b75ea7cec9199e77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Overload of allocate_intrusive accepting a raw std::pmr::memory_resource*.  <br /></td></tr>
 </table>
 <a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedef Documentation</h2>
 <a id="a91e4a08526f0571b663e24b484e827b1" name="a91e4a08526f0571b663e24b484e827b1"></a>
@@ -141,9 +145,9 @@ template&lt;typename T&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Alias ​​for 'std::unique_ptr' managed via 'std::pmr::memory_resource'. </p>
+<p>Alias for 'std::unique_ptr' managed via 'std::pmr::memory_resource'. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00283">283</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00279">279</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
 
 </div>
 </div>
@@ -167,18 +171,22 @@ template&lt;typename T&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Backing buffer allocation strategy for <a class="el" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html" title="A fixed-capacity, non-thread-safe polymorphic memory resource.">unsynchronized_pool_resource</a>. </p>
 <table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="aeefca13984467a9f186c9414d81bb901af1f713c9e000f5d3f280adbd124df4f5" name="aeefca13984467a9f186c9414d81bb901af1f713c9e000f5d3f280adbd124df4f5"></a>array&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="aeefca13984467a9f186c9414d81bb901a6ba8844da718b4a65f60dbfd0d92d6ef" name="aeefca13984467a9f186c9414d81bb901a6ba8844da718b4a65f60dbfd0d92d6ef"></a>vector&#160;</td><td class="fielddoc"></td></tr>
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="aeefca13984467a9f186c9414d81bb901af1f713c9e000f5d3f280adbd124df4f5" name="aeefca13984467a9f186c9414d81bb901af1f713c9e000f5d3f280adbd124df4f5"></a>array&#160;</td><td class="fielddoc"><p>Embeds the buffer inline inside the resource object (zero dynamic allocations). </p>
+</td></tr>
+<tr><td class="fieldname"><a id="aeefca13984467a9f186c9414d81bb901a6ba8844da718b4a65f60dbfd0d92d6ef" name="aeefca13984467a9f186c9414d81bb901a6ba8844da718b4a65f60dbfd0d92d6ef"></a>vector&#160;</td><td class="fielddoc"><p>Allocates the buffer once from an upstream std::pmr::memory_resource. </p>
+</td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00039">39</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   40</span>{</div>
-<div class="line"><span class="lineno">   41</span>    <a class="code hl_enumvalue" href="#aeefca13984467a9f186c9414d81bb901af1f713c9e000f5d3f280adbd124df4f5">array</a>,</div>
-<div class="line"><span class="lineno">   42</span>    <a class="code hl_enumvalue" href="#aeefca13984467a9f186c9414d81bb901a6ba8844da718b4a65f60dbfd0d92d6ef">vector</a></div>
-<div class="line"><span class="lineno">   43</span>};</div>
-<div class="ttc" id="anamespacewstux_1_1gut_1_1details_1_1pmr_html_aeefca13984467a9f186c9414d81bb901a6ba8844da718b4a65f60dbfd0d92d6ef"><div class="ttname"><a href="#aeefca13984467a9f186c9414d81bb901a6ba8844da718b4a65f60dbfd0d92d6ef">wstux::gut::details::pmr::pool_storage_policy::vector</a></div><div class="ttdeci">@ vector</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00042">memory.h:42</a></div></div>
-<div class="ttc" id="anamespacewstux_1_1gut_1_1details_1_1pmr_html_aeefca13984467a9f186c9414d81bb901af1f713c9e000f5d3f280adbd124df4f5"><div class="ttname"><a href="#aeefca13984467a9f186c9414d81bb901af1f713c9e000f5d3f280adbd124df4f5">wstux::gut::details::pmr::pool_storage_policy::array</a></div><div class="ttdeci">@ array</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00041">memory.h:41</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00042">42</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   43</span>{</div>
+<div class="line"><span class="lineno">   44</span>    <a class="code hl_enumvalue" href="#aeefca13984467a9f186c9414d81bb901af1f713c9e000f5d3f280adbd124df4f5">array</a>,  </div>
+<div class="line"><span class="lineno">   45</span>    <a class="code hl_enumvalue" href="#aeefca13984467a9f186c9414d81bb901a6ba8844da718b4a65f60dbfd0d92d6ef">vector</a>  </div>
+<div class="line"><span class="lineno">   46</span>};</div>
+<div class="ttc" id="anamespacewstux_1_1gut_1_1details_1_1pmr_html_aeefca13984467a9f186c9414d81bb901a6ba8844da718b4a65f60dbfd0d92d6ef"><div class="ttname"><a href="#aeefca13984467a9f186c9414d81bb901a6ba8844da718b4a65f60dbfd0d92d6ef">wstux::gut::details::pmr::pool_storage_policy::vector</a></div><div class="ttdeci">@ vector</div><div class="ttdoc">Allocates the buffer once from an upstream std::pmr::memory_resource.</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00045">memory.h:45</a></div></div>
+<div class="ttc" id="anamespacewstux_1_1gut_1_1details_1_1pmr_html_aeefca13984467a9f186c9414d81bb901af1f713c9e000f5d3f280adbd124df4f5"><div class="ttname"><a href="#aeefca13984467a9f186c9414d81bb901af1f713c9e000f5d3f280adbd124df4f5">wstux::gut::details::pmr::pool_storage_policy::array</a></div><div class="ttdeci">@ array</div><div class="ttdoc">Embeds the buffer inline inside the resource object (zero dynamic allocations).</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00044">memory.h:44</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -212,26 +220,44 @@ template&lt;typename T, typename U, typename... TArgs&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00379">379</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  380</span>{</div>
-<div class="line"><span class="lineno">  381</span>    <span class="keyword">static_assert</span>(! std::is_array_v&lt;T&gt;, <span class="stringliteral">&quot;allocate_intrusive does not support array types&quot;</span>);</div>
-<div class="line"><span class="lineno">  382</span> </div>
-<div class="line"><span class="lineno">  383</span>    <span class="keyword">using </span>element_t = std::remove_const_t&lt;T&gt;;</div>
-<div class="line"><span class="lineno">  384</span>    <span class="keyword">using </span>rebound_alloc_t = <span class="keyword">typename</span> std::allocator_traits&lt;std::pmr::polymorphic_allocator&lt;U&gt;&gt;::template rebind_alloc&lt;element_t&gt;;</div>
-<div class="line"><span class="lineno">  385</span>    <span class="keyword">using </span>alloc_traits = std::allocator_traits&lt;rebound_alloc_t&gt;;</div>
-<div class="line"><span class="lineno">  386</span> </div>
-<div class="line"><span class="lineno">  387</span>    rebound_alloc_t rebound_alloc(alloc);</div>
-<div class="line"><span class="lineno">  388</span>    element_t* raw_ptr = alloc_traits::allocate(rebound_alloc, 1);</div>
-<div class="line"><span class="lineno">  389</span> </div>
-<div class="line"><span class="lineno">  390</span>    <span class="keywordflow">try</span> {</div>
-<div class="line"><span class="lineno">  391</span>        alloc_traits::construct(rebound_alloc, raw_ptr, std::forward&lt;TArgs&gt;(args)...);</div>
-<div class="line"><span class="lineno">  392</span>        raw_ptr-&gt;ref_counter().bind_resource(rebound_alloc.resource());</div>
-<div class="line"><span class="lineno">  393</span>    } <span class="keywordflow">catch</span> (...) {</div>
-<div class="line"><span class="lineno">  394</span>        alloc_traits::deallocate(rebound_alloc, raw_ptr, 1);</div>
-<div class="line"><span class="lineno">  395</span>        <span class="keywordflow">throw</span>;</div>
-<div class="line"><span class="lineno">  396</span>    }</div>
-<div class="line"><span class="lineno">  397</span>    <span class="keywordflow">return</span> intrusive_ptr&lt;T&gt;(raw_ptr);</div>
-<div class="line"><span class="lineno">  398</span>}</div>
+<p>Allocates storage via a std::pmr::polymorphic_allocator, constructs an object of type T in place, binds its pmr reference counter, and returns an <a class="el" href="../../dc/d87/classwstux_1_1gut_1_1details_1_1intrusive__ptr.html" title="Lightweight, thread-safe intrusive smart pointer.">intrusive_ptr&lt;T&gt;</a>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">alloc</td><td>- polymorphic allocator providing the target std::pmr::memory_resource. </td></tr>
+    <tr><td class="paramname">args</td><td>- arguments forwarded to the constructor of T. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>- object type to construct (must expose ref_counter(), arrays not supported). </td></tr>
+    <tr><td class="paramname">U</td><td>- allocator value type (rebound internally to std::remove_const_t&lt;T&gt;). </td></tr>
+    <tr><td class="paramname">TArgs</td><td>- constructor argument types. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>An <a class="el" href="../../dc/d87/classwstux_1_1gut_1_1details_1_1intrusive__ptr.html" title="Lightweight, thread-safe intrusive smart pointer.">intrusive_ptr&lt;T&gt;</a> with reference count initialized to 1. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00408">408</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  409</span>{</div>
+<div class="line"><span class="lineno">  410</span>    <span class="keyword">static_assert</span>(! std::is_array_v&lt;T&gt;, <span class="stringliteral">&quot;allocate_intrusive does not support array types&quot;</span>);</div>
+<div class="line"><span class="lineno">  411</span> </div>
+<div class="line"><span class="lineno">  412</span>    <span class="keyword">using </span>element_t = std::remove_const_t&lt;T&gt;;</div>
+<div class="line"><span class="lineno">  413</span>    <span class="keyword">using </span>rebound_alloc_t = <span class="keyword">typename</span> std::allocator_traits&lt;std::pmr::polymorphic_allocator&lt;U&gt;&gt;::template rebind_alloc&lt;element_t&gt;;</div>
+<div class="line"><span class="lineno">  414</span>    <span class="keyword">using </span>alloc_traits = std::allocator_traits&lt;rebound_alloc_t&gt;;</div>
+<div class="line"><span class="lineno">  415</span> </div>
+<div class="line"><span class="lineno">  416</span>    rebound_alloc_t rebound_alloc(alloc);</div>
+<div class="line"><span class="lineno">  417</span>    element_t* raw_ptr = alloc_traits::allocate(rebound_alloc, 1);</div>
+<div class="line"><span class="lineno">  418</span> </div>
+<div class="line"><span class="lineno">  419</span>    <span class="keywordflow">try</span> {</div>
+<div class="line"><span class="lineno">  420</span>        alloc_traits::construct(rebound_alloc, raw_ptr, std::forward&lt;TArgs&gt;(args)...);</div>
+<div class="line"><span class="lineno">  421</span>        raw_ptr-&gt;ref_counter().bind_resource(rebound_alloc.resource());</div>
+<div class="line"><span class="lineno">  422</span>    } <span class="keywordflow">catch</span> (...) {</div>
+<div class="line"><span class="lineno">  423</span>        alloc_traits::deallocate(rebound_alloc, raw_ptr, 1);</div>
+<div class="line"><span class="lineno">  424</span>        <span class="keywordflow">throw</span>;</div>
+<div class="line"><span class="lineno">  425</span>    }</div>
+<div class="line"><span class="lineno">  426</span>    <span class="keywordflow">return</span> intrusive_ptr&lt;T&gt;(raw_ptr);</div>
+<div class="line"><span class="lineno">  427</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -264,12 +290,22 @@ template&lt;typename T, typename... TArgs&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00401">401</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  402</span>{</div>
-<div class="line"><span class="lineno">  403</span>    assert(resource != <span class="keyword">nullptr</span> &amp;&amp; <span class="stringliteral">&quot;allocate_intrusive requires a non-null memory_resource&quot;</span>);</div>
-<div class="line"><span class="lineno">  404</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#acf7ad008fd724cb208e1e998a1778b64">allocate_intrusive&lt;T&gt;</a>(std::pmr::polymorphic_allocator&lt;std::byte&gt;(resource), std::forward&lt;TArgs&gt;(args)...);</div>
-<div class="line"><span class="lineno">  405</span>}</div>
-<div class="ttc" id="anamespacewstux_1_1gut_1_1details_1_1pmr_html_acf7ad008fd724cb208e1e998a1778b64"><div class="ttname"><a href="#acf7ad008fd724cb208e1e998a1778b64">wstux::gut::details::pmr::allocate_intrusive</a></div><div class="ttdeci">intrusive_ptr&lt; T &gt; allocate_intrusive(const std::pmr::polymorphic_allocator&lt; U &gt; &amp;alloc, TArgs &amp;&amp;... args)</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00379">memory.h:379</a></div></div>
+<p>Overload of allocate_intrusive accepting a raw std::pmr::memory_resource*. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">resource</td><td>- non-null std::pmr::memory_resource used for allocation and deallocation. </td></tr>
+    <tr><td class="paramname">args</td><td>- arguments forwarded to the constructor of T. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>An <a class="el" href="../../dc/d87/classwstux_1_1gut_1_1details_1_1intrusive__ptr.html" title="Lightweight, thread-safe intrusive smart pointer.">intrusive_ptr&lt;T&gt;</a> owning the newly constructed object. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00436">436</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  437</span>{</div>
+<div class="line"><span class="lineno">  438</span>    assert(resource != <span class="keyword">nullptr</span> &amp;&amp; <span class="stringliteral">&quot;allocate_intrusive requires a non-null memory_resource&quot;</span>);</div>
+<div class="line"><span class="lineno">  439</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#acf7ad008fd724cb208e1e998a1778b64">allocate_intrusive&lt;T&gt;</a>(std::pmr::polymorphic_allocator&lt;std::byte&gt;(resource), std::forward&lt;TArgs&gt;(args)...);</div>
+<div class="line"><span class="lineno">  440</span>}</div>
+<div class="ttc" id="anamespacewstux_1_1gut_1_1details_1_1pmr_html_acf7ad008fd724cb208e1e998a1778b64"><div class="ttname"><a href="#acf7ad008fd724cb208e1e998a1778b64">wstux::gut::details::pmr::allocate_intrusive</a></div><div class="ttdeci">intrusive_ptr&lt; T &gt; allocate_intrusive(const std::pmr::polymorphic_allocator&lt; U &gt; &amp;alloc, TArgs &amp;&amp;... args)</div><div class="ttdoc">Allocates storage via a std::pmr::polymorphic_allocator, constructs an object of type T in place,...</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00408">memory.h:408</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -305,11 +341,11 @@ template&lt;typename T, typename U, typename... TArgs&gt; </div>
 <p>Overload of 'allocate_unique' that accepts a 'std::pmr::polymorphic_allocator'. </p>
 <p>Allows passing an already constructed 'std::pmr::polymorphic_allocator', consistent with the style used for 'std::allocate_shared' and 'allocate_intrusive'. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00322">322</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  323</span>{</div>
-<div class="line"><span class="lineno">  324</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#a2d493220539c7b922bb9b11d7ca61fac">allocate_unique&lt;T&gt;</a>(alloc.resource(), std::forward&lt;TArgs&gt;(args)...);</div>
-<div class="line"><span class="lineno">  325</span>}</div>
-<div class="ttc" id="anamespacewstux_1_1gut_1_1details_1_1pmr_html_a2d493220539c7b922bb9b11d7ca61fac"><div class="ttname"><a href="#a2d493220539c7b922bb9b11d7ca61fac">wstux::gut::details::pmr::allocate_unique</a></div><div class="ttdeci">unique_ptr&lt; T &gt; allocate_unique(std::pmr::memory_resource *resource, TArgs &amp;&amp;... args)</div><div class="ttdoc">Allocates memory from a &#39;std::pmr::memory_resource&#39;, constructs an object of type T,...</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00299">memory.h:299</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00318">318</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  319</span>{</div>
+<div class="line"><span class="lineno">  320</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#a2d493220539c7b922bb9b11d7ca61fac">allocate_unique&lt;T&gt;</a>(alloc.resource(), std::forward&lt;TArgs&gt;(args)...);</div>
+<div class="line"><span class="lineno">  321</span>}</div>
+<div class="ttc" id="anamespacewstux_1_1gut_1_1details_1_1pmr_html_a2d493220539c7b922bb9b11d7ca61fac"><div class="ttname"><a href="#a2d493220539c7b922bb9b11d7ca61fac">wstux::gut::details::pmr::allocate_unique</a></div><div class="ttdeci">unique_ptr&lt; T &gt; allocate_unique(std::pmr::memory_resource *resource, TArgs &amp;&amp;... args)</div><div class="ttdoc">Allocates memory from a &#39;std::pmr::memory_resource&#39;, constructs an object of type T,...</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00295">memory.h:295</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -342,7 +378,7 @@ template&lt;typename T, typename... TArgs&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Allocates memory from a 'std::pmr::memory_resource', constructs an object of type T, and returns it as a '<a class="el" href="#a91e4a08526f0571b663e24b484e827b1" title="Alias ​​for &#39;std::unique_ptr&#39; managed via &#39;std::pmr::memory_resource&#39;.">unique_ptr&lt;T&gt;</a>'. </p>
+<p>Allocates memory from a 'std::pmr::memory_resource', constructs an object of type T, and returns it as a '<a class="el" href="#a91e4a08526f0571b663e24b484e827b1" title="Alias for &#39;std::unique_ptr&#39; managed via &#39;std::pmr::memory_resource&#39;.">unique_ptr&lt;T&gt;</a>'. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">resource</td><td>- a pointer to the memory resource. </td></tr>
@@ -350,7 +386,7 @@ template&lt;typename T, typename... TArgs&gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>A '<a class="el" href="#a91e4a08526f0571b663e24b484e827b1" title="Alias ​​for &#39;std::unique_ptr&#39; managed via &#39;std::pmr::memory_resource&#39;.">unique_ptr&lt;T&gt;</a>' smart pointer that owns the created object. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>A '<a class="el" href="#a91e4a08526f0571b663e24b484e827b1" title="Alias for &#39;std::unique_ptr&#39; managed via &#39;std::pmr::memory_resource&#39;.">unique_ptr&lt;T&gt;</a>' smart pointer that owns the created object. </dd></dl>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">T</td><td>- the type of the object to be created (arrays are not supported). </td></tr>
@@ -358,25 +394,25 @@ template&lt;typename T, typename... TArgs&gt; </div>
   </table>
   </dd>
 </dl>
-<p>This is a PMR-based equivalent of 'std::make_unique'. It provides a strong exception safety guarantee: if the constructor of T throws an exception, the allocated raw memory is immediately returned to the resource. </p>
+<p>Provides a strong exception safety guarantee: if the constructor of T throws an exception, the allocated raw storage is immediately returned to resource before rethrowing. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00299">299</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  300</span>{</div>
-<div class="line"><span class="lineno">  301</span>    <span class="keyword">static_assert</span>(!std::is_array_v&lt;T&gt;, <span class="stringliteral">&quot;allocate_unique does not support array types&quot;</span>);</div>
-<div class="line"><span class="lineno">  302</span>    assert(resource != <span class="keyword">nullptr</span> &amp;&amp; <span class="stringliteral">&quot;allocate_unique requires a non-null memory_resource&quot;</span>);</div>
-<div class="line"><span class="lineno">  303</span> </div>
-<div class="line"><span class="lineno">  304</span>    <span class="keyword">using </span>element_t = std::remove_const_t&lt;T&gt;;</div>
-<div class="line"><span class="lineno">  305</span> </div>
-<div class="line"><span class="lineno">  306</span>    <span class="keywordtype">void</span>* raw_mem = resource-&gt;allocate(<span class="keyword">sizeof</span>(element_t), <span class="keyword">alignof</span>(element_t));</div>
-<div class="line"><span class="lineno">  307</span>    <span class="keywordflow">try</span> {</div>
-<div class="line"><span class="lineno">  308</span>        <span class="keywordflow">return</span> <a class="code hl_typedef" href="#a91e4a08526f0571b663e24b484e827b1">unique_ptr&lt;T&gt;</a>(::new (raw_mem) element_t(std::forward&lt;TArgs&gt;(args)...), <a class="code hl_class" href="../../dc/d9b/classwstux_1_1gut_1_1details_1_1pmr_1_1pmr__unique__deleter.html">pmr_unique_deleter&lt;T&gt;</a>(resource));</div>
-<div class="line"><span class="lineno">  309</span>    } <span class="keywordflow">catch</span> (...) {</div>
-<div class="line"><span class="lineno">  310</span>        resource-&gt;deallocate(raw_mem, <span class="keyword">sizeof</span>(element_t), <span class="keyword">alignof</span>(element_t));</div>
-<div class="line"><span class="lineno">  311</span>        <span class="keywordflow">throw</span>;</div>
-<div class="line"><span class="lineno">  312</span>    }</div>
-<div class="line"><span class="lineno">  313</span>}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1pmr_1_1pmr__unique__deleter_html"><div class="ttname"><a href="../../dc/d9b/classwstux_1_1gut_1_1details_1_1pmr_1_1pmr__unique__deleter.html">wstux::gut::details::pmr::pmr_unique_deleter</a></div><div class="ttdoc">A deleter for &#39;std::unique_ptr&#39; that deallocates memory via &#39;std::pmr::memory_resource&#39;.</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00244">memory.h:245</a></div></div>
-<div class="ttc" id="anamespacewstux_1_1gut_1_1details_1_1pmr_html_a91e4a08526f0571b663e24b484e827b1"><div class="ttname"><a href="#a91e4a08526f0571b663e24b484e827b1">wstux::gut::details::pmr::unique_ptr</a></div><div class="ttdeci">std::unique_ptr&lt; T, pmr_unique_deleter&lt; T &gt; &gt; unique_ptr</div><div class="ttdoc">Alias ​​for &#39;std::unique_ptr&#39; managed via &#39;std::pmr::memory_resource&#39;.</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00283">memory.h:283</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00295">295</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  296</span>{</div>
+<div class="line"><span class="lineno">  297</span>    <span class="keyword">static_assert</span>(!std::is_array_v&lt;T&gt;, <span class="stringliteral">&quot;allocate_unique does not support array types&quot;</span>);</div>
+<div class="line"><span class="lineno">  298</span>    assert(resource != <span class="keyword">nullptr</span> &amp;&amp; <span class="stringliteral">&quot;allocate_unique requires a non-null memory_resource&quot;</span>);</div>
+<div class="line"><span class="lineno">  299</span> </div>
+<div class="line"><span class="lineno">  300</span>    <span class="keyword">using </span>element_t = std::remove_const_t&lt;T&gt;;</div>
+<div class="line"><span class="lineno">  301</span> </div>
+<div class="line"><span class="lineno">  302</span>    <span class="keywordtype">void</span>* raw_mem = resource-&gt;allocate(<span class="keyword">sizeof</span>(element_t), <span class="keyword">alignof</span>(element_t));</div>
+<div class="line"><span class="lineno">  303</span>    <span class="keywordflow">try</span> {</div>
+<div class="line"><span class="lineno">  304</span>        <span class="keywordflow">return</span> <a class="code hl_typedef" href="#a91e4a08526f0571b663e24b484e827b1">unique_ptr&lt;T&gt;</a>(::new (raw_mem) element_t(std::forward&lt;TArgs&gt;(args)...), <a class="code hl_class" href="../../dc/d9b/classwstux_1_1gut_1_1details_1_1pmr_1_1pmr__unique__deleter.html">pmr_unique_deleter&lt;T&gt;</a>(resource));</div>
+<div class="line"><span class="lineno">  305</span>    } <span class="keywordflow">catch</span> (...) {</div>
+<div class="line"><span class="lineno">  306</span>        resource-&gt;deallocate(raw_mem, <span class="keyword">sizeof</span>(element_t), <span class="keyword">alignof</span>(element_t));</div>
+<div class="line"><span class="lineno">  307</span>        <span class="keywordflow">throw</span>;</div>
+<div class="line"><span class="lineno">  308</span>    }</div>
+<div class="line"><span class="lineno">  309</span>}</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1pmr_1_1pmr__unique__deleter_html"><div class="ttname"><a href="../../dc/d9b/classwstux_1_1gut_1_1details_1_1pmr_1_1pmr__unique__deleter.html">wstux::gut::details::pmr::pmr_unique_deleter</a></div><div class="ttdoc">A deleter for &#39;std::unique_ptr&#39; that deallocates memory via &#39;std::pmr::memory_resource&#39;.</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00238">memory.h:239</a></div></div>
+<div class="ttc" id="anamespacewstux_1_1gut_1_1details_1_1pmr_html_a91e4a08526f0571b663e24b484e827b1"><div class="ttname"><a href="#a91e4a08526f0571b663e24b484e827b1">wstux::gut::details::pmr::unique_ptr</a></div><div class="ttdeci">std::unique_ptr&lt; T, pmr_unique_deleter&lt; T &gt; &gt; unique_ptr</div><div class="ttdoc">Alias for &#39;std::unique_ptr&#39; managed via &#39;std::pmr::memory_resource&#39;.</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00279">memory.h:279</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>

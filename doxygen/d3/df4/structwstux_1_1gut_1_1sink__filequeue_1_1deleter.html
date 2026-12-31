@@ -103,7 +103,7 @@ Public Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock">
-<p class="definition">Definition at line <a class="el" href="../../d8/d36/filequeue_8h_source.html#l00044">44</a> of file <a class="el" href="../../d8/d36/filequeue_8h_source.html">filequeue.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d36/filequeue_8h_source.html#l00058">58</a> of file <a class="el" href="../../d8/d36/filequeue_8h_source.html">filequeue.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a1f02f5b8ecacec2bfe771b0bc1bdc79d" name="a1f02f5b8ecacec2bfe771b0bc1bdc79d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1f02f5b8ecacec2bfe771b0bc1bdc79d">&#9670;&#160;</a></span>operator()()</h2>
@@ -128,6 +128,17 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p class="definition">Definition at line <a class="el" href="../../dc/d6d/filequeue_8cpp_source.html#l00088">88</a> of file <a class="el" href="../../dc/d6d/filequeue_8cpp_source.html">filequeue.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   89</span>{</div>
+<div class="line"><span class="lineno">   90</span>    <span class="keywordflow">if</span> (p_queue) {</div>
+<div class="line"><span class="lineno">   91</span>        assert(<a class="code hl_variable" href="#a47a62718841106a7f2119caa69129b6b">p_mem_res</a> != <span class="keyword">nullptr</span>);</div>
+<div class="line"><span class="lineno">   92</span>        p_queue-&gt;~sink_filequeue();</div>
+<div class="line"><span class="lineno">   93</span>        <a class="code hl_variable" href="#a47a62718841106a7f2119caa69129b6b">p_mem_res</a>-&gt;deallocate(p_queue, <span class="keyword">sizeof</span>(<a class="code hl_function" href="../../d5/d2e/classwstux_1_1gut_1_1sink__filequeue.html#a50e968b98da26340ee3879b02dbbd878">sink_filequeue</a>), <span class="keyword">alignof</span>(<a class="code hl_function" href="../../d5/d2e/classwstux_1_1gut_1_1sink__filequeue.html#a50e968b98da26340ee3879b02dbbd878">sink_filequeue</a>));</div>
+<div class="line"><span class="lineno">   94</span>    }</div>
+<div class="line"><span class="lineno">   95</span>}</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1sink__filequeue_html_a50e968b98da26340ee3879b02dbbd878"><div class="ttname"><a href="../../d5/d2e/classwstux_1_1gut_1_1sink__filequeue.html#a50e968b98da26340ee3879b02dbbd878">wstux::gut::sink_filequeue::sink_filequeue</a></div><div class="ttdeci">sink_filequeue(const sink_filequeue &amp;other)=delete</div></div>
+<div class="ttc" id="astructwstux_1_1gut_1_1sink__filequeue_1_1deleter_html_a47a62718841106a7f2119caa69129b6b"><div class="ttname"><a href="#a47a62718841106a7f2119caa69129b6b">wstux::gut::sink_filequeue::deleter::p_mem_res</a></div><div class="ttdeci">std::pmr::memory_resource * p_mem_res</div><div class="ttdef"><b>Definition</b> <a href="../../d8/d36/filequeue_8h_source.html#l00060">filequeue.h:60</a></div></div>
+</div><!-- fragment -->
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
@@ -143,12 +154,13 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d36/filequeue_8h_source.html#l00046">46</a> of file <a class="el" href="../../d8/d36/filequeue_8h_source.html">filequeue.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d36/filequeue_8h_source.html#l00060">60</a> of file <a class="el" href="../../d8/d36/filequeue_8h_source.html">filequeue.h</a>.</p>
 
 </div>
 </div>
-<hr/>The documentation for this struct was generated from the following file:<ul>
+<hr/>The documentation for this struct was generated from the following files:<ul>
 <li>src/libs/gut/<a class="el" href="../../d8/d36/filequeue_8h_source.html">filequeue.h</a></li>
+<li>src/libs/gut/details/<a class="el" href="../../dc/d6d/filequeue_8cpp_source.html">filequeue.cpp</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

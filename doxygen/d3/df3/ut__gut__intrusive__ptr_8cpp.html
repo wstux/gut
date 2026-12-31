@@ -360,7 +360,7 @@ Variables</h2></td></tr>
 <div class="line"><span class="lineno">  312</span>    EXPECT_TRUE(stats.destructions == 1);</div>
 <div class="line"><span class="lineno">  313</span>    EXPECT_TRUE(stats.deallocations == 1);</div>
 <div class="line"><span class="lineno">  314</span> </div>
-<div class="line"><span class="lineno">  315</span>    EXPECT_THROW(gut::allocate_intrusive&lt;custom_obj&gt;(alloc, 888, <span class="keyword">true</span>, alloc), std::runtime_error);</div>
+<div class="line"><span class="lineno">  315</span>    EXPECT_THROW(<span class="keyword">static_cast&lt;</span><span class="keywordtype">void</span><span class="keyword">&gt;</span>(gut::allocate_intrusive&lt;custom_obj&gt;(alloc, 888, <span class="keyword">true</span>, alloc)), std::runtime_error);</div>
 <div class="line"><span class="lineno">  316</span> </div>
 <div class="line"><span class="lineno">  317</span>    EXPECT_TRUE(stats.allocations == 2);</div>
 <div class="line"><span class="lineno">  318</span>    EXPECT_TRUE(stats.constructions == 2);</div>

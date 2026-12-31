@@ -102,32 +102,32 @@ Collaboration diagram for wstux::gut::details::fq::sink_queue:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d8/d13/classwstux_1_1gut_1_1details_1_1fq_1_1sink__queue__coll__graph.png" border="0" usemap="#awstux_1_1gut_1_1details_1_1fq_1_1sink__queue_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="awstux_1_1gut_1_1details_1_1fq_1_1sink__queue_coll__map" id="awstux_1_1gut_1_1details_1_1fq_1_1sink__queue_coll__map">
-<area shape="rect" title="Write&#45;only queue stage managing item creation and atomic ingestion." alt="" coords="1038,126,1179,171"/>
-<area shape="rect" href="../../d4/dbf/classwstux_1_1gut_1_1details_1_1directory.html" title="RAII handle for a persistent nook stage directory." alt="" coords="409,249,551,294"/>
-<area shape="poly" title=" " alt="" coords="566,272,640,270,717,262,809,243,899,219,1046,172,1051,171,901,224,810,249,718,267,640,275,566,277"/>
-<area shape="rect" href="../../d9/dea/classwstux_1_1gut_1_1details_1_1fq_1_1head.html" title="Thread&#45;safe directory writer and rotator for incoming queue items." alt="" coords="742,126,883,171"/>
-<area shape="poly" title=" " alt="" coords="565,263,641,249,680,238,716,223,756,198,787,173,792,171,759,202,719,228,681,243,642,254,566,268"/>
-<area shape="rect" title=" " alt="" coords="193,258,279,285"/>
-<area shape="poly" title=" " alt="" coords="294,269,411,271,406,272,295,274"/>
-<area shape="rect" title=" " alt="" coords="5,249,144,294"/>
-<area shape="poly" title=" " alt="" coords="159,269,195,271,190,272,159,274"/>
-<area shape="rect" title=" " alt="" coords="389,6,571,51"/>
-<area shape="poly" title=" " alt="" coords="586,24,600,23,659,20,718,23,804,41,869,62,932,86,1015,116,1041,126,1035,126,1013,121,931,91,867,67,802,46,717,29,659,26,600,29,587,29"/>
-<area shape="poly" title=" " alt="" coords="586,49,653,68,719,92,780,126,774,126,717,97,651,73,586,54"/>
-<area shape="poly" title=" " alt="" coords="899,146,1040,148,1035,149,899,151"/>
-<area shape="rect" title=" " alt="" coords="434,95,526,123"/>
-<area shape="poly" title=" " alt="" coords="541,113,744,140,739,141,541,119"/>
-<area shape="rect" href="../../dc/d87/classwstux_1_1gut_1_1details_1_1intrusive__ptr.html" title=" " alt="" coords="384,165,576,210"/>
-<area shape="poly" title=" " alt="" coords="591,192,654,191,717,183,760,172,765,171,718,188,654,196,591,197"/>
+<area shape="rect" title="Write&#45;only queue stage managing item creation and atomic ingestion." alt="" coords="659,126,800,171"/>
+<area shape="rect" href="../../d4/dbf/classwstux_1_1gut_1_1details_1_1directory.html" title="RAII handle for a persistent nook stage directory." alt="" coords="30,6,172,51"/>
+<area shape="poly" title=" " alt="" coords="186,24,221,23,280,20,339,23,425,41,490,62,553,86,636,116,662,126,656,126,634,121,552,91,488,67,423,46,338,29,280,26,221,29,188,29"/>
+<area shape="rect" href="../../d9/dea/classwstux_1_1gut_1_1details_1_1fq_1_1head.html" title="Thread&#45;safe directory writer and rotator for incoming queue items." alt="" coords="363,126,504,171"/>
+<area shape="poly" title=" " alt="" coords="186,44,262,64,340,92,401,126,395,126,338,97,261,69,187,49"/>
+<area shape="rect" title=" " alt="" coords="10,249,192,294"/>
+<area shape="poly" title=" " alt="" coords="207,272,272,269,338,262,430,243,520,219,667,172,672,171,522,224,431,249,339,267,272,275,207,277"/>
+<area shape="poly" title=" " alt="" coords="206,260,273,246,337,223,377,198,408,173,413,170,380,202,340,228,274,252,207,265"/>
+<area shape="poly" title=" " alt="" coords="520,146,661,148,656,149,520,151"/>
+<area shape="rect" title=" " alt="" coords="55,95,147,123"/>
+<area shape="poly" title=" " alt="" coords="162,113,364,138,361,142,162,119"/>
+<area shape="rect" href="../../dc/d87/classwstux_1_1gut_1_1details_1_1intrusive__ptr.html" title=" " alt="" coords="5,165,197,210"/>
+<area shape="poly" title=" " alt="" coords="212,192,275,191,338,183,386,171,381,172,339,188,275,196,212,197"/>
 </map>
 <center><span class="legend">[<a target="top" href="../../graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a8a1a113f1700dfbc2b52cd4da59b79f1" id="r_a8a1a113f1700dfbc2b52cd4da59b79f1"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8a1a113f1700dfbc2b52cd4da59b79f1">sink_queue</a> (const std::string_view &amp;nook_dir, std::pmr::synchronized_pool_resource &amp;dir_pool, const <a class="el" href="../../d1/d0e/structwstux_1_1gut_1_1logging__handler.html#a9e6dc47b8f2e182dc3cc1ae3b2b62806">logging_handler::ptr</a> &amp;p_logger, const std::function&lt; bool()&gt; &amp;is_stop_fn)</td></tr>
-<tr class="memdesc:a8a1a113f1700dfbc2b52cd4da59b79f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a write-only queue stage bound to nook_dir.  <br /></td></tr>
-<tr class="memitem:ae21f222d1bc1df2be7958586ef20c952" id="r_ae21f222d1bc1df2be7958586ef20c952"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae21f222d1bc1df2be7958586ef20c952">~sink_queue</a> ()</td></tr>
-<tr class="memdesc:ae21f222d1bc1df2be7958586ef20c952"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closes the underlying directory descriptor and releases head resources.  <br /></td></tr>
+<tr class="memitem:a898bfd03aac2322345bcd486ff0cc563" id="r_a898bfd03aac2322345bcd486ff0cc563"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a898bfd03aac2322345bcd486ff0cc563">sink_queue</a> (const std::string_view &amp;nook_dir, std::pmr::synchronized_pool_resource &amp;dir_pool, std::pmr::memory_resource *p_mem_res, const <a class="el" href="../../d1/d0e/structwstux_1_1gut_1_1logging__handler.html#a9e6dc47b8f2e182dc3cc1ae3b2b62806">logging_handler::ptr</a> &amp;p_logger, const std::function&lt; bool()&gt; &amp;is_stop_fn)</td></tr>
+<tr class="memdesc:a898bfd03aac2322345bcd486ff0cc563"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a write-only queue stage bound to nook_dir.  <br /></td></tr>
+<tr class="memitem:a10efe7deaba5e9d3937a7e3cdc03b69c" id="r_a10efe7deaba5e9d3937a7e3cdc03b69c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a10efe7deaba5e9d3937a7e3cdc03b69c">~sink_queue</a> () noexcept</td></tr>
+<tr class="memdesc:a10efe7deaba5e9d3937a7e3cdc03b69c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closes the underlying directory descriptor and releases head resources.  <br /></td></tr>
+<tr class="memitem:ae96c5c6e56295c1cb5ececca963cae6d" id="r_ae96c5c6e56295c1cb5ececca963cae6d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae96c5c6e56295c1cb5ececca963cae6d">sink_queue</a> (const sink_queue &amp;)=delete</td></tr>
+<tr class="memitem:a8f4bbb18630830ec01f374deeee140ef" id="r_a8f4bbb18630830ec01f374deeee140ef"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a898bfd03aac2322345bcd486ff0cc563">sink_queue</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8f4bbb18630830ec01f374deeee140ef">operator=</a> (const <a class="el" href="#a898bfd03aac2322345bcd486ff0cc563">sink_queue</a> &amp;)=delete</td></tr>
+<tr class="memitem:afb70daa35154d4e4289c4a1e28404e5b" id="r_afb70daa35154d4e4289c4a1e28404e5b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afb70daa35154d4e4289c4a1e28404e5b">sink_queue</a> (sink_queue &amp;&amp;)=delete</td></tr>
+<tr class="memitem:aa352a284744aff19f255e6a573ce9683" id="r_aa352a284744aff19f255e6a573ce9683"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a898bfd03aac2322345bcd486ff0cc563">sink_queue</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa352a284744aff19f255e6a573ce9683">operator=</a> (<a class="el" href="#a898bfd03aac2322345bcd486ff0cc563">sink_queue</a> &amp;&amp;)=delete</td></tr>
 <tr class="memitem:ab303d73e5b8146d30330d9610482de96" id="r_ab303d73e5b8146d30330d9610482de96"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab303d73e5b8146d30330d9610482de96">create_item</a> (<a class="el" href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html">entry</a> &amp;e, const std::string_view &amp;name=std::string_view())</td></tr>
 <tr class="memdesc:ab303d73e5b8146d30330d9610482de96"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a new empty, exclusively locked file inside the active directory.  <br /></td></tr>
 <tr class="memitem:a0eb5d32b089ac1ca5572405092719d15" id="r_a0eb5d32b089ac1ca5572405092719d15"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0eb5d32b089ac1ca5572405092719d15">open</a> ()</td></tr>
@@ -148,8 +148,8 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/d38/queue_8h_source.html#l00054">54</a> of file <a class="el" href="../../d8/d38/queue_8h_source.html">queue.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a8a1a113f1700dfbc2b52cd4da59b79f1" name="a8a1a113f1700dfbc2b52cd4da59b79f1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8a1a113f1700dfbc2b52cd4da59b79f1">&#9670;&#160;</a></span>sink_queue()</h2>
+<a id="a898bfd03aac2322345bcd486ff0cc563" name="a898bfd03aac2322345bcd486ff0cc563"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a898bfd03aac2322345bcd486ff0cc563">&#9670;&#160;</a></span>sink_queue() <span class="overload">[1/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -163,6 +163,11 @@ Private Attributes</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">std::pmr::synchronized_pool_resource &amp;</td>          <td class="paramname"><span class="paramname"><em>dir_pool</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::pmr::memory_resource *</td>          <td class="paramname"><span class="paramname"><em>p_mem_res</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -181,28 +186,33 @@ Private Attributes</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">nook_dir</td><td>- absolute path to the target stage directory. </td></tr>
+    <tr><td class="paramname">dir_pool</td><td>- synchronized pool resource used to allocate <a class="el" href="../../d4/d53/classwstux_1_1gut_1_1details_1_1tmp__dir.html" title="RAII handle representing a rotated temporary subdirectory inside a queue stage.">tmp_dir</a> instances. </td></tr>
+    <tr><td class="paramname">p_mem_res</td><td>- upstream memory resource backing internal pools. </td></tr>
     <tr><td class="paramname">p_logger</td><td>- the logging handler pointer. </td></tr>
     <tr><td class="paramname">is_stop_fn</td><td>- a functor for interrupting operations when an application shuts down. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d31/queue_8cpp_source.html#l00098">98</a> of file <a class="el" href="../../dc/d31/queue_8cpp_source.html">queue.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  100</span>    : <a class="code hl_variable" href="#a8754382fd2722da8afcfff8c85736a69">m_nook_dir</a>(nook_dir)</div>
-<div class="line"><span class="lineno">  101</span>    , <a class="code hl_variable" href="#a64e7dd91075bb1f7a9ec90882ec49f67">m_p_logger</a>(p_logger)</div>
-<div class="line"><span class="lineno">  102</span>    , <a class="code hl_variable" href="#a82a0c98b8cc26fdbdff9eb29875be5b2">m_queue_head</a>(<a class="code hl_variable" href="#a8754382fd2722da8afcfff8c85736a69">m_nook_dir</a>, dir_pool, <a class="code hl_variable" href="#a64e7dd91075bb1f7a9ec90882ec49f67">m_p_logger</a>, is_stop_fn)</div>
-<div class="line"><span class="lineno">  103</span>{}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1sink__queue_html_a64e7dd91075bb1f7a9ec90882ec49f67"><div class="ttname"><a href="#a64e7dd91075bb1f7a9ec90882ec49f67">wstux::gut::details::fq::sink_queue::m_p_logger</a></div><div class="ttdeci">const logging_handler::ptr &amp; m_p_logger</div><div class="ttdef"><b>Definition</b> <a href="../../d8/d38/queue_8h_source.html#l00084">queue.h:84</a></div></div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1sink__queue_html_a82a0c98b8cc26fdbdff9eb29875be5b2"><div class="ttname"><a href="#a82a0c98b8cc26fdbdff9eb29875be5b2">wstux::gut::details::fq::sink_queue::m_queue_head</a></div><div class="ttdeci">head m_queue_head</div><div class="ttdef"><b>Definition</b> <a href="../../d8/d38/queue_8h_source.html#l00086">queue.h:86</a></div></div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1sink__queue_html_a8754382fd2722da8afcfff8c85736a69"><div class="ttname"><a href="#a8754382fd2722da8afcfff8c85736a69">wstux::gut::details::fq::sink_queue::m_nook_dir</a></div><div class="ttdeci">directory m_nook_dir</div><div class="ttdef"><b>Definition</b> <a href="../../d8/d38/queue_8h_source.html#l00083">queue.h:83</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../dc/d31/queue_8cpp_source.html#l00113">113</a> of file <a class="el" href="../../dc/d31/queue_8cpp_source.html">queue.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  116</span>    : <a class="code hl_variable" href="#a8754382fd2722da8afcfff8c85736a69">m_nook_dir</a>(nook_dir, p_mem_res)</div>
+<div class="line"><span class="lineno">  117</span>    , <a class="code hl_variable" href="#a64e7dd91075bb1f7a9ec90882ec49f67">m_p_logger</a>(p_logger)</div>
+<div class="line"><span class="lineno">  118</span>    , <a class="code hl_variable" href="#a82a0c98b8cc26fdbdff9eb29875be5b2">m_queue_head</a>(<a class="code hl_variable" href="#a8754382fd2722da8afcfff8c85736a69">m_nook_dir</a>, dir_pool, <a class="code hl_variable" href="#a64e7dd91075bb1f7a9ec90882ec49f67">m_p_logger</a>, is_stop_fn)</div>
+<div class="line"><span class="lineno">  119</span>{}</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1sink__queue_html_a64e7dd91075bb1f7a9ec90882ec49f67"><div class="ttname"><a href="#a64e7dd91075bb1f7a9ec90882ec49f67">wstux::gut::details::fq::sink_queue::m_p_logger</a></div><div class="ttdeci">const logging_handler::ptr &amp; m_p_logger</div><div class="ttdef"><b>Definition</b> <a href="../../d8/d38/queue_8h_source.html#l00092">queue.h:92</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1sink__queue_html_a82a0c98b8cc26fdbdff9eb29875be5b2"><div class="ttname"><a href="#a82a0c98b8cc26fdbdff9eb29875be5b2">wstux::gut::details::fq::sink_queue::m_queue_head</a></div><div class="ttdeci">head m_queue_head</div><div class="ttdef"><b>Definition</b> <a href="../../d8/d38/queue_8h_source.html#l00094">queue.h:94</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1sink__queue_html_a8754382fd2722da8afcfff8c85736a69"><div class="ttname"><a href="#a8754382fd2722da8afcfff8c85736a69">wstux::gut::details::fq::sink_queue::m_nook_dir</a></div><div class="ttdeci">directory m_nook_dir</div><div class="ttdef"><b>Definition</b> <a href="../../d8/d38/queue_8h_source.html#l00091">queue.h:91</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="ae21f222d1bc1df2be7958586ef20c952" name="ae21f222d1bc1df2be7958586ef20c952"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae21f222d1bc1df2be7958586ef20c952">&#9670;&#160;</a></span>~sink_queue()</h2>
+<a id="a10efe7deaba5e9d3937a7e3cdc03b69c" name="a10efe7deaba5e9d3937a7e3cdc03b69c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10efe7deaba5e9d3937a7e3cdc03b69c">&#9670;&#160;</a></span>~sink_queue()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">wstux::gut::details::fq::sink_queue::~sink_queue </td>
@@ -211,17 +221,72 @@ Private Attributes</h2></td></tr>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Closes the underlying directory descriptor and releases head resources. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d31/queue_8cpp_source.html#l00105">105</a> of file <a class="el" href="../../dc/d31/queue_8cpp_source.html">queue.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  106</span>{</div>
-<div class="line"><span class="lineno">  107</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a8754382fd2722da8afcfff8c85736a69">m_nook_dir</a>.is_open()) {</div>
-<div class="line"><span class="lineno">  108</span>        <a class="code hl_variable" href="#a8754382fd2722da8afcfff8c85736a69">m_nook_dir</a>.unlock();</div>
-<div class="line"><span class="lineno">  109</span>    }</div>
-<div class="line"><span class="lineno">  110</span>}</div>
+<p class="definition">Definition at line <a class="el" href="../../dc/d31/queue_8cpp_source.html#l00121">121</a> of file <a class="el" href="../../dc/d31/queue_8cpp_source.html">queue.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  122</span>{</div>
+<div class="line"><span class="lineno">  123</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a8754382fd2722da8afcfff8c85736a69">m_nook_dir</a>.is_open()) {</div>
+<div class="line"><span class="lineno">  124</span>        <a class="code hl_variable" href="#a8754382fd2722da8afcfff8c85736a69">m_nook_dir</a>.unlock();</div>
+<div class="line"><span class="lineno">  125</span>    }</div>
+<div class="line"><span class="lineno">  126</span>}</div>
 </div><!-- fragment -->
+</div>
+</div>
+<a id="ae96c5c6e56295c1cb5ececca963cae6d" name="ae96c5c6e56295c1cb5ececca963cae6d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae96c5c6e56295c1cb5ececca963cae6d">&#9670;&#160;</a></span>sink_queue() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">wstux::gut::details::fq::sink_queue::sink_queue </td>
+          <td>(</td>
+          <td class="paramtype">const sink_queue &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afb70daa35154d4e4289c4a1e28404e5b" name="afb70daa35154d4e4289c4a1e28404e5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb70daa35154d4e4289c4a1e28404e5b">&#9670;&#160;</a></span>sink_queue() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">wstux::gut::details::fq::sink_queue::sink_queue </td>
+          <td>(</td>
+          <td class="paramtype">sink_queue &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
@@ -230,6 +295,9 @@ Private Attributes</h2></td></tr>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">bool wstux::gut::details::fq::sink_queue::create_item </td>
@@ -242,6 +310,11 @@ Private Attributes</h2></td></tr>
           <td class="paramtype">const std::string_view &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span><span class="paramdefsep"> = </span><span class="paramdefval">std::string_view()</span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Creates a new empty, exclusively locked file inside the active directory. </p>
@@ -254,11 +327,11 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if the file was created and locked; false on error or shutdown. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d31/queue_8cpp_source.html#l00112">112</a> of file <a class="el" href="../../dc/d31/queue_8cpp_source.html">queue.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  113</span>{</div>
-<div class="line"><span class="lineno">  114</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="../../d5/dd9/namespacewstux_1_1gut_1_1details_1_1fq_1_1anonymous__namespace_02queue_8cpp_03.html#a7e125daab4b4eb32daf587d4f754cfa9">create_queue_item</a>(e, name, <a class="code hl_variable" href="#a82a0c98b8cc26fdbdff9eb29875be5b2">m_queue_head</a>);</div>
-<div class="line"><span class="lineno">  115</span>}</div>
-<div class="ttc" id="anamespacewstux_1_1gut_1_1details_1_1fq_1_1anonymous__namespace_02queue_8cpp_03_html_a7e125daab4b4eb32daf587d4f754cfa9"><div class="ttname"><a href="../../d5/dd9/namespacewstux_1_1gut_1_1details_1_1fq_1_1anonymous__namespace_02queue_8cpp_03.html#a7e125daab4b4eb32daf587d4f754cfa9">wstux::gut::details::fq::anonymous_namespace{queue.cpp}::create_queue_item</a></div><div class="ttdeci">bool create_queue_item(entry &amp;e, const std::string_view &amp;name, head &amp;queue_head)</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d31/queue_8cpp_source.html#l00040">queue.cpp:40</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../dc/d31/queue_8cpp_source.html#l00128">128</a> of file <a class="el" href="../../dc/d31/queue_8cpp_source.html">queue.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  129</span>{</div>
+<div class="line"><span class="lineno">  130</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="../../d5/dd9/namespacewstux_1_1gut_1_1details_1_1fq_1_1anonymous__namespace_02queue_8cpp_03.html#a7e125daab4b4eb32daf587d4f754cfa9">create_queue_item</a>(e, name, <a class="code hl_variable" href="#a82a0c98b8cc26fdbdff9eb29875be5b2">m_queue_head</a>);</div>
+<div class="line"><span class="lineno">  131</span>}</div>
+<div class="ttc" id="anamespacewstux_1_1gut_1_1details_1_1fq_1_1anonymous__namespace_02queue_8cpp_03_html_a7e125daab4b4eb32daf587d4f754cfa9"><div class="ttname"><a href="../../d5/dd9/namespacewstux_1_1gut_1_1details_1_1fq_1_1anonymous__namespace_02queue_8cpp_03.html#a7e125daab4b4eb32daf587d4f754cfa9">wstux::gut::details::fq::anonymous_namespace{queue.cpp}::create_queue_item</a></div><div class="ttdeci">bool create_queue_item(entry &amp;e, const std::string_view &amp;name, head &amp;queue_head)</div><div class="ttdoc">Obtains the current active subdirectory from queue_head and creates a new locked entry inside it.</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d31/queue_8cpp_source.html#l00044">queue.cpp:44</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -267,6 +340,9 @@ Private Attributes</h2></td></tr>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">bool wstux::gut::details::fq::sink_queue::open </td>
@@ -275,17 +351,72 @@ Private Attributes</h2></td></tr>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Opens or creates the root stage directory and initializes its writing head. </p>
 <dl class="section return"><dt>Returns</dt><dd>true if the directory and head are ready for writes; false on error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d31/queue_8cpp_source.html#l00117">117</a> of file <a class="el" href="../../dc/d31/queue_8cpp_source.html">queue.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  118</span>{</div>
-<div class="line"><span class="lineno">  119</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="../../d5/dd9/namespacewstux_1_1gut_1_1details_1_1fq_1_1anonymous__namespace_02queue_8cpp_03.html#ae7e0517f20c8c3f92d16e0deee88c6ac">open_queue</a>(<a class="code hl_variable" href="#a8754382fd2722da8afcfff8c85736a69">m_nook_dir</a>, <a class="code hl_variable" href="#a64e7dd91075bb1f7a9ec90882ec49f67">m_p_logger</a>);</div>
-<div class="line"><span class="lineno">  120</span>}</div>
-<div class="ttc" id="anamespacewstux_1_1gut_1_1details_1_1fq_1_1anonymous__namespace_02queue_8cpp_03_html_ae7e0517f20c8c3f92d16e0deee88c6ac"><div class="ttname"><a href="../../d5/dd9/namespacewstux_1_1gut_1_1details_1_1fq_1_1anonymous__namespace_02queue_8cpp_03.html#ae7e0517f20c8c3f92d16e0deee88c6ac">wstux::gut::details::fq::anonymous_namespace{queue.cpp}::open_queue</a></div><div class="ttdeci">bool open_queue(directory &amp;nook_dir, const logging_handler::ptr &amp;p_logger)</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d31/queue_8cpp_source.html#l00061">queue.cpp:61</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../dc/d31/queue_8cpp_source.html#l00133">133</a> of file <a class="el" href="../../dc/d31/queue_8cpp_source.html">queue.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  134</span>{</div>
+<div class="line"><span class="lineno">  135</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="../../d5/dd9/namespacewstux_1_1gut_1_1details_1_1fq_1_1anonymous__namespace_02queue_8cpp_03.html#ac2f23f96097b36c9c0742e9236a0ddf4">open_queue</a>(<a class="code hl_variable" href="#a8754382fd2722da8afcfff8c85736a69">m_nook_dir</a>, <a class="code hl_variable" href="#a64e7dd91075bb1f7a9ec90882ec49f67">m_p_logger</a>);</div>
+<div class="line"><span class="lineno">  136</span>}</div>
+<div class="ttc" id="anamespacewstux_1_1gut_1_1details_1_1fq_1_1anonymous__namespace_02queue_8cpp_03_html_ac2f23f96097b36c9c0742e9236a0ddf4"><div class="ttname"><a href="../../d5/dd9/namespacewstux_1_1gut_1_1details_1_1fq_1_1anonymous__namespace_02queue_8cpp_03.html#ac2f23f96097b36c9c0742e9236a0ddf4">wstux::gut::details::fq::anonymous_namespace{queue.cpp}::open_queue</a></div><div class="ttdeci">bool open_queue(directory &amp;nook_dir, const logging_handler::ptr &amp;p_logger) noexcept</div><div class="ttdoc">Opens (or creates) nook_dir and acquires a shared advisory lock to mark the stage directory as active...</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d31/queue_8cpp_source.html#l00072">queue.cpp:72</a></div></div>
 </div><!-- fragment -->
+</div>
+</div>
+<a id="a8f4bbb18630830ec01f374deeee140ef" name="a8f4bbb18630830ec01f374deeee140ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f4bbb18630830ec01f374deeee140ef">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a898bfd03aac2322345bcd486ff0cc563">sink_queue</a> &amp; wstux::gut::details::fq::sink_queue::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#a898bfd03aac2322345bcd486ff0cc563">sink_queue</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa352a284744aff19f255e6a573ce9683" name="aa352a284744aff19f255e6a573ce9683"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa352a284744aff19f255e6a573ce9683">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a898bfd03aac2322345bcd486ff0cc563">sink_queue</a> &amp; wstux::gut::details::fq::sink_queue::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a898bfd03aac2322345bcd486ff0cc563">sink_queue</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
 </div>
 </div>
 <a id="ab655d38af4a58a725565f89407428b43" name="ab655d38af4a58a725565f89407428b43"></a>
@@ -293,6 +424,9 @@ Private Attributes</h2></td></tr>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">bool wstux::gut::details::fq::sink_queue::push_item </td>
@@ -301,6 +435,11 @@ Private Attributes</h2></td></tr>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Atomically moves an existing entry from another stage into this queue. </p>
@@ -313,11 +452,11 @@ Private Attributes</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>true if the item was successfully moved; false on error.</dd></dl>
 <p>Uses ::renameat() to transfer the underlying file into the current active directory of m_queue_head and updates the entry's parent directory reference. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d31/queue_8cpp_source.html#l00127">127</a> of file <a class="el" href="../../dc/d31/queue_8cpp_source.html">queue.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  128</span>{</div>
-<div class="line"><span class="lineno">  129</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="../../d5/dd9/namespacewstux_1_1gut_1_1details_1_1fq_1_1anonymous__namespace_02queue_8cpp_03.html#a321e3e965d57481297362a6bb8e97fd5">push_queue_item</a>(e, <a class="code hl_variable" href="#a82a0c98b8cc26fdbdff9eb29875be5b2">m_queue_head</a>);</div>
-<div class="line"><span class="lineno">  130</span>}</div>
-<div class="ttc" id="anamespacewstux_1_1gut_1_1details_1_1fq_1_1anonymous__namespace_02queue_8cpp_03_html_a321e3e965d57481297362a6bb8e97fd5"><div class="ttname"><a href="../../d5/dd9/namespacewstux_1_1gut_1_1details_1_1fq_1_1anonymous__namespace_02queue_8cpp_03.html#a321e3e965d57481297362a6bb8e97fd5">wstux::gut::details::fq::anonymous_namespace{queue.cpp}::push_queue_item</a></div><div class="ttdeci">bool push_queue_item(entry &amp;e, head &amp;queue_head)</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d31/queue_8cpp_source.html#l00076">queue.cpp:76</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../dc/d31/queue_8cpp_source.html#l00143">143</a> of file <a class="el" href="../../dc/d31/queue_8cpp_source.html">queue.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  144</span>{</div>
+<div class="line"><span class="lineno">  145</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="../../d5/dd9/namespacewstux_1_1gut_1_1details_1_1fq_1_1anonymous__namespace_02queue_8cpp_03.html#a321e3e965d57481297362a6bb8e97fd5">push_queue_item</a>(e, <a class="code hl_variable" href="#a82a0c98b8cc26fdbdff9eb29875be5b2">m_queue_head</a>);</div>
+<div class="line"><span class="lineno">  146</span>}</div>
+<div class="ttc" id="anamespacewstux_1_1gut_1_1details_1_1fq_1_1anonymous__namespace_02queue_8cpp_03_html_a321e3e965d57481297362a6bb8e97fd5"><div class="ttname"><a href="../../d5/dd9/namespacewstux_1_1gut_1_1details_1_1fq_1_1anonymous__namespace_02queue_8cpp_03.html#a321e3e965d57481297362a6bb8e97fd5">wstux::gut::details::fq::anonymous_namespace{queue.cpp}::push_queue_item</a></div><div class="ttdeci">bool push_queue_item(entry &amp;e, head &amp;queue_head)</div><div class="ttdoc">Atomically moves entry into the active directory of queue_head, forcing a directory rotation and retr...</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d31/queue_8cpp_source.html#l00091">queue.cpp:91</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -342,7 +481,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d38/queue_8h_source.html#l00083">83</a> of file <a class="el" href="../../d8/d38/queue_8h_source.html">queue.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d38/queue_8h_source.html#l00091">91</a> of file <a class="el" href="../../d8/d38/queue_8h_source.html">queue.h</a>.</p>
 
 </div>
 </div>
@@ -366,7 +505,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d38/queue_8h_source.html#l00084">84</a> of file <a class="el" href="../../d8/d38/queue_8h_source.html">queue.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d38/queue_8h_source.html#l00092">92</a> of file <a class="el" href="../../d8/d38/queue_8h_source.html">queue.h</a>.</p>
 
 </div>
 </div>
@@ -390,7 +529,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d38/queue_8h_source.html#l00086">86</a> of file <a class="el" href="../../d8/d38/queue_8h_source.html">queue.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d38/queue_8h_source.html#l00094">94</a> of file <a class="el" href="../../d8/d38/queue_8h_source.html">queue.h</a>.</p>
 
 </div>
 </div>

@@ -95,19 +95,28 @@ $(function(){initNavTree('d8/dc0/namespacewstux_1_1gut_1_1anonymous__namespace_0
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:ae9df27de06f71efa0cd1f1fe57201963" id="r_ae9df27de06f71efa0cd1f1fe57201963"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae9df27de06f71efa0cd1f1fe57201963">create_queue_dir</a> (const std::filesystem::path &amp;path, const <a class="el" href="../../d1/d0e/structwstux_1_1gut_1_1logging__handler.html#a9e6dc47b8f2e182dc3cc1ae3b2b62806">logging_handler::ptr</a> &amp;p_logger)</td></tr>
+<tr class="memitem:ae467657cc27a46f099e47a5d7057a08e" id="r_ae467657cc27a46f099e47a5d7057a08e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae467657cc27a46f099e47a5d7057a08e">create_queue_dir</a> (std::string_view path, mode_t mode, const <a class="el" href="../../d1/d0e/structwstux_1_1gut_1_1logging__handler.html#a9e6dc47b8f2e182dc3cc1ae3b2b62806">logging_handler::ptr</a> &amp;p_logger) noexcept</td></tr>
+<tr class="memdesc:ae467657cc27a46f099e47a5d7057a08e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Recursively creates path and applies mode permissions via POSIX syscalls without dynamic memory allocations.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="ae9df27de06f71efa0cd1f1fe57201963" name="ae9df27de06f71efa0cd1f1fe57201963"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae9df27de06f71efa0cd1f1fe57201963">&#9670;&#160;</a></span>create_queue_dir()</h2>
+<a id="ae467657cc27a46f099e47a5d7057a08e" name="ae467657cc27a46f099e47a5d7057a08e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae467657cc27a46f099e47a5d7057a08e">&#9670;&#160;</a></span>create_queue_dir()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">bool wstux::gut::anonymous_namespace{filequeue.cpp}::create_queue_dir </td>
           <td>(</td>
-          <td class="paramtype">const std::filesystem::path &amp;</td>          <td class="paramname"><span class="paramname"><em>path</em></span>, </td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>path</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">mode_t</td>          <td class="paramname"><span class="paramname"><em>mode</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -115,26 +124,54 @@ Functions</h2></td></tr>
           <td class="paramtype">const <a class="el" href="../../d1/d0e/structwstux_1_1gut_1_1logging__handler.html#a9e6dc47b8f2e182dc3cc1ae3b2b62806">logging_handler::ptr</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>p_logger</em></span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d6d/filequeue_8cpp_source.html#l00038">38</a> of file <a class="el" href="../../dc/d6d/filequeue_8cpp_source.html">filequeue.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   39</span>{</div>
-<div class="line"><span class="lineno">   40</span>    <span class="keyword">namespace </span>fs = std::filesystem;</div>
-<div class="line"><span class="lineno">   41</span> </div>
-<div class="line"><span class="lineno">   42</span>    std::error_code error;</div>
-<div class="line"><span class="lineno">   43</span>    fs::create_directories(path, error);</div>
-<div class="line"><span class="lineno">   44</span>    <span class="keywordflow">if</span> (error) {</div>
-<div class="line"><span class="lineno">   45</span>        <a class="code hl_define" href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a>(p_logger, <span class="stringliteral">&quot;Failed to create filequeue directory %s&quot;</span>, path.c_str());</div>
-<div class="line"><span class="lineno">   46</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">   47</span>    }</div>
-<div class="line"><span class="lineno">   48</span>    fs::perms perms = fs::perms::owner_all | fs::perms::group_all | fs::perms::others_read;</div>
-<div class="line"><span class="lineno">   49</span>    fs::permissions(path, perms, error);</div>
-<div class="line"><span class="lineno">   50</span>    <span class="keywordflow">if</span> (error) {</div>
-<div class="line"><span class="lineno">   51</span>        <a class="code hl_define" href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a>(p_logger, <span class="stringliteral">&quot;Failed to set permissions for filequeue directory %s&quot;</span>, path.c_str());</div>
-<div class="line"><span class="lineno">   52</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">   53</span>    }</div>
-<div class="line"><span class="lineno">   54</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno">   55</span>}</div>
+<p>Recursively creates path and applies mode permissions via POSIX syscalls without dynamic memory allocations. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d6d/filequeue_8cpp_source.html#l00043">43</a> of file <a class="el" href="../../dc/d6d/filequeue_8cpp_source.html">filequeue.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   44</span>{</div>
+<div class="line"><span class="lineno">   45</span>    <span class="keywordflow">if</span> (path.empty() || path.size() &gt;= PATH_MAX) {</div>
+<div class="line"><span class="lineno">   46</span>        <a class="code hl_define" href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a>(p_logger, <span class="stringliteral">&quot;Invalid stage queue directory path length&quot;</span>);</div>
+<div class="line"><span class="lineno">   47</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">   48</span>    }</div>
+<div class="line"><span class="lineno">   49</span> </div>
+<div class="line"><span class="lineno">   50</span>    <span class="keywordtype">char</span> buf[PATH_MAX];</div>
+<div class="line"><span class="lineno">   51</span>    std::memcpy(buf, path.data(), path.size());</div>
+<div class="line"><span class="lineno">   52</span>    buf[path.size()] = <span class="charliteral">&#39;\0&#39;</span>;</div>
+<div class="line"><span class="lineno">   53</span> </div>
+<div class="line"><span class="lineno">   54</span>    <span class="comment">// Strip trailing slashes (except root &quot;/&quot;)</span></div>
+<div class="line"><span class="lineno">   55</span>    <span class="keywordtype">size_t</span> len = path.size();</div>
+<div class="line"><span class="lineno">   56</span>    <span class="keywordflow">while</span> (len &gt; 1 &amp;&amp; buf[len - 1] == <span class="charliteral">&#39;/&#39;</span>) {</div>
+<div class="line"><span class="lineno">   57</span>        buf[--len] = <span class="charliteral">&#39;\0&#39;</span>;</div>
+<div class="line"><span class="lineno">   58</span>    }</div>
+<div class="line"><span class="lineno">   59</span> </div>
+<div class="line"><span class="lineno">   60</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 1; i &lt; len; ++i) {</div>
+<div class="line"><span class="lineno">   61</span>        <span class="keywordflow">if</span> (buf[i] == <span class="charliteral">&#39;/&#39;</span>) {</div>
+<div class="line"><span class="lineno">   62</span>            buf[i] = <span class="charliteral">&#39;\0&#39;</span>;</div>
+<div class="line"><span class="lineno">   63</span>            <span class="keywordflow">if</span> (::mkdir(buf, mode) != 0 &amp;&amp; errno != EEXIST) {</div>
+<div class="line"><span class="lineno">   64</span>                <a class="code hl_define" href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a>(p_logger, <span class="stringliteral">&quot;Failed to create intermediate directory %s (errno=%d)&quot;</span>, buf, errno);</div>
+<div class="line"><span class="lineno">   65</span>                <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">   66</span>            }</div>
+<div class="line"><span class="lineno">   67</span>            buf[i] = <span class="charliteral">&#39;/&#39;</span>;</div>
+<div class="line"><span class="lineno">   68</span>        }</div>
+<div class="line"><span class="lineno">   69</span>    }</div>
+<div class="line"><span class="lineno">   70</span> </div>
+<div class="line"><span class="lineno">   71</span>    <span class="keywordflow">if</span> (::mkdir(buf, mode) != 0 &amp;&amp; errno != EEXIST) {</div>
+<div class="line"><span class="lineno">   72</span>        <a class="code hl_define" href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a>(p_logger, <span class="stringliteral">&quot;Failed to create stage queue directory %s (errno=%d)&quot;</span>, buf, errno);</div>
+<div class="line"><span class="lineno">   73</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">   74</span>    }</div>
+<div class="line"><span class="lineno">   75</span> </div>
+<div class="line"><span class="lineno">   76</span>    <span class="keywordflow">if</span> (::chmod(buf, mode) != 0) {</div>
+<div class="line"><span class="lineno">   77</span>        <a class="code hl_define" href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a>(p_logger, <span class="stringliteral">&quot;Failed to set permissions for stage queue directory %s (errno=%d)&quot;</span>, buf, errno);</div>
+<div class="line"><span class="lineno">   78</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">   79</span>    }</div>
+<div class="line"><span class="lineno">   80</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">   81</span>}</div>
 <div class="ttc" id="alogging_8h_html_ab0fdaff6e9b67df107f8749c356876ae"><div class="ttname"><a href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a></div><div class="ttdeci">#define GUT_LOG_ERROR(logger, ...)</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d77/logging_8h_source.html#l00090">logging.h:90</a></div></div>
 </div><!-- fragment -->
 </div>

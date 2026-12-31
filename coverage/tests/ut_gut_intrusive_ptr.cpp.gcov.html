@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-29 22:46:01</td>
+            <td class="headerValue">2026-12-31 17:54:17</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -219,8 +219,8 @@
 <span id="L140"><span class="lineNum">     140</span>                 :             :     static std::atomic&lt;int&gt; alive_count;</span>
 <span id="L141"><span class="lineNum">     141</span>                 :             : </span>
 <span id="L142"><span class="lineNum">     142</span>                 :             : private:</span>
-<span id="L143"><span class="lineNum">     143</span>                 :<span class="tlaGNC">       59129 :     friend void intrusive_ptr_add_ref(const object* p) noexcept { p-&gt;m_counter.add_ref(); }</span></span>
-<span id="L144"><span class="lineNum">     144</span>                 :<span class="tlaGNC">       56990 :     friend void intrusive_ptr_release(const object* p) noexcept { p-&gt;m_counter.release(p); }</span></span>
+<span id="L143"><span class="lineNum">     143</span>                 :<span class="tlaGNC">       63421 :     friend void intrusive_ptr_add_ref(const object* p) noexcept { p-&gt;m_counter.add_ref(); }</span></span>
+<span id="L144"><span class="lineNum">     144</span>                 :<span class="tlaGNC">       54523 :     friend void intrusive_ptr_release(const object* p) noexcept { p-&gt;m_counter.release(p); }</span></span>
 <span id="L145"><span class="lineNum">     145</span>                 :             : </span>
 <span id="L146"><span class="lineNum">     146</span>                 :             : private:</span>
 <span id="L147"><span class="lineNum">     147</span>                 :             :     gut::intrusive_ref_counter&lt;TAllocator&gt; m_counter;</span>
@@ -516,7 +516,7 @@
 <span class="lineNum">        </span> <span class="tlaUNC" title="Branch 4 was not taken"> - </span><span class="tlaUNC" title="Branch 5 was not taken"> - </span><span class="tlaUNC" title="Branch 6 was not taken"> - </span><span class="tlaUNC" title="Branch 7 was not taken"> - </span><span class="tlaUNC" title="Branch 8 was not taken"> - </span> 
 <span class="lineNum">        </span>             <span class="tlaUNC" title="Branch 9 was not taken"> - </span>]
 <span id="L314"><span class="lineNum">     314</span>                 :             : </span>
-<span id="L315"><span class="lineNum">     315</span>   [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span> :<span class="tlaGNC">           1 :     EXPECT_THROW(gut::allocate_intrusive&lt;custom_obj&gt;(alloc, 888, true, alloc), std::runtime_error);</span></span>
+<span id="L315"><span class="lineNum">     315</span>   [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span> :<span class="tlaGNC">           1 :     EXPECT_THROW(static_cast&lt;void&gt;(gut::allocate_intrusive&lt;custom_obj&gt;(alloc, 888, true, alloc)), std::runtime_error);</span></span>
 <span class="lineNum">        </span> <span class="tlaGBC" title="Branch 4 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 5 was not taken"> - </span><span class="tlaUNC" title="Branch 6 was not taken"> - </span><span class="tlaGBC" title="Branch 7 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 8 was not taken"> - </span> 
 <span class="lineNum">        </span> <span class="tlaGBC" title="Branch 9 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 10 was not taken"> - </span><span class="tlaUNC" title="Branch 11 was not taken"> - </span><span class="tlaUNC" title="Branch 12 was not taken"> - </span><span class="tlaUNC" title="Branch 13 was not taken"> - </span> 
 <span class="lineNum">        </span> <span class="tlaUNC" title="Branch 14 was not taken"> - </span><span class="tlaUNC" title="Branch 15 was not taken"> - </span><span class="tlaUNC" title="Branch 16 was not taken"> - </span><span class="tlaUNC" title="Branch 17 was not taken"> - </span><span class="tlaGBC" title="Branch 18 was taken 1 time"> + </span> 
@@ -566,12 +566,12 @@
 <span id="L341"><span class="lineNum">     341</span>                 :             : </span>
 <span id="L342"><span class="lineNum">     342</span>         [<span class="tlaGBC" title="Branch 0 was taken 8 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span>]:<span class="tlaGNC">           9 :     for (int i = 0; i &lt; num_threads; ++i) {</span></span>
 <span id="L343"><span class="lineNum">     343</span>         [<span class="tlaGBC" title="Branch 0 was taken 8 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">          16 :         threads.emplace_back([shared]() {</span></span>
-<span id="L344"><span class="lineNum">     344</span>         [<span class="tlaGBC" title="Branch 0 was taken 64986 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 8 times"> + </span>]:<span class="tlaGNC">       64994 :             for (int j = 0; j &lt; iterations; ++j) {</span></span>
-<span id="L345"><span class="lineNum">     345</span>                 :<span class="tlaGNC">       64986 :                 gut::intrusive_ptr&lt;object_dfl&gt; local_copy(shared);</span></span>
-<span id="L346"><span class="lineNum">     346</span>   [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 55454 times"> + </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span> :<span class="tlaGNC">       56096 :                 EXPECT_TRUE(local_copy-&gt;value == 12345);</span></span>
+<span id="L344"><span class="lineNum">     344</span>         [<span class="tlaGBC" title="Branch 0 was taken 68633 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 8 times"> + </span>]:<span class="tlaGNC">       68641 :             for (int j = 0; j &lt; iterations; ++j) {</span></span>
+<span id="L345"><span class="lineNum">     345</span>                 :<span class="tlaGNC">       68633 :                 gut::intrusive_ptr&lt;object_dfl&gt; local_copy(shared);</span></span>
+<span id="L346"><span class="lineNum">     346</span>   [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 55317 times"> + </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span> :<span class="tlaGNC">       63683 :                 EXPECT_TRUE(local_copy-&gt;value == 12345);</span></span>
 <span class="lineNum">        </span> <span class="tlaUNC" title="Branch 4 was not taken"> - </span><span class="tlaUNC" title="Branch 5 was not taken"> - </span><span class="tlaUNC" title="Branch 6 was not taken"> - </span><span class="tlaUNC" title="Branch 7 was not taken"> - </span><span class="tlaUNC" title="Branch 8 was not taken"> - </span> 
 <span class="lineNum">        </span>             <span class="tlaUNC" title="Branch 9 was not taken"> - </span>]
-<span id="L347"><span class="lineNum">     347</span>                 :<span class="tlaGNC">       56433 :             }</span></span>
+<span id="L347"><span class="lineNum">     347</span>                 :<span class="tlaGNC">       54518 :             }</span></span>
 <span id="L348"><span class="lineNum">     348</span>                 :<span class="tlaGNC">           8 :         });</span></span>
 <span id="L349"><span class="lineNum">     349</span>                 :             :     }</span>
 <span id="L350"><span class="lineNum">     350</span>                 :             : </span>

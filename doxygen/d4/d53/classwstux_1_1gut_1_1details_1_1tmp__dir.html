@@ -103,7 +103,7 @@ Collaboration diagram for wstux::gut::details::tmp_dir:</div>
 <div class="center"><img src="../../d6/d71/classwstux_1_1gut_1_1details_1_1tmp__dir__coll__graph.png" border="0" usemap="#awstux_1_1gut_1_1details_1_1tmp__dir_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="awstux_1_1gut_1_1details_1_1tmp__dir_coll__map" id="awstux_1_1gut_1_1details_1_1tmp__dir_coll__map">
 <area shape="rect" title="RAII handle representing a rotated temporary subdirectory inside a queue stage." alt="" coords="347,52,488,97"/>
-<area shape="rect" href="../../d3/dd1/classwstux_1_1gut_1_1details_1_1pmr_1_1intrusive__pmr__ref__counter.html" title=" " alt="" coords="24,5,178,67"/>
+<area shape="rect" href="../../d3/dd1/classwstux_1_1gut_1_1details_1_1pmr_1_1intrusive__pmr__ref__counter.html" title="Thread&#45;safe intrusive reference counter bound to a std::pmr::memory_resource." alt="" coords="24,5,178,67"/>
 <area shape="poly" title=" " alt="" coords="193,45,348,65,344,68,193,50"/>
 <area shape="rect" href="../../dc/d87/classwstux_1_1gut_1_1details_1_1intrusive__ptr.html" title=" " alt="" coords="5,91,197,136"/>
 <area shape="poly" title=" " alt="" coords="212,103,322,91,344,90,349,89,323,96,212,108"/>
@@ -112,24 +112,28 @@ Collaboration diagram for wstux::gut::details::tmp_dir:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
-<tr class="memitem:abb2812b623df37657b8314b85dbc6b31" id="r_abb2812b623df37657b8314b85dbc6b31"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abb2812b623df37657b8314b85dbc6b31">ptr</a> = <a class="el" href="../../dc/d87/classwstux_1_1gut_1_1details_1_1intrusive__ptr.html">intrusive_ptr</a>&lt;<a class="el" href="#a8756eacad0c545a2d94e6b2ccebb1d96">tmp_dir</a>&gt;</td></tr>
+<tr class="memitem:abb2812b623df37657b8314b85dbc6b31" id="r_abb2812b623df37657b8314b85dbc6b31"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abb2812b623df37657b8314b85dbc6b31">ptr</a> = <a class="el" href="../../dc/d87/classwstux_1_1gut_1_1details_1_1intrusive__ptr.html">intrusive_ptr</a>&lt;<a class="el" href="#afd6f81c2737af26c592cbe2988d645d8">tmp_dir</a>&gt;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a8756eacad0c545a2d94e6b2ccebb1d96" id="r_a8756eacad0c545a2d94e6b2ccebb1d96"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8756eacad0c545a2d94e6b2ccebb1d96">tmp_dir</a> (int parent_fd)</td></tr>
-<tr class="memdesc:a8756eacad0c545a2d94e6b2ccebb1d96"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a new temporary directory descriptor relative to a parent directory descriptor.  <br /></td></tr>
-<tr class="memitem:a36d294bb241629c979cda15d975d8015" id="r_a36d294bb241629c979cda15d975d8015"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a36d294bb241629c979cda15d975d8015">tmp_dir</a> (const <a class="el" href="#abb2812b623df37657b8314b85dbc6b31">ptr</a> &amp;p_parent)</td></tr>
-<tr class="memdesc:a36d294bb241629c979cda15d975d8015"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a new temporary directory descriptor relative to a managed parent directory.  <br /></td></tr>
-<tr class="memitem:a239502d434c788da8f6f7fece09f0636" id="r_a239502d434c788da8f6f7fece09f0636"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a239502d434c788da8f6f7fece09f0636">tmp_dir</a> (const std::string_view &amp;<a class="el" href="#ade5313be33f74d1ecbd533226d6c27fb">name</a>, int parent_fd)</td></tr>
-<tr class="memdesc:a239502d434c788da8f6f7fece09f0636"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a new temporary directory descriptor relative to a parent directory descriptor.  <br /></td></tr>
-<tr class="memitem:a9d9347f9e2f4ec435d4934adfc77efe5" id="r_a9d9347f9e2f4ec435d4934adfc77efe5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9d9347f9e2f4ec435d4934adfc77efe5">tmp_dir</a> (const std::string_view &amp;<a class="el" href="#ade5313be33f74d1ecbd533226d6c27fb">name</a>, const <a class="el" href="#abb2812b623df37657b8314b85dbc6b31">ptr</a> &amp;p_parent)</td></tr>
-<tr class="memdesc:a9d9347f9e2f4ec435d4934adfc77efe5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a new temporary directory descriptor relative to a managed parent directory.  <br /></td></tr>
-<tr class="memitem:a58d95a2331166015d2336a50758216a0" id="r_a58d95a2331166015d2336a50758216a0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a58d95a2331166015d2336a50758216a0">~tmp_dir</a> ()</td></tr>
-<tr class="memdesc:a58d95a2331166015d2336a50758216a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closes the underlying directory file descriptor if open and releases the parent reference.  <br /></td></tr>
+<tr class="memitem:afd6f81c2737af26c592cbe2988d645d8" id="r_afd6f81c2737af26c592cbe2988d645d8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afd6f81c2737af26c592cbe2988d645d8">tmp_dir</a> (int parent_fd) noexcept</td></tr>
+<tr class="memdesc:afd6f81c2737af26c592cbe2988d645d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a new temporary directory descriptor relative to a parent directory descriptor.  <br /></td></tr>
+<tr class="memitem:ae22fd2e3e1a42012fd59e60b853ade29" id="r_ae22fd2e3e1a42012fd59e60b853ade29"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae22fd2e3e1a42012fd59e60b853ade29">tmp_dir</a> (const <a class="el" href="#abb2812b623df37657b8314b85dbc6b31">ptr</a> &amp;p_parent) noexcept</td></tr>
+<tr class="memdesc:ae22fd2e3e1a42012fd59e60b853ade29"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a new temporary directory descriptor relative to a managed parent directory.  <br /></td></tr>
+<tr class="memitem:a581a82bc71cd79be980d172b483fa8c3" id="r_a581a82bc71cd79be980d172b483fa8c3"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a581a82bc71cd79be980d172b483fa8c3">tmp_dir</a> (const std::string_view &amp;<a class="el" href="#ade5313be33f74d1ecbd533226d6c27fb">name</a>, int parent_fd) noexcept</td></tr>
+<tr class="memdesc:a581a82bc71cd79be980d172b483fa8c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a new temporary directory descriptor relative to a parent directory descriptor.  <br /></td></tr>
+<tr class="memitem:a93918a0137a3a2790d0b8525c50d46ee" id="r_a93918a0137a3a2790d0b8525c50d46ee"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a93918a0137a3a2790d0b8525c50d46ee">tmp_dir</a> (const std::string_view &amp;<a class="el" href="#ade5313be33f74d1ecbd533226d6c27fb">name</a>, const <a class="el" href="#abb2812b623df37657b8314b85dbc6b31">ptr</a> &amp;p_parent) noexcept</td></tr>
+<tr class="memdesc:a93918a0137a3a2790d0b8525c50d46ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a new temporary directory descriptor relative to a managed parent directory.  <br /></td></tr>
+<tr class="memitem:a0f2af8173ef35f8958e766820d58031c" id="r_a0f2af8173ef35f8958e766820d58031c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0f2af8173ef35f8958e766820d58031c">~tmp_dir</a> () noexcept</td></tr>
+<tr class="memdesc:a0f2af8173ef35f8958e766820d58031c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Attempts exclusive lock + removal if empty, closes the file descriptor, and releases the parent reference.  <br /></td></tr>
+<tr class="memitem:ae54ac957d80e5e555cb81a61194aaaa0" id="r_ae54ac957d80e5e555cb81a61194aaaa0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae54ac957d80e5e555cb81a61194aaaa0">tmp_dir</a> (const tmp_dir &amp;)=delete</td></tr>
+<tr class="memitem:a8b15e3ed1427e4c1e128515669b3ccf5" id="r_a8b15e3ed1427e4c1e128515669b3ccf5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#afd6f81c2737af26c592cbe2988d645d8">tmp_dir</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8b15e3ed1427e4c1e128515669b3ccf5">operator=</a> (const <a class="el" href="#afd6f81c2737af26c592cbe2988d645d8">tmp_dir</a> &amp;)=delete</td></tr>
+<tr class="memitem:a2a2035330679b865999795bdbabeab8e" id="r_a2a2035330679b865999795bdbabeab8e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2a2035330679b865999795bdbabeab8e">tmp_dir</a> (tmp_dir &amp;&amp;)=delete</td></tr>
+<tr class="memitem:ae1ccac4822fd165840a00838ec4c2380" id="r_ae1ccac4822fd165840a00838ec4c2380"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#afd6f81c2737af26c592cbe2988d645d8">tmp_dir</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae1ccac4822fd165840a00838ec4c2380">operator=</a> (<a class="el" href="#afd6f81c2737af26c592cbe2988d645d8">tmp_dir</a> &amp;&amp;)=delete</td></tr>
 <tr class="memitem:a4e127799dd14bdc2d13968d824b689b1" id="r_a4e127799dd14bdc2d13968d824b689b1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4e127799dd14bdc2d13968d824b689b1">close</a> () noexcept</td></tr>
 <tr class="memdesc:a4e127799dd14bdc2d13968d824b689b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closes the directory file descriptor and resets it to -1.  <br /></td></tr>
 <tr class="memitem:a9d5aba65ea18842aa70478ee080ceac7" id="r_a9d5aba65ea18842aa70478ee080ceac7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9d5aba65ea18842aa70478ee080ceac7">create</a> () noexcept</td></tr>
-<tr class="memdesc:a9d5aba65ea18842aa70478ee080ceac7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates the directory on disk relative to its parent (::mkdirat) and opens it.  <br /></td></tr>
+<tr class="memdesc:a9d5aba65ea18842aa70478ee080ceac7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generates a unique name, creates the directory via ::mkdirat(), and opens it.  <br /></td></tr>
 <tr class="memitem:a57dbf18547f02f0b244f32be3071edec" id="r_a57dbf18547f02f0b244f32be3071edec"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a57dbf18547f02f0b244f32be3071edec">fd</a> () const noexcept</td></tr>
 <tr class="memdesc:a57dbf18547f02f0b244f32be3071edec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the underlying POSIX file descriptor of the opened directory.  <br /></td></tr>
 <tr class="memitem:a417705c0e0b8d127f4280be7b09ee3bc" id="r_a417705c0e0b8d127f4280be7b09ee3bc"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a417705c0e0b8d127f4280be7b09ee3bc">is_open</a> () const noexcept</td></tr>
@@ -139,16 +143,17 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:af851886b576c863e948dbbe4517d9440" id="r_af851886b576c863e948dbbe4517d9440"><td class="memItemLeft" align="right" valign="top">::time_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af851886b576c863e948dbbe4517d9440">mtime</a> () const noexcept</td></tr>
 <tr class="memdesc:af851886b576c863e948dbbe4517d9440"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queries the last modification timestamp of the directory via ::fstat64().  <br /></td></tr>
 <tr class="memitem:ade5313be33f74d1ecbd533226d6c27fb" id="r_ade5313be33f74d1ecbd533226d6c27fb"><td class="memItemLeft" align="right" valign="top">std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ade5313be33f74d1ecbd533226d6c27fb">name</a> () const noexcept</td></tr>
-<tr class="memdesc:ade5313be33f74d1ecbd533226d6c27fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the fixed-length Base64 name of this directory.  <br /></td></tr>
+<tr class="memdesc:ade5313be33f74d1ecbd533226d6c27fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the fixed-length name of this directory.  <br /></td></tr>
 <tr class="memitem:a2364cfbc440c9387cc278350d06ea12c" id="r_a2364cfbc440c9387cc278350d06ea12c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2364cfbc440c9387cc278350d06ea12c">open</a> () noexcept</td></tr>
 <tr class="memdesc:a2364cfbc440c9387cc278350d06ea12c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens the existing directory on disk relative to its parent via ::openat().  <br /></td></tr>
 <tr class="memitem:aa805a2b9d9c19a1af81ee7d01ad775d8" id="r_aa805a2b9d9c19a1af81ee7d01ad775d8"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="../../d3/dd1/classwstux_1_1gut_1_1details_1_1pmr_1_1intrusive__pmr__ref__counter.html">pmr::intrusive_pmr_ref_counter</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa805a2b9d9c19a1af81ee7d01ad775d8">ref_counter</a> () const noexcept</td></tr>
-<tr class="memdesc:aa805a2b9d9c19a1af81ee7d01ad775d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Provides access to the intrusive reference counter for <a class="el" href="../../dc/d87/classwstux_1_1gut_1_1details_1_1intrusive__ptr.html">intrusive_ptr</a>.  <br /></td></tr>
+<tr class="memdesc:aa805a2b9d9c19a1af81ee7d01ad775d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Provides access to the intrusive reference counter for <a class="el" href="../../dc/d87/classwstux_1_1gut_1_1details_1_1intrusive__ptr.html" title="Lightweight, thread-safe intrusive smart pointer.">intrusive_ptr</a>.  <br /></td></tr>
 <tr class="memitem:acccb5f7ca09dd23746fa6b7f972f9ed8" id="r_acccb5f7ca09dd23746fa6b7f972f9ed8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acccb5f7ca09dd23746fa6b7f972f9ed8">remove</a> () noexcept</td></tr>
 <tr class="memdesc:acccb5f7ca09dd23746fa6b7f972f9ed8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unlinks the empty directory from its parent via ::unlinkat.  <br /></td></tr>
 <tr class="memitem:a2e651712b6b1961012a95ddab93b8b73" id="r_a2e651712b6b1961012a95ddab93b8b73"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2e651712b6b1961012a95ddab93b8b73">size</a> () const noexcept</td></tr>
 <tr class="memdesc:a2e651712b6b1961012a95ddab93b8b73"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the current metadata size of the directory in bytes via ::fstat64().  <br /></td></tr>
 <tr class="memitem:a7b91c2d115886ad06749da4f8fe27c9f" id="r_a7b91c2d115886ad06749da4f8fe27c9f"><td class="memItemLeft" align="right" valign="top">unsigned int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7b91c2d115886ad06749da4f8fe27c9f">use_count</a> () const noexcept</td></tr>
+<tr class="memdesc:a7b91c2d115886ad06749da4f8fe27c9f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the current intrusive reference count.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -160,8 +165,8 @@ Private Attributes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
 Friends</h2></td></tr>
-<tr class="memitem:a03b5c72e0d52db25c62ea456e5a775ac" id="r_a03b5c72e0d52db25c62ea456e5a775ac"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a03b5c72e0d52db25c62ea456e5a775ac">intrusive_ptr_add_ref</a> (const <a class="el" href="#a8756eacad0c545a2d94e6b2ccebb1d96">tmp_dir</a> *p) noexcept</td></tr>
-<tr class="memitem:a0b1602c0f731509991d82a5c9379f923" id="r_a0b1602c0f731509991d82a5c9379f923"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0b1602c0f731509991d82a5c9379f923">intrusive_ptr_release</a> (const <a class="el" href="#a8756eacad0c545a2d94e6b2ccebb1d96">tmp_dir</a> *p) noexcept</td></tr>
+<tr class="memitem:a03b5c72e0d52db25c62ea456e5a775ac" id="r_a03b5c72e0d52db25c62ea456e5a775ac"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a03b5c72e0d52db25c62ea456e5a775ac">intrusive_ptr_add_ref</a> (const <a class="el" href="#afd6f81c2737af26c592cbe2988d645d8">tmp_dir</a> *p) noexcept</td></tr>
+<tr class="memitem:a0b1602c0f731509991d82a5c9379f923" id="r_a0b1602c0f731509991d82a5c9379f923"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0b1602c0f731509991d82a5c9379f923">intrusive_ptr_release</a> (const <a class="el" href="#afd6f81c2737af26c592cbe2988d645d8">tmp_dir</a> *p) noexcept</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>RAII handle representing a rotated temporary subdirectory inside a queue stage. </p>
@@ -177,7 +182,7 @@ Friends</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="#abb2812b623df37657b8314b85dbc6b31">wstux::gut::details::tmp_dir::ptr</a> = <a class="el" href="../../dc/d87/classwstux_1_1gut_1_1details_1_1intrusive__ptr.html">intrusive_ptr</a>&lt;<a class="el" href="#a8756eacad0c545a2d94e6b2ccebb1d96">tmp_dir</a>&gt;</td>
+          <td class="memname">using <a class="el" href="#abb2812b623df37657b8314b85dbc6b31">wstux::gut::details::tmp_dir::ptr</a> = <a class="el" href="../../dc/d87/classwstux_1_1gut_1_1details_1_1intrusive__ptr.html">intrusive_ptr</a>&lt;<a class="el" href="#afd6f81c2737af26c592cbe2988d645d8">tmp_dir</a>&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -187,8 +192,8 @@ Friends</h2></td></tr>
 </div>
 </div>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a8756eacad0c545a2d94e6b2ccebb1d96" name="a8756eacad0c545a2d94e6b2ccebb1d96"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8756eacad0c545a2d94e6b2ccebb1d96">&#9670;&#160;</a></span>tmp_dir() <span class="overload">[1/4]</span></h2>
+<a id="afd6f81c2737af26c592cbe2988d645d8" name="afd6f81c2737af26c592cbe2988d645d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd6f81c2737af26c592cbe2988d645d8">&#9670;&#160;</a></span>tmp_dir() <span class="overload">[1/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -205,7 +210,7 @@ Friends</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+<span class="mlabels"><span class="mlabel explicit">explicit</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -224,14 +229,14 @@ Friends</h2></td></tr>
 <div class="line"><span class="lineno">   49</span>    assert(<a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#a25cba94a71146669a91d38f0356e68a0">__GUT_IS_OPEN_FD</a>(<a class="code hl_variable" href="#aff3717d44087d1fbd58afd51ec4e6d50">m_parent_fd</a>));</div>
 <div class="line"><span class="lineno">   50</span>    <a class="code hl_variable" href="#a6eb74aea537c73e17cda4a111ad3df1f">m_name</a>[0] = <span class="charliteral">&#39;\0&#39;</span>;</div>
 <div class="line"><span class="lineno">   51</span>}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1tmp__dir_html_a6eb74aea537c73e17cda4a111ad3df1f"><div class="ttname"><a href="#a6eb74aea537c73e17cda4a111ad3df1f">wstux::gut::details::tmp_dir::m_name</a></div><div class="ttdeci">char m_name[gk_name_buffer_size]</div><div class="ttdef"><b>Definition</b> <a href="../../d8/dce/tmp__dir_8h_source.html#l00134">tmp_dir.h:134</a></div></div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1tmp__dir_html_aff3717d44087d1fbd58afd51ec4e6d50"><div class="ttname"><a href="#aff3717d44087d1fbd58afd51ec4e6d50">wstux::gut::details::tmp_dir::m_parent_fd</a></div><div class="ttdeci">const int m_parent_fd</div><div class="ttdef"><b>Definition</b> <a href="../../d8/dce/tmp__dir_8h_source.html#l00131">tmp_dir.h:131</a></div></div>
-<div class="ttc" id="aretry__eintr_8h_html_a25cba94a71146669a91d38f0356e68a0"><div class="ttname"><a href="../../df/d31/retry__eintr_8h.html#a25cba94a71146669a91d38f0356e68a0">__GUT_IS_OPEN_FD</a></div><div class="ttdeci">#define __GUT_IS_OPEN_FD(fd)</div><div class="ttdef"><b>Definition</b> <a href="../../df/d31/retry__eintr_8h_source.html#l00039">retry_eintr.h:39</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1tmp__dir_html_a6eb74aea537c73e17cda4a111ad3df1f"><div class="ttname"><a href="#a6eb74aea537c73e17cda4a111ad3df1f">wstux::gut::details::tmp_dir::m_name</a></div><div class="ttdeci">char m_name[gk_name_buffer_size]</div><div class="ttdef"><b>Definition</b> <a href="../../d8/dce/tmp__dir_8h_source.html#l00141">tmp_dir.h:141</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1tmp__dir_html_aff3717d44087d1fbd58afd51ec4e6d50"><div class="ttname"><a href="#aff3717d44087d1fbd58afd51ec4e6d50">wstux::gut::details::tmp_dir::m_parent_fd</a></div><div class="ttdeci">const int m_parent_fd</div><div class="ttdef"><b>Definition</b> <a href="../../d8/dce/tmp__dir_8h_source.html#l00138">tmp_dir.h:138</a></div></div>
+<div class="ttc" id="aretry__eintr_8h_html_a25cba94a71146669a91d38f0356e68a0"><div class="ttname"><a href="../../df/d31/retry__eintr_8h.html#a25cba94a71146669a91d38f0356e68a0">__GUT_IS_OPEN_FD</a></div><div class="ttdeci">#define __GUT_IS_OPEN_FD(fd)</div><div class="ttdoc">Evaluates to true if fd represents a valid non-negative file descriptor.</div><div class="ttdef"><b>Definition</b> <a href="../../df/d31/retry__eintr_8h_source.html#l00052">retry_eintr.h:52</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a36d294bb241629c979cda15d975d8015" name="a36d294bb241629c979cda15d975d8015"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a36d294bb241629c979cda15d975d8015">&#9670;&#160;</a></span>tmp_dir() <span class="overload">[2/4]</span></h2>
+<a id="ae22fd2e3e1a42012fd59e60b853ade29" name="ae22fd2e3e1a42012fd59e60b853ade29"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae22fd2e3e1a42012fd59e60b853ade29">&#9670;&#160;</a></span>tmp_dir() <span class="overload">[2/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -248,7 +253,7 @@ Friends</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+<span class="mlabels"><span class="mlabel explicit">explicit</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -268,15 +273,18 @@ Friends</h2></td></tr>
 <div class="line"><span class="lineno">   57</span>    assert(<a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#a25cba94a71146669a91d38f0356e68a0">__GUT_IS_OPEN_FD</a>(<a class="code hl_variable" href="#aff3717d44087d1fbd58afd51ec4e6d50">m_parent_fd</a>));</div>
 <div class="line"><span class="lineno">   58</span>    <a class="code hl_variable" href="#a6eb74aea537c73e17cda4a111ad3df1f">m_name</a>[0] = <span class="charliteral">&#39;\0&#39;</span>;</div>
 <div class="line"><span class="lineno">   59</span>}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1tmp__dir_html_aa8a634768b32e9931b348437f046bb64"><div class="ttname"><a href="#aa8a634768b32e9931b348437f046bb64">wstux::gut::details::tmp_dir::m_p_parent</a></div><div class="ttdeci">const ptr m_p_parent</div><div class="ttdef"><b>Definition</b> <a href="../../d8/dce/tmp__dir_8h_source.html#l00130">tmp_dir.h:130</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1tmp__dir_html_aa8a634768b32e9931b348437f046bb64"><div class="ttname"><a href="#aa8a634768b32e9931b348437f046bb64">wstux::gut::details::tmp_dir::m_p_parent</a></div><div class="ttdeci">const ptr m_p_parent</div><div class="ttdef"><b>Definition</b> <a href="../../d8/dce/tmp__dir_8h_source.html#l00137">tmp_dir.h:137</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a239502d434c788da8f6f7fece09f0636" name="a239502d434c788da8f6f7fece09f0636"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a239502d434c788da8f6f7fece09f0636">&#9670;&#160;</a></span>tmp_dir() <span class="overload">[3/4]</span></h2>
+<a id="a581a82bc71cd79be980d172b483fa8c3" name="a581a82bc71cd79be980d172b483fa8c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a581a82bc71cd79be980d172b483fa8c3">&#9670;&#160;</a></span>tmp_dir() <span class="overload">[3/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">wstux::gut::details::tmp_dir::tmp_dir </td>
@@ -289,6 +297,11 @@ Friends</h2></td></tr>
           <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>parent_fd</em></span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Creates a new temporary directory descriptor relative to a parent directory descriptor. </p>
@@ -307,16 +320,19 @@ Friends</h2></td></tr>
 <div class="line"><span class="lineno">   65</span>    ::memcpy(<a class="code hl_variable" href="#a6eb74aea537c73e17cda4a111ad3df1f">m_name</a>, <a class="code hl_function" href="#ade5313be33f74d1ecbd533226d6c27fb">name</a>.data(), <a class="code hl_variable" href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#a0959fda8cc0081f5e6013221a74466e3">gk_name_length</a>);</div>
 <div class="line"><span class="lineno">   66</span>    <a class="code hl_variable" href="#a6eb74aea537c73e17cda4a111ad3df1f">m_name</a>[<a class="code hl_variable" href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#a0959fda8cc0081f5e6013221a74466e3">gk_name_length</a>] = <span class="charliteral">&#39;\0&#39;</span>;</div>
 <div class="line"><span class="lineno">   67</span>}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1tmp__dir_html_ade5313be33f74d1ecbd533226d6c27fb"><div class="ttname"><a href="#ade5313be33f74d1ecbd533226d6c27fb">wstux::gut::details::tmp_dir::name</a></div><div class="ttdeci">std::string_view name() const noexcept</div><div class="ttdoc">Returns the fixed-length Base64 name of this directory.</div><div class="ttdef"><b>Definition</b> <a href="../../d8/dce/tmp__dir_8h_source.html#l00104">tmp_dir.h:104</a></div></div>
-<div class="ttc" id="anamespacewstux_1_1gut_1_1details_html_a0959fda8cc0081f5e6013221a74466e3"><div class="ttname"><a href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#a0959fda8cc0081f5e6013221a74466e3">wstux::gut::details::gk_name_length</a></div><div class="ttdeci">constexpr size_t gk_name_length</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d6f/constants_8h_source.html#l00034">constants.h:34</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1tmp__dir_html_ade5313be33f74d1ecbd533226d6c27fb"><div class="ttname"><a href="#ade5313be33f74d1ecbd533226d6c27fb">wstux::gut::details::tmp_dir::name</a></div><div class="ttdeci">std::string_view name() const noexcept</div><div class="ttdoc">Returns the fixed-length name of this directory.</div><div class="ttdef"><b>Definition</b> <a href="../../d8/dce/tmp__dir_8h_source.html#l00109">tmp_dir.h:109</a></div></div>
+<div class="ttc" id="anamespacewstux_1_1gut_1_1details_html_a0959fda8cc0081f5e6013221a74466e3"><div class="ttname"><a href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#a0959fda8cc0081f5e6013221a74466e3">wstux::gut::details::gk_name_length</a></div><div class="ttdeci">constexpr size_t gk_name_length</div><div class="ttdoc">Character length of a Base64-encoded directory or base item name.</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d6f/constants_8h_source.html#l00035">constants.h:35</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a9d9347f9e2f4ec435d4934adfc77efe5" name="a9d9347f9e2f4ec435d4934adfc77efe5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9d9347f9e2f4ec435d4934adfc77efe5">&#9670;&#160;</a></span>tmp_dir() <span class="overload">[4/4]</span></h2>
+<a id="a93918a0137a3a2790d0b8525c50d46ee" name="a93918a0137a3a2790d0b8525c50d46ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93918a0137a3a2790d0b8525c50d46ee">&#9670;&#160;</a></span>tmp_dir() <span class="overload">[4/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">wstux::gut::details::tmp_dir::tmp_dir </td>
@@ -329,6 +345,11 @@ Friends</h2></td></tr>
           <td class="paramtype">const <a class="el" href="#abb2812b623df37657b8314b85dbc6b31">ptr</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>p_parent</em></span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Creates a new temporary directory descriptor relative to a managed parent directory. </p>
@@ -352,11 +373,14 @@ Friends</h2></td></tr>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a58d95a2331166015d2336a50758216a0" name="a58d95a2331166015d2336a50758216a0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a58d95a2331166015d2336a50758216a0">&#9670;&#160;</a></span>~tmp_dir()</h2>
+<a id="a0f2af8173ef35f8958e766820d58031c" name="a0f2af8173ef35f8958e766820d58031c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f2af8173ef35f8958e766820d58031c">&#9670;&#160;</a></span>~tmp_dir()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">wstux::gut::details::tmp_dir::~tmp_dir </td>
@@ -365,25 +389,81 @@ Friends</h2></td></tr>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
-<p>Closes the underlying directory file descriptor if open and releases the parent reference. </p>
+<p>Attempts exclusive lock + removal if empty, closes the file descriptor, and releases the parent reference. </p>
+<p>Attempts a fast-path eager cleanup before closing the descriptor: acquires a non-blocking exclusive lock (LOCK_EX | LOCK_NB) to verify that no concurrent writer or consumer still holds a shared lock (LOCK_SH), and unlinks the directory if empty. If locked by peers or non-empty, releases the lock and leaves deferred removal to the background cleaner. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html#l00079">79</a> of file <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html">tmp_dir.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   80</span>{</div>
-<div class="line"><span class="lineno">   81</span>    <span class="keywordflow">if</span> (<a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#a6664db0a1e56241bbfec8fca412dd800">__GUT_LOCK_FD</a>(<a class="code hl_variable" href="#a8aa314b680382a7eab22354bcf0bac2c">m_fd</a>, <span class="keyword">true</span>)) {</div>
-<div class="line"><span class="lineno">   82</span>        <span class="keywordflow">if</span> (! <a class="code hl_function" href="#acccb5f7ca09dd23746fa6b7f972f9ed8">remove</a>() ) {</div>
-<div class="line"><span class="lineno">   83</span>            <a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#ae11f4ba91a5637ae8fd12a68b5a495ac">__GUT_UNLOCK_FD</a>(<a class="code hl_variable" href="#a8aa314b680382a7eab22354bcf0bac2c">m_fd</a>);</div>
-<div class="line"><span class="lineno">   84</span>        }</div>
-<div class="line"><span class="lineno">   85</span>    }</div>
-<div class="line"><span class="lineno">   86</span>    <a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#a896dcbae5b65b91704afb8e08c66c879">__GUT_CLOSE_FD</a>(<a class="code hl_variable" href="#a8aa314b680382a7eab22354bcf0bac2c">m_fd</a>);</div>
-<div class="line"><span class="lineno">   87</span>}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1tmp__dir_html_a8aa314b680382a7eab22354bcf0bac2c"><div class="ttname"><a href="#a8aa314b680382a7eab22354bcf0bac2c">wstux::gut::details::tmp_dir::m_fd</a></div><div class="ttdeci">int m_fd</div><div class="ttdef"><b>Definition</b> <a href="../../d8/dce/tmp__dir_8h_source.html#l00133">tmp_dir.h:133</a></div></div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1tmp__dir_html_acccb5f7ca09dd23746fa6b7f972f9ed8"><div class="ttname"><a href="#acccb5f7ca09dd23746fa6b7f972f9ed8">wstux::gut::details::tmp_dir::remove</a></div><div class="ttdeci">bool remove() noexcept</div><div class="ttdoc">Unlinks the empty directory from its parent via unlinkat.</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d9a/tmp__dir_8cpp_source.html#l00147">tmp_dir.cpp:147</a></div></div>
-<div class="ttc" id="aretry__eintr_8h_html_a6664db0a1e56241bbfec8fca412dd800"><div class="ttname"><a href="../../df/d31/retry__eintr_8h.html#a6664db0a1e56241bbfec8fca412dd800">__GUT_LOCK_FD</a></div><div class="ttdeci">#define __GUT_LOCK_FD(fd, is_exclusive)</div><div class="ttdef"><b>Definition</b> <a href="../../df/d31/retry__eintr_8h_source.html#l00053">retry_eintr.h:53</a></div></div>
-<div class="ttc" id="aretry__eintr_8h_html_a896dcbae5b65b91704afb8e08c66c879"><div class="ttname"><a href="../../df/d31/retry__eintr_8h.html#a896dcbae5b65b91704afb8e08c66c879">__GUT_CLOSE_FD</a></div><div class="ttdeci">#define __GUT_CLOSE_FD(fd)</div><div class="ttdef"><b>Definition</b> <a href="../../df/d31/retry__eintr_8h_source.html#l00041">retry_eintr.h:41</a></div></div>
-<div class="ttc" id="aretry__eintr_8h_html_ae11f4ba91a5637ae8fd12a68b5a495ac"><div class="ttname"><a href="../../df/d31/retry__eintr_8h.html#ae11f4ba91a5637ae8fd12a68b5a495ac">__GUT_UNLOCK_FD</a></div><div class="ttdeci">#define __GUT_UNLOCK_FD(fd)</div><div class="ttdef"><b>Definition</b> <a href="../../df/d31/retry__eintr_8h_source.html#l00059">retry_eintr.h:59</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html#l00086">86</a> of file <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html">tmp_dir.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   87</span>{</div>
+<div class="line"><span class="lineno">   88</span>    <span class="keywordflow">if</span> (<a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#a6664db0a1e56241bbfec8fca412dd800">__GUT_LOCK_FD</a>(<a class="code hl_variable" href="#a8aa314b680382a7eab22354bcf0bac2c">m_fd</a>, <span class="keyword">true</span>)) {</div>
+<div class="line"><span class="lineno">   89</span>        <span class="keywordflow">if</span> (! <a class="code hl_function" href="#acccb5f7ca09dd23746fa6b7f972f9ed8">remove</a>() ) {</div>
+<div class="line"><span class="lineno">   90</span>            <a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#ae11f4ba91a5637ae8fd12a68b5a495ac">__GUT_UNLOCK_FD</a>(<a class="code hl_variable" href="#a8aa314b680382a7eab22354bcf0bac2c">m_fd</a>);</div>
+<div class="line"><span class="lineno">   91</span>        }</div>
+<div class="line"><span class="lineno">   92</span>    }</div>
+<div class="line"><span class="lineno">   93</span>    <a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#a896dcbae5b65b91704afb8e08c66c879">__GUT_CLOSE_FD</a>(<a class="code hl_variable" href="#a8aa314b680382a7eab22354bcf0bac2c">m_fd</a>);</div>
+<div class="line"><span class="lineno">   94</span>}</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1tmp__dir_html_a8aa314b680382a7eab22354bcf0bac2c"><div class="ttname"><a href="#a8aa314b680382a7eab22354bcf0bac2c">wstux::gut::details::tmp_dir::m_fd</a></div><div class="ttdeci">int m_fd</div><div class="ttdef"><b>Definition</b> <a href="../../d8/dce/tmp__dir_8h_source.html#l00140">tmp_dir.h:140</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1tmp__dir_html_acccb5f7ca09dd23746fa6b7f972f9ed8"><div class="ttname"><a href="#acccb5f7ca09dd23746fa6b7f972f9ed8">wstux::gut::details::tmp_dir::remove</a></div><div class="ttdeci">bool remove() noexcept</div><div class="ttdoc">Unlinks the empty directory from its parent via unlinkat.</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d9a/tmp__dir_8cpp_source.html#l00169">tmp_dir.cpp:169</a></div></div>
+<div class="ttc" id="aretry__eintr_8h_html_a6664db0a1e56241bbfec8fca412dd800"><div class="ttname"><a href="../../df/d31/retry__eintr_8h.html#a6664db0a1e56241bbfec8fca412dd800">__GUT_LOCK_FD</a></div><div class="ttdeci">#define __GUT_LOCK_FD(fd, is_exclusive)</div><div class="ttdoc">Attempts to acquire a non-blocking advisory flock on fd.</div><div class="ttdef"><b>Definition</b> <a href="../../df/d31/retry__eintr_8h_source.html#l00079">retry_eintr.h:79</a></div></div>
+<div class="ttc" id="aretry__eintr_8h_html_a896dcbae5b65b91704afb8e08c66c879"><div class="ttname"><a href="../../df/d31/retry__eintr_8h.html#a896dcbae5b65b91704afb8e08c66c879">__GUT_CLOSE_FD</a></div><div class="ttdeci">#define __GUT_CLOSE_FD(fd)</div><div class="ttdoc">Closes an open file descriptor and resets it to -1.</div><div class="ttdef"><b>Definition</b> <a href="../../df/d31/retry__eintr_8h_source.html#l00063">retry_eintr.h:63</a></div></div>
+<div class="ttc" id="aretry__eintr_8h_html_ae11f4ba91a5637ae8fd12a68b5a495ac"><div class="ttname"><a href="../../df/d31/retry__eintr_8h.html#ae11f4ba91a5637ae8fd12a68b5a495ac">__GUT_UNLOCK_FD</a></div><div class="ttdeci">#define __GUT_UNLOCK_FD(fd)</div><div class="ttdoc">Releases an advisory flock held on fd.</div><div class="ttdef"><b>Definition</b> <a href="../../df/d31/retry__eintr_8h_source.html#l00091">retry_eintr.h:91</a></div></div>
 </div><!-- fragment -->
+</div>
+</div>
+<a id="ae54ac957d80e5e555cb81a61194aaaa0" name="ae54ac957d80e5e555cb81a61194aaaa0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae54ac957d80e5e555cb81a61194aaaa0">&#9670;&#160;</a></span>tmp_dir() <span class="overload">[5/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">wstux::gut::details::tmp_dir::tmp_dir </td>
+          <td>(</td>
+          <td class="paramtype">const tmp_dir &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2a2035330679b865999795bdbabeab8e" name="a2a2035330679b865999795bdbabeab8e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a2035330679b865999795bdbabeab8e">&#9670;&#160;</a></span>tmp_dir() <span class="overload">[6/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">wstux::gut::details::tmp_dir::tmp_dir </td>
+          <td>(</td>
+          <td class="paramtype">tmp_dir &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
@@ -412,10 +492,10 @@ Friends</h2></td></tr>
 
 <p>Closes the directory file descriptor and resets it to -1. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html#l00089">89</a> of file <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html">tmp_dir.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   90</span>{</div>
-<div class="line"><span class="lineno">   91</span>    <a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#a896dcbae5b65b91704afb8e08c66c879">__GUT_CLOSE_FD</a>(<a class="code hl_variable" href="#a8aa314b680382a7eab22354bcf0bac2c">m_fd</a>);</div>
-<div class="line"><span class="lineno">   92</span>}</div>
+<p class="definition">Definition at line <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html#l00096">96</a> of file <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html">tmp_dir.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   97</span>{</div>
+<div class="line"><span class="lineno">   98</span>    <a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#a896dcbae5b65b91704afb8e08c66c879">__GUT_CLOSE_FD</a>(<a class="code hl_variable" href="#a8aa314b680382a7eab22354bcf0bac2c">m_fd</a>);</div>
+<div class="line"><span class="lineno">   99</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -442,39 +522,41 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Creates the directory on disk relative to its parent (::mkdirat) and opens it. </p>
-<dl class="section return"><dt>Returns</dt><dd>true if the directory was created and opened; false on error. </dd></dl>
+<p>Generates a unique name, creates the directory via ::mkdirat(), and opens it. </p>
+<dl class="section return"><dt>Returns</dt><dd>true if the directory was created and opened; false on error.</dd></dl>
+<p>Generates a chronologically sortable name and creates the directory relative to parent directory via ::mkdirat(). Handles two benign concurrency races:</p><ul>
+<li>EEXIST: another thread generated the same name within the same tick; retries or opens the existing directory.</li>
+<li>ENOENT on ::openat(): a concurrent garbage collector unlinked the empty directory in the brief window between ::mkdirat() and ::openat(); regenerates a fresh name and retries. </li>
+</ul>
 
-<p class="definition">Definition at line <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html#l00094">94</a> of file <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html">tmp_dir.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   95</span>{</div>
-<div class="line"><span class="lineno">   96</span>    assert(! <a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#a25cba94a71146669a91d38f0356e68a0">__GUT_IS_OPEN_FD</a>(<a class="code hl_variable" href="#a8aa314b680382a7eab22354bcf0bac2c">m_fd</a>));</div>
-<div class="line"><span class="lineno">   97</span> </div>
-<div class="line"><span class="lineno">   98</span>    <span class="keywordflow">while</span> (<span class="keyword">true</span>) {</div>
-<div class="line"><span class="lineno">   99</span>        <a class="code hl_function" href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#abd01e32d3142878f96453f86afc8dea9">generate_name</a>(<a class="code hl_variable" href="#a6eb74aea537c73e17cda4a111ad3df1f">m_name</a>, <span class="keyword">sizeof</span>(<a class="code hl_variable" href="#a6eb74aea537c73e17cda4a111ad3df1f">m_name</a>));</div>
-<div class="line"><span class="lineno">  100</span> </div>
-<div class="line"><span class="lineno">  101</span>        <span class="keyword">constexpr</span> <span class="keywordtype">int</span> mkdirat_flags = S_IRWXU | S_IRGRP | S_IXGRP | S_IROTH | S_IXOTH; <span class="comment">// 0755</span></div>
-<div class="line"><span class="lineno">  102</span>        <span class="keyword">const</span> <span class="keywordtype">int</span> rc = <a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#af421eb438346b6acf9386af6861c8a7e">RETRY_EINTR</a>(::mkdirat(<a class="code hl_variable" href="#aff3717d44087d1fbd58afd51ec4e6d50">m_parent_fd</a>, <a class="code hl_variable" href="#a6eb74aea537c73e17cda4a111ad3df1f">m_name</a>, mkdirat_flags));</div>
-<div class="line"><span class="lineno">  103</span>        <span class="keywordflow">if</span> (rc != 0) {</div>
-<div class="line"><span class="lineno">  104</span>            <span class="keywordflow">if</span> (errno != EEXIST) {</div>
-<div class="line"><span class="lineno">  105</span>                <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  106</span>            }</div>
-<div class="line"><span class="lineno">  107</span>        }</div>
-<div class="line"><span class="lineno">  108</span> </div>
-<div class="line"><span class="lineno">  109</span>        <span class="keyword">constexpr</span> <span class="keywordtype">int</span> openat_flags = O_RDONLY | O_CLOEXEC | O_DIRECTORY | O_NOATIME | O_NOCTTY;</div>
-<div class="line"><span class="lineno">  110</span>        <a class="code hl_variable" href="#a8aa314b680382a7eab22354bcf0bac2c">m_fd</a> = <a class="code hl_function" href="../../d4/dbf/classwstux_1_1gut_1_1details_1_1directory.html#ac9c316ccb0db4c84d7125b31d4c029fb">directory::openat</a>(<a class="code hl_variable" href="#aff3717d44087d1fbd58afd51ec4e6d50">m_parent_fd</a>, <a class="code hl_variable" href="#a6eb74aea537c73e17cda4a111ad3df1f">m_name</a>, openat_flags);</div>
-<div class="line"><span class="lineno">  111</span>        <span class="keywordflow">if</span> (<a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#a25cba94a71146669a91d38f0356e68a0">__GUT_IS_OPEN_FD</a>(<a class="code hl_variable" href="#a8aa314b680382a7eab22354bcf0bac2c">m_fd</a>)) {</div>
-<div class="line"><span class="lineno">  112</span>            <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno">  113</span>        }</div>
-<div class="line"><span class="lineno">  114</span>        <span class="keywordflow">if</span> (errno != ENOENT) {</div>
-<div class="line"><span class="lineno">  115</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  116</span>        }</div>
-<div class="line"><span class="lineno">  117</span>    }</div>
-<div class="line"><span class="lineno">  118</span> </div>
-<div class="line"><span class="lineno">  119</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  120</span>}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1directory_html_ac9c316ccb0db4c84d7125b31d4c029fb"><div class="ttname"><a href="../../d4/dbf/classwstux_1_1gut_1_1details_1_1directory.html#ac9c316ccb0db4c84d7125b31d4c029fb">wstux::gut::details::directory::openat</a></div><div class="ttdeci">static int openat(int parent_fd, const std::string_view &amp;dir_name, int flags)</div><div class="ttdoc">Low-level wrapper around openat().</div><div class="ttdef"><b>Definition</b> <a href="../../d3/d62/directory_8cpp_source.html#l00064">directory.cpp:64</a></div></div>
-<div class="ttc" id="anamespacewstux_1_1gut_1_1details_html_abd01e32d3142878f96453f86afc8dea9"><div class="ttname"><a href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#abd01e32d3142878f96453f86afc8dea9">wstux::gut::details::generate_name</a></div><div class="ttdeci">void generate_name(char *p_buffer, size_t size)</div><div class="ttdoc">Generates a unique, chronologically sortable Base64 name.</div><div class="ttdef"><b>Definition</b> <a href="../../d8/d1b/generator_8cpp_source.html#l00113">generator.cpp:113</a></div></div>
-<div class="ttc" id="aretry__eintr_8h_html_af421eb438346b6acf9386af6861c8a7e"><div class="ttname"><a href="../../df/d31/retry__eintr_8h.html#af421eb438346b6acf9386af6861c8a7e">RETRY_EINTR</a></div><div class="ttdeci">#define RETRY_EINTR(expr)</div><div class="ttdef"><b>Definition</b> <a href="../../df/d31/retry__eintr_8h_source.html#l00030">retry_eintr.h:30</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html#l00111">111</a> of file <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html">tmp_dir.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  112</span>{</div>
+<div class="line"><span class="lineno">  113</span>    assert(! <a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#a25cba94a71146669a91d38f0356e68a0">__GUT_IS_OPEN_FD</a>(<a class="code hl_variable" href="#a8aa314b680382a7eab22354bcf0bac2c">m_fd</a>));</div>
+<div class="line"><span class="lineno">  114</span> </div>
+<div class="line"><span class="lineno">  115</span>    <span class="keywordflow">while</span> (<span class="keyword">true</span>) {</div>
+<div class="line"><span class="lineno">  116</span>        <a class="code hl_function" href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#abd01e32d3142878f96453f86afc8dea9">generate_name</a>(<a class="code hl_variable" href="#a6eb74aea537c73e17cda4a111ad3df1f">m_name</a>, <span class="keyword">sizeof</span>(<a class="code hl_variable" href="#a6eb74aea537c73e17cda4a111ad3df1f">m_name</a>));</div>
+<div class="line"><span class="lineno">  117</span> </div>
+<div class="line"><span class="lineno">  118</span>        <span class="keyword">constexpr</span> <span class="keywordtype">int</span> mkdirat_flags = S_IRWXU | S_IRGRP | S_IXGRP | S_IROTH | S_IXOTH; <span class="comment">// 0755</span></div>
+<div class="line"><span class="lineno">  119</span>        <span class="keyword">const</span> <span class="keywordtype">int</span> rc = <a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#af421eb438346b6acf9386af6861c8a7e">RETRY_EINTR</a>(::mkdirat(<a class="code hl_variable" href="#aff3717d44087d1fbd58afd51ec4e6d50">m_parent_fd</a>, <a class="code hl_variable" href="#a6eb74aea537c73e17cda4a111ad3df1f">m_name</a>, mkdirat_flags));</div>
+<div class="line"><span class="lineno">  120</span>        <span class="keywordflow">if</span> ((rc != 0) &amp;&amp; (errno != EEXIST)) {</div>
+<div class="line"><span class="lineno">  121</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  122</span>        }</div>
+<div class="line"><span class="lineno">  123</span> </div>
+<div class="line"><span class="lineno">  124</span>        <span class="keyword">constexpr</span> <span class="keywordtype">int</span> openat_flags = O_RDONLY | O_CLOEXEC | O_DIRECTORY | O_NOATIME | O_NOCTTY;</div>
+<div class="line"><span class="lineno">  125</span>        <a class="code hl_variable" href="#a8aa314b680382a7eab22354bcf0bac2c">m_fd</a> = <a class="code hl_function" href="../../d4/dbf/classwstux_1_1gut_1_1details_1_1directory.html#a529c555e6a20f8eb57c4e1c48af34fe8">directory::openat</a>(<a class="code hl_variable" href="#aff3717d44087d1fbd58afd51ec4e6d50">m_parent_fd</a>, <a class="code hl_variable" href="#a6eb74aea537c73e17cda4a111ad3df1f">m_name</a>, openat_flags);</div>
+<div class="line"><span class="lineno">  126</span>        <span class="keywordflow">if</span> (<a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#a25cba94a71146669a91d38f0356e68a0">__GUT_IS_OPEN_FD</a>(<a class="code hl_variable" href="#a8aa314b680382a7eab22354bcf0bac2c">m_fd</a>)) {</div>
+<div class="line"><span class="lineno">  127</span>            <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  128</span>        }</div>
+<div class="line"><span class="lineno">  129</span>        <span class="keywordflow">if</span> (errno != ENOENT) {</div>
+<div class="line"><span class="lineno">  130</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  131</span>        }</div>
+<div class="line"><span class="lineno">  132</span>    }</div>
+<div class="line"><span class="lineno">  133</span> </div>
+<div class="line"><span class="lineno">  134</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  135</span>}</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1directory_html_a529c555e6a20f8eb57c4e1c48af34fe8"><div class="ttname"><a href="../../d4/dbf/classwstux_1_1gut_1_1details_1_1directory.html#a529c555e6a20f8eb57c4e1c48af34fe8">wstux::gut::details::directory::openat</a></div><div class="ttdeci">static int openat(int parent_fd, const std::string_view &amp;dir_name, int flags) noexcept</div><div class="ttdoc">Low-level wrapper around openat().</div><div class="ttdef"><b>Definition</b> <a href="../../d3/d62/directory_8cpp_source.html#l00102">directory.cpp:102</a></div></div>
+<div class="ttc" id="anamespacewstux_1_1gut_1_1details_html_abd01e32d3142878f96453f86afc8dea9"><div class="ttname"><a href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#abd01e32d3142878f96453f86afc8dea9">wstux::gut::details::generate_name</a></div><div class="ttdeci">void generate_name(char *p_buffer, size_t size)</div><div class="ttdoc">Generates a unique, chronologically sortable Base64 name.</div><div class="ttdef"><b>Definition</b> <a href="../../d8/d1b/generator_8cpp_source.html#l00115">generator.cpp:115</a></div></div>
+<div class="ttc" id="aretry__eintr_8h_html_af421eb438346b6acf9386af6861c8a7e"><div class="ttname"><a href="../../df/d31/retry__eintr_8h.html#af421eb438346b6acf9386af6861c8a7e">RETRY_EINTR</a></div><div class="ttdeci">#define RETRY_EINTR(expr)</div><div class="ttdoc">R-executes a POSIX system call expression while it fails with EINTR.</div><div class="ttdef"><b>Definition</b> <a href="../../df/d31/retry__eintr_8h_source.html#l00040">retry_eintr.h:40</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -496,7 +578,7 @@ Friends</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -504,8 +586,8 @@ Friends</h2></td></tr>
 <p>Returns the underlying POSIX file descriptor of the opened directory. </p>
 <dl class="section return"><dt>Returns</dt><dd>Valid directory file descriptor, or -1 if not open. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/dce/tmp__dir_8h_source.html#l00087">87</a> of file <a class="el" href="../../d8/dce/tmp__dir_8h_source.html">tmp_dir.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   87</span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="#a8aa314b680382a7eab22354bcf0bac2c">m_fd</a>; }</div>
+<p class="definition">Definition at line <a class="el" href="../../d8/dce/tmp__dir_8h_source.html#l00092">92</a> of file <a class="el" href="../../d8/dce/tmp__dir_8h_source.html">tmp_dir.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   92</span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="#a8aa314b680382a7eab22354bcf0bac2c">m_fd</a>; }</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -527,7 +609,7 @@ Friends</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -535,10 +617,10 @@ Friends</h2></td></tr>
 <p>Checks whether the directory currently holds an open file descriptor. </p>
 <dl class="section return"><dt>Returns</dt><dd>true if directory file descriptor more then -1; false otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html#l00122">122</a> of file <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html">tmp_dir.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  123</span>{</div>
-<div class="line"><span class="lineno">  124</span>    <span class="keywordflow">return</span> <a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#a25cba94a71146669a91d38f0356e68a0">__GUT_IS_OPEN_FD</a>(<a class="code hl_variable" href="#a8aa314b680382a7eab22354bcf0bac2c">m_fd</a>);</div>
-<div class="line"><span class="lineno">  125</span>}</div>
+<p class="definition">Definition at line <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html#l00137">137</a> of file <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html">tmp_dir.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  138</span>{</div>
+<div class="line"><span class="lineno">  139</span>    <span class="keywordflow">return</span> <a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#a25cba94a71146669a91d38f0356e68a0">__GUT_IS_OPEN_FD</a>(<a class="code hl_variable" href="#a8aa314b680382a7eab22354bcf0bac2c">m_fd</a>);</div>
+<div class="line"><span class="lineno">  140</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -574,10 +656,10 @@ Friends</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if the lock was acquired; false on error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html#l00127">127</a> of file <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html">tmp_dir.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  128</span>{</div>
-<div class="line"><span class="lineno">  129</span>    <span class="keywordflow">return</span> <a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#a6664db0a1e56241bbfec8fca412dd800">__GUT_LOCK_FD</a>(<a class="code hl_variable" href="#a8aa314b680382a7eab22354bcf0bac2c">m_fd</a>, is_exclusive);</div>
-<div class="line"><span class="lineno">  130</span>}</div>
+<p class="definition">Definition at line <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html#l00142">142</a> of file <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html">tmp_dir.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  143</span>{</div>
+<div class="line"><span class="lineno">  144</span>    <span class="keywordflow">return</span> <a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#a6664db0a1e56241bbfec8fca412dd800">__GUT_LOCK_FD</a>(<a class="code hl_variable" href="#a8aa314b680382a7eab22354bcf0bac2c">m_fd</a>, is_exclusive);</div>
+<div class="line"><span class="lineno">  145</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -599,21 +681,21 @@ Friends</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
 <p>Queries the last modification timestamp of the directory via ::fstat64(). </p>
-<dl class="section return"><dt>Returns</dt><dd>Last modification time in seconds since the Epoch, or 0 on error. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Last modification time in seconds since the Epoch, or -1 on error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html#l00132">132</a> of file <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html">tmp_dir.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  133</span>{</div>
-<div class="line"><span class="lineno">  134</span>    assert(<a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#a25cba94a71146669a91d38f0356e68a0">__GUT_IS_OPEN_FD</a>(<a class="code hl_variable" href="#a8aa314b680382a7eab22354bcf0bac2c">m_fd</a>));</div>
-<div class="line"><span class="lineno">  135</span>    struct ::stat64 info;</div>
-<div class="line"><span class="lineno">  136</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> rc = <a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#af421eb438346b6acf9386af6861c8a7e">RETRY_EINTR</a>(::fstat64(<a class="code hl_variable" href="#a8aa314b680382a7eab22354bcf0bac2c">m_fd</a>, &amp;info));</div>
-<div class="line"><span class="lineno">  137</span>    <span class="keywordflow">return</span> (rc == 0) ? info.st_mtime : -1;</div>
-<div class="line"><span class="lineno">  138</span>}</div>
+<p class="definition">Definition at line <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html#l00147">147</a> of file <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html">tmp_dir.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  148</span>{</div>
+<div class="line"><span class="lineno">  149</span>    assert(<a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#a25cba94a71146669a91d38f0356e68a0">__GUT_IS_OPEN_FD</a>(<a class="code hl_variable" href="#a8aa314b680382a7eab22354bcf0bac2c">m_fd</a>));</div>
+<div class="line"><span class="lineno">  150</span>    struct ::stat64 info;</div>
+<div class="line"><span class="lineno">  151</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> rc = <a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#af421eb438346b6acf9386af6861c8a7e">RETRY_EINTR</a>(::fstat64(<a class="code hl_variable" href="#a8aa314b680382a7eab22354bcf0bac2c">m_fd</a>, &amp;info));</div>
+<div class="line"><span class="lineno">  152</span>    <span class="keywordflow">return</span> (rc == 0) ? info.st_mtime : -1;</div>
+<div class="line"><span class="lineno">  153</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -635,16 +717,16 @@ Friends</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Returns the fixed-length Base64 name of this directory. </p>
+<p>Returns the fixed-length name of this directory. </p>
 <dl class="section return"><dt>Returns</dt><dd>A string view of name. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/dce/tmp__dir_8h_source.html#l00104">104</a> of file <a class="el" href="../../d8/dce/tmp__dir_8h_source.html">tmp_dir.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  104</span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="#a6eb74aea537c73e17cda4a111ad3df1f">m_name</a>; }</div>
+<p class="definition">Definition at line <a class="el" href="../../d8/dce/tmp__dir_8h_source.html#l00109">109</a> of file <a class="el" href="../../d8/dce/tmp__dir_8h_source.html">tmp_dir.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  109</span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="#a6eb74aea537c73e17cda4a111ad3df1f">m_name</a>; }</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -674,14 +756,64 @@ Friends</h2></td></tr>
 <p>Opens the existing directory on disk relative to its parent via ::openat(). </p>
 <dl class="section return"><dt>Returns</dt><dd>true if opened successfully; false on error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html#l00140">140</a> of file <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html">tmp_dir.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  141</span>{</div>
-<div class="line"><span class="lineno">  142</span>    assert(<a class="code hl_variable" href="#a6eb74aea537c73e17cda4a111ad3df1f">m_name</a>[0] != <span class="charliteral">&#39;\0&#39;</span>);</div>
-<div class="line"><span class="lineno">  143</span>    assert(<a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#a25cba94a71146669a91d38f0356e68a0">__GUT_IS_OPEN_FD</a>(<a class="code hl_variable" href="#aff3717d44087d1fbd58afd51ec4e6d50">m_parent_fd</a>));</div>
-<div class="line"><span class="lineno">  144</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="../../d4/dbf/classwstux_1_1gut_1_1details_1_1directory.html#ad2e71e43aab416a67da884f3c29b44e0">directory::open_dir</a>(<a class="code hl_variable" href="#a8aa314b680382a7eab22354bcf0bac2c">m_fd</a>, <a class="code hl_variable" href="#aff3717d44087d1fbd58afd51ec4e6d50">m_parent_fd</a>, <a class="code hl_variable" href="#a6eb74aea537c73e17cda4a111ad3df1f">m_name</a>);</div>
-<div class="line"><span class="lineno">  145</span>}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1directory_html_ad2e71e43aab416a67da884f3c29b44e0"><div class="ttname"><a href="../../d4/dbf/classwstux_1_1gut_1_1details_1_1directory.html#ad2e71e43aab416a67da884f3c29b44e0">wstux::gut::details::directory::open_dir</a></div><div class="ttdeci">static bool open_dir(int &amp;fd, const int parent_fd, const std::string_view &amp;dir_name)</div><div class="ttdoc">Opens a subdirectory relative to parent descriptor with standard directory flags.</div><div class="ttdef"><b>Definition</b> <a href="../../d3/d62/directory_8cpp_source.html#l00099">directory.cpp:99</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html#l00155">155</a> of file <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html">tmp_dir.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  156</span>{</div>
+<div class="line"><span class="lineno">  157</span>    assert(<a class="code hl_variable" href="#a6eb74aea537c73e17cda4a111ad3df1f">m_name</a>[0] != <span class="charliteral">&#39;\0&#39;</span>);</div>
+<div class="line"><span class="lineno">  158</span>    assert(<a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#a25cba94a71146669a91d38f0356e68a0">__GUT_IS_OPEN_FD</a>(<a class="code hl_variable" href="#aff3717d44087d1fbd58afd51ec4e6d50">m_parent_fd</a>));</div>
+<div class="line"><span class="lineno">  159</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="../../d4/dbf/classwstux_1_1gut_1_1details_1_1directory.html#ad86851920a65a22a83c6b713523d38d6">directory::open_dir</a>(<a class="code hl_variable" href="#a8aa314b680382a7eab22354bcf0bac2c">m_fd</a>, <a class="code hl_variable" href="#aff3717d44087d1fbd58afd51ec4e6d50">m_parent_fd</a>, <a class="code hl_variable" href="#a6eb74aea537c73e17cda4a111ad3df1f">m_name</a>);</div>
+<div class="line"><span class="lineno">  160</span>}</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1directory_html_ad86851920a65a22a83c6b713523d38d6"><div class="ttname"><a href="../../d4/dbf/classwstux_1_1gut_1_1details_1_1directory.html#ad86851920a65a22a83c6b713523d38d6">wstux::gut::details::directory::open_dir</a></div><div class="ttdeci">static bool open_dir(int &amp;fd, int parent_fd, const std::string_view &amp;dir_name) noexcept</div><div class="ttdoc">Opens a subdirectory relative to parent descriptor with standard directory flags.</div><div class="ttdef"><b>Definition</b> <a href="../../d3/d62/directory_8cpp_source.html#l00140">directory.cpp:140</a></div></div>
 </div><!-- fragment -->
+</div>
+</div>
+<a id="a8b15e3ed1427e4c1e128515669b3ccf5" name="a8b15e3ed1427e4c1e128515669b3ccf5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b15e3ed1427e4c1e128515669b3ccf5">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#afd6f81c2737af26c592cbe2988d645d8">tmp_dir</a> &amp; wstux::gut::details::tmp_dir::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#afd6f81c2737af26c592cbe2988d645d8">tmp_dir</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae1ccac4822fd165840a00838ec4c2380" name="ae1ccac4822fd165840a00838ec4c2380"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1ccac4822fd165840a00838ec4c2380">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#afd6f81c2737af26c592cbe2988d645d8">tmp_dir</a> &amp; wstux::gut::details::tmp_dir::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#afd6f81c2737af26c592cbe2988d645d8">tmp_dir</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
 </div>
 </div>
 <a id="aa805a2b9d9c19a1af81ee7d01ad775d8" name="aa805a2b9d9c19a1af81ee7d01ad775d8"></a>
@@ -702,16 +834,16 @@ Friends</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Provides access to the intrusive reference counter for <a class="el" href="../../dc/d87/classwstux_1_1gut_1_1details_1_1intrusive__ptr.html">intrusive_ptr</a>. </p>
+<p>Provides access to the intrusive reference counter for <a class="el" href="../../dc/d87/classwstux_1_1gut_1_1details_1_1intrusive__ptr.html" title="Lightweight, thread-safe intrusive smart pointer.">intrusive_ptr</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/dce/tmp__dir_8h_source.html#l00111">111</a> of file <a class="el" href="../../d8/dce/tmp__dir_8h_source.html">tmp_dir.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  111</span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="#ad89c79f073acc59ab79daa9a82edc33a">m_ref_counter</a>; }</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1tmp__dir_html_ad89c79f073acc59ab79daa9a82edc33a"><div class="ttname"><a href="#ad89c79f073acc59ab79daa9a82edc33a">wstux::gut::details::tmp_dir::m_ref_counter</a></div><div class="ttdeci">pmr::intrusive_pmr_ref_counter m_ref_counter</div><div class="ttdef"><b>Definition</b> <a href="../../d8/dce/tmp__dir_8h_source.html#l00128">tmp_dir.h:128</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../d8/dce/tmp__dir_8h_source.html#l00116">116</a> of file <a class="el" href="../../d8/dce/tmp__dir_8h_source.html">tmp_dir.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  116</span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="#ad89c79f073acc59ab79daa9a82edc33a">m_ref_counter</a>; }</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1tmp__dir_html_ad89c79f073acc59ab79daa9a82edc33a"><div class="ttname"><a href="#ad89c79f073acc59ab79daa9a82edc33a">wstux::gut::details::tmp_dir::m_ref_counter</a></div><div class="ttdeci">pmr::intrusive_pmr_ref_counter m_ref_counter</div><div class="ttdef"><b>Definition</b> <a href="../../d8/dce/tmp__dir_8h_source.html#l00135">tmp_dir.h:135</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -739,26 +871,27 @@ Friends</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Unlinks the empty directory from its parent via ::unlinkat. </p>
-<dl class="section return"><dt>Returns</dt><dd>true if removed or already absent (ENOENT); false on error. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true if removed or already absent (ENOENT); false on error.</dd></dl>
+<p>Atomically removes the directory entry from parent directory via ::unlinkat(..., AT_REMOVEDIR). Treats ENOENT as success (already removed by a peer), and clears name so subsequent <a class="el" href="#acccb5f7ca09dd23746fa6b7f972f9ed8" title="Unlinks the empty directory from its parent via unlinkat.">remove()</a> or destructor calls become no-ops. Returns false if the directory still contains entries (ENOTEMPTY) or is busy (EBUSY). </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html#l00147">147</a> of file <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html">tmp_dir.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  148</span>{</div>
-<div class="line"><span class="lineno">  149</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a6eb74aea537c73e17cda4a111ad3df1f">m_name</a>[0] == <span class="charliteral">&#39;\0&#39;</span>) {</div>
-<div class="line"><span class="lineno">  150</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno">  151</span>    }</div>
-<div class="line"><span class="lineno">  152</span> </div>
-<div class="line"><span class="lineno">  153</span>    assert(<a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#a25cba94a71146669a91d38f0356e68a0">__GUT_IS_OPEN_FD</a>(<a class="code hl_variable" href="#aff3717d44087d1fbd58afd51ec4e6d50">m_parent_fd</a>));</div>
-<div class="line"><span class="lineno">  154</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> rc = <a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#af421eb438346b6acf9386af6861c8a7e">RETRY_EINTR</a>(::unlinkat(<a class="code hl_variable" href="#aff3717d44087d1fbd58afd51ec4e6d50">m_parent_fd</a>, <a class="code hl_variable" href="#a6eb74aea537c73e17cda4a111ad3df1f">m_name</a>, AT_REMOVEDIR));</div>
-<div class="line"><span class="lineno">  155</span>    <span class="keywordflow">if</span> ((rc != 0) &amp;&amp; (errno != ENOENT)) {</div>
-<div class="line"><span class="lineno">  156</span>        <span class="keywordflow">if</span> ((errno == ENOTEMPTY) || (errno == EBUSY)) {</div>
-<div class="line"><span class="lineno">  157</span>            <span class="comment">// \todo Need to do something</span></div>
-<div class="line"><span class="lineno">  158</span>        }</div>
-<div class="line"><span class="lineno">  159</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  160</span>    }</div>
-<div class="line"><span class="lineno">  161</span> </div>
-<div class="line"><span class="lineno">  162</span>    <a class="code hl_variable" href="#a6eb74aea537c73e17cda4a111ad3df1f">m_name</a>[0] = <span class="charliteral">&#39;\0&#39;</span>;</div>
-<div class="line"><span class="lineno">  163</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno">  164</span>}</div>
+<p class="definition">Definition at line <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html#l00169">169</a> of file <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html">tmp_dir.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  170</span>{</div>
+<div class="line"><span class="lineno">  171</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a6eb74aea537c73e17cda4a111ad3df1f">m_name</a>[0] == <span class="charliteral">&#39;\0&#39;</span>) {</div>
+<div class="line"><span class="lineno">  172</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  173</span>    }</div>
+<div class="line"><span class="lineno">  174</span> </div>
+<div class="line"><span class="lineno">  175</span>    assert(<a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#a25cba94a71146669a91d38f0356e68a0">__GUT_IS_OPEN_FD</a>(<a class="code hl_variable" href="#aff3717d44087d1fbd58afd51ec4e6d50">m_parent_fd</a>));</div>
+<div class="line"><span class="lineno">  176</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> rc = <a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#af421eb438346b6acf9386af6861c8a7e">RETRY_EINTR</a>(::unlinkat(<a class="code hl_variable" href="#aff3717d44087d1fbd58afd51ec4e6d50">m_parent_fd</a>, <a class="code hl_variable" href="#a6eb74aea537c73e17cda4a111ad3df1f">m_name</a>, AT_REMOVEDIR));</div>
+<div class="line"><span class="lineno">  177</span>    <span class="keywordflow">if</span> ((rc != 0) &amp;&amp; (errno != ENOENT)) {</div>
+<div class="line"><span class="lineno">  178</span>        <span class="keywordflow">if</span> ((errno == ENOTEMPTY) || (errno == EBUSY)) {</div>
+<div class="line"><span class="lineno">  179</span>            <span class="comment">// Directory still contains entries or is busy; caller will retry on a subsequent pass.</span></div>
+<div class="line"><span class="lineno">  180</span>        }</div>
+<div class="line"><span class="lineno">  181</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  182</span>    }</div>
+<div class="line"><span class="lineno">  183</span> </div>
+<div class="line"><span class="lineno">  184</span>    <a class="code hl_variable" href="#a6eb74aea537c73e17cda4a111ad3df1f">m_name</a>[0] = <span class="charliteral">&#39;\0&#39;</span>;</div>
+<div class="line"><span class="lineno">  185</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  186</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -780,7 +913,7 @@ Friends</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -788,15 +921,15 @@ Friends</h2></td></tr>
 <p>Returns the current metadata size of the directory in bytes via ::fstat64(). </p>
 <dl class="section return"><dt>Returns</dt><dd>Directory size in bytes, or 0 on error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html#l00166">166</a> of file <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html">tmp_dir.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  167</span>{</div>
-<div class="line"><span class="lineno">  168</span>    struct ::stat64 info;</div>
-<div class="line"><span class="lineno">  169</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> rc = <a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#af421eb438346b6acf9386af6861c8a7e">RETRY_EINTR</a>(::fstat64(<a class="code hl_variable" href="#a8aa314b680382a7eab22354bcf0bac2c">m_fd</a>, &amp;info));</div>
-<div class="line"><span class="lineno">  170</span>    <span class="keywordflow">if</span> (rc == 0) {</div>
-<div class="line"><span class="lineno">  171</span>        <span class="keywordflow">return</span> info.st_size;</div>
-<div class="line"><span class="lineno">  172</span>    }</div>
-<div class="line"><span class="lineno">  173</span>    <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">size_t</span><span class="keyword">&gt;</span>(-1);</div>
-<div class="line"><span class="lineno">  174</span>}</div>
+<p class="definition">Definition at line <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html#l00188">188</a> of file <a class="el" href="../../d4/d9a/tmp__dir_8cpp_source.html">tmp_dir.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  189</span>{</div>
+<div class="line"><span class="lineno">  190</span>    struct ::stat64 info;</div>
+<div class="line"><span class="lineno">  191</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> rc = <a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#af421eb438346b6acf9386af6861c8a7e">RETRY_EINTR</a>(::fstat64(<a class="code hl_variable" href="#a8aa314b680382a7eab22354bcf0bac2c">m_fd</a>, &amp;info));</div>
+<div class="line"><span class="lineno">  192</span>    <span class="keywordflow">if</span> (rc == 0) {</div>
+<div class="line"><span class="lineno">  193</span>        <span class="keywordflow">return</span> info.st_size;</div>
+<div class="line"><span class="lineno">  194</span>    }</div>
+<div class="line"><span class="lineno">  195</span>    <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">size_t</span><span class="keyword">&gt;</span>(-1);</div>
+<div class="line"><span class="lineno">  196</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -818,13 +951,16 @@ Friends</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/dce/tmp__dir_8h_source.html#l00121">121</a> of file <a class="el" href="../../d8/dce/tmp__dir_8h_source.html">tmp_dir.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  121</span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="#ad89c79f073acc59ab79daa9a82edc33a">m_ref_counter</a>.use_count(); }</div>
+<p>Returns the current intrusive reference count. </p>
+<dl class="section return"><dt>Returns</dt><dd>Intrusive reference count. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d8/dce/tmp__dir_8h_source.html#l00128">128</a> of file <a class="el" href="../../d8/dce/tmp__dir_8h_source.html">tmp_dir.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  128</span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="#ad89c79f073acc59ab79daa9a82edc33a">m_ref_counter</a>.use_count(); }</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -841,7 +977,7 @@ Friends</h2></td></tr>
         <tr>
           <td class="memname">void intrusive_ptr_add_ref </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="#a8756eacad0c545a2d94e6b2ccebb1d96">tmp_dir</a> *</td>          <td class="paramname"><span class="paramname"><em>p</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="#afd6f81c2737af26c592cbe2988d645d8">tmp_dir</a> *</td>          <td class="paramname"><span class="paramname"><em>p</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -852,8 +988,8 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/dce/tmp__dir_8h_source.html#l00124">124</a> of file <a class="el" href="../../d8/dce/tmp__dir_8h_source.html">tmp_dir.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  124</span>{ p-&gt;m_ref_counter.add_ref(); }</div>
+<p class="definition">Definition at line <a class="el" href="../../d8/dce/tmp__dir_8h_source.html#l00131">131</a> of file <a class="el" href="../../d8/dce/tmp__dir_8h_source.html">tmp_dir.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  131</span>{ p-&gt;m_ref_counter.add_ref(); }</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -869,7 +1005,7 @@ Friends</h2></td></tr>
         <tr>
           <td class="memname">void intrusive_ptr_release </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="#a8756eacad0c545a2d94e6b2ccebb1d96">tmp_dir</a> *</td>          <td class="paramname"><span class="paramname"><em>p</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="#afd6f81c2737af26c592cbe2988d645d8">tmp_dir</a> *</td>          <td class="paramname"><span class="paramname"><em>p</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -880,8 +1016,8 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/dce/tmp__dir_8h_source.html#l00125">125</a> of file <a class="el" href="../../d8/dce/tmp__dir_8h_source.html">tmp_dir.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  125</span>{ p-&gt;m_ref_counter.release(p); }</div>
+<p class="definition">Definition at line <a class="el" href="../../d8/dce/tmp__dir_8h_source.html#l00132">132</a> of file <a class="el" href="../../d8/dce/tmp__dir_8h_source.html">tmp_dir.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  132</span>{ p-&gt;m_ref_counter.release(p); }</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -906,7 +1042,7 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/dce/tmp__dir_8h_source.html#l00133">133</a> of file <a class="el" href="../../d8/dce/tmp__dir_8h_source.html">tmp_dir.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/dce/tmp__dir_8h_source.html#l00140">140</a> of file <a class="el" href="../../d8/dce/tmp__dir_8h_source.html">tmp_dir.h</a>.</p>
 
 </div>
 </div>
@@ -930,7 +1066,7 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/dce/tmp__dir_8h_source.html#l00134">134</a> of file <a class="el" href="../../d8/dce/tmp__dir_8h_source.html">tmp_dir.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/dce/tmp__dir_8h_source.html#l00141">141</a> of file <a class="el" href="../../d8/dce/tmp__dir_8h_source.html">tmp_dir.h</a>.</p>
 
 </div>
 </div>
@@ -954,7 +1090,7 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/dce/tmp__dir_8h_source.html#l00130">130</a> of file <a class="el" href="../../d8/dce/tmp__dir_8h_source.html">tmp_dir.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/dce/tmp__dir_8h_source.html#l00137">137</a> of file <a class="el" href="../../d8/dce/tmp__dir_8h_source.html">tmp_dir.h</a>.</p>
 
 </div>
 </div>
@@ -978,7 +1114,7 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/dce/tmp__dir_8h_source.html#l00131">131</a> of file <a class="el" href="../../d8/dce/tmp__dir_8h_source.html">tmp_dir.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/dce/tmp__dir_8h_source.html#l00138">138</a> of file <a class="el" href="../../d8/dce/tmp__dir_8h_source.html">tmp_dir.h</a>.</p>
 
 </div>
 </div>
@@ -1002,7 +1138,7 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/dce/tmp__dir_8h_source.html#l00128">128</a> of file <a class="el" href="../../d8/dce/tmp__dir_8h_source.html">tmp_dir.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/dce/tmp__dir_8h_source.html#l00135">135</a> of file <a class="el" href="../../d8/dce/tmp__dir_8h_source.html">tmp_dir.h</a>.</p>
 
 </div>
 </div>

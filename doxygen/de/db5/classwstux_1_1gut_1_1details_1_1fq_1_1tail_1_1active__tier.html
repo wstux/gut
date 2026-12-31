@@ -120,18 +120,22 @@ Public Types</h2></td></tr>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:adefd16a82fb063b13f080ce56067f32a" id="r_adefd16a82fb063b13f080ce56067f32a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adefd16a82fb063b13f080ce56067f32a">active_tier</a> (const <a class="el" href="../../d4/dbf/classwstux_1_1gut_1_1details_1_1directory.html">directory</a> &amp;nook_dir, const <a class="el" href="../../d4/d53/classwstux_1_1gut_1_1details_1_1tmp__dir.html#abb2812b623df37657b8314b85dbc6b31">tmp_dir::ptr</a> &amp;p_parent_dir, const <a class="el" href="../../d4/d53/classwstux_1_1gut_1_1details_1_1tmp__dir.html#abb2812b623df37657b8314b85dbc6b31">tmp_dir::ptr</a> &amp;p_dir, <a class="el" href="../../de/d2e/classwstux_1_1gut_1_1details_1_1fq_1_1notifier.html">notifier</a> &amp;<a class="el" href="../../de/d2e/classwstux_1_1gut_1_1details_1_1fq_1_1notifier.html">notifier</a>, std::pmr::memory_resource *p_mem_res, const <a class="el" href="../../d1/d0e/structwstux_1_1gut_1_1logging__handler.html#a9e6dc47b8f2e182dc3cc1ae3b2b62806">logging_handler::ptr</a> &amp;p_logger)</td></tr>
 <tr class="memdesc:adefd16a82fb063b13f080ce56067f32a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an active tier watcher and loads all existing files from nook directory.  <br /></td></tr>
-<tr class="memitem:a79651f51067c79daada8093ec3440ceb" id="r_a79651f51067c79daada8093ec3440ceb"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a79651f51067c79daada8093ec3440ceb">~active_tier</a> ()</td></tr>
-<tr class="memdesc:a79651f51067c79daada8093ec3440ceb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unregisters the ::inotify watch descriptor if active.  <br /></td></tr>
-<tr class="memitem:a69b8d34a64216e05321d48276aa2db65" id="r_a69b8d34a64216e05321d48276aa2db65"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="../../d4/d53/classwstux_1_1gut_1_1details_1_1tmp__dir.html#abb2812b623df37657b8314b85dbc6b31">tmp_dir::ptr</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a69b8d34a64216e05321d48276aa2db65">dir</a> () const</td></tr>
-<tr class="memdesc:a69b8d34a64216e05321d48276aa2db65"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the underlying opened directory handle.  <br /></td></tr>
-<tr class="memitem:a02d13dd3da30f4daab9e68c880c57bdb" id="r_a02d13dd3da30f4daab9e68c880c57bdb"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a02d13dd3da30f4daab9e68c880c57bdb">empty</a> () const</td></tr>
-<tr class="memdesc:a02d13dd3da30f4daab9e68c880c57bdb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether any unconsumed filenames remain in the in-memory cache.  <br /></td></tr>
-<tr class="memitem:ae2c2f5c2d98e2d1d7bdcf177d512df73" id="r_ae2c2f5c2d98e2d1d7bdcf177d512df73"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae2c2f5c2d98e2d1d7bdcf177d512df73">pop</a> ()</td></tr>
-<tr class="memdesc:ae2c2f5c2d98e2d1d7bdcf177d512df73"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes the oldest (lexicographically smallest) filename from the cache.  <br /></td></tr>
+<tr class="memitem:ae6936d6d50045042bf30ec6a7b3f2e75" id="r_ae6936d6d50045042bf30ec6a7b3f2e75"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae6936d6d50045042bf30ec6a7b3f2e75">~active_tier</a> () noexcept</td></tr>
+<tr class="memdesc:ae6936d6d50045042bf30ec6a7b3f2e75"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unregisters the ::inotify watch descriptor if active.  <br /></td></tr>
+<tr class="memitem:a5127f162bb337d55c6d94f2236acce68" id="r_a5127f162bb337d55c6d94f2236acce68"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5127f162bb337d55c6d94f2236acce68">active_tier</a> (const active_tier &amp;)=delete</td></tr>
+<tr class="memitem:a4a62663bbe158533615ee3251ffb15b4" id="r_a4a62663bbe158533615ee3251ffb15b4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#adefd16a82fb063b13f080ce56067f32a">active_tier</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4a62663bbe158533615ee3251ffb15b4">operator=</a> (const <a class="el" href="#adefd16a82fb063b13f080ce56067f32a">active_tier</a> &amp;)=delete</td></tr>
+<tr class="memitem:a0a86cbdf619d5b713c9effe9a457d39c" id="r_a0a86cbdf619d5b713c9effe9a457d39c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0a86cbdf619d5b713c9effe9a457d39c">active_tier</a> (active_tier &amp;&amp;)=delete</td></tr>
+<tr class="memitem:a9be2c694d8e543de03da9e8834b6905e" id="r_a9be2c694d8e543de03da9e8834b6905e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#adefd16a82fb063b13f080ce56067f32a">active_tier</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9be2c694d8e543de03da9e8834b6905e">operator=</a> (<a class="el" href="#adefd16a82fb063b13f080ce56067f32a">active_tier</a> &amp;&amp;)=delete</td></tr>
+<tr class="memitem:adea205121f64b2499999720a24e7161a" id="r_adea205121f64b2499999720a24e7161a"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="../../d4/d53/classwstux_1_1gut_1_1details_1_1tmp__dir.html#abb2812b623df37657b8314b85dbc6b31">tmp_dir::ptr</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adea205121f64b2499999720a24e7161a">dir</a> () const noexcept</td></tr>
+<tr class="memdesc:adea205121f64b2499999720a24e7161a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the underlying opened directory handle.  <br /></td></tr>
+<tr class="memitem:a5810249faffae0e370a963e734a26c04" id="r_a5810249faffae0e370a963e734a26c04"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5810249faffae0e370a963e734a26c04">empty</a> () const noexcept</td></tr>
+<tr class="memdesc:a5810249faffae0e370a963e734a26c04"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether any unconsumed filenames remain in the in-memory cache.  <br /></td></tr>
+<tr class="memitem:aa2872e353cd921c0b325d4d153e70839" id="r_aa2872e353cd921c0b325d4d153e70839"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa2872e353cd921c0b325d4d153e70839">pop</a> () noexcept</td></tr>
+<tr class="memdesc:aa2872e353cd921c0b325d4d153e70839"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes the oldest (lexicographically smallest) filename from the cache.  <br /></td></tr>
 <tr class="memitem:a88bc4b7fdb964f7b2fe69d2a93694d88" id="r_a88bc4b7fdb964f7b2fe69d2a93694d88"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a88bc4b7fdb964f7b2fe69d2a93694d88">reload</a> ()</td></tr>
 <tr class="memdesc:a88bc4b7fdb964f7b2fe69d2a93694d88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scans active directory and populates in-memory cache with all regular filenames.  <br /></td></tr>
-<tr class="memitem:a3f31618a64ef377db7a6253b50fdc100" id="r_a3f31618a64ef377db7a6253b50fdc100"><td class="memItemLeft" align="right" valign="top">std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3f31618a64ef377db7a6253b50fdc100">top</a> () const</td></tr>
-<tr class="memdesc:a3f31618a64ef377db7a6253b50fdc100"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the oldest available filename in this directory without removing it.  <br /></td></tr>
+<tr class="memitem:aa2a47ac0d2a64508fc1edf11e32fd600" id="r_aa2a47ac0d2a64508fc1edf11e32fd600"><td class="memItemLeft" align="right" valign="top">std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa2a47ac0d2a64508fc1edf11e32fd600">top</a> () const noexcept</td></tr>
+<tr class="memdesc:aa2a47ac0d2a64508fc1edf11e32fd600"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the oldest available filename in this directory without removing it.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
@@ -150,7 +154,7 @@ Private Attributes</h2></td></tr>
 <p>Represents the lowest directory level (active directories) in the two-tier rotation hierarchy. Monitors incoming regular files via ::inotify (IN_CREATE | IN_MOVED_TO) and maintains an in-memory lexicographically sorted set of available item filenames, eliminating repeated directory scans during consumption.</p>
 <dl class="section warning"><dt>Warning</dt><dd>Class instances are <b>not thread-safe</b> and are synchronized externally by mutex. Also note that move operations are deleted/unsafe if watch desctriptor opened because the ::inotify callback captures this. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../da/df7/tail_8h_source.html#l00116">116</a> of file <a class="el" href="../../da/df7/tail_8h_source.html">tail.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/df7/tail_8h_source.html#l00129">129</a> of file <a class="el" href="../../da/df7/tail_8h_source.html">tail.h</a>.</p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="af8ba1a6bf28d718ada3d4cf2ae9a88c9" name="af8ba1a6bf28d718ada3d4cf2ae9a88c9"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af8ba1a6bf28d718ada3d4cf2ae9a88c9">&#9670;&#160;</a></span>ptr</h2>
@@ -164,13 +168,13 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../da/df7/tail_8h_source.html#l00119">119</a> of file <a class="el" href="../../da/df7/tail_8h_source.html">tail.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/df7/tail_8h_source.html#l00132">132</a> of file <a class="el" href="../../da/df7/tail_8h_source.html">tail.h</a>.</p>
 
 </div>
 </div>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="adefd16a82fb063b13f080ce56067f32a" name="adefd16a82fb063b13f080ce56067f32a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adefd16a82fb063b13f080ce56067f32a">&#9670;&#160;</a></span>active_tier()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#adefd16a82fb063b13f080ce56067f32a">&#9670;&#160;</a></span>active_tier() <span class="overload">[1/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -215,53 +219,60 @@ Private Attributes</h2></td></tr>
     <tr><td class="paramname">p_parent_dir</td><td>- the enclosing primary directory. </td></tr>
     <tr><td class="paramname">p_dir</td><td>- the opened active directory to monitor. </td></tr>
     <tr><td class="paramname">notifier</td><td>- the shared ::inotify dispatcher. </td></tr>
-    <tr><td class="paramname">p_logger</td><td>- a pointer to a logging handler. </td></tr>
+    <tr><td class="paramname">p_mem_res</td><td>- memory resource backing the internal filename set. </td></tr>
+    <tr><td class="paramname">p_logger</td><td>- a pointer to a logging handler.</td></tr>
   </table>
   </dd>
 </dl>
+<p>Registers an ::inotify watch (IN_CREATE | IN_MOVED_TO) on the active subdirectory path before scanning its contents via <a class="el" href="#a88bc4b7fdb964f7b2fe69d2a93694d88" title="Scans active directory and populates in-memory cache with all regular filenames.">reload()</a>. Registering the watch prior to scanning closes the race window where a producer moves a file into the directory between ::readdir() and ::inotify_add_watch(). </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d30/tail_8cpp_source.html#l00066">66</a> of file <a class="el" href="../../d3/d30/tail_8cpp_source.html">tail.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   68</span>    : <a class="code hl_variable" href="#a30197c16517f5db1f1ee5ca0a3edeb7b">m_p_dir</a>(p_dir)</div>
-<div class="line"><span class="lineno">   69</span>    , <a class="code hl_variable" href="#afb35ac470bb4d83e348932c656c77703">m_p_logger</a>(p_logger)</div>
-<div class="line"><span class="lineno">   70</span>    , <a class="code hl_variable" href="#a0588dc1cabc336be416d9feaab0600ae">m_notifier</a>(notifier)</div>
-<div class="line"><span class="lineno">   71</span>    , <a class="code hl_variable" href="#a67f7a2ad4a7854cf1e33b7e0e5978075">m_files</a>(p_mem_res)</div>
-<div class="line"><span class="lineno">   72</span>{</div>
-<div class="line"><span class="lineno">   73</span>    assert(<a class="code hl_variable" href="#a30197c16517f5db1f1ee5ca0a3edeb7b">m_p_dir</a> &amp;&amp; <a class="code hl_variable" href="#a30197c16517f5db1f1ee5ca0a3edeb7b">m_p_dir</a>-&gt;is_open());</div>
-<div class="line"><span class="lineno">   74</span>    assert(p_mem_res != <span class="keyword">nullptr</span>);</div>
-<div class="line"><span class="lineno">   75</span> </div>
-<div class="line"><span class="lineno">   76</span>    <span class="keywordtype">char</span> path[PATH_MAX];</div>
-<div class="line"><span class="lineno">   77</span>    [[maybe_unused]] <span class="keyword">const</span> <span class="keywordtype">int</span> len = ::snprintf(path, <span class="keyword">sizeof</span>(path), <span class="stringliteral">&quot;%.*s/%.*s/%.*s&quot;</span>,</div>
-<div class="line"><span class="lineno">   78</span>        <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(nook_dir.path().size()), nook_dir.path().data(),</div>
-<div class="line"><span class="lineno">   79</span>        <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(p_parent_dir-&gt;name().size()), p_parent_dir-&gt;name().data(),</div>
-<div class="line"><span class="lineno">   80</span>        <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(<a class="code hl_variable" href="#a30197c16517f5db1f1ee5ca0a3edeb7b">m_p_dir</a>-&gt;name().size()), <a class="code hl_variable" href="#a30197c16517f5db1f1ee5ca0a3edeb7b">m_p_dir</a>-&gt;name().data());</div>
-<div class="line"><span class="lineno">   81</span>    assert(len &gt; 0 &amp;&amp; len &lt; <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(<span class="keyword">sizeof</span>(path)));</div>
-<div class="line"><span class="lineno">   82</span> </div>
-<div class="line"><span class="lineno">   83</span>    <a class="code hl_variable" href="#a741469658b294a985857ed056fb9f8b5">m_wd</a> = <a class="code hl_variable" href="#a0588dc1cabc336be416d9feaab0600ae">m_notifier</a>.add_watch(path, IN_CREATE | IN_MOVED_TO, <span class="keyword">this</span>,</div>
-<div class="line"><span class="lineno">   84</span>        [](<span class="keywordtype">void</span>* p_this, uint32_t mask, std::string_view name) -&gt; <span class="keywordtype">void</span> {</div>
-<div class="line"><span class="lineno">   85</span>            <span class="keyword">static_cast&lt;</span><a class="code hl_function" href="#adefd16a82fb063b13f080ce56067f32a">active_tier</a>*<span class="keyword">&gt;</span>(p_this)-&gt;<a class="code hl_function" href="#ae70393cd8fb4773e3da493e0fbb922e6">on_inotify_event</a>(mask, name);</div>
-<div class="line"><span class="lineno">   86</span>        });</div>
-<div class="line"><span class="lineno">   87</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a741469658b294a985857ed056fb9f8b5">m_wd</a> &lt; 0) {</div>
-<div class="line"><span class="lineno">   88</span>        <a class="code hl_define" href="../../d5/d77/logging_8h.html#ad14eb49e20dd84bea7d2f8c0a60b91bf">GUT_LOG_WARN</a>(<a class="code hl_variable" href="#afb35ac470bb4d83e348932c656c77703">m_p_logger</a>, <span class="stringliteral">&quot;Failed to add notify to active directory &#39;%s&#39;. Errno %d&quot;</span>, path, errno);</div>
-<div class="line"><span class="lineno">   89</span>    }</div>
-<div class="line"><span class="lineno">   90</span>    <a class="code hl_function" href="#a88bc4b7fdb964f7b2fe69d2a93694d88">reload</a>();</div>
-<div class="line"><span class="lineno">   91</span>}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1tail_1_1active__tier_html_a0588dc1cabc336be416d9feaab0600ae"><div class="ttname"><a href="#a0588dc1cabc336be416d9feaab0600ae">wstux::gut::details::fq::tail::active_tier::m_notifier</a></div><div class="ttdeci">notifier &amp; m_notifier</div><div class="ttdef"><b>Definition</b> <a href="../../da/df7/tail_8h_source.html#l00158">tail.h:158</a></div></div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1tail_1_1active__tier_html_a30197c16517f5db1f1ee5ca0a3edeb7b"><div class="ttname"><a href="#a30197c16517f5db1f1ee5ca0a3edeb7b">wstux::gut::details::fq::tail::active_tier::m_p_dir</a></div><div class="ttdeci">tmp_dir::ptr m_p_dir</div><div class="ttdef"><b>Definition</b> <a href="../../da/df7/tail_8h_source.html#l00156">tail.h:156</a></div></div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1tail_1_1active__tier_html_a67f7a2ad4a7854cf1e33b7e0e5978075"><div class="ttname"><a href="#a67f7a2ad4a7854cf1e33b7e0e5978075">wstux::gut::details::fq::tail::active_tier::m_files</a></div><div class="ttdeci">std::pmr::set&lt; file_name_t, fixed_name_less &gt; m_files</div><div class="ttdef"><b>Definition</b> <a href="../../da/df7/tail_8h_source.html#l00160">tail.h:160</a></div></div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1tail_1_1active__tier_html_a741469658b294a985857ed056fb9f8b5"><div class="ttname"><a href="#a741469658b294a985857ed056fb9f8b5">wstux::gut::details::fq::tail::active_tier::m_wd</a></div><div class="ttdeci">int m_wd</div><div class="ttdef"><b>Definition</b> <a href="../../da/df7/tail_8h_source.html#l00159">tail.h:159</a></div></div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1tail_1_1active__tier_html_a88bc4b7fdb964f7b2fe69d2a93694d88"><div class="ttname"><a href="#a88bc4b7fdb964f7b2fe69d2a93694d88">wstux::gut::details::fq::tail::active_tier::reload</a></div><div class="ttdeci">void reload()</div><div class="ttdoc">Scans active directory and populates in-memory cache with all regular filenames.</div><div class="ttdef"><b>Definition</b> <a href="../../d3/d30/tail_8cpp_source.html#l00118">tail.cpp:118</a></div></div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1tail_1_1active__tier_html_adefd16a82fb063b13f080ce56067f32a"><div class="ttname"><a href="#adefd16a82fb063b13f080ce56067f32a">wstux::gut::details::fq::tail::active_tier::active_tier</a></div><div class="ttdeci">active_tier(const directory &amp;nook_dir, const tmp_dir::ptr &amp;p_parent_dir, const tmp_dir::ptr &amp;p_dir, notifier &amp;notifier, std::pmr::memory_resource *p_mem_res, const logging_handler::ptr &amp;p_logger)</div><div class="ttdoc">Constructs an active tier watcher and loads all existing files from nook directory.</div><div class="ttdef"><b>Definition</b> <a href="../../d3/d30/tail_8cpp_source.html#l00066">tail.cpp:66</a></div></div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1tail_1_1active__tier_html_ae70393cd8fb4773e3da493e0fbb922e6"><div class="ttname"><a href="#ae70393cd8fb4773e3da493e0fbb922e6">wstux::gut::details::fq::tail::active_tier::on_inotify_event</a></div><div class="ttdeci">void on_inotify_event(uint32_t mask, const std::string_view &amp;name)</div><div class="ttdef"><b>Definition</b> <a href="../../d3/d30/tail_8cpp_source.html#l00101">tail.cpp:101</a></div></div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1tail_1_1active__tier_html_afb35ac470bb4d83e348932c656c77703"><div class="ttname"><a href="#afb35ac470bb4d83e348932c656c77703">wstux::gut::details::fq::tail::active_tier::m_p_logger</a></div><div class="ttdeci">const logging_handler::ptr &amp; m_p_logger</div><div class="ttdef"><b>Definition</b> <a href="../../da/df7/tail_8h_source.html#l00157">tail.h:157</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../d3/d30/tail_8cpp_source.html#l00065">65</a> of file <a class="el" href="../../d3/d30/tail_8cpp_source.html">tail.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   67</span>    : <a class="code hl_variable" href="#a30197c16517f5db1f1ee5ca0a3edeb7b">m_p_dir</a>(p_dir)</div>
+<div class="line"><span class="lineno">   68</span>    , <a class="code hl_variable" href="#afb35ac470bb4d83e348932c656c77703">m_p_logger</a>(p_logger)</div>
+<div class="line"><span class="lineno">   69</span>    , <a class="code hl_variable" href="#a0588dc1cabc336be416d9feaab0600ae">m_notifier</a>(notifier)</div>
+<div class="line"><span class="lineno">   70</span>    , <a class="code hl_variable" href="#a67f7a2ad4a7854cf1e33b7e0e5978075">m_files</a>(p_mem_res)</div>
+<div class="line"><span class="lineno">   71</span>{</div>
+<div class="line"><span class="lineno">   72</span>    assert(<a class="code hl_variable" href="#a30197c16517f5db1f1ee5ca0a3edeb7b">m_p_dir</a> &amp;&amp; <a class="code hl_variable" href="#a30197c16517f5db1f1ee5ca0a3edeb7b">m_p_dir</a>-&gt;is_open());</div>
+<div class="line"><span class="lineno">   73</span>    assert(p_mem_res != <span class="keyword">nullptr</span>);</div>
+<div class="line"><span class="lineno">   74</span> </div>
+<div class="line"><span class="lineno">   75</span>    <span class="keywordtype">char</span> path[PATH_MAX];</div>
+<div class="line"><span class="lineno">   76</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> len = ::snprintf(path, <span class="keyword">sizeof</span>(path), <span class="stringliteral">&quot;%.*s/%.*s/%.*s&quot;</span>,</div>
+<div class="line"><span class="lineno">   77</span>        <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(nook_dir.path().size()), nook_dir.path().data(),</div>
+<div class="line"><span class="lineno">   78</span>        <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(p_parent_dir-&gt;name().size()), p_parent_dir-&gt;name().data(),</div>
+<div class="line"><span class="lineno">   79</span>        <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(<a class="code hl_variable" href="#a30197c16517f5db1f1ee5ca0a3edeb7b">m_p_dir</a>-&gt;name().size()), <a class="code hl_variable" href="#a30197c16517f5db1f1ee5ca0a3edeb7b">m_p_dir</a>-&gt;name().data());</div>
+<div class="line"><span class="lineno">   80</span>    assert(len &gt; 0 &amp;&amp; len &lt; <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(<span class="keyword">sizeof</span>(path)));</div>
+<div class="line"><span class="lineno">   81</span> </div>
+<div class="line"><span class="lineno">   82</span>    <span class="keywordflow">if</span> ((len &gt; 0) &amp;&amp; (len &lt; <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(<span class="keyword">sizeof</span>(path)))) {</div>
+<div class="line"><span class="lineno">   83</span>        <a class="code hl_variable" href="#a741469658b294a985857ed056fb9f8b5">m_wd</a> = <a class="code hl_variable" href="#a0588dc1cabc336be416d9feaab0600ae">m_notifier</a>.add_watch(path, IN_CREATE | IN_MOVED_TO, <span class="keyword">this</span>,</div>
+<div class="line"><span class="lineno">   84</span>            [](<span class="keywordtype">void</span>* p_this, uint32_t mask, std::string_view name) -&gt; <span class="keywordtype">void</span> {</div>
+<div class="line"><span class="lineno">   85</span>                <span class="keyword">static_cast&lt;</span><a class="code hl_function" href="#adefd16a82fb063b13f080ce56067f32a">active_tier</a>*<span class="keyword">&gt;</span>(p_this)-&gt;<a class="code hl_function" href="#ae70393cd8fb4773e3da493e0fbb922e6">on_inotify_event</a>(mask, name);</div>
+<div class="line"><span class="lineno">   86</span>            });</div>
+<div class="line"><span class="lineno">   87</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a741469658b294a985857ed056fb9f8b5">m_wd</a> &lt; 0) {</div>
+<div class="line"><span class="lineno">   88</span>            <a class="code hl_define" href="../../d5/d77/logging_8h.html#ad14eb49e20dd84bea7d2f8c0a60b91bf">GUT_LOG_WARN</a>(<a class="code hl_variable" href="#afb35ac470bb4d83e348932c656c77703">m_p_logger</a>, <span class="stringliteral">&quot;Failed to add notify to active directory &#39;%s&#39;. Errno %d&quot;</span>, path, errno);</div>
+<div class="line"><span class="lineno">   89</span>        }</div>
+<div class="line"><span class="lineno">   90</span>    }</div>
+<div class="line"><span class="lineno">   91</span>    <a class="code hl_function" href="#a88bc4b7fdb964f7b2fe69d2a93694d88">reload</a>();</div>
+<div class="line"><span class="lineno">   92</span>}</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1tail_1_1active__tier_html_a0588dc1cabc336be416d9feaab0600ae"><div class="ttname"><a href="#a0588dc1cabc336be416d9feaab0600ae">wstux::gut::details::fq::tail::active_tier::m_notifier</a></div><div class="ttdeci">notifier &amp; m_notifier</div><div class="ttdef"><b>Definition</b> <a href="../../da/df7/tail_8h_source.html#l00177">tail.h:177</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1tail_1_1active__tier_html_a30197c16517f5db1f1ee5ca0a3edeb7b"><div class="ttname"><a href="#a30197c16517f5db1f1ee5ca0a3edeb7b">wstux::gut::details::fq::tail::active_tier::m_p_dir</a></div><div class="ttdeci">tmp_dir::ptr m_p_dir</div><div class="ttdef"><b>Definition</b> <a href="../../da/df7/tail_8h_source.html#l00175">tail.h:175</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1tail_1_1active__tier_html_a67f7a2ad4a7854cf1e33b7e0e5978075"><div class="ttname"><a href="#a67f7a2ad4a7854cf1e33b7e0e5978075">wstux::gut::details::fq::tail::active_tier::m_files</a></div><div class="ttdeci">std::pmr::set&lt; file_name_t, fixed_name_less &gt; m_files</div><div class="ttdef"><b>Definition</b> <a href="../../da/df7/tail_8h_source.html#l00179">tail.h:179</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1tail_1_1active__tier_html_a741469658b294a985857ed056fb9f8b5"><div class="ttname"><a href="#a741469658b294a985857ed056fb9f8b5">wstux::gut::details::fq::tail::active_tier::m_wd</a></div><div class="ttdeci">int m_wd</div><div class="ttdef"><b>Definition</b> <a href="../../da/df7/tail_8h_source.html#l00178">tail.h:178</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1tail_1_1active__tier_html_a88bc4b7fdb964f7b2fe69d2a93694d88"><div class="ttname"><a href="#a88bc4b7fdb964f7b2fe69d2a93694d88">wstux::gut::details::fq::tail::active_tier::reload</a></div><div class="ttdeci">void reload()</div><div class="ttdoc">Scans active directory and populates in-memory cache with all regular filenames.</div><div class="ttdef"><b>Definition</b> <a href="../../d3/d30/tail_8cpp_source.html#l00131">tail.cpp:131</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1tail_1_1active__tier_html_adefd16a82fb063b13f080ce56067f32a"><div class="ttname"><a href="#adefd16a82fb063b13f080ce56067f32a">wstux::gut::details::fq::tail::active_tier::active_tier</a></div><div class="ttdeci">active_tier(const directory &amp;nook_dir, const tmp_dir::ptr &amp;p_parent_dir, const tmp_dir::ptr &amp;p_dir, notifier &amp;notifier, std::pmr::memory_resource *p_mem_res, const logging_handler::ptr &amp;p_logger)</div><div class="ttdoc">Constructs an active tier watcher and loads all existing files from nook directory.</div><div class="ttdef"><b>Definition</b> <a href="../../d3/d30/tail_8cpp_source.html#l00065">tail.cpp:65</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1tail_1_1active__tier_html_ae70393cd8fb4773e3da493e0fbb922e6"><div class="ttname"><a href="#ae70393cd8fb4773e3da493e0fbb922e6">wstux::gut::details::fq::tail::active_tier::on_inotify_event</a></div><div class="ttdeci">void on_inotify_event(uint32_t mask, const std::string_view &amp;name)</div><div class="ttdef"><b>Definition</b> <a href="../../d3/d30/tail_8cpp_source.html#l00109">tail.cpp:109</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1tail_1_1active__tier_html_afb35ac470bb4d83e348932c656c77703"><div class="ttname"><a href="#afb35ac470bb4d83e348932c656c77703">wstux::gut::details::fq::tail::active_tier::m_p_logger</a></div><div class="ttdeci">const logging_handler::ptr &amp; m_p_logger</div><div class="ttdef"><b>Definition</b> <a href="../../da/df7/tail_8h_source.html#l00176">tail.h:176</a></div></div>
 <div class="ttc" id="alogging_8h_html_ad14eb49e20dd84bea7d2f8c0a60b91bf"><div class="ttname"><a href="../../d5/d77/logging_8h.html#ad14eb49e20dd84bea7d2f8c0a60b91bf">GUT_LOG_WARN</a></div><div class="ttdeci">#define GUT_LOG_WARN(logger, ...)</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d77/logging_8h_source.html#l00091">logging.h:91</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a79651f51067c79daada8093ec3440ceb" name="a79651f51067c79daada8093ec3440ceb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a79651f51067c79daada8093ec3440ceb">&#9670;&#160;</a></span>~active_tier()</h2>
+<a id="ae6936d6d50045042bf30ec6a7b3f2e75" name="ae6936d6d50045042bf30ec6a7b3f2e75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae6936d6d50045042bf30ec6a7b3f2e75">&#9670;&#160;</a></span>~active_tier()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">wstux::gut::details::fq::tail::active_tier::~active_tier </td>
@@ -270,23 +281,78 @@ Private Attributes</h2></td></tr>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Unregisters the ::inotify watch descriptor if active. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d30/tail_8cpp_source.html#l00093">93</a> of file <a class="el" href="../../d3/d30/tail_8cpp_source.html">tail.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   94</span>{</div>
-<div class="line"><span class="lineno">   95</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a741469658b294a985857ed056fb9f8b5">m_wd</a> &gt;= 0) {</div>
-<div class="line"><span class="lineno">   96</span>        <a class="code hl_variable" href="#a0588dc1cabc336be416d9feaab0600ae">m_notifier</a>.remove_watch(<a class="code hl_variable" href="#a741469658b294a985857ed056fb9f8b5">m_wd</a>);</div>
-<div class="line"><span class="lineno">   97</span>        <a class="code hl_variable" href="#a741469658b294a985857ed056fb9f8b5">m_wd</a> = -1;</div>
-<div class="line"><span class="lineno">   98</span>    }</div>
-<div class="line"><span class="lineno">   99</span>}</div>
+<p class="definition">Definition at line <a class="el" href="../../d3/d30/tail_8cpp_source.html#l00094">94</a> of file <a class="el" href="../../d3/d30/tail_8cpp_source.html">tail.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   95</span>{</div>
+<div class="line"><span class="lineno">   96</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a741469658b294a985857ed056fb9f8b5">m_wd</a> &gt;= 0) {</div>
+<div class="line"><span class="lineno">   97</span>        <a class="code hl_variable" href="#a0588dc1cabc336be416d9feaab0600ae">m_notifier</a>.remove_watch(<a class="code hl_variable" href="#a741469658b294a985857ed056fb9f8b5">m_wd</a>);</div>
+<div class="line"><span class="lineno">   98</span>        <a class="code hl_variable" href="#a741469658b294a985857ed056fb9f8b5">m_wd</a> = -1;</div>
+<div class="line"><span class="lineno">   99</span>    }</div>
+<div class="line"><span class="lineno">  100</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
+<a id="a5127f162bb337d55c6d94f2236acce68" name="a5127f162bb337d55c6d94f2236acce68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5127f162bb337d55c6d94f2236acce68">&#9670;&#160;</a></span>active_tier() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">wstux::gut::details::fq::tail::active_tier::active_tier </td>
+          <td>(</td>
+          <td class="paramtype">const active_tier &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0a86cbdf619d5b713c9effe9a457d39c" name="a0a86cbdf619d5b713c9effe9a457d39c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a86cbdf619d5b713c9effe9a457d39c">&#9670;&#160;</a></span>active_tier() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">wstux::gut::details::fq::tail::active_tier::active_tier </td>
+          <td>(</td>
+          <td class="paramtype">active_tier &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a69b8d34a64216e05321d48276aa2db65" name="a69b8d34a64216e05321d48276aa2db65"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a69b8d34a64216e05321d48276aa2db65">&#9670;&#160;</a></span>dir()</h2>
+<a id="adea205121f64b2499999720a24e7161a" name="adea205121f64b2499999720a24e7161a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adea205121f64b2499999720a24e7161a">&#9670;&#160;</a></span>dir()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -303,7 +369,7 @@ Private Attributes</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -311,13 +377,13 @@ Private Attributes</h2></td></tr>
 <p>Returns the underlying opened directory handle. </p>
 <dl class="section return"><dt>Returns</dt><dd>Current active directory. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../da/df7/tail_8h_source.html#l00136">136</a> of file <a class="el" href="../../da/df7/tail_8h_source.html">tail.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  136</span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="#a30197c16517f5db1f1ee5ca0a3edeb7b">m_p_dir</a>; }</div>
+<p class="definition">Definition at line <a class="el" href="../../da/df7/tail_8h_source.html#l00155">155</a> of file <a class="el" href="../../da/df7/tail_8h_source.html">tail.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  155</span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="#a30197c16517f5db1f1ee5ca0a3edeb7b">m_p_dir</a>; }</div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a02d13dd3da30f4daab9e68c880c57bdb" name="a02d13dd3da30f4daab9e68c880c57bdb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a02d13dd3da30f4daab9e68c880c57bdb">&#9670;&#160;</a></span>empty()</h2>
+<a id="a5810249faffae0e370a963e734a26c04" name="a5810249faffae0e370a963e734a26c04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5810249faffae0e370a963e734a26c04">&#9670;&#160;</a></span>empty()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -334,7 +400,7 @@ Private Attributes</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -342,8 +408,8 @@ Private Attributes</h2></td></tr>
 <p>Checks whether any unconsumed filenames remain in the in-memory cache. </p>
 <dl class="section return"><dt>Returns</dt><dd>true if the in-memory cache is empty; false otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../da/df7/tail_8h_source.html#l00140">140</a> of file <a class="el" href="../../da/df7/tail_8h_source.html">tail.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  140</span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="#a67f7a2ad4a7854cf1e33b7e0e5978075">m_files</a>.empty(); }</div>
+<p class="definition">Definition at line <a class="el" href="../../da/df7/tail_8h_source.html#l00159">159</a> of file <a class="el" href="../../da/df7/tail_8h_source.html">tail.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  159</span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="#a67f7a2ad4a7854cf1e33b7e0e5978075">m_files</a>.empty(); }</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -373,25 +439,82 @@ Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+<p>Handles filesystem notifications for this active directory:</p><ul>
+<li>Empty name (IN_Q_OVERFLOW / resync): clears the cached set and rescans disk.</li>
+<li>IN_CREATE | IN_MOVED_TO with valid filename length: inserts the filename into files list. </li>
+</ul>
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d30/tail_8cpp_source.html#l00101">101</a> of file <a class="el" href="../../d3/d30/tail_8cpp_source.html">tail.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  102</span>{</div>
-<div class="line"><span class="lineno">  103</span>    <span class="keywordflow">if</span> (name.empty()) {</div>
-<div class="line"><span class="lineno">  104</span>        <a class="code hl_variable" href="#a67f7a2ad4a7854cf1e33b7e0e5978075">m_files</a>.clear();</div>
-<div class="line"><span class="lineno">  105</span>        <a class="code hl_function" href="#a88bc4b7fdb964f7b2fe69d2a93694d88">reload</a>();</div>
-<div class="line"><span class="lineno">  106</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (mask &amp; (IN_CREATE | IN_MOVED_TO) &amp;&amp; name.size() == <a class="code hl_variable" href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#ad62fde893c2e3e07a0205bc8d679d3b1">gk_filename_length</a>) {</div>
-<div class="line"><span class="lineno">  107</span>        <a class="code hl_variable" href="#a67f7a2ad4a7854cf1e33b7e0e5978075">m_files</a>.emplace(make_fixed_name&lt;gk_filename_length&gt;(name));</div>
-<div class="line"><span class="lineno">  108</span>    }</div>
-<div class="line"><span class="lineno">  109</span>}</div>
-<div class="ttc" id="anamespacewstux_1_1gut_1_1details_html_ad62fde893c2e3e07a0205bc8d679d3b1"><div class="ttname"><a href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#ad62fde893c2e3e07a0205bc8d679d3b1">wstux::gut::details::gk_filename_length</a></div><div class="ttdeci">constexpr size_t gk_filename_length</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d6f/constants_8h_source.html#l00038">constants.h:38</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../d3/d30/tail_8cpp_source.html#l00109">109</a> of file <a class="el" href="../../d3/d30/tail_8cpp_source.html">tail.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  110</span>{</div>
+<div class="line"><span class="lineno">  111</span>    <span class="keywordflow">if</span> (name.empty()) {</div>
+<div class="line"><span class="lineno">  112</span>        <a class="code hl_variable" href="#a67f7a2ad4a7854cf1e33b7e0e5978075">m_files</a>.clear();</div>
+<div class="line"><span class="lineno">  113</span>        <a class="code hl_function" href="#a88bc4b7fdb964f7b2fe69d2a93694d88">reload</a>();</div>
+<div class="line"><span class="lineno">  114</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (mask &amp; (IN_CREATE | IN_MOVED_TO) &amp;&amp; name.size() == <a class="code hl_variable" href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#ad62fde893c2e3e07a0205bc8d679d3b1">gk_filename_length</a>) {</div>
+<div class="line"><span class="lineno">  115</span>        <a class="code hl_variable" href="#a67f7a2ad4a7854cf1e33b7e0e5978075">m_files</a>.emplace(make_fixed_name&lt;gk_filename_length&gt;(name));</div>
+<div class="line"><span class="lineno">  116</span>    }</div>
+<div class="line"><span class="lineno">  117</span>}</div>
+<div class="ttc" id="anamespacewstux_1_1gut_1_1details_html_ad62fde893c2e3e07a0205bc8d679d3b1"><div class="ttname"><a href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#ad62fde893c2e3e07a0205bc8d679d3b1">wstux::gut::details::gk_filename_length</a></div><div class="ttdeci">constexpr size_t gk_filename_length</div><div class="ttdoc">Total character length of a full queue entry filename ([9-ch name][4-ch ext]).</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d6f/constants_8h_source.html#l00044">constants.h:44</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="ae2c2f5c2d98e2d1d7bdcf177d512df73" name="ae2c2f5c2d98e2d1d7bdcf177d512df73"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae2c2f5c2d98e2d1d7bdcf177d512df73">&#9670;&#160;</a></span>pop()</h2>
+<a id="a9be2c694d8e543de03da9e8834b6905e" name="a9be2c694d8e543de03da9e8834b6905e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9be2c694d8e543de03da9e8834b6905e">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#adefd16a82fb063b13f080ce56067f32a">active_tier</a> &amp; wstux::gut::details::fq::tail::active_tier::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#adefd16a82fb063b13f080ce56067f32a">active_tier</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4a62663bbe158533615ee3251ffb15b4" name="a4a62663bbe158533615ee3251ffb15b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a62663bbe158533615ee3251ffb15b4">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#adefd16a82fb063b13f080ce56067f32a">active_tier</a> &amp; wstux::gut::details::fq::tail::active_tier::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#adefd16a82fb063b13f080ce56067f32a">active_tier</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa2872e353cd921c0b325d4d153e70839" name="aa2872e353cd921c0b325d4d153e70839"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2872e353cd921c0b325d4d153e70839">&#9670;&#160;</a></span>pop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">void wstux::gut::details::fq::tail::active_tier::pop </td>
@@ -400,16 +523,21 @@ Private Attributes</h2></td></tr>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Removes the oldest (lexicographically smallest) filename from the cache. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d30/tail_8cpp_source.html#l00111">111</a> of file <a class="el" href="../../d3/d30/tail_8cpp_source.html">tail.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  112</span>{</div>
-<div class="line"><span class="lineno">  113</span>    <span class="keywordflow">if</span> (! <a class="code hl_variable" href="#a67f7a2ad4a7854cf1e33b7e0e5978075">m_files</a>.empty()) {</div>
-<div class="line"><span class="lineno">  114</span>        <a class="code hl_variable" href="#a67f7a2ad4a7854cf1e33b7e0e5978075">m_files</a>.erase(<a class="code hl_variable" href="#a67f7a2ad4a7854cf1e33b7e0e5978075">m_files</a>.begin());</div>
-<div class="line"><span class="lineno">  115</span>    }</div>
-<div class="line"><span class="lineno">  116</span>}</div>
+<p class="definition">Definition at line <a class="el" href="../../d3/d30/tail_8cpp_source.html#l00119">119</a> of file <a class="el" href="../../d3/d30/tail_8cpp_source.html">tail.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  120</span>{</div>
+<div class="line"><span class="lineno">  121</span>    <span class="keywordflow">if</span> (! <a class="code hl_variable" href="#a67f7a2ad4a7854cf1e33b7e0e5978075">m_files</a>.empty()) {</div>
+<div class="line"><span class="lineno">  122</span>        <a class="code hl_variable" href="#a67f7a2ad4a7854cf1e33b7e0e5978075">m_files</a>.erase(<a class="code hl_variable" href="#a67f7a2ad4a7854cf1e33b7e0e5978075">m_files</a>.begin());</div>
+<div class="line"><span class="lineno">  123</span>    }</div>
+<div class="line"><span class="lineno">  124</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -429,29 +557,34 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Scans active directory and populates in-memory cache with all regular filenames. </p>
+<p>Scans the active directory stream and populates files with all regular entries matching filename length. Logs a warning for unexpected subdirectories or non-regular entries while skipping '.' and '..'. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d30/tail_8cpp_source.html#l00118">118</a> of file <a class="el" href="../../d3/d30/tail_8cpp_source.html">tail.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  119</span>{</div>
-<div class="line"><span class="lineno">  120</span>    dir_reader scanner;</div>
-<div class="line"><span class="lineno">  121</span>    <span class="keywordflow">if</span> (scanner.opendir(<a class="code hl_variable" href="#a30197c16517f5db1f1ee5ca0a3edeb7b">m_p_dir</a>-&gt;fd())) {</div>
-<div class="line"><span class="lineno">  122</span>        <span class="keywordflow">while</span> (struct ::dirent* p_ent = scanner.readdir()) {</div>
-<div class="line"><span class="lineno">  123</span>            <span class="keywordflow">if</span> (p_ent-&gt;d_type == DT_REG) {</div>
-<div class="line"><span class="lineno">  124</span>                std::string_view name = p_ent-&gt;d_name;</div>
-<div class="line"><span class="lineno">  125</span>                <span class="keywordflow">if</span> (name.size() == <a class="code hl_variable" href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#ad62fde893c2e3e07a0205bc8d679d3b1">gk_filename_length</a>) {</div>
-<div class="line"><span class="lineno">  126</span>                    <a class="code hl_variable" href="#a67f7a2ad4a7854cf1e33b7e0e5978075">m_files</a>.emplace(make_fixed_name&lt;gk_filename_length&gt;(name));</div>
-<div class="line"><span class="lineno">  127</span>                }</div>
-<div class="line"><span class="lineno">  128</span>            } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  129</span>                <a class="code hl_define" href="../../d5/d77/logging_8h.html#ad14eb49e20dd84bea7d2f8c0a60b91bf">GUT_LOG_WARN</a>(<a class="code hl_variable" href="#afb35ac470bb4d83e348932c656c77703">m_p_logger</a>, <span class="stringliteral">&quot;Unexpected file &#39;%s&#39; in active directory &#39;%s&#39;&quot;</span>, p_ent-&gt;d_name, <a class="code hl_variable" href="#a30197c16517f5db1f1ee5ca0a3edeb7b">m_p_dir</a>-&gt;name().data());</div>
-<div class="line"><span class="lineno">  130</span>            }</div>
-<div class="line"><span class="lineno">  131</span>        }</div>
-<div class="line"><span class="lineno">  132</span>        scanner.close();</div>
-<div class="line"><span class="lineno">  133</span>    }</div>
-<div class="line"><span class="lineno">  134</span>}</div>
+<p class="definition">Definition at line <a class="el" href="../../d3/d30/tail_8cpp_source.html#l00131">131</a> of file <a class="el" href="../../d3/d30/tail_8cpp_source.html">tail.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  132</span>{</div>
+<div class="line"><span class="lineno">  133</span>    dir_reader scanner;</div>
+<div class="line"><span class="lineno">  134</span>    <span class="keywordflow">if</span> (scanner.opendir(<a class="code hl_variable" href="#a30197c16517f5db1f1ee5ca0a3edeb7b">m_p_dir</a>-&gt;fd())) {</div>
+<div class="line"><span class="lineno">  135</span>        <span class="keywordflow">while</span> (struct ::dirent* p_ent = scanner.readdir()) {</div>
+<div class="line"><span class="lineno">  136</span>            <span class="keyword">const</span> std::string_view name = p_ent-&gt;d_name;</div>
+<div class="line"><span class="lineno">  137</span>            <span class="keywordflow">if</span> ((name == <span class="stringliteral">&quot;.&quot;</span>) || (name == <span class="stringliteral">&quot;..&quot;</span>)) {</div>
+<div class="line"><span class="lineno">  138</span>                <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  139</span>            }</div>
+<div class="line"><span class="lineno">  140</span> </div>
+<div class="line"><span class="lineno">  141</span>            <span class="keywordflow">if</span> (p_ent-&gt;d_type == DT_REG) {</div>
+<div class="line"><span class="lineno">  142</span>                <span class="keywordflow">if</span> (name.size() == <a class="code hl_variable" href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#ad62fde893c2e3e07a0205bc8d679d3b1">gk_filename_length</a>) {</div>
+<div class="line"><span class="lineno">  143</span>                    <a class="code hl_variable" href="#a67f7a2ad4a7854cf1e33b7e0e5978075">m_files</a>.emplace(make_fixed_name&lt;gk_filename_length&gt;(name));</div>
+<div class="line"><span class="lineno">  144</span>                }</div>
+<div class="line"><span class="lineno">  145</span>            } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  146</span>                <a class="code hl_define" href="../../d5/d77/logging_8h.html#ad14eb49e20dd84bea7d2f8c0a60b91bf">GUT_LOG_WARN</a>(<a class="code hl_variable" href="#afb35ac470bb4d83e348932c656c77703">m_p_logger</a>, <span class="stringliteral">&quot;Unexpected file &#39;%s&#39; in active directory &#39;%s&#39;&quot;</span>, p_ent-&gt;d_name, <a class="code hl_variable" href="#a30197c16517f5db1f1ee5ca0a3edeb7b">m_p_dir</a>-&gt;name().data());</div>
+<div class="line"><span class="lineno">  147</span>            }</div>
+<div class="line"><span class="lineno">  148</span>        }</div>
+<div class="line"><span class="lineno">  149</span>        scanner.close();</div>
+<div class="line"><span class="lineno">  150</span>    }</div>
+<div class="line"><span class="lineno">  151</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a3f31618a64ef377db7a6253b50fdc100" name="a3f31618a64ef377db7a6253b50fdc100"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3f31618a64ef377db7a6253b50fdc100">&#9670;&#160;</a></span>top()</h2>
+<a id="aa2a47ac0d2a64508fc1edf11e32fd600" name="aa2a47ac0d2a64508fc1edf11e32fd600"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2a47ac0d2a64508fc1edf11e32fd600">&#9670;&#160;</a></span>top()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -468,7 +601,7 @@ Private Attributes</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -476,8 +609,8 @@ Private Attributes</h2></td></tr>
 <p>Returns the oldest available filename in this directory without removing it. </p>
 <dl class="section return"><dt>Returns</dt><dd>Reference to the first filename in the in-memory cache. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../da/df7/tail_8h_source.html#l00150">150</a> of file <a class="el" href="../../da/df7/tail_8h_source.html">tail.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  150</span>{ <span class="keywordflow">return</span> std::string_view(<a class="code hl_variable" href="#a67f7a2ad4a7854cf1e33b7e0e5978075">m_files</a>.begin()-&gt;data(), <a class="code hl_variable" href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#ad62fde893c2e3e07a0205bc8d679d3b1">gk_filename_length</a>); }</div>
+<p class="definition">Definition at line <a class="el" href="../../da/df7/tail_8h_source.html#l00169">169</a> of file <a class="el" href="../../da/df7/tail_8h_source.html">tail.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  169</span>{ <span class="keywordflow">return</span> std::string_view(<a class="code hl_variable" href="#a67f7a2ad4a7854cf1e33b7e0e5978075">m_files</a>.begin()-&gt;data(), <a class="code hl_variable" href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#ad62fde893c2e3e07a0205bc8d679d3b1">gk_filename_length</a>); }</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -502,7 +635,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../da/df7/tail_8h_source.html#l00160">160</a> of file <a class="el" href="../../da/df7/tail_8h_source.html">tail.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/df7/tail_8h_source.html#l00179">179</a> of file <a class="el" href="../../da/df7/tail_8h_source.html">tail.h</a>.</p>
 
 </div>
 </div>
@@ -526,7 +659,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../da/df7/tail_8h_source.html#l00158">158</a> of file <a class="el" href="../../da/df7/tail_8h_source.html">tail.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/df7/tail_8h_source.html#l00177">177</a> of file <a class="el" href="../../da/df7/tail_8h_source.html">tail.h</a>.</p>
 
 </div>
 </div>
@@ -550,7 +683,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../da/df7/tail_8h_source.html#l00156">156</a> of file <a class="el" href="../../da/df7/tail_8h_source.html">tail.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/df7/tail_8h_source.html#l00175">175</a> of file <a class="el" href="../../da/df7/tail_8h_source.html">tail.h</a>.</p>
 
 </div>
 </div>
@@ -574,7 +707,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../da/df7/tail_8h_source.html#l00157">157</a> of file <a class="el" href="../../da/df7/tail_8h_source.html">tail.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/df7/tail_8h_source.html#l00176">176</a> of file <a class="el" href="../../da/df7/tail_8h_source.html">tail.h</a>.</p>
 
 </div>
 </div>
@@ -598,7 +731,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../da/df7/tail_8h_source.html#l00159">159</a> of file <a class="el" href="../../da/df7/tail_8h_source.html">tail.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/df7/tail_8h_source.html#l00178">178</a> of file <a class="el" href="../../da/df7/tail_8h_source.html">tail.h</a>.</p>
 
 </div>
 </div>

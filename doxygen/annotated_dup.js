@@ -16,16 +16,21 @@ var annotated_dup =
       [ "directory_fixture", "d6/d7d/classanonymous__namespace_02ut__gut__directory_8cpp_03_1_1directory__fixture.html", "d6/d7d/classanonymous__namespace_02ut__gut__directory_8cpp_03_1_1directory__fixture" ]
     ] ],
     [ "anonymous_namespace{ut_gut_filequeue.cpp}", "d7/d97/namespaceanonymous__namespace_02ut__gut__filequeue_8cpp_03.html", [
-      [ "filequeue_fixture", "d2/de4/classanonymous__namespace_02ut__gut__filequeue_8cpp_03_1_1filequeue__fixture.html", "d2/de4/classanonymous__namespace_02ut__gut__filequeue_8cpp_03_1_1filequeue__fixture" ]
-    ] ],
-    [ "anonymous_namespace{ut_gut_filequeue_notifier.cpp}", "d2/db6/namespaceanonymous__namespace_02ut__gut__filequeue__notifier_8cpp_03.html", [
-      [ "notifier_fixture", "db/dc0/classanonymous__namespace_02ut__gut__filequeue__notifier_8cpp_03_1_1notifier__fixture.html", "db/dc0/classanonymous__namespace_02ut__gut__filequeue__notifier_8cpp_03_1_1notifier__fixture" ]
-    ] ],
-    [ "anonymous_namespace{ut_gut_filequeue_tail.cpp}", "d3/d24/namespaceanonymous__namespace_02ut__gut__filequeue__tail_8cpp_03.html", [
-      [ "fq_tail_fixture", "dc/d36/classanonymous__namespace_02ut__gut__filequeue__tail_8cpp_03_1_1fq__tail__fixture.html", "dc/d36/classanonymous__namespace_02ut__gut__filequeue__tail_8cpp_03_1_1fq__tail__fixture" ]
+      [ "filequeue_fixture", "d2/de4/classanonymous__namespace_02ut__gut__filequeue_8cpp_03_1_1filequeue__fixture.html", "d2/de4/classanonymous__namespace_02ut__gut__filequeue_8cpp_03_1_1filequeue__fixture" ],
+      [ "queue_typed_fixture", "da/d44/classanonymous__namespace_02ut__gut__filequeue_8cpp_03_1_1queue__typed__fixture.html", null ],
+      [ "queue_type_names", "d0/d2f/structanonymous__namespace_02ut__gut__filequeue_8cpp_03_1_1queue__type__names.html", "d0/d2f/structanonymous__namespace_02ut__gut__filequeue_8cpp_03_1_1queue__type__names" ]
     ] ],
     [ "anonymous_namespace{ut_gut_flat_map.cpp}", "d8/da9/namespaceanonymous__namespace_02ut__gut__flat__map_8cpp_03.html", [
       [ "lifecycle_tracker", "db/dff/structanonymous__namespace_02ut__gut__flat__map_8cpp_03_1_1lifecycle__tracker.html", "db/dff/structanonymous__namespace_02ut__gut__flat__map_8cpp_03_1_1lifecycle__tracker" ]
+    ] ],
+    [ "anonymous_namespace{ut_gut_fq_notifier.cpp}", "d1/d07/namespaceanonymous__namespace_02ut__gut__fq__notifier_8cpp_03.html", [
+      [ "notifier_fixture", "da/df8/classanonymous__namespace_02ut__gut__fq__notifier_8cpp_03_1_1notifier__fixture.html", "da/df8/classanonymous__namespace_02ut__gut__fq__notifier_8cpp_03_1_1notifier__fixture" ]
+    ] ],
+    [ "anonymous_namespace{ut_gut_fq_queue.cpp}", "d2/d27/namespaceanonymous__namespace_02ut__gut__fq__queue_8cpp_03.html", [
+      [ "filequeue_fixture", "de/d9b/classanonymous__namespace_02ut__gut__fq__queue_8cpp_03_1_1filequeue__fixture.html", "de/d9b/classanonymous__namespace_02ut__gut__fq__queue_8cpp_03_1_1filequeue__fixture" ]
+    ] ],
+    [ "anonymous_namespace{ut_gut_fq_tail.cpp}", "de/d7d/namespaceanonymous__namespace_02ut__gut__fq__tail_8cpp_03.html", [
+      [ "fq_tail_fixture", "db/dca/classanonymous__namespace_02ut__gut__fq__tail_8cpp_03_1_1fq__tail__fixture.html", "db/dca/classanonymous__namespace_02ut__gut__fq__tail_8cpp_03_1_1fq__tail__fixture" ]
     ] ],
     [ "anonymous_namespace{ut_gut_intrusive_ptr.cpp}", "d8/d7e/namespaceanonymous__namespace_02ut__gut__intrusive__ptr_8cpp_03.html", [
       [ "alloc_stats", "df/dc8/structanonymous__namespace_02ut__gut__intrusive__ptr_8cpp_03_1_1alloc__stats.html", "df/dc8/structanonymous__namespace_02ut__gut__intrusive__ptr_8cpp_03_1_1alloc__stats" ],
@@ -38,11 +43,11 @@ var annotated_dup =
       [ "pmr_intrusive_obj", "d4/d29/classanonymous__namespace_02ut__gut__memory_8cpp_03_1_1pmr__intrusive__obj.html", "d4/d29/classanonymous__namespace_02ut__gut__memory_8cpp_03_1_1pmr__intrusive__obj" ],
       [ "plain_object", "dc/db7/structanonymous__namespace_02ut__gut__memory_8cpp_03_1_1plain__object.html", "dc/db7/structanonymous__namespace_02ut__gut__memory_8cpp_03_1_1plain__object" ]
     ] ],
-    [ "anonymous_namespace{ut_gut_queue.cpp}", "d4/dfa/namespaceanonymous__namespace_02ut__gut__queue_8cpp_03.html", [
-      [ "queue_fixture", "dd/dea/classanonymous__namespace_02ut__gut__queue_8cpp_03_1_1queue__fixture.html", "dd/dea/classanonymous__namespace_02ut__gut__queue_8cpp_03_1_1queue__fixture" ]
-    ] ],
     [ "anonymous_namespace{ut_gut_stageitem.cpp}", "dd/d6d/namespaceanonymous__namespace_02ut__gut__stageitem_8cpp_03.html", [
       [ "stageitem_fixture", "dc/df5/classanonymous__namespace_02ut__gut__stageitem_8cpp_03_1_1stageitem__fixture.html", "dc/df5/classanonymous__namespace_02ut__gut__stageitem_8cpp_03_1_1stageitem__fixture" ]
+    ] ],
+    [ "anonymous_namespace{ut_gut_stagequeue.cpp}", "df/dc0/namespaceanonymous__namespace_02ut__gut__stagequeue_8cpp_03.html", [
+      [ "queue_fixture", "d7/d88/classanonymous__namespace_02ut__gut__stagequeue_8cpp_03_1_1queue__fixture.html", "d7/d88/classanonymous__namespace_02ut__gut__stagequeue_8cpp_03_1_1queue__fixture" ]
     ] ],
     [ "wstux", "de/d15/namespacewstux.html", [
       [ "gut", "d6/dcf/namespacewstux_1_1gut.html", [
@@ -63,9 +68,9 @@ var annotated_dup =
           [ "entry", "d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html", "d7/d2e/classwstux_1_1gut_1_1details_1_1entry" ],
           [ "circular_buffer", "d4/d11/classwstux_1_1gut_1_1details_1_1circular__buffer.html", "d4/d11/classwstux_1_1gut_1_1details_1_1circular__buffer" ],
           [ "flat_map", "d3/d8e/classwstux_1_1gut_1_1details_1_1flat__map.html", "d3/d8e/classwstux_1_1gut_1_1details_1_1flat__map" ],
+          [ "flat_set", "df/df7/classwstux_1_1gut_1_1details_1_1flat__set.html", "df/df7/classwstux_1_1gut_1_1details_1_1flat__set" ],
           [ "intrusive_ptr", "dc/d87/classwstux_1_1gut_1_1details_1_1intrusive__ptr.html", "dc/d87/classwstux_1_1gut_1_1details_1_1intrusive__ptr" ],
           [ "intrusive_ref_counter", "db/ddd/classwstux_1_1gut_1_1details_1_1intrusive__ref__counter.html", "db/ddd/classwstux_1_1gut_1_1details_1_1intrusive__ref__counter" ],
-          [ "pmr_sorted_vector_set", "d3/ddd/classwstux_1_1gut_1_1details_1_1pmr__sorted__vector__set.html", "d3/ddd/classwstux_1_1gut_1_1details_1_1pmr__sorted__vector__set" ],
           [ "tmp_dir", "d4/d53/classwstux_1_1gut_1_1details_1_1tmp__dir.html", "d4/d53/classwstux_1_1gut_1_1details_1_1tmp__dir" ],
           [ "dir_reader", "d4/d1c/classwstux_1_1gut_1_1details_1_1dir__reader.html", "d4/d1c/classwstux_1_1gut_1_1details_1_1dir__reader" ]
         ] ],

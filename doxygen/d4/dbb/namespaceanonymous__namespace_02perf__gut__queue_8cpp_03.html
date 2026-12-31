@@ -164,7 +164,7 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">  274</span>                                                      benchmark::Counter::kAvgIterations);</div>
 <div class="line"><span class="lineno">  275</span><span class="preprocessor">#endif</span></div>
 <div class="line"><span class="lineno">  276</span>}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1stageitem_html_a5c79ee106c82975b988207ef7284a633"><div class="ttname"><a href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#a5c79ee106c82975b988207ef7284a633">wstux::gut::stageitem::ptr</a></div><div class="ttdeci">std::optional&lt; stageitem &gt; ptr</div><div class="ttdef"><b>Definition</b> <a href="../../d2/dc4/stageitem_8h_source.html#l00083">stageitem.h:83</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1stageitem_html_a5c79ee106c82975b988207ef7284a633"><div class="ttname"><a href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#a5c79ee106c82975b988207ef7284a633">wstux::gut::stageitem::ptr</a></div><div class="ttdeci">std::optional&lt; stageitem &gt; ptr</div><div class="ttdef"><b>Definition</b> <a href="../../d2/dc4/stageitem_8h_source.html#l00085">stageitem.h:85</a></div></div>
 <div class="ttc" id="aperf__gut__filequeue__tail_8cpp_html_ae9dcb8a222c4ddc0fae7a590eb32955b"><div class="ttname"><a href="../../df/d8a/perf__gut__filequeue__tail_8cpp.html#ae9dcb8a222c4ddc0fae7a590eb32955b">tl_stats</a></div><div class="ttdeci">static alloc_stats tl_stats</div><div class="ttdef"><b>Definition</b> <a href="../../df/d8a/perf__gut__filequeue__tail_8cpp_source.html#l00066">perf_gut_filequeue_tail.cpp:66</a></div></div>
 <div class="ttc" id="astructalloc__stats_html_a157c5ff95d1e42a3e62f59f221af293c"><div class="ttname"><a href="../../d2/d3d/structalloc__stats.html#a157c5ff95d1e42a3e62f59f221af293c">alloc_stats::alloc_bytes</a></div><div class="ttdeci">size_t alloc_bytes</div><div class="ttdef"><b>Definition</b> <a href="../../df/d8a/perf__gut__filequeue__tail_8cpp_source.html#l00062">perf_gut_filequeue_tail.cpp:62</a></div></div>
 <div class="ttc" id="astructalloc__stats_html_a4ff5df3243bbd0eee4f489234e1c4209"><div class="ttname"><a href="../../d2/d3d/structalloc__stats.html#a4ff5df3243bbd0eee4f489234e1c4209">alloc_stats::alloc_count</a></div><div class="ttdeci">size_t alloc_count</div><div class="ttdef"><b>Definition</b> <a href="../../df/d8a/perf__gut__filequeue__tail_8cpp_source.html#l00061">perf_gut_filequeue_tail.cpp:61</a></div></div>
@@ -247,7 +247,7 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">  188</span>                <span class="keywordflow">if</span> (! item) {</div>
 <div class="line"><span class="lineno">  189</span>                    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; k_batch_size; ++i) {</div>
 <div class="line"><span class="lineno">  190</span>                        <span class="keywordflow">if</span> (gut::stageitem::ptr new_item = iq-&gt;create()) {</div>
-<div class="line"><span class="lineno">  191</span>                            new_item-&gt;commit();</div>
+<div class="line"><span class="lineno">  191</span>                            [[maybe_unused]] <span class="keyword">const</span> <span class="keywordtype">bool</span> rc = new_item-&gt;commit();</div>
 <div class="line"><span class="lineno">  192</span>                        }</div>
 <div class="line"><span class="lineno">  193</span>                    }</div>
 <div class="line"><span class="lineno">  194</span>                    item = pq-&gt;pop(0);</div>

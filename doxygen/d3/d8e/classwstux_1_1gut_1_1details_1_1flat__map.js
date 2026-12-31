@@ -20,7 +20,7 @@ var classwstux_1_1gut_1_1details_1_1flat__map =
     [ "empty", "d3/d8e/classwstux_1_1gut_1_1details_1_1flat__map.html#a797e659926559d15ada9bc5afc168e51", null ],
     [ "end", "d3/d8e/classwstux_1_1gut_1_1details_1_1flat__map.html#a9ec8ea82683021a855c86e6af9a0a4fc", null ],
     [ "end", "d3/d8e/classwstux_1_1gut_1_1details_1_1flat__map.html#a9dc3260282a074aba39586e60816647e", null ],
-    [ "erase", "d3/d8e/classwstux_1_1gut_1_1details_1_1flat__map.html#a4b6314835ef55d81dcd4c38bcba0290c", null ],
+    [ "erase", "d3/d8e/classwstux_1_1gut_1_1details_1_1flat__map.html#ac41d2cdbb5d3044b673780f21ddb09ed", null ],
     [ "find", "d3/d8e/classwstux_1_1gut_1_1details_1_1flat__map.html#aa78ea81d79d26470e45707f4390676d5", null ],
     [ "find", "d3/d8e/classwstux_1_1gut_1_1details_1_1flat__map.html#a4c783e01c9ceae7bceb1e3c8df093b74", null ],
     [ "full", "d3/d8e/classwstux_1_1gut_1_1details_1_1flat__map.html#aefdb8cc0dbf2efefd3e9162b0a844b49", null ],

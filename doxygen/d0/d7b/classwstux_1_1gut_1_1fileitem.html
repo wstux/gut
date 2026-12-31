@@ -93,6 +93,9 @@ $(function(){initNavTree('d0/d7b/classwstux_1_1gut_1_1fileitem.html','../../','d
 </div><!--header-->
 <div class="contents">
 
+<p>Exclusive file-backed item of a non-staged file queue ('filequeue'/'<a class="el" href="../../d5/d2e/classwstux_1_1gut_1_1sink__filequeue.html" title="Write-only, thread-safe and inter-process persistent file queue.">sink_filequeue</a>').  
+ <a href="#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="../../d7/df8/fileitem_8h_source.html">fileitem.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
@@ -105,25 +108,36 @@ Public Types</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:ac6eef49b92a6716c822e2f91c9a3ffa0" id="r_ac6eef49b92a6716c822e2f91c9a3ffa0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac6eef49b92a6716c822e2f91c9a3ffa0">~fileitem</a> ()</td></tr>
+<tr class="memitem:a72c9c0b75e90a53bfc3e0da1b4e2e22d" id="r_a72c9c0b75e90a53bfc3e0da1b4e2e22d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a72c9c0b75e90a53bfc3e0da1b4e2e22d">~fileitem</a> () noexcept</td></tr>
+<tr class="memdesc:a72c9c0b75e90a53bfc3e0da1b4e2e22d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases any active memory mapping and closes the underlying file descriptor.  <br /></td></tr>
 <tr class="memitem:acd6b2d41821cd64536091fe18eba030d" id="r_acd6b2d41821cd64536091fe18eba030d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acd6b2d41821cd64536091fe18eba030d">fileitem</a> (const fileitem &amp;other)=delete</td></tr>
 <tr class="memitem:a7e5c73e55e0668f8ac2b64feb681ee04" id="r_a7e5c73e55e0668f8ac2b64feb681ee04"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e5c73e55e0668f8ac2b64feb681ee04">fileitem</a> (fileitem &amp;&amp;other) noexcept</td></tr>
 <tr class="memitem:a214fd08107389a39d74c77d0b3149d71" id="r_a214fd08107389a39d74c77d0b3149d71"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#acd6b2d41821cd64536091fe18eba030d">fileitem</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a214fd08107389a39d74c77d0b3149d71">operator=</a> (const <a class="el" href="#acd6b2d41821cd64536091fe18eba030d">fileitem</a> &amp;other)=delete</td></tr>
 <tr class="memitem:aa487b453ea496ac64327e48d6b0d77d4" id="r_aa487b453ea496ac64327e48d6b0d77d4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#acd6b2d41821cd64536091fe18eba030d">fileitem</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa487b453ea496ac64327e48d6b0d77d4">operator=</a> (<a class="el" href="#acd6b2d41821cd64536091fe18eba030d">fileitem</a> &amp;&amp;other) noexcept</td></tr>
-<tr class="memitem:af51cb9685e58d3fb8d45652100901e37" id="r_af51cb9685e58d3fb8d45652100901e37"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af51cb9685e58d3fb8d45652100901e37">is_alive</a> () const</td></tr>
-<tr class="memitem:a3fdd27405cc19871dc33fe2ac8e05aa9" id="r_a3fdd27405cc19871dc33fe2ac8e05aa9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3fdd27405cc19871dc33fe2ac8e05aa9">is_mapped</a> () const</td></tr>
-<tr class="memitem:ac83113d5e062fee998bba370f2d2018f" id="r_ac83113d5e062fee998bba370f2d2018f"><td class="memItemLeft" align="right" valign="top">const void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac83113d5e062fee998bba370f2d2018f">map</a> ()</td></tr>
-<tr class="memitem:a5b7012e1ec9d9065af9e061d4120c7ce" id="r_a5b7012e1ec9d9065af9e061d4120c7ce"><td class="memItemLeft" align="right" valign="top">const void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5b7012e1ec9d9065af9e061d4120c7ce">map</a> (const off64_t offset, const size_t <a class="el" href="#a0d06f0bfded6ba9c1689f5d4caa79629">size</a>)</td></tr>
-<tr class="memitem:a96dcad5fd675745d701f472e972d3af1" id="r_a96dcad5fd675745d701f472e972d3af1"><td class="memItemLeft" align="right" valign="top">ssize_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a96dcad5fd675745d701f472e972d3af1">read</a> (const off64_t offset, char *p_buffer, const size_t <a class="el" href="#a0d06f0bfded6ba9c1689f5d4caa79629">size</a>)</td></tr>
-<tr class="memitem:a1377f20a019f21f328fb68ecce5bab2a" id="r_a1377f20a019f21f328fb68ecce5bab2a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1377f20a019f21f328fb68ecce5bab2a">remove</a> ()</td></tr>
-<tr class="memitem:a0d06f0bfded6ba9c1689f5d4caa79629" id="r_a0d06f0bfded6ba9c1689f5d4caa79629"><td class="memItemLeft" align="right" valign="top">ssize_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0d06f0bfded6ba9c1689f5d4caa79629">size</a> () const</td></tr>
-<tr class="memitem:a675e0eeab878be3e425856b322f49583" id="r_a675e0eeab878be3e425856b322f49583"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a675e0eeab878be3e425856b322f49583">truncate</a> (const size_t <a class="el" href="#a0d06f0bfded6ba9c1689f5d4caa79629">size</a>)</td></tr>
-<tr class="memitem:a06008898fadc08c47bf7c2f08429856c" id="r_a06008898fadc08c47bf7c2f08429856c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a06008898fadc08c47bf7c2f08429856c">unmap</a> ()</td></tr>
-<tr class="memitem:a58f83160e061879ec11868b265ef2eae" id="r_a58f83160e061879ec11868b265ef2eae"><td class="memItemLeft" align="right" valign="top">ssize_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a58f83160e061879ec11868b265ef2eae">write</a> (const off64_t offset, const char *p_data, const ssize_t <a class="el" href="#a0d06f0bfded6ba9c1689f5d4caa79629">size</a>)</td></tr>
+<tr class="memitem:aa5b29effd3fd3cafb59f7037800a474a" id="r_aa5b29effd3fd3cafb59f7037800a474a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa5b29effd3fd3cafb59f7037800a474a">is_alive</a> () const noexcept</td></tr>
+<tr class="memdesc:aa5b29effd3fd3cafb59f7037800a474a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the item holds an open, unlinked-free file descriptor.  <br /></td></tr>
+<tr class="memitem:a4efc020e428c0ac91fb9c76d59293379" id="r_a4efc020e428c0ac91fb9c76d59293379"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4efc020e428c0ac91fb9c76d59293379">is_mapped</a> () const noexcept</td></tr>
+<tr class="memdesc:a4efc020e428c0ac91fb9c76d59293379"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether a read-only memory mapping created by map is currently active.  <br /></td></tr>
+<tr class="memitem:af47d59fd506c2ea1f16c16dd2ea726c6" id="r_af47d59fd506c2ea1f16c16dd2ea726c6"><td class="memItemLeft" align="right" valign="top">const void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af47d59fd506c2ea1f16c16dd2ea726c6">map</a> () noexcept</td></tr>
+<tr class="memdesc:af47d59fd506c2ea1f16c16dd2ea726c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maps the entire contents of the item's file into read-only virtual memory.  <br /></td></tr>
+<tr class="memitem:a28770cafbd51a68aa5e7f4f91f9d29b7" id="r_a28770cafbd51a68aa5e7f4f91f9d29b7"><td class="memItemLeft" align="right" valign="top">const void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a28770cafbd51a68aa5e7f4f91f9d29b7">map</a> (const off64_t offset, const size_t <a class="el" href="#a0d7dcf968a23326a70ce5e5e2e94cd76">size</a>) noexcept</td></tr>
+<tr class="memdesc:a28770cafbd51a68aa5e7f4f91f9d29b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maps a specific byte range into read-only virtual memory.  <br /></td></tr>
+<tr class="memitem:a4d0ffe1b618fe9a5423cdb056f29225f" id="r_a4d0ffe1b618fe9a5423cdb056f29225f"><td class="memItemLeft" align="right" valign="top">ssize_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4d0ffe1b618fe9a5423cdb056f29225f">read</a> (const off64_t offset, char *__restrict__ p_buffer, const size_t <a class="el" href="#a0d7dcf968a23326a70ce5e5e2e94cd76">size</a>) noexcept</td></tr>
+<tr class="memdesc:a4d0ffe1b618fe9a5423cdb056f29225f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads up to size bytes from the item's file starting at offset.  <br /></td></tr>
+<tr class="memitem:a29f943299f61818b45095c231be8f1b3" id="r_a29f943299f61818b45095c231be8f1b3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a29f943299f61818b45095c231be8f1b3">remove</a> () noexcept</td></tr>
+<tr class="memdesc:a29f943299f61818b45095c231be8f1b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Permanently unlinks the item's underlying file from disk and closes the handle.  <br /></td></tr>
+<tr class="memitem:a0d7dcf968a23326a70ce5e5e2e94cd76" id="r_a0d7dcf968a23326a70ce5e5e2e94cd76"><td class="memItemLeft" align="right" valign="top">ssize_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0d7dcf968a23326a70ce5e5e2e94cd76">size</a> () const noexcept</td></tr>
+<tr class="memdesc:a0d7dcf968a23326a70ce5e5e2e94cd76"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the current size of the item's file in bytes.  <br /></td></tr>
+<tr class="memitem:a3864acf338c8966b766f06e22c42aa0b" id="r_a3864acf338c8966b766f06e22c42aa0b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3864acf338c8966b766f06e22c42aa0b">truncate</a> (const size_t <a class="el" href="#a0d7dcf968a23326a70ce5e5e2e94cd76">size</a>) noexcept</td></tr>
+<tr class="memdesc:a3864acf338c8966b766f06e22c42aa0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resizes the item's file to exactly size bytes, unmapping any active region first.  <br /></td></tr>
+<tr class="memitem:a4128d87e7e9849715aa712cd333f532f" id="r_a4128d87e7e9849715aa712cd333f532f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4128d87e7e9849715aa712cd333f532f">unmap</a> () noexcept</td></tr>
+<tr class="memdesc:a4128d87e7e9849715aa712cd333f532f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases any active memory mapping created by '<a class="el" href="#af47d59fd506c2ea1f16c16dd2ea726c6" title="Maps the entire contents of the item&#39;s file into read-only virtual memory.">map()</a>' (no-op if not mapped).  <br /></td></tr>
+<tr class="memitem:a78e52bc3bc601ba178d759624361181e" id="r_a78e52bc3bc601ba178d759624361181e"><td class="memItemLeft" align="right" valign="top">ssize_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a78e52bc3bc601ba178d759624361181e">write</a> (const off64_t offset, const char *__restrict__ p_data, const ssize_t <a class="el" href="#a0d7dcf968a23326a70ce5e5e2e94cd76">size</a>) noexcept</td></tr>
+<tr class="memdesc:a78e52bc3bc601ba178d759624361181e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes size bytes from buffer into the item's file starting at offset.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
-<tr class="memitem:a56fd108a6e1f59d1a388925e08bc52a5" id="r_a56fd108a6e1f59d1a388925e08bc52a5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a56fd108a6e1f59d1a388925e08bc52a5">fileitem</a> (const <a class="el" href="../../d1/d0e/structwstux_1_1gut_1_1logging__handler.html#a9e6dc47b8f2e182dc3cc1ae3b2b62806">logging_handler::ptr</a> &amp;p_logger)</td></tr>
+<tr class="memitem:a667e9a9844851b8ff8bbe738ac727435" id="r_a667e9a9844851b8ff8bbe738ac727435"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a667e9a9844851b8ff8bbe738ac727435">fileitem</a> (const <a class="el" href="../../d1/d0e/structwstux_1_1gut_1_1logging__handler.html#a9e6dc47b8f2e182dc3cc1ae3b2b62806">logging_handler::ptr</a> &amp;p_logger) noexcept</td></tr>
 <tr class="memitem:ab31a9becf5192fb1022adebd3b8b2e56" id="r_ab31a9becf5192fb1022adebd3b8b2e56"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html">details::entry</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab31a9becf5192fb1022adebd3b8b2e56">entry</a> () noexcept</td></tr>
 <tr class="memitem:a7019ea87b1cb3320f0ba94b8e55e2d21" id="r_a7019ea87b1cb3320f0ba94b8e55e2d21"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html">details::entry</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7019ea87b1cb3320f0ba94b8e55e2d21">entry</a> () const noexcept</td></tr>
 <tr class="memitem:a7557509a7b282b170349d3f883d7404e" id="r_a7557509a7b282b170349d3f883d7404e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d7/d77/structwstux_1_1gut_1_1fileitem_1_1private__data.html">private_data</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7557509a7b282b170349d3f883d7404e">impl</a> () noexcept</td></tr>
@@ -140,8 +154,32 @@ Static Private Attributes</h2></td></tr>
 <tr class="memitem:aab547fb3bca1a23d4686a5eb83f79cb9" id="r_aab547fb3bca1a23d4686a5eb83f79cb9"><td class="memItemLeft" align="right" valign="top">static constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aab547fb3bca1a23d4686a5eb83f79cb9">k_private_data_size</a> = 72</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="../../d7/df8/fileitem_8h_source.html#l00044">44</a> of file <a class="el" href="../../d7/df8/fileitem_8h_source.html">fileitem.h</a>.</p>
+<div class="textblock"><p>Exclusive file-backed item of a non-staged file queue ('filequeue'/'<a class="el" href="../../d5/d2e/classwstux_1_1gut_1_1sink__filequeue.html" title="Write-only, thread-safe and inter-process persistent file queue.">sink_filequeue</a>'). </p>
+<p>Encapsulates an open POSIX file descriptor protected by an exclusive advisory lock. Unlike 'stageitem', 'fileitem' does not manage an intermediate 'proc' stage with commit/rollback transitions:</p><ul>
+<li><b>Producers</b> create a locked item via 'create()', write payload data into it, and atomically publish it into the target queue via queue::push.</li>
+<li><b>Consumers</b> retrieve and lock the oldest available item via '<a class="el" href="../../df/d21/classwstux_1_1gut_1_1filequeue.html#a9b506a00b1a7292a23d3bc37978eebf1" title="Retrieves the oldest available item and atomically moves it into queue.">filequeue::pop()</a>', read or memory-map its contents, and delete it with 'remove' once processed.</li>
+</ul>
+<p>If a item is destroyed before remove is called, its memory mapping and file descriptor are closed and the lock is released, leaving the file on disk.</p>
+<p>Example usage: </p><div class="fragment"><div class="line"><span class="comment">// Producing and pushing an item</span></div>
+<div class="line"><span class="keywordflow">if</span> (<a class="code hl_typedef" href="#aa0d2a54d41ab97e0eff6999ecfbf80fd">fileitem::ptr</a> p_item = queue-&gt;create()) {</div>
+<div class="line">    <span class="keyword">const</span> std::string payload = <span class="stringliteral">&quot;Hello, FileQueue!&quot;</span>;</div>
+<div class="line">    <span class="keywordflow">if</span> (p_item-&gt;write(0, payload.data(), <span class="keyword">static_cast&lt;</span>ssize_t<span class="keyword">&gt;</span>(payload.size())) == <span class="keyword">static_cast&lt;</span>ssize_t<span class="keyword">&gt;</span>(payload.size())) {</div>
+<div class="line">        queue-&gt;push(p_item);</div>
+<div class="line">    }</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// Popping, reading via mmap, and removing an item</span></div>
+<div class="line"><span class="keywordflow">if</span> (<a class="code hl_typedef" href="#aa0d2a54d41ab97e0eff6999ecfbf80fd">fileitem::ptr</a> p_item = queue-&gt;pop(500)) {</div>
+<div class="line">    <span class="keywordflow">if</span> (<span class="keyword">const</span> <span class="keywordtype">void</span>* <a class="code hl_typedef" href="#aa0d2a54d41ab97e0eff6999ecfbf80fd">ptr</a> = p_item-&gt;map()) {</div>
+<div class="line">        <span class="comment">// Process p_item-&gt;size() bytes at ptr...</span></div>
+<div class="line">        p_item-&gt;unmap();</div>
+<div class="line">        p_item-&gt;remove();</div>
+<div class="line">    }</div>
+<div class="line">}</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1fileitem_html_aa0d2a54d41ab97e0eff6999ecfbf80fd"><div class="ttname"><a href="#aa0d2a54d41ab97e0eff6999ecfbf80fd">wstux::gut::fileitem::ptr</a></div><div class="ttdeci">std::optional&lt; fileitem &gt; ptr</div><div class="ttdef"><b>Definition</b> <a href="../../d7/df8/fileitem_8h_source.html#l00085">fileitem.h:85</a></div></div>
+</div><!-- fragment --><dl class="section warning"><dt>Warning</dt><dd>Individual item instances are <b>not thread-safe</b>. Do not share a single item across multiple threads without external synchronization. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d7/df8/fileitem_8h_source.html#l00082">82</a> of file <a class="el" href="../../d7/df8/fileitem_8h_source.html">fileitem.h</a>.</p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="aa0d2a54d41ab97e0eff6999ecfbf80fd" name="aa0d2a54d41ab97e0eff6999ecfbf80fd"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa0d2a54d41ab97e0eff6999ecfbf80fd">&#9670;&#160;</a></span>ptr</h2>
@@ -155,16 +193,19 @@ Static Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d7/df8/fileitem_8h_source.html#l00047">47</a> of file <a class="el" href="../../d7/df8/fileitem_8h_source.html">fileitem.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/df8/fileitem_8h_source.html#l00085">85</a> of file <a class="el" href="../../d7/df8/fileitem_8h_source.html">fileitem.h</a>.</p>
 
 </div>
 </div>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="ac6eef49b92a6716c822e2f91c9a3ffa0" name="ac6eef49b92a6716c822e2f91c9a3ffa0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac6eef49b92a6716c822e2f91c9a3ffa0">&#9670;&#160;</a></span>~fileitem()</h2>
+<a id="a72c9c0b75e90a53bfc3e0da1b4e2e22d" name="a72c9c0b75e90a53bfc3e0da1b4e2e22d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72c9c0b75e90a53bfc3e0da1b4e2e22d">&#9670;&#160;</a></span>~fileitem()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">wstux::gut::fileitem::~fileitem </td>
@@ -173,7 +214,14 @@ Static Private Attributes</h2></td></tr>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
+
+<p>Releases any active memory mapping and closes the underlying file descriptor. </p>
 
 <p class="definition">Definition at line <a class="el" href="../../d4/dda/fileitem_8cpp_source.html#l00068">68</a> of file <a class="el" href="../../d4/dda/fileitem_8cpp_source.html">fileitem.cpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">   69</span>{</div>
@@ -235,13 +283,13 @@ Static Private Attributes</h2></td></tr>
 <div class="fragment"><div class="line"><span class="lineno">   64</span>{</div>
 <div class="line"><span class="lineno">   65</span>    ::new (<a class="code hl_variable" href="#a2503483440faff1834253f9529fe2284">m_private_data</a>) <a class="code hl_struct" href="../../d7/d77/structwstux_1_1gut_1_1fileitem_1_1private__data.html">private_data</a>(std::move(other.impl()));</div>
 <div class="line"><span class="lineno">   66</span>}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1fileitem_html_a2503483440faff1834253f9529fe2284"><div class="ttname"><a href="#a2503483440faff1834253f9529fe2284">wstux::gut::fileitem::m_private_data</a></div><div class="ttdeci">std::byte m_private_data[k_private_data_size]</div><div class="ttdef"><b>Definition</b> <a href="../../d7/df8/fileitem_8h_source.html#l00102">fileitem.h:102</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1fileitem_html_a2503483440faff1834253f9529fe2284"><div class="ttname"><a href="#a2503483440faff1834253f9529fe2284">wstux::gut::fileitem::m_private_data</a></div><div class="ttdeci">std::byte m_private_data[k_private_data_size]</div><div class="ttdef"><b>Definition</b> <a href="../../d7/df8/fileitem_8h_source.html#l00171">fileitem.h:171</a></div></div>
 <div class="ttc" id="astructwstux_1_1gut_1_1fileitem_1_1private__data_html"><div class="ttname"><a href="../../d7/d77/structwstux_1_1gut_1_1fileitem_1_1private__data.html">wstux::gut::fileitem::private_data</a></div><div class="ttdef"><b>Definition</b> <a href="../../d4/dda/fileitem_8cpp_source.html#l00036">fileitem.cpp:37</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a56fd108a6e1f59d1a388925e08bc52a5" name="a56fd108a6e1f59d1a388925e08bc52a5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a56fd108a6e1f59d1a388925e08bc52a5">&#9670;&#160;</a></span>fileitem() <span class="overload">[3/3]</span></h2>
+<a id="a667e9a9844851b8ff8bbe738ac727435" name="a667e9a9844851b8ff8bbe738ac727435"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a667e9a9844851b8ff8bbe738ac727435">&#9670;&#160;</a></span>fileitem() <span class="overload">[3/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -258,7 +306,7 @@ Static Private Attributes</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel explicit">explicit</span><span class="mlabel private">private</span></span>  </td>
+<span class="mlabels"><span class="mlabel explicit">explicit</span><span class="mlabel private">private</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -270,7 +318,7 @@ Static Private Attributes</h2></td></tr>
 <div class="line"><span class="lineno">   59</span> </div>
 <div class="line"><span class="lineno">   60</span>    ::new (<a class="code hl_variable" href="#a2503483440faff1834253f9529fe2284">m_private_data</a>) <a class="code hl_struct" href="../../d7/d77/structwstux_1_1gut_1_1fileitem_1_1private__data.html">private_data</a>(p_logger);</div>
 <div class="line"><span class="lineno">   61</span>}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1fileitem_html_aab547fb3bca1a23d4686a5eb83f79cb9"><div class="ttname"><a href="#aab547fb3bca1a23d4686a5eb83f79cb9">wstux::gut::fileitem::k_private_data_size</a></div><div class="ttdeci">static constexpr std::size_t k_private_data_size</div><div class="ttdef"><b>Definition</b> <a href="../../d7/df8/fileitem_8h_source.html#l00084">fileitem.h:84</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1fileitem_html_aab547fb3bca1a23d4686a5eb83f79cb9"><div class="ttname"><a href="#aab547fb3bca1a23d4686a5eb83f79cb9">wstux::gut::fileitem::k_private_data_size</a></div><div class="ttdeci">static constexpr std::size_t k_private_data_size</div><div class="ttdef"><b>Definition</b> <a href="../../d7/df8/fileitem_8h_source.html#l00153">fileitem.h:153</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -396,11 +444,14 @@ Static Private Attributes</h2></td></tr>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="af51cb9685e58d3fb8d45652100901e37" name="af51cb9685e58d3fb8d45652100901e37"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af51cb9685e58d3fb8d45652100901e37">&#9670;&#160;</a></span>is_alive()</h2>
+<a id="aa5b29effd3fd3cafb59f7037800a474a" name="aa5b29effd3fd3cafb59f7037800a474a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa5b29effd3fd3cafb59f7037800a474a">&#9670;&#160;</a></span>is_alive()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">bool wstux::gut::fileitem::is_alive </td>
@@ -409,22 +460,33 @@ Static Private Attributes</h2></td></tr>
           <td> const</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
+
+<p>Checks whether the item holds an open, unlinked-free file descriptor. </p>
+<dl class="section return"><dt>Returns</dt><dd>true if the item is alive and has not been removed; false otherwise. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="../../d4/dda/fileitem_8cpp_source.html#l00102">102</a> of file <a class="el" href="../../d4/dda/fileitem_8cpp_source.html">fileitem.cpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  103</span>{</div>
-<div class="line"><span class="lineno">  104</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#ab31a9becf5192fb1022adebd3b8b2e56">entry</a>().<a class="code hl_function" href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#a8eff1d57182797dfb5f3dd3246aef074">is_alive</a>();</div>
+<div class="line"><span class="lineno">  104</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#ab31a9becf5192fb1022adebd3b8b2e56">entry</a>().<a class="code hl_function" href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#a3c768a623dc863e09e6167a4207c40f5">is_alive</a>();</div>
 <div class="line"><span class="lineno">  105</span>}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1entry_html_a8eff1d57182797dfb5f3dd3246aef074"><div class="ttname"><a href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#a8eff1d57182797dfb5f3dd3246aef074">wstux::gut::details::entry::is_alive</a></div><div class="ttdeci">bool is_alive() const</div><div class="ttdef"><b>Definition</b> <a href="../../d2/dd2/entry_8cpp_source.html#l00113">entry.cpp:113</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1entry_html_a3c768a623dc863e09e6167a4207c40f5"><div class="ttname"><a href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#a3c768a623dc863e09e6167a4207c40f5">wstux::gut::details::entry::is_alive</a></div><div class="ttdeci">bool is_alive() const noexcept</div><div class="ttdoc">Checks whether the file descriptor is open and still has at least one hard link.</div><div class="ttdef"><b>Definition</b> <a href="../../d2/dd2/entry_8cpp_source.html#l00123">entry.cpp:123</a></div></div>
 <div class="ttc" id="aclasswstux_1_1gut_1_1fileitem_html_ab31a9becf5192fb1022adebd3b8b2e56"><div class="ttname"><a href="#ab31a9becf5192fb1022adebd3b8b2e56">wstux::gut::fileitem::entry</a></div><div class="ttdeci">details::entry &amp; entry() noexcept</div><div class="ttdef"><b>Definition</b> <a href="../../d4/dda/fileitem_8cpp_source.html#l00082">fileitem.cpp:82</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a3fdd27405cc19871dc33fe2ac8e05aa9" name="a3fdd27405cc19871dc33fe2ac8e05aa9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3fdd27405cc19871dc33fe2ac8e05aa9">&#9670;&#160;</a></span>is_mapped()</h2>
+<a id="a4efc020e428c0ac91fb9c76d59293379" name="a4efc020e428c0ac91fb9c76d59293379"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4efc020e428c0ac91fb9c76d59293379">&#9670;&#160;</a></span>is_mapped()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">bool wstux::gut::fileitem::is_mapped </td>
@@ -433,21 +495,32 @@ Static Private Attributes</h2></td></tr>
           <td> const</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
+
+<p>Checks whether a read-only memory mapping created by map is currently active. </p>
+<dl class="section return"><dt>Returns</dt><dd>true if a memory mapping created by map is active; false otherwise. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="../../d4/dda/fileitem_8cpp_source.html#l00107">107</a> of file <a class="el" href="../../d4/dda/fileitem_8cpp_source.html">fileitem.cpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  108</span>{</div>
-<div class="line"><span class="lineno">  109</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#ab31a9becf5192fb1022adebd3b8b2e56">entry</a>().<a class="code hl_function" href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#a807cfdb0390188fe2e082afda0c1f448">is_mapped</a>();</div>
+<div class="line"><span class="lineno">  109</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#ab31a9becf5192fb1022adebd3b8b2e56">entry</a>().<a class="code hl_function" href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#a3f64fb93ceb0547aa50cec9b7a585e75">is_mapped</a>();</div>
 <div class="line"><span class="lineno">  110</span>}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1entry_html_a807cfdb0390188fe2e082afda0c1f448"><div class="ttname"><a href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#a807cfdb0390188fe2e082afda0c1f448">wstux::gut::details::entry::is_mapped</a></div><div class="ttdeci">bool is_mapped() const</div><div class="ttdef"><b>Definition</b> <a href="../../d1/dc6/entry_8h_source.html#l00062">entry.h:62</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1entry_html_a3f64fb93ceb0547aa50cec9b7a585e75"><div class="ttname"><a href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#a3f64fb93ceb0547aa50cec9b7a585e75">wstux::gut::details::entry::is_mapped</a></div><div class="ttdeci">bool is_mapped() const noexcept</div><div class="ttdoc">Checks whether a mmap region is currently active.</div><div class="ttdef"><b>Definition</b> <a href="../../d1/dc6/entry_8h_source.html#l00091">entry.h:91</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="ac83113d5e062fee998bba370f2d2018f" name="ac83113d5e062fee998bba370f2d2018f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac83113d5e062fee998bba370f2d2018f">&#9670;&#160;</a></span>map() <span class="overload">[1/2]</span></h2>
+<a id="af47d59fd506c2ea1f16c16dd2ea726c6" name="af47d59fd506c2ea1f16c16dd2ea726c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af47d59fd506c2ea1f16c16dd2ea726c6">&#9670;&#160;</a></span>map() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">const void * wstux::gut::fileitem::map </td>
@@ -456,26 +529,39 @@ Static Private Attributes</h2></td></tr>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d4/dda/fileitem_8cpp_source.html#l00112">112</a> of file <a class="el" href="../../d4/dda/fileitem_8cpp_source.html">fileitem.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  113</span>{</div>
-<div class="line"><span class="lineno">  114</span>    <span class="keyword">const</span> off64_t file_size = <a class="code hl_function" href="#a0d06f0bfded6ba9c1689f5d4caa79629">size</a>();</div>
-<div class="line"><span class="lineno">  115</span>    <span class="keywordflow">if</span> (file_size &gt; 0) {</div>
-<div class="line"><span class="lineno">  116</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="#ab31a9becf5192fb1022adebd3b8b2e56">entry</a>().<a class="code hl_function" href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#a9e3803d8f96c278a0f7e9399da01a0b2">map</a>(0, file_size);</div>
-<div class="line"><span class="lineno">  117</span>    }</div>
-<div class="line"><span class="lineno">  118</span>    <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
-<div class="line"><span class="lineno">  119</span>}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1entry_html_a9e3803d8f96c278a0f7e9399da01a0b2"><div class="ttname"><a href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#a9e3803d8f96c278a0f7e9399da01a0b2">wstux::gut::details::entry::map</a></div><div class="ttdeci">const void * map(const off64_t offset, const size_t size)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/dd2/entry_8cpp_source.html#l00128">entry.cpp:128</a></div></div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1fileitem_html_a0d06f0bfded6ba9c1689f5d4caa79629"><div class="ttname"><a href="#a0d06f0bfded6ba9c1689f5d4caa79629">wstux::gut::fileitem::size</a></div><div class="ttdeci">ssize_t size() const</div><div class="ttdef"><b>Definition</b> <a href="../../d4/dda/fileitem_8cpp_source.html#l00142">fileitem.cpp:142</a></div></div>
+<p>Maps the entire contents of the item's file into read-only virtual memory. </p>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to the mapped memory region on success, or nullptr if empty or 'mmap()' failed.</dd></dl>
+<p>Convenience overload that maps the entire file into read-only memory. Returns nullptr if the file is empty or mmap fails.</p>
+<dl class="section note"><dt>Note</dt><dd>The returned pointer remains valid until unmap, truncate, remove, or the destructor is called. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d4/dda/fileitem_8cpp_source.html#l00119">119</a> of file <a class="el" href="../../d4/dda/fileitem_8cpp_source.html">fileitem.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  120</span>{</div>
+<div class="line"><span class="lineno">  121</span>    <span class="keyword">const</span> off64_t file_size = <a class="code hl_function" href="#a0d7dcf968a23326a70ce5e5e2e94cd76">size</a>();</div>
+<div class="line"><span class="lineno">  122</span>    <span class="keywordflow">if</span> (file_size &gt; 0) {</div>
+<div class="line"><span class="lineno">  123</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="#ab31a9becf5192fb1022adebd3b8b2e56">entry</a>().<a class="code hl_function" href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#a71ec4220718ab667b491686b63d25b52">map</a>(0, file_size);</div>
+<div class="line"><span class="lineno">  124</span>    }</div>
+<div class="line"><span class="lineno">  125</span>    <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><span class="lineno">  126</span>}</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1entry_html_a71ec4220718ab667b491686b63d25b52"><div class="ttname"><a href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#a71ec4220718ab667b491686b63d25b52">wstux::gut::details::entry::map</a></div><div class="ttdeci">const void * map(const off64_t offset, const size_t size) noexcept</div><div class="ttdoc">Maps a byte range into read-only virtual memory.</div><div class="ttdef"><b>Definition</b> <a href="../../d2/dd2/entry_8cpp_source.html#l00142">entry.cpp:142</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1fileitem_html_a0d7dcf968a23326a70ce5e5e2e94cd76"><div class="ttname"><a href="#a0d7dcf968a23326a70ce5e5e2e94cd76">wstux::gut::fileitem::size</a></div><div class="ttdeci">ssize_t size() const noexcept</div><div class="ttdoc">Returns the current size of the item&#39;s file in bytes.</div><div class="ttdef"><b>Definition</b> <a href="../../d4/dda/fileitem_8cpp_source.html#l00167">fileitem.cpp:167</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a5b7012e1ec9d9065af9e061d4120c7ce" name="a5b7012e1ec9d9065af9e061d4120c7ce"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5b7012e1ec9d9065af9e061d4120c7ce">&#9670;&#160;</a></span>map() <span class="overload">[2/2]</span></h2>
+<a id="a28770cafbd51a68aa5e7f4f91f9d29b7" name="a28770cafbd51a68aa5e7f4f91f9d29b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a28770cafbd51a68aa5e7f4f91f9d29b7">&#9670;&#160;</a></span>map() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">const void * wstux::gut::fileitem::map </td>
@@ -488,15 +574,40 @@ Static Private Attributes</h2></td></tr>
           <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d4/dda/fileitem_8cpp_source.html#l00121">121</a> of file <a class="el" href="../../d4/dda/fileitem_8cpp_source.html">fileitem.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  122</span>{</div>
-<div class="line"><span class="lineno">  123</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="#a0d06f0bfded6ba9c1689f5d4caa79629">size</a> &gt; 0 &amp;&amp; ((off64_t)(offset + <a class="code hl_function" href="#a0d06f0bfded6ba9c1689f5d4caa79629">size</a>) &gt; 0) &amp;&amp; (<a class="code hl_function" href="#a0d06f0bfded6ba9c1689f5d4caa79629">fileitem::size</a>() &gt;= (off64_t)(offset + <a class="code hl_function" href="#a0d06f0bfded6ba9c1689f5d4caa79629">size</a>))) {</div>
-<div class="line"><span class="lineno">  124</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="#ab31a9becf5192fb1022adebd3b8b2e56">entry</a>().<a class="code hl_function" href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#a9e3803d8f96c278a0f7e9399da01a0b2">map</a>(offset, <a class="code hl_function" href="#a0d06f0bfded6ba9c1689f5d4caa79629">size</a>);</div>
-<div class="line"><span class="lineno">  125</span>    }</div>
-<div class="line"><span class="lineno">  126</span>    <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
-<div class="line"><span class="lineno">  127</span>}</div>
+<p>Maps a specific byte range into read-only virtual memory. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">offset</td><td>- non-negative starting byte offset within the file. </td></tr>
+    <tr><td class="paramname">size</td><td>- number of bytes to map (must be greater than 0 and within file bounds). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to the mapped memory region on success, or nullptr on invalid range or error.</dd></dl>
+<p>Validates that [offset, offset + size) lies within the current file bounds without signed integer overflow before delegating to entry::map(). </p>
+
+<p class="definition">Definition at line <a class="el" href="../../d4/dda/fileitem_8cpp_source.html#l00133">133</a> of file <a class="el" href="../../d4/dda/fileitem_8cpp_source.html">fileitem.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  134</span>{</div>
+<div class="line"><span class="lineno">  135</span>    assert(<a class="code hl_function" href="#ab31a9becf5192fb1022adebd3b8b2e56">entry</a>().<a class="code hl_function" href="#aa5b29effd3fd3cafb59f7037800a474a">is_alive</a>());</div>
+<div class="line"><span class="lineno">  136</span>    <span class="keywordflow">if</span> ((offset &lt; 0) || (<a class="code hl_function" href="#a0d7dcf968a23326a70ce5e5e2e94cd76">size</a> == 0)) {</div>
+<div class="line"><span class="lineno">  137</span>        <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><span class="lineno">  138</span>    }</div>
+<div class="line"><span class="lineno">  139</span>    <span class="keyword">const</span> ssize_t file_size = <a class="code hl_function" href="#a0d7dcf968a23326a70ce5e5e2e94cd76">fileitem::size</a>();</div>
+<div class="line"><span class="lineno">  140</span>    <span class="keywordflow">if</span> ((file_size &lt;= 0) || (offset &gt; file_size)) {</div>
+<div class="line"><span class="lineno">  141</span>        <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><span class="lineno">  142</span>    }</div>
+<div class="line"><span class="lineno">  143</span>    <span class="keywordflow">if</span> (<span class="keyword">static_cast&lt;</span><span class="keywordtype">size_t</span><span class="keyword">&gt;</span>(file_size - offset) &lt; <a class="code hl_function" href="#a0d7dcf968a23326a70ce5e5e2e94cd76">size</a>) {</div>
+<div class="line"><span class="lineno">  144</span>        <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><span class="lineno">  145</span>    }</div>
+<div class="line"><span class="lineno">  146</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#ab31a9becf5192fb1022adebd3b8b2e56">entry</a>().<a class="code hl_function" href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#a71ec4220718ab667b491686b63d25b52">map</a>(offset, <a class="code hl_function" href="#a0d7dcf968a23326a70ce5e5e2e94cd76">size</a>);</div>
+<div class="line"><span class="lineno">  147</span>}</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1fileitem_html_aa5b29effd3fd3cafb59f7037800a474a"><div class="ttname"><a href="#aa5b29effd3fd3cafb59f7037800a474a">wstux::gut::fileitem::is_alive</a></div><div class="ttdeci">bool is_alive() const noexcept</div><div class="ttdoc">Checks whether the item holds an open, unlinked-free file descriptor.</div><div class="ttdef"><b>Definition</b> <a href="../../d4/dda/fileitem_8cpp_source.html#l00102">fileitem.cpp:102</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -559,11 +670,14 @@ Static Private Attributes</h2></td></tr>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a96dcad5fd675745d701f472e972d3af1" name="a96dcad5fd675745d701f472e972d3af1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a96dcad5fd675745d701f472e972d3af1">&#9670;&#160;</a></span>read()</h2>
+<a id="a4d0ffe1b618fe9a5423cdb056f29225f" name="a4d0ffe1b618fe9a5423cdb056f29225f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d0ffe1b618fe9a5423cdb056f29225f">&#9670;&#160;</a></span>read()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">ssize_t wstux::gut::fileitem::read </td>
@@ -573,7 +687,7 @@ Static Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>p_buffer</em></span>, </td>
+          <td class="paramtype">char *__restrict__</td>          <td class="paramname"><span class="paramname"><em>p_buffer</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -581,21 +695,41 @@ Static Private Attributes</h2></td></tr>
           <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d4/dda/fileitem_8cpp_source.html#l00129">129</a> of file <a class="el" href="../../d4/dda/fileitem_8cpp_source.html">fileitem.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  130</span>{</div>
-<div class="line"><span class="lineno">  131</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#ab31a9becf5192fb1022adebd3b8b2e56">entry</a>().<a class="code hl_function" href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#a3d56c5e8d8256a38590f38801141a2fc">read</a>(offset, p_buffer, <a class="code hl_function" href="#a0d06f0bfded6ba9c1689f5d4caa79629">size</a>);</div>
-<div class="line"><span class="lineno">  132</span>}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1entry_html_a3d56c5e8d8256a38590f38801141a2fc"><div class="ttname"><a href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#a3d56c5e8d8256a38590f38801141a2fc">wstux::gut::details::entry::read</a></div><div class="ttdeci">ssize_t read(const off64_t offset, char *p_buffer, size_t size)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/dd2/entry_8cpp_source.html#l00207">entry.cpp:207</a></div></div>
+<p>Reads up to size bytes from the item's file starting at offset. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">offset</td><td>- non-negative byte offset in the file from which to begin reading.. </td></tr>
+    <tr><td class="paramname">p_buffer</td><td>- destination buffer to receive the data (must not be nullptr). </td></tr>
+    <tr><td class="paramname">size</td><td>- maximum number of bytes to read. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Number of bytes actually read (0 on EOF), or '-1' on error. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d4/dda/fileitem_8cpp_source.html#l00149">149</a> of file <a class="el" href="../../d4/dda/fileitem_8cpp_source.html">fileitem.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  150</span>{</div>
+<div class="line"><span class="lineno">  151</span>    assert(<a class="code hl_function" href="#ab31a9becf5192fb1022adebd3b8b2e56">entry</a>().<a class="code hl_function" href="#aa5b29effd3fd3cafb59f7037800a474a">is_alive</a>());</div>
+<div class="line"><span class="lineno">  152</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#ab31a9becf5192fb1022adebd3b8b2e56">entry</a>().<a class="code hl_function" href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#a78259a3c58ff4ae926322d27d804f2b2">read</a>(offset, p_buffer, <a class="code hl_function" href="#a0d7dcf968a23326a70ce5e5e2e94cd76">size</a>);</div>
+<div class="line"><span class="lineno">  153</span>}</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1entry_html_a78259a3c58ff4ae926322d27d804f2b2"><div class="ttname"><a href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#a78259a3c58ff4ae926322d27d804f2b2">wstux::gut::details::entry::read</a></div><div class="ttdeci">ssize_t read(const off64_t offset, char *__restrict__ p_buffer, size_t size) noexcept</div><div class="ttdoc">Reads up to size bytes starting at offset into buffer.</div><div class="ttdef"><b>Definition</b> <a href="../../d2/dd2/entry_8cpp_source.html#l00247">entry.cpp:247</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a1377f20a019f21f328fb68ecce5bab2a" name="a1377f20a019f21f328fb68ecce5bab2a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1377f20a019f21f328fb68ecce5bab2a">&#9670;&#160;</a></span>remove()</h2>
+<a id="a29f943299f61818b45095c231be8f1b3" name="a29f943299f61818b45095c231be8f1b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a29f943299f61818b45095c231be8f1b3">&#9670;&#160;</a></span>remove()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">bool wstux::gut::fileitem::remove </td>
@@ -604,25 +738,37 @@ Static Private Attributes</h2></td></tr>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d4/dda/fileitem_8cpp_source.html#l00134">134</a> of file <a class="el" href="../../d4/dda/fileitem_8cpp_source.html">fileitem.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  135</span>{</div>
-<div class="line"><span class="lineno">  136</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="#a3fdd27405cc19871dc33fe2ac8e05aa9">is_mapped</a>()) {</div>
-<div class="line"><span class="lineno">  137</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  138</span>    }</div>
-<div class="line"><span class="lineno">  139</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#ab31a9becf5192fb1022adebd3b8b2e56">entry</a>().<a class="code hl_function" href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#a3e4fe92e0a52c960ad06d958c2e34a2e">remove</a>();</div>
-<div class="line"><span class="lineno">  140</span>}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1entry_html_a3e4fe92e0a52c960ad06d958c2e34a2e"><div class="ttname"><a href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#a3e4fe92e0a52c960ad06d958c2e34a2e">wstux::gut::details::entry::remove</a></div><div class="ttdeci">bool remove()</div><div class="ttdef"><b>Definition</b> <a href="../../d2/dd2/entry_8cpp_source.html#l00237">entry.cpp:237</a></div></div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1fileitem_html_a3fdd27405cc19871dc33fe2ac8e05aa9"><div class="ttname"><a href="#a3fdd27405cc19871dc33fe2ac8e05aa9">wstux::gut::fileitem::is_mapped</a></div><div class="ttdeci">bool is_mapped() const</div><div class="ttdef"><b>Definition</b> <a href="../../d4/dda/fileitem_8cpp_source.html#l00107">fileitem.cpp:107</a></div></div>
+<p>Permanently unlinks the item's underlying file from disk and closes the handle. </p>
+<dl class="section return"><dt>Returns</dt><dd>true if the file was successfully removed; false if still mapped or on error.</dd></dl>
+<p>Unlinks the file from disk and closes the descriptor. Refuses to remove the file while a memory mapping is still active. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../d4/dda/fileitem_8cpp_source.html#l00159">159</a> of file <a class="el" href="../../d4/dda/fileitem_8cpp_source.html">fileitem.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  160</span>{</div>
+<div class="line"><span class="lineno">  161</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="#a4efc020e428c0ac91fb9c76d59293379">is_mapped</a>()) {</div>
+<div class="line"><span class="lineno">  162</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  163</span>    }</div>
+<div class="line"><span class="lineno">  164</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#ab31a9becf5192fb1022adebd3b8b2e56">entry</a>().<a class="code hl_function" href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#a0b5a961a0841b09c134b29edab352391">remove</a>();</div>
+<div class="line"><span class="lineno">  165</span>}</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1entry_html_a0b5a961a0841b09c134b29edab352391"><div class="ttname"><a href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#a0b5a961a0841b09c134b29edab352391">wstux::gut::details::entry::remove</a></div><div class="ttdeci">bool remove() noexcept</div><div class="ttdoc">Unlinks the file from its parent directory and closes the entry.</div><div class="ttdef"><b>Definition</b> <a href="../../d2/dd2/entry_8cpp_source.html#l00276">entry.cpp:276</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1fileitem_html_a4efc020e428c0ac91fb9c76d59293379"><div class="ttname"><a href="#a4efc020e428c0ac91fb9c76d59293379">wstux::gut::fileitem::is_mapped</a></div><div class="ttdeci">bool is_mapped() const noexcept</div><div class="ttdoc">Checks whether a read-only memory mapping created by map is currently active.</div><div class="ttdef"><b>Definition</b> <a href="../../d4/dda/fileitem_8cpp_source.html#l00107">fileitem.cpp:107</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a0d06f0bfded6ba9c1689f5d4caa79629" name="a0d06f0bfded6ba9c1689f5d4caa79629"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0d06f0bfded6ba9c1689f5d4caa79629">&#9670;&#160;</a></span>size()</h2>
+<a id="a0d7dcf968a23326a70ce5e5e2e94cd76" name="a0d7dcf968a23326a70ce5e5e2e94cd76"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d7dcf968a23326a70ce5e5e2e94cd76">&#9670;&#160;</a></span>size()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">ssize_t wstux::gut::fileitem::size </td>
@@ -631,21 +777,33 @@ Static Private Attributes</h2></td></tr>
           <td> const</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d4/dda/fileitem_8cpp_source.html#l00142">142</a> of file <a class="el" href="../../d4/dda/fileitem_8cpp_source.html">fileitem.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  143</span>{</div>
-<div class="line"><span class="lineno">  144</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#ab31a9becf5192fb1022adebd3b8b2e56">entry</a>().<a class="code hl_function" href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#aa875464a0dfa5c3ff91c85554ea3653e">size</a>();</div>
-<div class="line"><span class="lineno">  145</span>}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1entry_html_aa875464a0dfa5c3ff91c85554ea3653e"><div class="ttname"><a href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#aa875464a0dfa5c3ff91c85554ea3653e">wstux::gut::details::entry::size</a></div><div class="ttdeci">ssize_t size() const</div><div class="ttdef"><b>Definition</b> <a href="../../d2/dd2/entry_8cpp_source.html#l00258">entry.cpp:258</a></div></div>
+<p>Returns the current size of the item's file in bytes. </p>
+<dl class="section return"><dt>Returns</dt><dd>File size in bytes on success, or '-1' if the item is not alive or fstat failed. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d4/dda/fileitem_8cpp_source.html#l00167">167</a> of file <a class="el" href="../../d4/dda/fileitem_8cpp_source.html">fileitem.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  168</span>{</div>
+<div class="line"><span class="lineno">  169</span>    assert(<a class="code hl_function" href="#ab31a9becf5192fb1022adebd3b8b2e56">entry</a>().<a class="code hl_function" href="#aa5b29effd3fd3cafb59f7037800a474a">is_alive</a>());</div>
+<div class="line"><span class="lineno">  170</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#ab31a9becf5192fb1022adebd3b8b2e56">entry</a>().<a class="code hl_function" href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#a978e4a9ee48d66b36284c57b8499f3fd">size</a>();</div>
+<div class="line"><span class="lineno">  171</span>}</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1entry_html_a978e4a9ee48d66b36284c57b8499f3fd"><div class="ttname"><a href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#a978e4a9ee48d66b36284c57b8499f3fd">wstux::gut::details::entry::size</a></div><div class="ttdeci">ssize_t size() const noexcept</div><div class="ttdoc">Returns the current file size in bytes.</div><div class="ttdef"><b>Definition</b> <a href="../../d2/dd2/entry_8cpp_source.html#l00296">entry.cpp:296</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a675e0eeab878be3e425856b322f49583" name="a675e0eeab878be3e425856b322f49583"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a675e0eeab878be3e425856b322f49583">&#9670;&#160;</a></span>truncate()</h2>
+<a id="a3864acf338c8966b766f06e22c42aa0b" name="a3864acf338c8966b766f06e22c42aa0b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3864acf338c8966b766f06e22c42aa0b">&#9670;&#160;</a></span>truncate()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">bool wstux::gut::fileitem::truncate </td>
@@ -654,21 +812,40 @@ Static Private Attributes</h2></td></tr>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d4/dda/fileitem_8cpp_source.html#l00147">147</a> of file <a class="el" href="../../d4/dda/fileitem_8cpp_source.html">fileitem.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  148</span>{</div>
-<div class="line"><span class="lineno">  149</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#ab31a9becf5192fb1022adebd3b8b2e56">entry</a>().<a class="code hl_function" href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#a7da6796d9544bb938bc86ad424614214">truncate</a>(<a class="code hl_function" href="#a0d06f0bfded6ba9c1689f5d4caa79629">size</a>);</div>
-<div class="line"><span class="lineno">  150</span>}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1entry_html_a7da6796d9544bb938bc86ad424614214"><div class="ttname"><a href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#a7da6796d9544bb938bc86ad424614214">wstux::gut::details::entry::truncate</a></div><div class="ttdeci">bool truncate(const size_t size)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/dd2/entry_8cpp_source.html#l00267">entry.cpp:267</a></div></div>
+<p>Resizes the item's file to exactly size bytes, unmapping any active region first. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">size</td><td>- desired file size in bytes. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true if the file was successfully resized; false on error.</dd></dl>
+<p>If the file was larger than size, extra trailing data is discarded. If it was smaller, it is extended and zero-filled. Any active memory mapping is unmapped prior to resizing. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../d4/dda/fileitem_8cpp_source.html#l00178">178</a> of file <a class="el" href="../../d4/dda/fileitem_8cpp_source.html">fileitem.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  179</span>{</div>
+<div class="line"><span class="lineno">  180</span>    assert(<a class="code hl_function" href="#ab31a9becf5192fb1022adebd3b8b2e56">entry</a>().<a class="code hl_function" href="#aa5b29effd3fd3cafb59f7037800a474a">is_alive</a>());</div>
+<div class="line"><span class="lineno">  181</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#ab31a9becf5192fb1022adebd3b8b2e56">entry</a>().<a class="code hl_function" href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#aabeb4d7ddac21a4d4c472995e4ff806a">truncate</a>(<a class="code hl_function" href="#a0d7dcf968a23326a70ce5e5e2e94cd76">size</a>);</div>
+<div class="line"><span class="lineno">  182</span>}</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1entry_html_aabeb4d7ddac21a4d4c472995e4ff806a"><div class="ttname"><a href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#aabeb4d7ddac21a4d4c472995e4ff806a">wstux::gut::details::entry::truncate</a></div><div class="ttdeci">bool truncate(const size_t size) noexcept</div><div class="ttdoc">Resizes the file to size bytes, invalidating any active mapping.</div><div class="ttdef"><b>Definition</b> <a href="../../d2/dd2/entry_8cpp_source.html#l00305">entry.cpp:305</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a06008898fadc08c47bf7c2f08429856c" name="a06008898fadc08c47bf7c2f08429856c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a06008898fadc08c47bf7c2f08429856c">&#9670;&#160;</a></span>unmap()</h2>
+<a id="a4128d87e7e9849715aa712cd333f532f" name="a4128d87e7e9849715aa712cd333f532f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4128d87e7e9849715aa712cd333f532f">&#9670;&#160;</a></span>unmap()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">void wstux::gut::fileitem::unmap </td>
@@ -677,21 +854,34 @@ Static Private Attributes</h2></td></tr>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d4/dda/fileitem_8cpp_source.html#l00152">152</a> of file <a class="el" href="../../d4/dda/fileitem_8cpp_source.html">fileitem.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  153</span>{</div>
-<div class="line"><span class="lineno">  154</span>    <a class="code hl_function" href="#ab31a9becf5192fb1022adebd3b8b2e56">entry</a>().<a class="code hl_function" href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#a3083955ad95821738d061bdeed46198e">unmap</a>();</div>
-<div class="line"><span class="lineno">  155</span>}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1entry_html_a3083955ad95821738d061bdeed46198e"><div class="ttname"><a href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#a3083955ad95821738d061bdeed46198e">wstux::gut::details::entry::unmap</a></div><div class="ttdeci">void unmap()</div><div class="ttdef"><b>Definition</b> <a href="../../d2/dd2/entry_8cpp_source.html#l00284">entry.cpp:284</a></div></div>
+<p>Releases any active memory mapping created by '<a class="el" href="#af47d59fd506c2ea1f16c16dd2ea726c6" title="Maps the entire contents of the item&#39;s file into read-only virtual memory.">map()</a>' (no-op if not mapped). </p>
+<dl class="section pre"><dt>Precondition</dt><dd>'<a class="el" href="#aa5b29effd3fd3cafb59f7037800a474a" title="Checks whether the item holds an open, unlinked-free file descriptor.">is_alive()</a>' must be true. </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#af47d59fd506c2ea1f16c16dd2ea726c6" title="Maps the entire contents of the item&#39;s file into read-only virtual memory.">map()</a>, <a class="el" href="#a4efc020e428c0ac91fb9c76d59293379" title="Checks whether a read-only memory mapping created by map is currently active.">is_mapped()</a></dd></dl>
+<p>Safe to call even if 'is_mapped' is false (no-op in that case). Requires the item to still be alive. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../d4/dda/fileitem_8cpp_source.html#l00188">188</a> of file <a class="el" href="../../d4/dda/fileitem_8cpp_source.html">fileitem.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  189</span>{</div>
+<div class="line"><span class="lineno">  190</span>    <a class="code hl_function" href="#ab31a9becf5192fb1022adebd3b8b2e56">entry</a>().<a class="code hl_function" href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#add908c1fbab2530ebe5575576498a740">unmap</a>();</div>
+<div class="line"><span class="lineno">  191</span>}</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1entry_html_add908c1fbab2530ebe5575576498a740"><div class="ttname"><a href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#add908c1fbab2530ebe5575576498a740">wstux::gut::details::entry::unmap</a></div><div class="ttdeci">void unmap() noexcept</div><div class="ttdoc">Releases any active mapping.</div><div class="ttdef"><b>Definition</b> <a href="../../d2/dd2/entry_8cpp_source.html#l00322">entry.cpp:322</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a58f83160e061879ec11868b265ef2eae" name="a58f83160e061879ec11868b265ef2eae"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a58f83160e061879ec11868b265ef2eae">&#9670;&#160;</a></span>write()</h2>
+<a id="a78e52bc3bc601ba178d759624361181e" name="a78e52bc3bc601ba178d759624361181e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78e52bc3bc601ba178d759624361181e">&#9670;&#160;</a></span>write()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">ssize_t wstux::gut::fileitem::write </td>
@@ -701,7 +891,7 @@ Static Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>p_data</em></span>, </td>
+          <td class="paramtype">const char *__restrict__</td>          <td class="paramname"><span class="paramname"><em>p_data</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -709,13 +899,30 @@ Static Private Attributes</h2></td></tr>
           <td class="paramtype">const ssize_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d4/dda/fileitem_8cpp_source.html#l00157">157</a> of file <a class="el" href="../../d4/dda/fileitem_8cpp_source.html">fileitem.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  158</span>{</div>
-<div class="line"><span class="lineno">  159</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#ab31a9becf5192fb1022adebd3b8b2e56">entry</a>().<a class="code hl_function" href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#a2830815310bab54852a8ec9703561ea9">write</a>(offset, p_data, <a class="code hl_function" href="#a0d06f0bfded6ba9c1689f5d4caa79629">size</a>);</div>
-<div class="line"><span class="lineno">  160</span>}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1entry_html_a2830815310bab54852a8ec9703561ea9"><div class="ttname"><a href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#a2830815310bab54852a8ec9703561ea9">wstux::gut::details::entry::write</a></div><div class="ttdeci">ssize_t write(const off64_t offset, const char *p_data, const ssize_t size)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/dd2/entry_8cpp_source.html#l00299">entry.cpp:299</a></div></div>
+<p>Writes size bytes from buffer into the item's file starting at offset. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">offset</td><td>- non-negative byte offset in the file at which to begin writing. </td></tr>
+    <tr><td class="paramname">p_data</td><td>- the source data buffer (must not be nullptr). </td></tr>
+    <tr><td class="paramname">size</td><td>- number of bytes to write. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Number of bytes actually written on success, or '-1' on error. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d4/dda/fileitem_8cpp_source.html#l00193">193</a> of file <a class="el" href="../../d4/dda/fileitem_8cpp_source.html">fileitem.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  194</span>{</div>
+<div class="line"><span class="lineno">  195</span>    assert(<a class="code hl_function" href="#ab31a9becf5192fb1022adebd3b8b2e56">entry</a>().<a class="code hl_function" href="#aa5b29effd3fd3cafb59f7037800a474a">is_alive</a>());</div>
+<div class="line"><span class="lineno">  196</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#ab31a9becf5192fb1022adebd3b8b2e56">entry</a>().<a class="code hl_function" href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#aa40597d21ecb09fd4179b3b4f8cbe5c2">write</a>(offset, p_data, <a class="code hl_function" href="#a0d7dcf968a23326a70ce5e5e2e94cd76">size</a>);</div>
+<div class="line"><span class="lineno">  197</span>}</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1entry_html_aa40597d21ecb09fd4179b3b4f8cbe5c2"><div class="ttname"><a href="../../d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html#aa40597d21ecb09fd4179b3b4f8cbe5c2">wstux::gut::details::entry::write</a></div><div class="ttdeci">ssize_t write(const off64_t offset, const char *__restrict__ p_data, const ssize_t size) noexcept</div><div class="ttdoc">Writes size bytes from buffer into the file at offset.</div><div class="ttdef"><b>Definition</b> <a href="../../d2/dd2/entry_8cpp_source.html#l00337">entry.cpp:337</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -740,7 +947,7 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d7/df8/fileitem_8h_source.html#l00088">88</a> of file <a class="el" href="../../d7/df8/fileitem_8h_source.html">fileitem.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/df8/fileitem_8h_source.html#l00157">157</a> of file <a class="el" href="../../d7/df8/fileitem_8h_source.html">fileitem.h</a>.</p>
 
 </div>
 </div>
@@ -764,7 +971,7 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d7/df8/fileitem_8h_source.html#l00084">84</a> of file <a class="el" href="../../d7/df8/fileitem_8h_source.html">fileitem.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/df8/fileitem_8h_source.html#l00153">153</a> of file <a class="el" href="../../d7/df8/fileitem_8h_source.html">fileitem.h</a>.</p>
 
 </div>
 </div>
@@ -788,7 +995,7 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d7/df8/fileitem_8h_source.html#l00102">102</a> of file <a class="el" href="../../d7/df8/fileitem_8h_source.html">fileitem.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/df8/fileitem_8h_source.html#l00171">171</a> of file <a class="el" href="../../d7/df8/fileitem_8h_source.html">fileitem.h</a>.</p>
 
 </div>
 </div>
@@ -812,7 +1019,7 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d7/df8/fileitem_8h_source.html#l00089">89</a> of file <a class="el" href="../../d7/df8/fileitem_8h_source.html">fileitem.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/df8/fileitem_8h_source.html#l00158">158</a> of file <a class="el" href="../../d7/df8/fileitem_8h_source.html">fileitem.h</a>.</p>
 
 </div>
 </div>

@@ -120,37 +120,38 @@ Classes</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
 <tr class="memitem:ac6dc2708a739a561b59ce4ef4b97188e" id="r_ac6dc2708a739a561b59ce4ef4b97188e"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac6dc2708a739a561b59ce4ef4b97188e">item</a> = <a class="el" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html">stageitem</a></td></tr>
-<tr class="memitem:afc25cc04be6bc018c65905d8c7617b49" id="r_afc25cc04be6bc018c65905d8c7617b49"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afc25cc04be6bc018c65905d8c7617b49">ptr</a> = std::unique_ptr&lt;<a class="el" href="#a816c685efa8d53e5a4ff3df1e7bb3abf">stagequeue</a>, <a class="el" href="../../db/d3f/structwstux_1_1gut_1_1stagequeue_1_1deleter.html">deleter</a>&gt;</td></tr>
+<tr class="memitem:afc25cc04be6bc018c65905d8c7617b49" id="r_afc25cc04be6bc018c65905d8c7617b49"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afc25cc04be6bc018c65905d8c7617b49">ptr</a> = std::unique_ptr&lt;<a class="el" href="#a11e6d0805cfa433b39fda559e36359ab">stagequeue</a>, <a class="el" href="../../db/d3f/structwstux_1_1gut_1_1stagequeue_1_1deleter.html">deleter</a>&gt;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:aef8f39f4596c44b39916bd76349af622" id="r_aef8f39f4596c44b39916bd76349af622"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aef8f39f4596c44b39916bd76349af622">~stagequeue</a> ()</td></tr>
-<tr class="memitem:a816c685efa8d53e5a4ff3df1e7bb3abf" id="r_a816c685efa8d53e5a4ff3df1e7bb3abf"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a816c685efa8d53e5a4ff3df1e7bb3abf">stagequeue</a> (const stagequeue &amp;other)=delete</td></tr>
-<tr class="memitem:a35e34f15cdb2477812f5f1cf749684e2" id="r_a35e34f15cdb2477812f5f1cf749684e2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a816c685efa8d53e5a4ff3df1e7bb3abf">stagequeue</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a35e34f15cdb2477812f5f1cf749684e2">operator=</a> (const <a class="el" href="#a816c685efa8d53e5a4ff3df1e7bb3abf">stagequeue</a> &amp;other)=delete</td></tr>
-<tr class="memitem:aec8b3145faefbf737cd808b89a7bdcf1" id="r_aec8b3145faefbf737cd808b89a7bdcf1"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aec8b3145faefbf737cd808b89a7bdcf1">stagequeue</a> (stagequeue &amp;&amp;other) noexcept=delete</td></tr>
-<tr class="memitem:ae6d972fa87940eb1124c26bce0983cbc" id="r_ae6d972fa87940eb1124c26bce0983cbc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a816c685efa8d53e5a4ff3df1e7bb3abf">stagequeue</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae6d972fa87940eb1124c26bce0983cbc">operator=</a> (<a class="el" href="#a816c685efa8d53e5a4ff3df1e7bb3abf">stagequeue</a> &amp;&amp;other) noexcept=delete</td></tr>
+<tr class="memitem:a86422e81a7f1f9bcd53bd4f080ce2a6a" id="r_a86422e81a7f1f9bcd53bd4f080ce2a6a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a86422e81a7f1f9bcd53bd4f080ce2a6a">~stagequeue</a> () noexcept</td></tr>
+<tr class="memdesc:a86422e81a7f1f9bcd53bd4f080ce2a6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys the queue, unregisters watches, and unlocks stage directories.  <br /></td></tr>
+<tr class="memitem:a11e6d0805cfa433b39fda559e36359ab" id="r_a11e6d0805cfa433b39fda559e36359ab"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a11e6d0805cfa433b39fda559e36359ab">stagequeue</a> (const stagequeue &amp;)=delete</td></tr>
+<tr class="memitem:a4f87ab0af7c451a35c9860b8ceb08a73" id="r_a4f87ab0af7c451a35c9860b8ceb08a73"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4f87ab0af7c451a35c9860b8ceb08a73">stagequeue</a> (stagequeue &amp;&amp;) noexcept=delete</td></tr>
+<tr class="memitem:acf8683b407ab904729423396262b8c71" id="r_acf8683b407ab904729423396262b8c71"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a11e6d0805cfa433b39fda559e36359ab">stagequeue</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acf8683b407ab904729423396262b8c71">operator=</a> (const <a class="el" href="#a11e6d0805cfa433b39fda559e36359ab">stagequeue</a> &amp;)=delete</td></tr>
+<tr class="memitem:ae475772a8976399773a6489320af16e5" id="r_ae475772a8976399773a6489320af16e5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a11e6d0805cfa433b39fda559e36359ab">stagequeue</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae475772a8976399773a6489320af16e5">operator=</a> (<a class="el" href="#a11e6d0805cfa433b39fda559e36359ab">stagequeue</a> &amp;&amp;) noexcept=delete</td></tr>
 <tr class="memitem:a09579fe5025258bdbd0db9bddb91b763" id="r_a09579fe5025258bdbd0db9bddb91b763"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#a5c79ee106c82975b988207ef7284a633">item::ptr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a09579fe5025258bdbd0db9bddb91b763">create</a> ()</td></tr>
-<tr class="memdesc:a09579fe5025258bdbd0db9bddb91b763"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a new, empty item in the queue's working directory ('proc').  <br /></td></tr>
-<tr class="memitem:ada481118ce5a8e95938806f4559220af" id="r_ada481118ce5a8e95938806f4559220af"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ada481118ce5a8e95938806f4559220af">path</a> () const</td></tr>
-<tr class="memdesc:ada481118ce5a8e95938806f4559220af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the root path of the current queue on the file system.  <br /></td></tr>
+<tr class="memdesc:a09579fe5025258bdbd0db9bddb91b763"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a new, empty, exclusively locked item in the queue's working directory (<span class="tt">proc</span>).  <br /></td></tr>
+<tr class="memitem:a57616486f55c41f36508e66d864e7622" id="r_a57616486f55c41f36508e66d864e7622"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a57616486f55c41f36508e66d864e7622">path</a> () const noexcept</td></tr>
+<tr class="memdesc:a57616486f55c41f36508e66d864e7622"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the root path of the current queue on the filesystem.  <br /></td></tr>
 <tr class="memitem:a51e4a972dbff65eb6fed515c56cf0da8" id="r_a51e4a972dbff65eb6fed515c56cf0da8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#a5c79ee106c82975b988207ef7284a633">item::ptr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a51e4a972dbff65eb6fed515c56cf0da8">pop</a> (size_t wait_ms)</td></tr>
-<tr class="memdesc:a51e4a972dbff65eb6fed515c56cf0da8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieves the oldest available item from the input stage.  <br /></td></tr>
+<tr class="memdesc:a51e4a972dbff65eb6fed515c56cf0da8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieves the oldest available item from the input stage and moves it into proc.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:acc013227de909256c925919b0179b5be" id="r_acc013227de909256c925919b0179b5be"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acc013227de909256c925919b0179b5be">cleanup_garbage</a> (int secs_offset, const std::string_view &amp;<a class="el" href="#ada481118ce5a8e95938806f4559220af">path</a>, const std::function&lt; bool()&gt; &amp;is_stop_fn, const std::string_view &amp;out_path=std::string_view(), std::pmr::memory_resource *p_mem_res=std::pmr::get_default_resource())</td></tr>
-<tr class="memdesc:acc013227de909256c925919b0179b5be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs deep garbage collection across the queue's directory hierarchy.  <br /></td></tr>
-<tr class="memitem:a5398e107ed0bc5c7ae72426a39d777cd" id="r_a5398e107ed0bc5c7ae72426a39d777cd"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="#afc25cc04be6bc018c65905d8c7617b49">ptr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5398e107ed0bc5c7ae72426a39d777cd">create_queue</a> (const std::string_view &amp;<a class="el" href="#ada481118ce5a8e95938806f4559220af">path</a>, const std::function&lt; bool()&gt; &amp;is_stop_fn, <a class="el" href="../../d1/d0e/structwstux_1_1gut_1_1logging__handler.html#a9e6dc47b8f2e182dc3cc1ae3b2b62806">logging_handler::ptr</a> p_logger=<a class="el" href="../../d1/d0e/structwstux_1_1gut_1_1logging__handler.html#a9e6dc47b8f2e182dc3cc1ae3b2b62806">logging_handler::ptr</a>(), std::pmr::memory_resource *p_mem_res=std::pmr::get_default_resource())</td></tr>
-<tr class="memdesc:a5398e107ed0bc5c7ae72426a39d777cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a queue.  <br /></td></tr>
-<tr class="memitem:a9ae1cf21ba7a18db8c65a50cd6963f52" id="r_a9ae1cf21ba7a18db8c65a50cd6963f52"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="#afc25cc04be6bc018c65905d8c7617b49">ptr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9ae1cf21ba7a18db8c65a50cd6963f52">create_queue</a> (const std::string_view &amp;<a class="el" href="#ada481118ce5a8e95938806f4559220af">path</a>, const std::string_view &amp;out_path, const std::function&lt; bool()&gt; &amp;is_stop_fn, <a class="el" href="../../d1/d0e/structwstux_1_1gut_1_1logging__handler.html#a9e6dc47b8f2e182dc3cc1ae3b2b62806">logging_handler::ptr</a> p_logger=<a class="el" href="../../d1/d0e/structwstux_1_1gut_1_1logging__handler.html#a9e6dc47b8f2e182dc3cc1ae3b2b62806">logging_handler::ptr</a>(), std::pmr::memory_resource *p_mem_res=std::pmr::get_default_resource())</td></tr>
-<tr class="memdesc:a9ae1cf21ba7a18db8c65a50cd6963f52"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creating a queue associated with a destination output queue.  <br /></td></tr>
-<tr class="memitem:a2834d138e05f7f4227c05212416def91" id="r_a2834d138e05f7f4227c05212416def91"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2834d138e05f7f4227c05212416def91">rollback</a> (const std::string_view &amp;<a class="el" href="#ada481118ce5a8e95938806f4559220af">path</a>, const std::function&lt; bool(<a class="el" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#a5c79ee106c82975b988207ef7284a633">item::ptr</a> &amp;)&gt; &amp;rollback_fn, const <a class="el" href="../../d1/d0e/structwstux_1_1gut_1_1logging__handler.html#a9e6dc47b8f2e182dc3cc1ae3b2b62806">logging_handler::ptr</a> &amp;p_logger, const std::function&lt; bool()&gt; &amp;is_stop_fn, std::pmr::memory_resource *p_mem_res=std::pmr::get_default_resource())</td></tr>
-<tr class="memdesc:a2834d138e05f7f4227c05212416def91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restores dangling items from the proc directory back to input.  <br /></td></tr>
+<tr class="memitem:acc013227de909256c925919b0179b5be" id="r_acc013227de909256c925919b0179b5be"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acc013227de909256c925919b0179b5be">cleanup_garbage</a> (int secs_offset, const std::string_view &amp;<a class="el" href="#a57616486f55c41f36508e66d864e7622">path</a>, const std::function&lt; bool()&gt; &amp;is_stop_fn, const std::string_view &amp;out_path=std::string_view(), std::pmr::memory_resource *p_mem_res=std::pmr::get_default_resource())</td></tr>
+<tr class="memdesc:acc013227de909256c925919b0179b5be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs deep recursive garbage collection across the queue's directory hierarchy.  <br /></td></tr>
+<tr class="memitem:a5398e107ed0bc5c7ae72426a39d777cd" id="r_a5398e107ed0bc5c7ae72426a39d777cd"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="#afc25cc04be6bc018c65905d8c7617b49">ptr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5398e107ed0bc5c7ae72426a39d777cd">create_queue</a> (const std::string_view &amp;<a class="el" href="#a57616486f55c41f36508e66d864e7622">path</a>, const std::function&lt; bool()&gt; &amp;is_stop_fn, <a class="el" href="../../d1/d0e/structwstux_1_1gut_1_1logging__handler.html#a9e6dc47b8f2e182dc3cc1ae3b2b62806">logging_handler::ptr</a> p_logger=<a class="el" href="../../d1/d0e/structwstux_1_1gut_1_1logging__handler.html#a9e6dc47b8f2e182dc3cc1ae3b2b62806">logging_handler::ptr</a>(), std::pmr::memory_resource *p_mem_res=std::pmr::get_default_resource())</td></tr>
+<tr class="memdesc:a5398e107ed0bc5c7ae72426a39d777cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates and opens a standalone queue with local 'input', 'proc', and 'output' stages.  <br /></td></tr>
+<tr class="memitem:a9ae1cf21ba7a18db8c65a50cd6963f52" id="r_a9ae1cf21ba7a18db8c65a50cd6963f52"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="#afc25cc04be6bc018c65905d8c7617b49">ptr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9ae1cf21ba7a18db8c65a50cd6963f52">create_queue</a> (const std::string_view &amp;<a class="el" href="#a57616486f55c41f36508e66d864e7622">path</a>, const std::string_view &amp;out_path, const std::function&lt; bool()&gt; &amp;is_stop_fn, <a class="el" href="../../d1/d0e/structwstux_1_1gut_1_1logging__handler.html#a9e6dc47b8f2e182dc3cc1ae3b2b62806">logging_handler::ptr</a> p_logger=<a class="el" href="../../d1/d0e/structwstux_1_1gut_1_1logging__handler.html#a9e6dc47b8f2e182dc3cc1ae3b2b62806">logging_handler::ptr</a>(), std::pmr::memory_resource *p_mem_res=std::pmr::get_default_resource())</td></tr>
+<tr class="memdesc:a9ae1cf21ba7a18db8c65a50cd6963f52"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates and opens a chained queue whose commit delivers items directly to 'out_path/input'.  <br /></td></tr>
+<tr class="memitem:a2834d138e05f7f4227c05212416def91" id="r_a2834d138e05f7f4227c05212416def91"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2834d138e05f7f4227c05212416def91">rollback</a> (const std::string_view &amp;<a class="el" href="#a57616486f55c41f36508e66d864e7622">path</a>, const std::function&lt; bool(<a class="el" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#a5c79ee106c82975b988207ef7284a633">item::ptr</a> &amp;)&gt; &amp;rollback_fn, const <a class="el" href="../../d1/d0e/structwstux_1_1gut_1_1logging__handler.html#a9e6dc47b8f2e182dc3cc1ae3b2b62806">logging_handler::ptr</a> &amp;p_logger, const std::function&lt; bool()&gt; &amp;is_stop_fn, std::pmr::memory_resource *p_mem_res=std::pmr::get_default_resource())</td></tr>
+<tr class="memdesc:a2834d138e05f7f4227c05212416def91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Recovers abandoned unlocked items from 'proc' back to 'input' (or quarantines them in 'dead').  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
-<tr class="memitem:a77886c4e27e6ce2a8624d7035fc544af" id="r_a77886c4e27e6ce2a8624d7035fc544af"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a77886c4e27e6ce2a8624d7035fc544af">stagequeue</a> (const std::string_view &amp;<a class="el" href="#ada481118ce5a8e95938806f4559220af">path</a>, const std::function&lt; bool()&gt; &amp;is_stop_fn, <a class="el" href="../../d1/d0e/structwstux_1_1gut_1_1logging__handler.html#a9e6dc47b8f2e182dc3cc1ae3b2b62806">logging_handler::ptr</a> &amp;&amp;p_logger, std::pmr::memory_resource *p_mem_res)</td></tr>
-<tr class="memitem:a876600bf527a06bf5f0b1b04b40d670b" id="r_a876600bf527a06bf5f0b1b04b40d670b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a876600bf527a06bf5f0b1b04b40d670b">stagequeue</a> (const std::string_view &amp;<a class="el" href="#ada481118ce5a8e95938806f4559220af">path</a>, const std::string_view &amp;out_path, const std::function&lt; bool()&gt; &amp;is_stop_fn, <a class="el" href="../../d1/d0e/structwstux_1_1gut_1_1logging__handler.html#a9e6dc47b8f2e182dc3cc1ae3b2b62806">logging_handler::ptr</a> &amp;&amp;p_logger, std::pmr::memory_resource *p_mem_res)</td></tr>
+<tr class="memitem:a77886c4e27e6ce2a8624d7035fc544af" id="r_a77886c4e27e6ce2a8624d7035fc544af"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a77886c4e27e6ce2a8624d7035fc544af">stagequeue</a> (const std::string_view &amp;<a class="el" href="#a57616486f55c41f36508e66d864e7622">path</a>, const std::function&lt; bool()&gt; &amp;is_stop_fn, <a class="el" href="../../d1/d0e/structwstux_1_1gut_1_1logging__handler.html#a9e6dc47b8f2e182dc3cc1ae3b2b62806">logging_handler::ptr</a> &amp;&amp;p_logger, std::pmr::memory_resource *p_mem_res)</td></tr>
+<tr class="memitem:a876600bf527a06bf5f0b1b04b40d670b" id="r_a876600bf527a06bf5f0b1b04b40d670b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a876600bf527a06bf5f0b1b04b40d670b">stagequeue</a> (const std::string_view &amp;<a class="el" href="#a57616486f55c41f36508e66d864e7622">path</a>, const std::string_view &amp;out_path, const std::function&lt; bool()&gt; &amp;is_stop_fn, <a class="el" href="../../d1/d0e/structwstux_1_1gut_1_1logging__handler.html#a9e6dc47b8f2e182dc3cc1ae3b2b62806">logging_handler::ptr</a> &amp;&amp;p_logger, std::pmr::memory_resource *p_mem_res)</td></tr>
 <tr class="memitem:af9acbdb226a0897d7fd05c65024b3fc6" id="r_af9acbdb226a0897d7fd05c65024b3fc6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af9acbdb226a0897d7fd05c65024b3fc6">open</a> ()</td></tr>
 <tr class="memitem:aac92b8a743d318f0c5f35a0225aca1b7" id="r_aac92b8a743d318f0c5f35a0225aca1b7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d7/dae/structwstux_1_1gut_1_1stagequeue_1_1private__data.html">private_data</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aac92b8a743d318f0c5f35a0225aca1b7">impl</a> () noexcept</td></tr>
 <tr class="memitem:aa1e017964f62f04aec487065fd72c806" id="r_aa1e017964f62f04aec487065fd72c806"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="../../d7/dae/structwstux_1_1gut_1_1stagequeue_1_1private__data.html">private_data</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa1e017964f62f04aec487065fd72c806">impl</a> () const noexcept</td></tr>
@@ -169,7 +170,7 @@ Private Attributes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-static-attribs" class="groupheader"><a id="pri-static-attribs" name="pri-static-attribs"></a>
 Static Private Attributes</h2></td></tr>
-<tr class="memitem:a7438789f887aa9228779e09732a616f6" id="r_a7438789f887aa9228779e09732a616f6"><td class="memItemLeft" align="right" valign="top">static constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7438789f887aa9228779e09732a616f6">k_private_data_size</a> = 2976</td></tr>
+<tr class="memitem:a7438789f887aa9228779e09732a616f6" id="r_a7438789f887aa9228779e09732a616f6"><td class="memItemLeft" align="right" valign="top">static constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7438789f887aa9228779e09732a616f6">k_private_data_size</a> = 3000</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Thread-safe and inter-process transactional file queue. </p>
@@ -177,10 +178,10 @@ Static Private Attributes</h2></td></tr>
 <p>Within the root path, a queue manages three subdirectories:</p><ul>
 <li>input: incoming items awaiting processing. Tracked via inotify;</li>
 <li>proc: a workspace where items are located while being created or processed;</li>
-<li>output: outgoing items following a successful call to <a class="el" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#ab2b257faacefcc02ff522189001f20b9" title="Commits the item and moves it to the target output stage.">item::commit()</a>.</li>
+<li>output: outgoing items following a successful call to <a class="el" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#a5abfc6cf5b1407f51da40111e8e3395a" title="Atomically commits the item to the target output stage and closes handle.">item::commit()</a>.</li>
 </ul>
 <p>Operational logic and data lifecycle:</p><ol type="1">
-<li>Creating an item: the file is created within the internal 'proc' directory. It remains invisible to readers until '<a class="el" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#ab2b257faacefcc02ff522189001f20b9" title="Commits the item and moves it to the target output stage.">item::commit()</a>' is called.</li>
+<li>Creating an item: the file is created within the internal 'proc' directory. It remains invisible to readers until '<a class="el" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#a5abfc6cf5b1407f51da40111e8e3395a" title="Atomically commits the item to the target output stage and closes handle.">item::commit()</a>' is called.</li>
 <li>Popping an item: the reader identifies the chronologically oldest file within 'input' (using a K-way merge algorithm across rotation subdirectories), atomically moves it to 'proc', and returns a pointer to the 'item'. If the queue is empty, the thread sleeps-waiting via 'poll()' - for a duration of 'wait_ms'.</li>
 <li>Processing complete:<ul>
 <li>'commit' moves an element from 'proc' to 'output' (or to the 'input' of the target queue);</li>
@@ -194,29 +195,33 @@ Static Private Attributes</h2></td></tr>
 <div class="line">                     [item::rollback()]</div>
 <div class="line">                             ▼</div>
 <div class="line">                          input/ ──[stagequeue::pop()]──► proc/</div>
-</div><!-- fragment --><p>Example usage </p><div class="fragment"><div class="line"><span class="keyword">auto</span> stop_fn = []() { <span class="keywordflow">return</span> <span class="keyword">false</span>; };</div>
-<div class="line"><span class="keyword">auto</span> rx = <a class="code hl_function" href="#a5398e107ed0bc5c7ae72426a39d777cd">wstux::gut::stagequeue::create_queue</a>(<span class="stringliteral">&quot;/var/spool/app/rx&quot;</span>, stop_fn);</div>
-<div class="line"><span class="keyword">auto</span> tx = <a class="code hl_function" href="#a5398e107ed0bc5c7ae72426a39d777cd">wstux::gut::stagequeue::create_queue</a>(<span class="stringliteral">&quot;/var/spool/app/tx&quot;</span>, rx-&gt;path(), stop_fn);</div>
+</div><!-- fragment --><p>Example usage </p><div class="fragment"><div class="line"><span class="keyword">const</span> std::function&lt;bool()&gt; stop_fn = []() { <span class="keywordflow">return</span> <span class="keyword">false</span>; };</div>
+<div class="line"><a class="code hl_typedef" href="#afc25cc04be6bc018c65905d8c7617b49">wstux::gut::stagequeue::ptr</a> rx =</div>
+<div class="line">    <a class="code hl_function" href="#a5398e107ed0bc5c7ae72426a39d777cd">wstux::gut::stagequeue::create_queue</a>(<span class="stringliteral">&quot;/var/spool/app/rx&quot;</span>, stop_fn);</div>
+<div class="line"><a class="code hl_typedef" href="#afc25cc04be6bc018c65905d8c7617b49">wstux::gut::stagequeue::ptr</a> tx =</div>
+<div class="line">    <a class="code hl_function" href="#a5398e107ed0bc5c7ae72426a39d777cd">wstux::gut::stagequeue::create_queue</a>(<span class="stringliteral">&quot;/var/spool/app/tx&quot;</span>, rx-&gt;path(), stop_fn);</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Produce an item</span></div>
-<div class="line"><span class="keywordflow">if</span> (<span class="keyword">auto</span> w_item = tx-&gt;create()) {</div>
+<div class="line"><span class="keywordflow">if</span> (<a class="code hl_typedef" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#a5c79ee106c82975b988207ef7284a633">wstux::gut::stageitem::ptr</a> p_item = tx-&gt;create()) {</div>
 <div class="line">    <span class="comment">// Write payload to w_item...</span></div>
-<div class="line">    w_item-&gt;commit(); <span class="comment">// Atomically moves item into rx/input</span></div>
+<div class="line">    p_item-&gt;commit(); <span class="comment">// Atomically moves item into rx/input</span></div>
 <div class="line">}</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Consume an item (wait up to 500 ms)</span></div>
-<div class="line"><span class="keywordflow">if</span> (<span class="keyword">auto</span> r_item = rx-&gt;pop(500)) {</div>
-<div class="line">    <span class="keywordflow">if</span> (process(*r_item)) {</div>
-<div class="line">        r_item-&gt;commit();</div>
+<div class="line"><span class="keywordflow">if</span> (<a class="code hl_typedef" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#a5c79ee106c82975b988207ef7284a633">wstux::gut::stageitem::ptr</a> p_item = rx-&gt;pop(500)) {</div>
+<div class="line">    <span class="keywordflow">if</span> (process(*p_item)) {</div>
+<div class="line">        p_item-&gt;commit();</div>
 <div class="line">    } <span class="keywordflow">else</span> {</div>
-<div class="line">        r_item-&gt;rollback(); <span class="comment">// Returns item back to rx/input</span></div>
+<div class="line">        p_item-&gt;rollback(); <span class="comment">// Returns item back to rx/input</span></div>
 <div class="line">    }</div>
 <div class="line">}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1stagequeue_html_a5398e107ed0bc5c7ae72426a39d777cd"><div class="ttname"><a href="#a5398e107ed0bc5c7ae72426a39d777cd">wstux::gut::stagequeue::create_queue</a></div><div class="ttdeci">static ptr create_queue(const std::string_view &amp;path, const std::function&lt; bool()&gt; &amp;is_stop_fn, logging_handler::ptr p_logger=logging_handler::ptr(), std::pmr::memory_resource *p_mem_res=std::pmr::get_default_resource())</div><div class="ttdoc">Creates a queue.</div><div class="ttdef"><b>Definition</b> <a href="../../db/de0/stagequeue_8cpp_source.html#l00208">stagequeue.cpp:208</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1stageitem_html_a5c79ee106c82975b988207ef7284a633"><div class="ttname"><a href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#a5c79ee106c82975b988207ef7284a633">wstux::gut::stageitem::ptr</a></div><div class="ttdeci">std::optional&lt; stageitem &gt; ptr</div><div class="ttdef"><b>Definition</b> <a href="../../d2/dc4/stageitem_8h_source.html#l00085">stageitem.h:85</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1stagequeue_html_a5398e107ed0bc5c7ae72426a39d777cd"><div class="ttname"><a href="#a5398e107ed0bc5c7ae72426a39d777cd">wstux::gut::stagequeue::create_queue</a></div><div class="ttdeci">static ptr create_queue(const std::string_view &amp;path, const std::function&lt; bool()&gt; &amp;is_stop_fn, logging_handler::ptr p_logger=logging_handler::ptr(), std::pmr::memory_resource *p_mem_res=std::pmr::get_default_resource())</div><div class="ttdoc">Creates and opens a standalone queue with local &#39;input&#39;, &#39;proc&#39;, and &#39;output&#39; stages.</div><div class="ttdef"><b>Definition</b> <a href="../../db/de0/stagequeue_8cpp_source.html#l00251">stagequeue.cpp:251</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1stagequeue_html_afc25cc04be6bc018c65905d8c7617b49"><div class="ttname"><a href="#afc25cc04be6bc018c65905d8c7617b49">wstux::gut::stagequeue::ptr</a></div><div class="ttdeci">std::unique_ptr&lt; stagequeue, deleter &gt; ptr</div><div class="ttdef"><b>Definition</b> <a href="../../df/d13/stagequeue_8h_source.html#l00123">stagequeue.h:123</a></div></div>
 </div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>All public member functions of 'stagequeue' are <b>thread-safe</b> and <b>process-safe</b>.</dd></dl>
 <dl class="section attention"><dt>Attention</dt><dd>The library implements a one-message-per-file architecture optimized for medium to large payloads (several kilobytes to tens of megabytes). It is not recommended for tiny payloads (&lt; 1–4 KB) due to SSD page/block write amplification and inode exhaustion. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../df/d13/stagequeue_8h_source.html#l00110">110</a> of file <a class="el" href="../../df/d13/stagequeue_8h_source.html">stagequeue.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../df/d13/stagequeue_8h_source.html#l00112">112</a> of file <a class="el" href="../../df/d13/stagequeue_8h_source.html">stagequeue.h</a>.</p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="ac6dc2708a739a561b59ce4ef4b97188e" name="ac6dc2708a739a561b59ce4ef4b97188e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac6dc2708a739a561b59ce4ef4b97188e">&#9670;&#160;</a></span>item</h2>
@@ -230,7 +235,7 @@ Static Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../df/d13/stagequeue_8h_source.html#l00120">120</a> of file <a class="el" href="../../df/d13/stagequeue_8h_source.html">stagequeue.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../df/d13/stagequeue_8h_source.html#l00122">122</a> of file <a class="el" href="../../df/d13/stagequeue_8h_source.html">stagequeue.h</a>.</p>
 
 </div>
 </div>
@@ -241,21 +246,24 @@ Static Private Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="#afc25cc04be6bc018c65905d8c7617b49">wstux::gut::stagequeue::ptr</a> = std::unique_ptr&lt;<a class="el" href="#a816c685efa8d53e5a4ff3df1e7bb3abf">stagequeue</a>, <a class="el" href="../../db/d3f/structwstux_1_1gut_1_1stagequeue_1_1deleter.html">deleter</a>&gt;</td>
+          <td class="memname">using <a class="el" href="#afc25cc04be6bc018c65905d8c7617b49">wstux::gut::stagequeue::ptr</a> = std::unique_ptr&lt;<a class="el" href="#a11e6d0805cfa433b39fda559e36359ab">stagequeue</a>, <a class="el" href="../../db/d3f/structwstux_1_1gut_1_1stagequeue_1_1deleter.html">deleter</a>&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../df/d13/stagequeue_8h_source.html#l00121">121</a> of file <a class="el" href="../../df/d13/stagequeue_8h_source.html">stagequeue.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../df/d13/stagequeue_8h_source.html#l00123">123</a> of file <a class="el" href="../../df/d13/stagequeue_8h_source.html">stagequeue.h</a>.</p>
 
 </div>
 </div>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="aef8f39f4596c44b39916bd76349af622" name="aef8f39f4596c44b39916bd76349af622"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aef8f39f4596c44b39916bd76349af622">&#9670;&#160;</a></span>~stagequeue()</h2>
+<a id="a86422e81a7f1f9bcd53bd4f080ce2a6a" name="a86422e81a7f1f9bcd53bd4f080ce2a6a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86422e81a7f1f9bcd53bd4f080ce2a6a">&#9670;&#160;</a></span>~stagequeue()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">wstux::gut::stagequeue::~stagequeue </td>
@@ -264,18 +272,25 @@ Static Private Attributes</h2></td></tr>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../db/de0/stagequeue_8cpp_source.html#l00141">141</a> of file <a class="el" href="../../db/de0/stagequeue_8cpp_source.html">stagequeue.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  142</span>{</div>
-<div class="line"><span class="lineno">  143</span>    <a class="code hl_function" href="#aac92b8a743d318f0c5f35a0225aca1b7">impl</a>().~private_data();</div>
-<div class="line"><span class="lineno">  144</span>}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1stagequeue_html_aac92b8a743d318f0c5f35a0225aca1b7"><div class="ttname"><a href="#aac92b8a743d318f0c5f35a0225aca1b7">wstux::gut::stagequeue::impl</a></div><div class="ttdeci">private_data &amp; impl() noexcept</div><div class="ttdef"><b>Definition</b> <a href="../../db/de0/stagequeue_8cpp_source.html#l00285">stagequeue.cpp:285</a></div></div>
+<p>Destroys the queue, unregisters watches, and unlocks stage directories. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../db/de0/stagequeue_8cpp_source.html#l00180">180</a> of file <a class="el" href="../../db/de0/stagequeue_8cpp_source.html">stagequeue.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  181</span>{</div>
+<div class="line"><span class="lineno">  182</span>    <a class="code hl_function" href="#aac92b8a743d318f0c5f35a0225aca1b7">impl</a>().~private_data();</div>
+<div class="line"><span class="lineno">  183</span>}</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1stagequeue_html_aac92b8a743d318f0c5f35a0225aca1b7"><div class="ttname"><a href="#aac92b8a743d318f0c5f35a0225aca1b7">wstux::gut::stagequeue::impl</a></div><div class="ttdeci">private_data &amp; impl() noexcept</div><div class="ttdef"><b>Definition</b> <a href="../../db/de0/stagequeue_8cpp_source.html#l00332">stagequeue.cpp:332</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a816c685efa8d53e5a4ff3df1e7bb3abf" name="a816c685efa8d53e5a4ff3df1e7bb3abf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a816c685efa8d53e5a4ff3df1e7bb3abf">&#9670;&#160;</a></span>stagequeue() <span class="overload">[1/4]</span></h2>
+<a id="a11e6d0805cfa433b39fda559e36359ab" name="a11e6d0805cfa433b39fda559e36359ab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a11e6d0805cfa433b39fda559e36359ab">&#9670;&#160;</a></span>stagequeue() <span class="overload">[1/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -286,7 +301,7 @@ Static Private Attributes</h2></td></tr>
         <tr>
           <td class="memname">wstux::gut::stagequeue::stagequeue </td>
           <td>(</td>
-          <td class="paramtype">const stagequeue &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td class="paramtype">const stagequeue &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -299,8 +314,8 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="aec8b3145faefbf737cd808b89a7bdcf1" name="aec8b3145faefbf737cd808b89a7bdcf1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aec8b3145faefbf737cd808b89a7bdcf1">&#9670;&#160;</a></span>stagequeue() <span class="overload">[2/4]</span></h2>
+<a id="a4f87ab0af7c451a35c9860b8ceb08a73" name="a4f87ab0af7c451a35c9860b8ceb08a73"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f87ab0af7c451a35c9860b8ceb08a73">&#9670;&#160;</a></span>stagequeue() <span class="overload">[2/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -311,7 +326,7 @@ Static Private Attributes</h2></td></tr>
         <tr>
           <td class="memname">wstux::gut::stagequeue::stagequeue </td>
           <td>(</td>
-          <td class="paramtype">stagequeue &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td class="paramtype">stagequeue &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -361,23 +376,23 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../db/de0/stagequeue_8cpp_source.html#l00116">116</a> of file <a class="el" href="../../db/de0/stagequeue_8cpp_source.html">stagequeue.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  118</span>    : <a class="code hl_variable" href="#a0a00bf3d7f54993285ce56593108d236">m_path</a>(<a class="code hl_function" href="#ada481118ce5a8e95938806f4559220af">path</a>)</div>
-<div class="line"><span class="lineno">  119</span>    , <a class="code hl_variable" href="#ab3730255176b80a63a3a1b50a54ebf7e">m_is_stop_fn</a>(is_stop_fn)</div>
-<div class="line"><span class="lineno">  120</span>    , <a class="code hl_variable" href="#a1eb7ac5bf965bcc06fd63b8d8c6dd7cc">m_p_logger</a>(std::move(p_logger))</div>
-<div class="line"><span class="lineno">  121</span>{</div>
-<div class="line"><span class="lineno">  122</span>    <span class="keyword">static_assert</span>(<span class="keyword">sizeof</span>(<a class="code hl_struct" href="../../d7/dae/structwstux_1_1gut_1_1stagequeue_1_1private__data.html">private_data</a>) == <a class="code hl_variable" href="#a7438789f887aa9228779e09732a616f6">k_private_data_size</a>, <span class="stringliteral">&quot;Size mismatch&quot;</span>);</div>
-<div class="line"><span class="lineno">  123</span>    <span class="keyword">static_assert</span>(<span class="keyword">alignof</span>(<a class="code hl_struct" href="../../d7/dae/structwstux_1_1gut_1_1stagequeue_1_1private__data.html">private_data</a>) &lt;= <span class="keyword">alignof</span>(std::max_align_t), <span class="stringliteral">&quot;Over-aligned type!&quot;</span>);</div>
-<div class="line"><span class="lineno">  124</span> </div>
-<div class="line"><span class="lineno">  125</span>    ::new (<a class="code hl_variable" href="#a9eff098447ac4d44faac1a316a20c8a5">m_private_data</a>) <a class="code hl_struct" href="../../d7/dae/structwstux_1_1gut_1_1stagequeue_1_1private__data.html">private_data</a>(<a class="code hl_function" href="#ada481118ce5a8e95938806f4559220af">path</a>, <a class="code hl_variable" href="#ab3730255176b80a63a3a1b50a54ebf7e">m_is_stop_fn</a>, <a class="code hl_variable" href="#a1eb7ac5bf965bcc06fd63b8d8c6dd7cc">m_p_logger</a>, p_mem_res);</div>
-<div class="line"><span class="lineno">  126</span>}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1stagequeue_html_a0a00bf3d7f54993285ce56593108d236"><div class="ttname"><a href="#a0a00bf3d7f54993285ce56593108d236">wstux::gut::stagequeue::m_path</a></div><div class="ttdeci">const std::string m_path</div><div class="ttdef"><b>Definition</b> <a href="../../df/d13/stagequeue_8h_source.html#l00217">stagequeue.h:217</a></div></div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1stagequeue_html_a1eb7ac5bf965bcc06fd63b8d8c6dd7cc"><div class="ttname"><a href="#a1eb7ac5bf965bcc06fd63b8d8c6dd7cc">wstux::gut::stagequeue::m_p_logger</a></div><div class="ttdeci">logging_handler::ptr m_p_logger</div><div class="ttdef"><b>Definition</b> <a href="../../df/d13/stagequeue_8h_source.html#l00220">stagequeue.h:220</a></div></div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1stagequeue_html_a7438789f887aa9228779e09732a616f6"><div class="ttname"><a href="#a7438789f887aa9228779e09732a616f6">wstux::gut::stagequeue::k_private_data_size</a></div><div class="ttdeci">static constexpr std::size_t k_private_data_size</div><div class="ttdef"><b>Definition</b> <a href="../../df/d13/stagequeue_8h_source.html#l00196">stagequeue.h:196</a></div></div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1stagequeue_html_a9eff098447ac4d44faac1a316a20c8a5"><div class="ttname"><a href="#a9eff098447ac4d44faac1a316a20c8a5">wstux::gut::stagequeue::m_private_data</a></div><div class="ttdeci">std::byte m_private_data[k_private_data_size]</div><div class="ttdef"><b>Definition</b> <a href="../../df/d13/stagequeue_8h_source.html#l00222">stagequeue.h:222</a></div></div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1stagequeue_html_ab3730255176b80a63a3a1b50a54ebf7e"><div class="ttname"><a href="#ab3730255176b80a63a3a1b50a54ebf7e">wstux::gut::stagequeue::m_is_stop_fn</a></div><div class="ttdeci">const std::function&lt; bool()&gt; m_is_stop_fn</div><div class="ttdef"><b>Definition</b> <a href="../../df/d13/stagequeue_8h_source.html#l00218">stagequeue.h:218</a></div></div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1stagequeue_html_ada481118ce5a8e95938806f4559220af"><div class="ttname"><a href="#ada481118ce5a8e95938806f4559220af">wstux::gut::stagequeue::path</a></div><div class="ttdeci">const std::string &amp; path() const</div><div class="ttdoc">Returns the root path of the current queue on the file system.</div><div class="ttdef"><b>Definition</b> <a href="../../df/d13/stagequeue_8h_source.html#l00139">stagequeue.h:139</a></div></div>
-<div class="ttc" id="astructwstux_1_1gut_1_1stagequeue_1_1private__data_html"><div class="ttname"><a href="../../d7/dae/structwstux_1_1gut_1_1stagequeue_1_1private__data.html">wstux::gut::stagequeue::private_data</a></div><div class="ttdef"><b>Definition</b> <a href="../../db/de0/stagequeue_8cpp_source.html#l00071">stagequeue.cpp:72</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../db/de0/stagequeue_8cpp_source.html#l00155">155</a> of file <a class="el" href="../../db/de0/stagequeue_8cpp_source.html">stagequeue.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  157</span>    : <a class="code hl_variable" href="#a0a00bf3d7f54993285ce56593108d236">m_path</a>(<a class="code hl_function" href="#a57616486f55c41f36508e66d864e7622">path</a>)</div>
+<div class="line"><span class="lineno">  158</span>    , <a class="code hl_variable" href="#ab3730255176b80a63a3a1b50a54ebf7e">m_is_stop_fn</a>(is_stop_fn)</div>
+<div class="line"><span class="lineno">  159</span>    , <a class="code hl_variable" href="#a1eb7ac5bf965bcc06fd63b8d8c6dd7cc">m_p_logger</a>(std::move(p_logger))</div>
+<div class="line"><span class="lineno">  160</span>{</div>
+<div class="line"><span class="lineno">  161</span>    <span class="keyword">static_assert</span>(<span class="keyword">sizeof</span>(<a class="code hl_struct" href="../../d7/dae/structwstux_1_1gut_1_1stagequeue_1_1private__data.html">private_data</a>) == <a class="code hl_variable" href="#a7438789f887aa9228779e09732a616f6">k_private_data_size</a>, <span class="stringliteral">&quot;Size mismatch&quot;</span>);</div>
+<div class="line"><span class="lineno">  162</span>    <span class="keyword">static_assert</span>(<span class="keyword">alignof</span>(<a class="code hl_struct" href="../../d7/dae/structwstux_1_1gut_1_1stagequeue_1_1private__data.html">private_data</a>) &lt;= <span class="keyword">alignof</span>(std::max_align_t), <span class="stringliteral">&quot;Over-aligned type!&quot;</span>);</div>
+<div class="line"><span class="lineno">  163</span> </div>
+<div class="line"><span class="lineno">  164</span>    ::new (<a class="code hl_variable" href="#a9eff098447ac4d44faac1a316a20c8a5">m_private_data</a>) <a class="code hl_struct" href="../../d7/dae/structwstux_1_1gut_1_1stagequeue_1_1private__data.html">private_data</a>(<a class="code hl_function" href="#a57616486f55c41f36508e66d864e7622">path</a>, <a class="code hl_variable" href="#ab3730255176b80a63a3a1b50a54ebf7e">m_is_stop_fn</a>, <a class="code hl_variable" href="#a1eb7ac5bf965bcc06fd63b8d8c6dd7cc">m_p_logger</a>, p_mem_res);</div>
+<div class="line"><span class="lineno">  165</span>}</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1stagequeue_html_a0a00bf3d7f54993285ce56593108d236"><div class="ttname"><a href="#a0a00bf3d7f54993285ce56593108d236">wstux::gut::stagequeue::m_path</a></div><div class="ttdeci">const std::string m_path</div><div class="ttdef"><b>Definition</b> <a href="../../df/d13/stagequeue_8h_source.html#l00220">stagequeue.h:220</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1stagequeue_html_a1eb7ac5bf965bcc06fd63b8d8c6dd7cc"><div class="ttname"><a href="#a1eb7ac5bf965bcc06fd63b8d8c6dd7cc">wstux::gut::stagequeue::m_p_logger</a></div><div class="ttdeci">logging_handler::ptr m_p_logger</div><div class="ttdef"><b>Definition</b> <a href="../../df/d13/stagequeue_8h_source.html#l00223">stagequeue.h:223</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1stagequeue_html_a57616486f55c41f36508e66d864e7622"><div class="ttname"><a href="#a57616486f55c41f36508e66d864e7622">wstux::gut::stagequeue::path</a></div><div class="ttdeci">const std::string &amp; path() const noexcept</div><div class="ttdoc">Returns the root path of the current queue on the filesystem.</div><div class="ttdef"><b>Definition</b> <a href="../../df/d13/stagequeue_8h_source.html#l00140">stagequeue.h:140</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1stagequeue_html_a7438789f887aa9228779e09732a616f6"><div class="ttname"><a href="#a7438789f887aa9228779e09732a616f6">wstux::gut::stagequeue::k_private_data_size</a></div><div class="ttdeci">static constexpr std::size_t k_private_data_size</div><div class="ttdef"><b>Definition</b> <a href="../../df/d13/stagequeue_8h_source.html#l00199">stagequeue.h:199</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1stagequeue_html_a9eff098447ac4d44faac1a316a20c8a5"><div class="ttname"><a href="#a9eff098447ac4d44faac1a316a20c8a5">wstux::gut::stagequeue::m_private_data</a></div><div class="ttdeci">std::byte m_private_data[k_private_data_size]</div><div class="ttdef"><b>Definition</b> <a href="../../df/d13/stagequeue_8h_source.html#l00225">stagequeue.h:225</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1stagequeue_html_ab3730255176b80a63a3a1b50a54ebf7e"><div class="ttname"><a href="#ab3730255176b80a63a3a1b50a54ebf7e">wstux::gut::stagequeue::m_is_stop_fn</a></div><div class="ttdeci">const std::function&lt; bool()&gt; m_is_stop_fn</div><div class="ttdef"><b>Definition</b> <a href="../../df/d13/stagequeue_8h_source.html#l00221">stagequeue.h:221</a></div></div>
+<div class="ttc" id="astructwstux_1_1gut_1_1stagequeue_1_1private__data_html"><div class="ttname"><a href="../../d7/dae/structwstux_1_1gut_1_1stagequeue_1_1private__data.html">wstux::gut::stagequeue::private_data</a></div><div class="ttdef"><b>Definition</b> <a href="../../db/de0/stagequeue_8cpp_source.html#l00110">stagequeue.cpp:111</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -423,16 +438,16 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../db/de0/stagequeue_8cpp_source.html#l00128">128</a> of file <a class="el" href="../../db/de0/stagequeue_8cpp_source.html">stagequeue.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  131</span>    : <a class="code hl_variable" href="#a0a00bf3d7f54993285ce56593108d236">m_path</a>(<a class="code hl_function" href="#ada481118ce5a8e95938806f4559220af">path</a>)</div>
-<div class="line"><span class="lineno">  132</span>    , <a class="code hl_variable" href="#ab3730255176b80a63a3a1b50a54ebf7e">m_is_stop_fn</a>(is_stop_fn)</div>
-<div class="line"><span class="lineno">  133</span>    , <a class="code hl_variable" href="#a1eb7ac5bf965bcc06fd63b8d8c6dd7cc">m_p_logger</a>(std::move(p_logger))</div>
-<div class="line"><span class="lineno">  134</span>{</div>
-<div class="line"><span class="lineno">  135</span>    <span class="keyword">static_assert</span>(<span class="keyword">sizeof</span>(<a class="code hl_struct" href="../../d7/dae/structwstux_1_1gut_1_1stagequeue_1_1private__data.html">private_data</a>) == <a class="code hl_variable" href="#a7438789f887aa9228779e09732a616f6">k_private_data_size</a>, <span class="stringliteral">&quot;Size mismatch&quot;</span>);</div>
-<div class="line"><span class="lineno">  136</span>    <span class="keyword">static_assert</span>(<span class="keyword">alignof</span>(<a class="code hl_struct" href="../../d7/dae/structwstux_1_1gut_1_1stagequeue_1_1private__data.html">private_data</a>) &lt;= <span class="keyword">alignof</span>(std::max_align_t), <span class="stringliteral">&quot;Over-aligned type!&quot;</span>);</div>
-<div class="line"><span class="lineno">  137</span> </div>
-<div class="line"><span class="lineno">  138</span>    ::new (<a class="code hl_variable" href="#a9eff098447ac4d44faac1a316a20c8a5">m_private_data</a>) <a class="code hl_struct" href="../../d7/dae/structwstux_1_1gut_1_1stagequeue_1_1private__data.html">private_data</a>(<a class="code hl_function" href="#ada481118ce5a8e95938806f4559220af">path</a>, out_path, <a class="code hl_variable" href="#ab3730255176b80a63a3a1b50a54ebf7e">m_is_stop_fn</a>, <a class="code hl_variable" href="#a1eb7ac5bf965bcc06fd63b8d8c6dd7cc">m_p_logger</a>, p_mem_res);</div>
-<div class="line"><span class="lineno">  139</span>}</div>
+<p class="definition">Definition at line <a class="el" href="../../db/de0/stagequeue_8cpp_source.html#l00167">167</a> of file <a class="el" href="../../db/de0/stagequeue_8cpp_source.html">stagequeue.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  170</span>    : <a class="code hl_variable" href="#a0a00bf3d7f54993285ce56593108d236">m_path</a>(<a class="code hl_function" href="#a57616486f55c41f36508e66d864e7622">path</a>)</div>
+<div class="line"><span class="lineno">  171</span>    , <a class="code hl_variable" href="#ab3730255176b80a63a3a1b50a54ebf7e">m_is_stop_fn</a>(is_stop_fn)</div>
+<div class="line"><span class="lineno">  172</span>    , <a class="code hl_variable" href="#a1eb7ac5bf965bcc06fd63b8d8c6dd7cc">m_p_logger</a>(std::move(p_logger))</div>
+<div class="line"><span class="lineno">  173</span>{</div>
+<div class="line"><span class="lineno">  174</span>    <span class="keyword">static_assert</span>(<span class="keyword">sizeof</span>(<a class="code hl_struct" href="../../d7/dae/structwstux_1_1gut_1_1stagequeue_1_1private__data.html">private_data</a>) == <a class="code hl_variable" href="#a7438789f887aa9228779e09732a616f6">k_private_data_size</a>, <span class="stringliteral">&quot;Size mismatch&quot;</span>);</div>
+<div class="line"><span class="lineno">  175</span>    <span class="keyword">static_assert</span>(<span class="keyword">alignof</span>(<a class="code hl_struct" href="../../d7/dae/structwstux_1_1gut_1_1stagequeue_1_1private__data.html">private_data</a>) &lt;= <span class="keyword">alignof</span>(std::max_align_t), <span class="stringliteral">&quot;Over-aligned type!&quot;</span>);</div>
+<div class="line"><span class="lineno">  176</span> </div>
+<div class="line"><span class="lineno">  177</span>    ::new (<a class="code hl_variable" href="#a9eff098447ac4d44faac1a316a20c8a5">m_private_data</a>) <a class="code hl_struct" href="../../d7/dae/structwstux_1_1gut_1_1stagequeue_1_1private__data.html">private_data</a>(<a class="code hl_function" href="#a57616486f55c41f36508e66d864e7622">path</a>, out_path, <a class="code hl_variable" href="#ab3730255176b80a63a3a1b50a54ebf7e">m_is_stop_fn</a>, <a class="code hl_variable" href="#a1eb7ac5bf965bcc06fd63b8d8c6dd7cc">m_p_logger</a>, p_mem_res);</div>
+<div class="line"><span class="lineno">  178</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -466,23 +481,22 @@ template&lt;typename... TArgs&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../db/de0/stagequeue_8cpp_source.html#l00147">147</a> of file <a class="el" href="../../db/de0/stagequeue_8cpp_source.html">stagequeue.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  148</span>{</div>
-<div class="line"><span class="lineno">  149</span>    <span class="keywordflow">if</span> (! p_mem_res) {</div>
-<div class="line"><span class="lineno">  150</span>        p_mem_res = std::pmr::get_default_resource();</div>
-<div class="line"><span class="lineno">  151</span>    }</div>
-<div class="line"><span class="lineno">  152</span> </div>
-<div class="line"><span class="lineno">  153</span>    <span class="keywordtype">void</span>* p_raw = p_mem_res-&gt;allocate(<span class="keyword">sizeof</span>(<a class="code hl_function" href="#a816c685efa8d53e5a4ff3df1e7bb3abf">stagequeue</a>), <span class="keyword">alignof</span>(<a class="code hl_function" href="#a816c685efa8d53e5a4ff3df1e7bb3abf">stagequeue</a>));</div>
-<div class="line"><span class="lineno">  154</span>    <span class="keywordflow">try</span> {</div>
-<div class="line"><span class="lineno">  155</span>        <span class="keywordflow">return</span> <a class="code hl_typedef" href="#afc25cc04be6bc018c65905d8c7617b49">ptr</a>(::new (p_raw) <a class="code hl_function" href="#a816c685efa8d53e5a4ff3df1e7bb3abf">stagequeue</a>(std::forward&lt;TArgs&gt;(args)...), <a class="code hl_struct" href="../../db/d3f/structwstux_1_1gut_1_1stagequeue_1_1deleter.html">deleter</a>{p_mem_res});</div>
-<div class="line"><span class="lineno">  156</span>    } <span class="keywordflow">catch</span> (...) {</div>
-<div class="line"><span class="lineno">  157</span>        p_mem_res-&gt;deallocate(p_raw, <span class="keyword">sizeof</span>(<a class="code hl_function" href="#a816c685efa8d53e5a4ff3df1e7bb3abf">stagequeue</a>), <span class="keyword">alignof</span>(<a class="code hl_function" href="#a816c685efa8d53e5a4ff3df1e7bb3abf">stagequeue</a>));</div>
-<div class="line"><span class="lineno">  158</span>        <span class="keywordflow">throw</span>;</div>
-<div class="line"><span class="lineno">  159</span>    }</div>
-<div class="line"><span class="lineno">  160</span>}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1stagequeue_html_a816c685efa8d53e5a4ff3df1e7bb3abf"><div class="ttname"><a href="#a816c685efa8d53e5a4ff3df1e7bb3abf">wstux::gut::stagequeue::stagequeue</a></div><div class="ttdeci">stagequeue(const stagequeue &amp;other)=delete</div></div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1stagequeue_html_afc25cc04be6bc018c65905d8c7617b49"><div class="ttname"><a href="#afc25cc04be6bc018c65905d8c7617b49">wstux::gut::stagequeue::ptr</a></div><div class="ttdeci">std::unique_ptr&lt; stagequeue, deleter &gt; ptr</div><div class="ttdef"><b>Definition</b> <a href="../../df/d13/stagequeue_8h_source.html#l00121">stagequeue.h:121</a></div></div>
-<div class="ttc" id="astructwstux_1_1gut_1_1stagequeue_1_1deleter_html"><div class="ttname"><a href="../../db/d3f/structwstux_1_1gut_1_1stagequeue_1_1deleter.html">wstux::gut::stagequeue::deleter</a></div><div class="ttdef"><b>Definition</b> <a href="../../df/d13/stagequeue_8h_source.html#l00113">stagequeue.h:114</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../db/de0/stagequeue_8cpp_source.html#l00186">186</a> of file <a class="el" href="../../db/de0/stagequeue_8cpp_source.html">stagequeue.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  187</span>{</div>
+<div class="line"><span class="lineno">  188</span>    <span class="keywordflow">if</span> (! p_mem_res) {</div>
+<div class="line"><span class="lineno">  189</span>        p_mem_res = std::pmr::get_default_resource();</div>
+<div class="line"><span class="lineno">  190</span>    }</div>
+<div class="line"><span class="lineno">  191</span> </div>
+<div class="line"><span class="lineno">  192</span>    <span class="keywordtype">void</span>* p_raw = p_mem_res-&gt;allocate(<span class="keyword">sizeof</span>(<a class="code hl_function" href="#a11e6d0805cfa433b39fda559e36359ab">stagequeue</a>), <span class="keyword">alignof</span>(<a class="code hl_function" href="#a11e6d0805cfa433b39fda559e36359ab">stagequeue</a>));</div>
+<div class="line"><span class="lineno">  193</span>    <span class="keywordflow">try</span> {</div>
+<div class="line"><span class="lineno">  194</span>        <span class="keywordflow">return</span> <a class="code hl_typedef" href="#afc25cc04be6bc018c65905d8c7617b49">ptr</a>(::new (p_raw) <a class="code hl_function" href="#a11e6d0805cfa433b39fda559e36359ab">stagequeue</a>(std::forward&lt;TArgs&gt;(args)...), <a class="code hl_struct" href="../../db/d3f/structwstux_1_1gut_1_1stagequeue_1_1deleter.html">deleter</a>{p_mem_res});</div>
+<div class="line"><span class="lineno">  195</span>    } <span class="keywordflow">catch</span> (...) {</div>
+<div class="line"><span class="lineno">  196</span>        p_mem_res-&gt;deallocate(p_raw, <span class="keyword">sizeof</span>(<a class="code hl_function" href="#a11e6d0805cfa433b39fda559e36359ab">stagequeue</a>), <span class="keyword">alignof</span>(<a class="code hl_function" href="#a11e6d0805cfa433b39fda559e36359ab">stagequeue</a>));</div>
+<div class="line"><span class="lineno">  197</span>        <span class="keywordflow">throw</span>;</div>
+<div class="line"><span class="lineno">  198</span>    }</div>
+<div class="line"><span class="lineno">  199</span>}</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1stagequeue_html_a11e6d0805cfa433b39fda559e36359ab"><div class="ttname"><a href="#a11e6d0805cfa433b39fda559e36359ab">wstux::gut::stagequeue::stagequeue</a></div><div class="ttdeci">stagequeue(const stagequeue &amp;)=delete</div></div>
+<div class="ttc" id="astructwstux_1_1gut_1_1stagequeue_1_1deleter_html"><div class="ttname"><a href="../../db/d3f/structwstux_1_1gut_1_1stagequeue_1_1deleter.html">wstux::gut::stagequeue::deleter</a></div><div class="ttdef"><b>Definition</b> <a href="../../df/d13/stagequeue_8h_source.html#l00115">stagequeue.h:116</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -528,12 +542,13 @@ template&lt;typename... TArgs&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Performs deep garbage collection across the queue's directory hierarchy. </p>
+<p>Performs deep recursive garbage collection across the queue's directory hierarchy. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">secs_offset</td><td>- minimum age in seconds before an unlocked file in 'proc' can be purged. </td></tr>
-    <tr><td class="paramname">path</td><td>- the path to the queue's root directory. </td></tr>
-    <tr><td class="paramname">is_stop_fn</td><td>- a functor for interrupting operations when an application shuts down. </td></tr>
+    <tr><td class="paramname">path</td><td>- path to the queue's root directory. </td></tr>
+    <tr><td class="paramname">is_stop_fn</td><td>- functor for interrupting operations when an application shuts down. </td></tr>
+    <tr><td class="paramname">out_path</td><td>- optional path to a chained downstream queue (cleans 'out_path/input' instead of 'path/output'). </td></tr>
     <tr><td class="paramname">p_mem_res</td><td>- upstream memory resource for internal pools. </td></tr>
   </table>
   </dd>
@@ -541,23 +556,27 @@ template&lt;typename... TArgs&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>true if all eligible garbage was removed; false otherwise.</dd></dl>
 <p>Removes abandoned empty rotation directories across 'input', 'output' and purges unlocked stale files in 'proc', and deletes any malformed entries whose names do not conform to internal naming rules. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../db/de0/stagequeue_8cpp_source.html#l00167">167</a> of file <a class="el" href="../../db/de0/stagequeue_8cpp_source.html">stagequeue.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  169</span>{</div>
-<div class="line"><span class="lineno">  170</span>    <span class="keywordflow">if</span> (! p_mem_res) {</div>
-<div class="line"><span class="lineno">  171</span>        p_mem_res = std::pmr::get_default_resource();</div>
-<div class="line"><span class="lineno">  172</span>    }</div>
-<div class="line"><span class="lineno">  173</span> </div>
-<div class="line"><span class="lineno">  174</span>    <span class="keywordtype">bool</span> is_ok = <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno">  175</span>    is_ok &amp;= details::fq::cleaner::cleanup(<a class="code hl_function" href="../../dd/d73/namespacewstux_1_1gut_1_1anonymous__namespace_02stagequeue_8cpp_03.html#aab4ada452ff6e352ea4de24b74a9aed5">make_queue_path</a>(<a class="code hl_function" href="#ada481118ce5a8e95938806f4559220af">path</a>, <span class="stringliteral">&quot;input&quot;</span>), 0, secs_offset, <span class="keyword">false</span>, p_mem_res, is_stop_fn);</div>
-<div class="line"><span class="lineno">  176</span>    is_ok &amp;= details::fq::cleaner::cleanup(<a class="code hl_function" href="../../dd/d73/namespacewstux_1_1gut_1_1anonymous__namespace_02stagequeue_8cpp_03.html#aab4ada452ff6e352ea4de24b74a9aed5">make_queue_path</a>(<a class="code hl_function" href="#ada481118ce5a8e95938806f4559220af">path</a>, <span class="stringliteral">&quot;proc&quot;</span>), 0, secs_offset, <span class="keyword">true</span>, p_mem_res, is_stop_fn);</div>
-<div class="line"><span class="lineno">  177</span>    <span class="keywordflow">if</span> (! out_path.empty()) {</div>
-<div class="line"><span class="lineno">  178</span>        is_ok &amp;= details::fq::cleaner::cleanup(<a class="code hl_function" href="../../dd/d73/namespacewstux_1_1gut_1_1anonymous__namespace_02stagequeue_8cpp_03.html#aab4ada452ff6e352ea4de24b74a9aed5">make_queue_path</a>(out_path, <span class="stringliteral">&quot;input&quot;</span>), 0, secs_offset, <span class="keyword">false</span>, p_mem_res, is_stop_fn);</div>
-<div class="line"><span class="lineno">  179</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  180</span>        is_ok &amp;= details::fq::cleaner::cleanup(<a class="code hl_function" href="../../dd/d73/namespacewstux_1_1gut_1_1anonymous__namespace_02stagequeue_8cpp_03.html#aab4ada452ff6e352ea4de24b74a9aed5">make_queue_path</a>(<a class="code hl_function" href="#ada481118ce5a8e95938806f4559220af">path</a>, <span class="stringliteral">&quot;output&quot;</span>), 0, secs_offset, <span class="keyword">false</span>, p_mem_res, is_stop_fn);</div>
-<div class="line"><span class="lineno">  181</span>    }</div>
-<div class="line"><span class="lineno">  182</span>    <span class="keywordflow">return</span> is_ok;</div>
-<div class="line"><span class="lineno">  183</span>}</div>
-<div class="ttc" id="anamespacewstux_1_1gut_1_1anonymous__namespace_02stagequeue_8cpp_03_html_aab4ada452ff6e352ea4de24b74a9aed5"><div class="ttname"><a href="../../dd/d73/namespacewstux_1_1gut_1_1anonymous__namespace_02stagequeue_8cpp_03.html#aab4ada452ff6e352ea4de24b74a9aed5">wstux::gut::anonymous_namespace{stagequeue.cpp}::make_queue_path</a></div><div class="ttdeci">std::string make_queue_path(const std::string_view &amp;root_path, const std::string_view &amp;queue_name)</div><div class="ttdef"><b>Definition</b> <a href="../../db/de0/stagequeue_8cpp_source.html#l00057">stagequeue.cpp:57</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../db/de0/stagequeue_8cpp_source.html#l00206">206</a> of file <a class="el" href="../../db/de0/stagequeue_8cpp_source.html">stagequeue.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  208</span>{</div>
+<div class="line"><span class="lineno">  209</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="#a57616486f55c41f36508e66d864e7622">path</a>.empty() || ! is_stop_fn) {</div>
+<div class="line"><span class="lineno">  210</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  211</span>    }</div>
+<div class="line"><span class="lineno">  212</span> </div>
+<div class="line"><span class="lineno">  213</span>    <span class="keywordflow">if</span> (! p_mem_res) {</div>
+<div class="line"><span class="lineno">  214</span>        p_mem_res = std::pmr::get_default_resource();</div>
+<div class="line"><span class="lineno">  215</span>    }</div>
+<div class="line"><span class="lineno">  216</span> </div>
+<div class="line"><span class="lineno">  217</span>    <span class="keywordtype">bool</span> is_ok = <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  218</span>    is_ok &amp;= details::fq::cleaner::cleanup(<a class="code hl_function" href="../../dd/d73/namespacewstux_1_1gut_1_1anonymous__namespace_02stagequeue_8cpp_03.html#a7612ce8aae73747fc8a29b750cb63357">make_queue_path</a>(<a class="code hl_function" href="#a57616486f55c41f36508e66d864e7622">path</a>, <span class="stringliteral">&quot;input&quot;</span>, p_mem_res), 0, secs_offset, <span class="keyword">false</span>, p_mem_res, is_stop_fn);</div>
+<div class="line"><span class="lineno">  219</span>    is_ok &amp;= details::fq::cleaner::cleanup(<a class="code hl_function" href="../../dd/d73/namespacewstux_1_1gut_1_1anonymous__namespace_02stagequeue_8cpp_03.html#a7612ce8aae73747fc8a29b750cb63357">make_queue_path</a>(<a class="code hl_function" href="#a57616486f55c41f36508e66d864e7622">path</a>, <span class="stringliteral">&quot;proc&quot;</span>, p_mem_res), 0, secs_offset, <span class="keyword">true</span>, p_mem_res, is_stop_fn);</div>
+<div class="line"><span class="lineno">  220</span>    <span class="keywordflow">if</span> (! out_path.empty()) {</div>
+<div class="line"><span class="lineno">  221</span>        is_ok &amp;= details::fq::cleaner::cleanup(<a class="code hl_function" href="../../dd/d73/namespacewstux_1_1gut_1_1anonymous__namespace_02stagequeue_8cpp_03.html#a7612ce8aae73747fc8a29b750cb63357">make_queue_path</a>(out_path, <span class="stringliteral">&quot;input&quot;</span>, p_mem_res), 0, secs_offset, <span class="keyword">false</span>, p_mem_res, is_stop_fn);</div>
+<div class="line"><span class="lineno">  222</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  223</span>        is_ok &amp;= details::fq::cleaner::cleanup(<a class="code hl_function" href="../../dd/d73/namespacewstux_1_1gut_1_1anonymous__namespace_02stagequeue_8cpp_03.html#a7612ce8aae73747fc8a29b750cb63357">make_queue_path</a>(<a class="code hl_function" href="#a57616486f55c41f36508e66d864e7622">path</a>, <span class="stringliteral">&quot;output&quot;</span>, p_mem_res), 0, secs_offset, <span class="keyword">false</span>, p_mem_res, is_stop_fn);</div>
+<div class="line"><span class="lineno">  224</span>    }</div>
+<div class="line"><span class="lineno">  225</span>    <span class="keywordflow">return</span> is_ok;</div>
+<div class="line"><span class="lineno">  226</span>}</div>
+<div class="ttc" id="anamespacewstux_1_1gut_1_1anonymous__namespace_02stagequeue_8cpp_03_html_a7612ce8aae73747fc8a29b750cb63357"><div class="ttname"><a href="../../dd/d73/namespacewstux_1_1gut_1_1anonymous__namespace_02stagequeue_8cpp_03.html#a7612ce8aae73747fc8a29b750cb63357">wstux::gut::anonymous_namespace{stagequeue.cpp}::make_queue_path</a></div><div class="ttdeci">std::pmr::string make_queue_path(std::string_view root_path, std::string_view queue_name, std::pmr::memory_resource *p_mem_res)</div><div class="ttdoc">Joins root_path and queue_name into a &#39;std::pmr::string&#39; allocated from memory resource.</div><div class="ttdef"><b>Definition</b> <a href="../../db/de0/stagequeue_8cpp_source.html#l00087">stagequeue.cpp:87</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -566,6 +585,9 @@ template&lt;typename... TArgs&gt; </div>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#a5c79ee106c82975b988207ef7284a633">stagequeue::item::ptr</a> wstux::gut::stagequeue::create </td>
@@ -574,26 +596,30 @@ template&lt;typename... TArgs&gt; </div>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
-<p>Creates a new, empty item in the queue's working directory ('proc'). </p>
-<dl class="section return"><dt>Returns</dt><dd>A pointer to the created element, or nullptr in the event of a file system error or if the stop flag is triggered.</dd></dl>
-<p>The newly created file is exclusively locked and invisible to consumers until <a class="el" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#ab2b257faacefcc02ff522189001f20b9" title="Commits the item and moves it to the target output stage.">item::commit()</a> or <a class="el" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#a2c6b854d01934b7c83adba2da9627c91" title="Rollbacks the processing of an element.">item::rollback()</a> is called. If an item instance is destroyed without an explicit call to the <a class="el" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#ab2b257faacefcc02ff522189001f20b9" title="Commits the item and moves it to the target output stage.">item::commit()</a> or <a class="el" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#a2c6b854d01934b7c83adba2da9627c91" title="Rollbacks the processing of an element.">item::rollback()</a>, it will remain in the 'proc' directory. </p>
+<p>Creates a new, empty, exclusively locked item in the queue's working directory (<span class="tt">proc</span>). </p>
+<dl class="section return"><dt>Returns</dt><dd>Handle to the created item, or nullopt on filesystem error or stop signal.</dd></dl>
+<p>The newly created file is exclusively locked and invisible to consumers until <a class="el" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#a5abfc6cf5b1407f51da40111e8e3395a" title="Atomically commits the item to the target output stage and closes handle.">item::commit()</a> or <a class="el" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#aaf5f83530d35365a169d565ce4da9c3e" title="Atomically rolls back the item to the incoming stage so it can be re-consumed.">item::rollback()</a> is called. If an item instance is destroyed without an explicit call to the <a class="el" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#a5abfc6cf5b1407f51da40111e8e3395a" title="Atomically commits the item to the target output stage and closes handle.">item::commit()</a> or <a class="el" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#aaf5f83530d35365a169d565ce4da9c3e" title="Atomically rolls back the item to the incoming stage so it can be re-consumed.">item::rollback()</a>, it will remain in the 'proc' directory. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../db/de0/stagequeue_8cpp_source.html#l00191">191</a> of file <a class="el" href="../../db/de0/stagequeue_8cpp_source.html">stagequeue.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  192</span>{</div>
-<div class="line"><span class="lineno">  193</span>    <a class="code hl_typedef" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#a5c79ee106c82975b988207ef7284a633">item::ptr</a> p_item(<a class="code hl_typedef" href="#ac6dc2708a739a561b59ce4ef4b97188e">item</a>(<a class="code hl_function" href="#aac92b8a743d318f0c5f35a0225aca1b7">impl</a>().output, <a class="code hl_function" href="#aac92b8a743d318f0c5f35a0225aca1b7">impl</a>().input, std::as_const(<a class="code hl_variable" href="#a1eb7ac5bf965bcc06fd63b8d8c6dd7cc">m_p_logger</a>)));</div>
-<div class="line"><span class="lineno">  194</span> </div>
-<div class="line"><span class="lineno">  195</span>    <span class="keywordflow">if</span> (! <a class="code hl_function" href="#aac92b8a743d318f0c5f35a0225aca1b7">impl</a>().proc.create_item(p_item-&gt;entry())) {</div>
-<div class="line"><span class="lineno">  196</span>        assert(! p_item-&gt;entry().is_alive());</div>
-<div class="line"><span class="lineno">  197</span>        p_item.reset();</div>
-<div class="line"><span class="lineno">  198</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  199</span>        assert(p_item-&gt;entry().is_alive());</div>
-<div class="line"><span class="lineno">  200</span>    }</div>
-<div class="line"><span class="lineno">  201</span>    <span class="keywordflow">return</span> p_item;</div>
-<div class="line"><span class="lineno">  202</span>}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1stageitem_html_a5c79ee106c82975b988207ef7284a633"><div class="ttname"><a href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#a5c79ee106c82975b988207ef7284a633">wstux::gut::stageitem::ptr</a></div><div class="ttdeci">std::optional&lt; stageitem &gt; ptr</div><div class="ttdef"><b>Definition</b> <a href="../../d2/dc4/stageitem_8h_source.html#l00083">stageitem.h:83</a></div></div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1stagequeue_html_ac6dc2708a739a561b59ce4ef4b97188e"><div class="ttname"><a href="#ac6dc2708a739a561b59ce4ef4b97188e">wstux::gut::stagequeue::item</a></div><div class="ttdeci">stageitem item</div><div class="ttdef"><b>Definition</b> <a href="../../df/d13/stagequeue_8h_source.html#l00120">stagequeue.h:120</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../db/de0/stagequeue_8cpp_source.html#l00234">234</a> of file <a class="el" href="../../db/de0/stagequeue_8cpp_source.html">stagequeue.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  235</span>{</div>
+<div class="line"><span class="lineno">  236</span>    <a class="code hl_typedef" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#a5c79ee106c82975b988207ef7284a633">item::ptr</a> p_item(<a class="code hl_typedef" href="#ac6dc2708a739a561b59ce4ef4b97188e">item</a>(<a class="code hl_function" href="#aac92b8a743d318f0c5f35a0225aca1b7">impl</a>().output, <a class="code hl_function" href="#aac92b8a743d318f0c5f35a0225aca1b7">impl</a>().input, std::as_const(<a class="code hl_variable" href="#a1eb7ac5bf965bcc06fd63b8d8c6dd7cc">m_p_logger</a>)));</div>
+<div class="line"><span class="lineno">  237</span> </div>
+<div class="line"><span class="lineno">  238</span>    <span class="keywordflow">if</span> (! <a class="code hl_function" href="#aac92b8a743d318f0c5f35a0225aca1b7">impl</a>().proc.create_item(p_item-&gt;entry())) {</div>
+<div class="line"><span class="lineno">  239</span>        assert(! p_item-&gt;entry().is_alive());</div>
+<div class="line"><span class="lineno">  240</span>        p_item.reset();</div>
+<div class="line"><span class="lineno">  241</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  242</span>        assert(p_item-&gt;entry().is_alive());</div>
+<div class="line"><span class="lineno">  243</span>    }</div>
+<div class="line"><span class="lineno">  244</span>    <span class="keywordflow">return</span> p_item;</div>
+<div class="line"><span class="lineno">  245</span>}</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1stagequeue_html_ac6dc2708a739a561b59ce4ef4b97188e"><div class="ttname"><a href="#ac6dc2708a739a561b59ce4ef4b97188e">wstux::gut::stagequeue::item</a></div><div class="ttdeci">stageitem item</div><div class="ttdef"><b>Definition</b> <a href="../../df/d13/stagequeue_8h_source.html#l00122">stagequeue.h:122</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -629,53 +655,54 @@ template&lt;typename... TArgs&gt; </div>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Creates a queue. </p>
+<p>Creates and opens a standalone queue with local 'input', 'proc', and 'output' stages. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">path</td><td>- the path to the queue's root directory. </td></tr>
-    <tr><td class="paramname">is_stop_fn</td><td>- a functor for interrupting operations when an application shuts down. </td></tr>
-    <tr><td class="paramname">p_logger</td><td>- a pointer to a logging handler. </td></tr>
+    <tr><td class="paramname">path</td><td>- path to the queue's root directory. </td></tr>
+    <tr><td class="paramname">is_stop_fn</td><td>- functor for interrupting operations when an application shuts down. </td></tr>
+    <tr><td class="paramname">p_logger</td><td>- optional logging handler pointer. </td></tr>
     <tr><td class="paramname">p_mem_res</td><td>- upstream memory resource for internal pools. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>A pointer to an initialized queue, or nullptr in case of an error.</dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Owning pointer to an initialized queue, or nullptr on error.</dd></dl>
 <p>Creates a directory structure ('input', 'proc' and 'output' subdirectories) at the specified path, configures access permissions, and opens them. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../db/de0/stagequeue_8cpp_source.html#l00208">208</a> of file <a class="el" href="../../db/de0/stagequeue_8cpp_source.html">stagequeue.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  210</span>{</div>
-<div class="line"><span class="lineno">  211</span>    <span class="keywordflow">if</span> (p_logger &amp;&amp; (! p_logger-&gt;can_log_fn || ! p_logger-&gt;log_fn)) {</div>
-<div class="line"><span class="lineno">  212</span>        p_logger.reset();</div>
-<div class="line"><span class="lineno">  213</span>    }</div>
-<div class="line"><span class="lineno">  214</span> </div>
-<div class="line"><span class="lineno">  215</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="#ada481118ce5a8e95938806f4559220af">path</a>.empty()) {</div>
-<div class="line"><span class="lineno">  216</span>        <a class="code hl_define" href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a>(p_logger, <span class="stringliteral">&quot;Stage queue directory path is empty&quot;</span>);</div>
-<div class="line"><span class="lineno">  217</span>        <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
-<div class="line"><span class="lineno">  218</span>    }</div>
-<div class="line"><span class="lineno">  219</span> </div>
-<div class="line"><span class="lineno">  220</span>    <span class="keywordflow">if</span> (! <a class="code hl_function" href="../../d8/dc0/namespacewstux_1_1gut_1_1anonymous__namespace_02filequeue_8cpp_03.html#ae9df27de06f71efa0cd1f1fe57201963">create_queue_dir</a>(<a class="code hl_function" href="#ada481118ce5a8e95938806f4559220af">path</a>, p_logger)) {</div>
-<div class="line"><span class="lineno">  221</span>        <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
-<div class="line"><span class="lineno">  222</span>    }</div>
-<div class="line"><span class="lineno">  223</span>    <span class="keywordflow">if</span> (! p_mem_res) {</div>
-<div class="line"><span class="lineno">  224</span>        p_mem_res = std::pmr::get_default_resource();</div>
-<div class="line"><span class="lineno">  225</span>    }</div>
-<div class="line"><span class="lineno">  226</span>    <a class="code hl_typedef" href="#afc25cc04be6bc018c65905d8c7617b49">ptr</a> p_queue = <a class="code hl_function" href="#a98ec14b26c79ed455e8845aa849619e7">allocate_queue</a>(p_mem_res, <a class="code hl_function" href="#ada481118ce5a8e95938806f4559220af">path</a>, is_stop_fn, std::move(p_logger), p_mem_res);</div>
-<div class="line"><span class="lineno">  227</span>    <span class="keywordflow">if</span> (! p_queue-&gt;open()) {</div>
-<div class="line"><span class="lineno">  228</span>        <a class="code hl_define" href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a>(p_queue-&gt;m_p_logger, <span class="stringliteral">&quot;Failed to open stage queue directory %s&quot;</span>, p_queue-&gt;m_path.c_str());</div>
-<div class="line"><span class="lineno">  229</span>        <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
-<div class="line"><span class="lineno">  230</span>    }</div>
-<div class="line"><span class="lineno">  231</span>    <a class="code hl_define" href="../../d5/d77/logging_8h.html#afce35c63cbcab2a98753acfc95b1126e">GUT_LOG_DEBUG</a>(p_queue-&gt;m_p_logger, <span class="stringliteral">&quot;Inited stage queue in directory %s&quot;</span>, p_queue-&gt;m_path.c_str());</div>
-<div class="line"><span class="lineno">  232</span>    <span class="keywordflow">return</span> p_queue;</div>
-<div class="line"><span class="lineno">  233</span>}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1stagequeue_html_a98ec14b26c79ed455e8845aa849619e7"><div class="ttname"><a href="#a98ec14b26c79ed455e8845aa849619e7">wstux::gut::stagequeue::allocate_queue</a></div><div class="ttdeci">static ptr allocate_queue(std::pmr::memory_resource *p_mem_res, TArgs &amp;&amp;... args)</div><div class="ttdef"><b>Definition</b> <a href="../../db/de0/stagequeue_8cpp_source.html#l00147">stagequeue.cpp:147</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../db/de0/stagequeue_8cpp_source.html#l00251">251</a> of file <a class="el" href="../../db/de0/stagequeue_8cpp_source.html">stagequeue.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  253</span>{</div>
+<div class="line"><span class="lineno">  254</span>    <span class="keywordflow">if</span> (p_logger &amp;&amp; (! p_logger-&gt;can_log_fn || ! p_logger-&gt;log_fn)) {</div>
+<div class="line"><span class="lineno">  255</span>        p_logger.reset();</div>
+<div class="line"><span class="lineno">  256</span>    }</div>
+<div class="line"><span class="lineno">  257</span> </div>
+<div class="line"><span class="lineno">  258</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="#a57616486f55c41f36508e66d864e7622">path</a>.empty()) {</div>
+<div class="line"><span class="lineno">  259</span>        <a class="code hl_define" href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a>(p_logger, <span class="stringliteral">&quot;Stage queue directory path is empty&quot;</span>);</div>
+<div class="line"><span class="lineno">  260</span>        <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><span class="lineno">  261</span>    }</div>
+<div class="line"><span class="lineno">  262</span> </div>
+<div class="line"><span class="lineno">  263</span>    <span class="keyword">constexpr</span> mode_t k_dir_perms = S_IRWXU | S_IRWXG | S_IROTH; <span class="comment">// 0774 (owner_all | group_all | others_read)</span></div>
+<div class="line"><span class="lineno">  264</span>    <span class="keywordflow">if</span> (! <a class="code hl_function" href="../../d8/dc0/namespacewstux_1_1gut_1_1anonymous__namespace_02filequeue_8cpp_03.html#ae467657cc27a46f099e47a5d7057a08e">create_queue_dir</a>(<a class="code hl_function" href="#a57616486f55c41f36508e66d864e7622">path</a>, k_dir_perms, p_logger)) {</div>
+<div class="line"><span class="lineno">  265</span>        <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><span class="lineno">  266</span>    }</div>
+<div class="line"><span class="lineno">  267</span>    <span class="keywordflow">if</span> (! p_mem_res) {</div>
+<div class="line"><span class="lineno">  268</span>        p_mem_res = std::pmr::get_default_resource();</div>
+<div class="line"><span class="lineno">  269</span>    }</div>
+<div class="line"><span class="lineno">  270</span>    <a class="code hl_typedef" href="#afc25cc04be6bc018c65905d8c7617b49">ptr</a> p_queue = <a class="code hl_function" href="#a98ec14b26c79ed455e8845aa849619e7">allocate_queue</a>(p_mem_res, <a class="code hl_function" href="#a57616486f55c41f36508e66d864e7622">path</a>, is_stop_fn, std::move(p_logger), p_mem_res);</div>
+<div class="line"><span class="lineno">  271</span>    <span class="keywordflow">if</span> (! p_queue-&gt;open()) {</div>
+<div class="line"><span class="lineno">  272</span>        <a class="code hl_define" href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a>(p_queue-&gt;m_p_logger, <span class="stringliteral">&quot;Failed to open stage queue directory %s&quot;</span>, p_queue-&gt;m_path.c_str());</div>
+<div class="line"><span class="lineno">  273</span>        <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><span class="lineno">  274</span>    }</div>
+<div class="line"><span class="lineno">  275</span>    <a class="code hl_define" href="../../d5/d77/logging_8h.html#afce35c63cbcab2a98753acfc95b1126e">GUT_LOG_DEBUG</a>(p_queue-&gt;m_p_logger, <span class="stringliteral">&quot;Inited stage queue in directory %s&quot;</span>, p_queue-&gt;m_path.c_str());</div>
+<div class="line"><span class="lineno">  276</span>    <span class="keywordflow">return</span> p_queue;</div>
+<div class="line"><span class="lineno">  277</span>}</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1stagequeue_html_a98ec14b26c79ed455e8845aa849619e7"><div class="ttname"><a href="#a98ec14b26c79ed455e8845aa849619e7">wstux::gut::stagequeue::allocate_queue</a></div><div class="ttdeci">static ptr allocate_queue(std::pmr::memory_resource *p_mem_res, TArgs &amp;&amp;... args)</div><div class="ttdef"><b>Definition</b> <a href="../../db/de0/stagequeue_8cpp_source.html#l00186">stagequeue.cpp:186</a></div></div>
 <div class="ttc" id="alogging_8h_html_ab0fdaff6e9b67df107f8749c356876ae"><div class="ttname"><a href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a></div><div class="ttdeci">#define GUT_LOG_ERROR(logger, ...)</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d77/logging_8h_source.html#l00090">logging.h:90</a></div></div>
 <div class="ttc" id="alogging_8h_html_afce35c63cbcab2a98753acfc95b1126e"><div class="ttname"><a href="../../d5/d77/logging_8h.html#afce35c63cbcab2a98753acfc95b1126e">GUT_LOG_DEBUG</a></div><div class="ttdeci">#define GUT_LOG_DEBUG(logger, ...)</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d77/logging_8h_source.html#l00094">logging.h:94</a></div></div>
-<div class="ttc" id="anamespacewstux_1_1gut_1_1anonymous__namespace_02filequeue_8cpp_03_html_ae9df27de06f71efa0cd1f1fe57201963"><div class="ttname"><a href="../../d8/dc0/namespacewstux_1_1gut_1_1anonymous__namespace_02filequeue_8cpp_03.html#ae9df27de06f71efa0cd1f1fe57201963">wstux::gut::anonymous_namespace{filequeue.cpp}::create_queue_dir</a></div><div class="ttdeci">bool create_queue_dir(const std::filesystem::path &amp;path, const logging_handler::ptr &amp;p_logger)</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d6d/filequeue_8cpp_source.html#l00038">filequeue.cpp:38</a></div></div>
+<div class="ttc" id="anamespacewstux_1_1gut_1_1anonymous__namespace_02filequeue_8cpp_03_html_ae467657cc27a46f099e47a5d7057a08e"><div class="ttname"><a href="../../d8/dc0/namespacewstux_1_1gut_1_1anonymous__namespace_02filequeue_8cpp_03.html#ae467657cc27a46f099e47a5d7057a08e">wstux::gut::anonymous_namespace{filequeue.cpp}::create_queue_dir</a></div><div class="ttdeci">bool create_queue_dir(std::string_view path, mode_t mode, const logging_handler::ptr &amp;p_logger) noexcept</div><div class="ttdoc">Recursively creates path and applies mode permissions via POSIX syscalls without dynamic memory alloc...</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d6d/filequeue_8cpp_source.html#l00043">filequeue.cpp:43</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -716,65 +743,68 @@ template&lt;typename... TArgs&gt; </div>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Creating a queue associated with a destination output queue. </p>
+<p>Creates and opens a chained queue whose commit delivers items directly to 'out_path/input'. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">path</td><td>- the path to the queue's root directory. </td></tr>
-    <tr><td class="paramname">out_path</td><td>- the path to the root directory of the target recipient queue. </td></tr>
-    <tr><td class="paramname">is_stop_fn</td><td>- a functor for interrupting operations when an application shuts down. </td></tr>
-    <tr><td class="paramname">p_logger</td><td>- a pointer to a logging handler. </td></tr>
+    <tr><td class="paramname">path</td><td>- path to the queue's root directory. </td></tr>
+    <tr><td class="paramname">out_path</td><td>- path to the root directory of the downstream recipient queue. </td></tr>
+    <tr><td class="paramname">is_stop_fn</td><td>- functor for interrupting operations when an application shuts down. </td></tr>
+    <tr><td class="paramname">p_logger</td><td>- optional logging handler pointer. </td></tr>
     <tr><td class="paramname">p_mem_res</td><td>- upstream memory resource for internal pools. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>A pointer to an initialized queue, or nullptr in case of an error.</dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Owning pointer to an initialized queue, or nullptr on error.</dd></dl>
 <p>Creates a directory structure ('input', 'proc' and 'output' subdirectories) at the specified path, configures access permissions, and opens them.</p>
-<p>Instead of a local output directory, it uses the input directory of a queue located at the provided path. Calling <a class="el" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#ab2b257faacefcc02ff522189001f20b9" title="Commits the item and moves it to the target output stage.">item::commit()</a> on items in this queue will deliver them directly into the input pool of the target queue. </p>
+<p>Instead of a local output directory, it uses the input directory of a queue located at the provided path. Calling <a class="el" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#a5abfc6cf5b1407f51da40111e8e3395a" title="Atomically commits the item to the target output stage and closes handle.">item::commit()</a> on items in this queue will deliver them directly into the input pool of the target queue. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../db/de0/stagequeue_8cpp_source.html#l00243">243</a> of file <a class="el" href="../../db/de0/stagequeue_8cpp_source.html">stagequeue.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  246</span>{</div>
-<div class="line"><span class="lineno">  247</span>    <span class="keyword">namespace </span>fs = std::filesystem;</div>
-<div class="line"><span class="lineno">  248</span> </div>
-<div class="line"><span class="lineno">  249</span>    <span class="keywordflow">if</span> (p_logger &amp;&amp; (! p_logger-&gt;can_log_fn || ! p_logger-&gt;log_fn)) {</div>
-<div class="line"><span class="lineno">  250</span>        p_logger.reset();</div>
-<div class="line"><span class="lineno">  251</span>    }</div>
-<div class="line"><span class="lineno">  252</span> </div>
-<div class="line"><span class="lineno">  253</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="#ada481118ce5a8e95938806f4559220af">path</a>.empty() || out_path.empty()) {</div>
-<div class="line"><span class="lineno">  254</span>        <a class="code hl_define" href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a>(p_logger, <span class="stringliteral">&quot;Stage queue directory path or output directory path is empty&quot;</span>);</div>
-<div class="line"><span class="lineno">  255</span>        <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
-<div class="line"><span class="lineno">  256</span>    }</div>
-<div class="line"><span class="lineno">  257</span> </div>
-<div class="line"><span class="lineno">  258</span>    <span class="keywordflow">if</span> (! <a class="code hl_function" href="../../d8/dc0/namespacewstux_1_1gut_1_1anonymous__namespace_02filequeue_8cpp_03.html#ae9df27de06f71efa0cd1f1fe57201963">create_queue_dir</a>(<a class="code hl_function" href="#ada481118ce5a8e95938806f4559220af">path</a>, p_logger)) {</div>
-<div class="line"><span class="lineno">  259</span>        <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
-<div class="line"><span class="lineno">  260</span>    }</div>
-<div class="line"><span class="lineno">  261</span> </div>
-<div class="line"><span class="lineno">  262</span>    <span class="comment">// Create output dirs</span></div>
-<div class="line"><span class="lineno">  263</span>    std::error_code error;</div>
-<div class="line"><span class="lineno">  264</span>    fs::permissions(out_path, fs::perms::owner_all | fs::perms::group_read | fs::perms::group_exec | fs::perms::others_read, error);</div>
-<div class="line"><span class="lineno">  265</span>    <span class="keywordflow">if</span> (error) {</div>
-<div class="line"><span class="lineno">  266</span>        <a class="code hl_define" href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a>(p_logger, <span class="stringliteral">&quot;Failed to set permissions for stage queue output directory %s&quot;</span>, out_path.data());</div>
-<div class="line"><span class="lineno">  267</span>        <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
-<div class="line"><span class="lineno">  268</span>    }</div>
-<div class="line"><span class="lineno">  269</span>    <span class="keywordflow">if</span> (! <a class="code hl_function" href="../../d8/dc0/namespacewstux_1_1gut_1_1anonymous__namespace_02filequeue_8cpp_03.html#ae9df27de06f71efa0cd1f1fe57201963">create_queue_dir</a>(fs::path(out_path) / <span class="stringliteral">&quot;input&quot;</span>, p_logger)) {</div>
-<div class="line"><span class="lineno">  270</span>        <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
-<div class="line"><span class="lineno">  271</span>    }</div>
-<div class="line"><span class="lineno">  272</span> </div>
-<div class="line"><span class="lineno">  273</span>    <span class="keywordflow">if</span> (! p_mem_res) {</div>
-<div class="line"><span class="lineno">  274</span>        p_mem_res = std::pmr::get_default_resource();</div>
-<div class="line"><span class="lineno">  275</span>    }</div>
-<div class="line"><span class="lineno">  276</span>    <a class="code hl_typedef" href="#afc25cc04be6bc018c65905d8c7617b49">ptr</a> p_queue = <a class="code hl_function" href="#a98ec14b26c79ed455e8845aa849619e7">allocate_queue</a>(p_mem_res, <a class="code hl_function" href="#ada481118ce5a8e95938806f4559220af">path</a>, out_path, is_stop_fn, std::move(p_logger), p_mem_res);</div>
-<div class="line"><span class="lineno">  277</span>    <span class="keywordflow">if</span> (! p_queue-&gt;open()) {</div>
-<div class="line"><span class="lineno">  278</span>        <a class="code hl_define" href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a>(p_queue-&gt;m_p_logger, <span class="stringliteral">&quot;Failed to open stage queue directory %s&quot;</span>, p_queue-&gt;m_path.c_str());</div>
-<div class="line"><span class="lineno">  279</span>        <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
-<div class="line"><span class="lineno">  280</span>    }</div>
-<div class="line"><span class="lineno">  281</span>    <a class="code hl_define" href="../../d5/d77/logging_8h.html#afce35c63cbcab2a98753acfc95b1126e">GUT_LOG_DEBUG</a>(p_queue-&gt;m_p_logger, <span class="stringliteral">&quot;Inited stage queue in directory %s&quot;</span>, p_queue-&gt;m_path.c_str());</div>
-<div class="line"><span class="lineno">  282</span>    <span class="keywordflow">return</span> p_queue;</div>
-<div class="line"><span class="lineno">  283</span>}</div>
+<p class="definition">Definition at line <a class="el" href="../../db/de0/stagequeue_8cpp_source.html#l00287">287</a> of file <a class="el" href="../../db/de0/stagequeue_8cpp_source.html">stagequeue.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  290</span>{</div>
+<div class="line"><span class="lineno">  291</span>    <span class="keywordflow">if</span> (p_logger &amp;&amp; (! p_logger-&gt;can_log_fn || ! p_logger-&gt;log_fn)) {</div>
+<div class="line"><span class="lineno">  292</span>        p_logger.reset();</div>
+<div class="line"><span class="lineno">  293</span>    }</div>
+<div class="line"><span class="lineno">  294</span> </div>
+<div class="line"><span class="lineno">  295</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="#a57616486f55c41f36508e66d864e7622">path</a>.empty() || out_path.empty()) {</div>
+<div class="line"><span class="lineno">  296</span>        <a class="code hl_define" href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a>(p_logger, <span class="stringliteral">&quot;Stage queue directory path or output directory path is empty&quot;</span>);</div>
+<div class="line"><span class="lineno">  297</span>        <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><span class="lineno">  298</span>    }</div>
+<div class="line"><span class="lineno">  299</span> </div>
+<div class="line"><span class="lineno">  300</span>    <span class="keywordflow">if</span> (! p_mem_res) {</div>
+<div class="line"><span class="lineno">  301</span>        p_mem_res = std::pmr::get_default_resource();</div>
+<div class="line"><span class="lineno">  302</span>    }</div>
+<div class="line"><span class="lineno">  303</span> </div>
+<div class="line"><span class="lineno">  304</span>    <span class="keyword">constexpr</span> mode_t k_dir_perms = S_IRWXU | S_IRWXG | S_IROTH; <span class="comment">// 0774 (owner_all | group_all | others_read)</span></div>
+<div class="line"><span class="lineno">  305</span>    <span class="keywordflow">if</span> (! <a class="code hl_function" href="../../d8/dc0/namespacewstux_1_1gut_1_1anonymous__namespace_02filequeue_8cpp_03.html#ae467657cc27a46f099e47a5d7057a08e">create_queue_dir</a>(<a class="code hl_function" href="#a57616486f55c41f36508e66d864e7622">path</a>, k_dir_perms, p_logger)) {</div>
+<div class="line"><span class="lineno">  306</span>        <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><span class="lineno">  307</span>    }</div>
+<div class="line"><span class="lineno">  308</span> </div>
+<div class="line"><span class="lineno">  309</span>    <span class="comment">// Create output dirs</span></div>
+<div class="line"><span class="lineno">  310</span>    <span class="keyword">const</span> std::pmr::string out_input_path = <a class="code hl_function" href="../../dd/d73/namespacewstux_1_1gut_1_1anonymous__namespace_02stagequeue_8cpp_03.html#a7612ce8aae73747fc8a29b750cb63357">make_queue_path</a>(out_path, <span class="stringliteral">&quot;input&quot;</span>, p_mem_res);</div>
+<div class="line"><span class="lineno">  311</span>    <span class="keywordflow">if</span> (! <a class="code hl_function" href="../../d8/dc0/namespacewstux_1_1gut_1_1anonymous__namespace_02filequeue_8cpp_03.html#ae467657cc27a46f099e47a5d7057a08e">create_queue_dir</a>(out_input_path, k_dir_perms, p_logger)) {</div>
+<div class="line"><span class="lineno">  312</span>        <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><span class="lineno">  313</span>    }</div>
+<div class="line"><span class="lineno">  314</span> </div>
+<div class="line"><span class="lineno">  315</span>    <span class="keyword">constexpr</span> mode_t k_out_root_perms = S_IRWXU | S_IRGRP | S_IXGRP | S_IROTH; <span class="comment">// 0754</span></div>
+<div class="line"><span class="lineno">  316</span>    <span class="keyword">const</span> std::pmr::string out_root_str(out_path, p_mem_res);</div>
+<div class="line"><span class="lineno">  317</span>    <span class="keywordflow">if</span> (::chmod(out_root_str.c_str(), k_out_root_perms) != 0) {</div>
+<div class="line"><span class="lineno">  318</span>        <a class="code hl_define" href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a>(p_logger, <span class="stringliteral">&quot;Failed to set permissions for stage queue output directory %s (errno=%d)&quot;</span>,</div>
+<div class="line"><span class="lineno">  319</span>                      out_root_str.c_str(), errno);</div>
+<div class="line"><span class="lineno">  320</span>        <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><span class="lineno">  321</span>    }</div>
+<div class="line"><span class="lineno">  322</span> </div>
+<div class="line"><span class="lineno">  323</span>    <a class="code hl_typedef" href="#afc25cc04be6bc018c65905d8c7617b49">ptr</a> p_queue = <a class="code hl_function" href="#a98ec14b26c79ed455e8845aa849619e7">allocate_queue</a>(p_mem_res, <a class="code hl_function" href="#a57616486f55c41f36508e66d864e7622">path</a>, out_path, is_stop_fn, std::move(p_logger), p_mem_res);</div>
+<div class="line"><span class="lineno">  324</span>    <span class="keywordflow">if</span> (! p_queue-&gt;open()) {</div>
+<div class="line"><span class="lineno">  325</span>        <a class="code hl_define" href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a>(p_queue-&gt;m_p_logger, <span class="stringliteral">&quot;Failed to open stage queue directory %s&quot;</span>, p_queue-&gt;m_path.c_str());</div>
+<div class="line"><span class="lineno">  326</span>        <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><span class="lineno">  327</span>    }</div>
+<div class="line"><span class="lineno">  328</span>    <a class="code hl_define" href="../../d5/d77/logging_8h.html#afce35c63cbcab2a98753acfc95b1126e">GUT_LOG_DEBUG</a>(p_queue-&gt;m_p_logger, <span class="stringliteral">&quot;Inited stage queue in directory %s&quot;</span>, p_queue-&gt;m_path.c_str());</div>
+<div class="line"><span class="lineno">  329</span>    <span class="keywordflow">return</span> p_queue;</div>
+<div class="line"><span class="lineno">  330</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -801,10 +831,10 @@ template&lt;typename... TArgs&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../db/de0/stagequeue_8cpp_source.html#l00290">290</a> of file <a class="el" href="../../db/de0/stagequeue_8cpp_source.html">stagequeue.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  291</span>{</div>
-<div class="line"><span class="lineno">  292</span>    <span class="keywordflow">return</span> *std::launder(<span class="keyword">reinterpret_cast&lt;</span><span class="keyword">const </span><a class="code hl_struct" href="../../d7/dae/structwstux_1_1gut_1_1stagequeue_1_1private__data.html">private_data</a>*<span class="keyword">&gt;</span>(<a class="code hl_variable" href="#a9eff098447ac4d44faac1a316a20c8a5">m_private_data</a>));</div>
-<div class="line"><span class="lineno">  293</span>}</div>
+<p class="definition">Definition at line <a class="el" href="../../db/de0/stagequeue_8cpp_source.html#l00337">337</a> of file <a class="el" href="../../db/de0/stagequeue_8cpp_source.html">stagequeue.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  338</span>{</div>
+<div class="line"><span class="lineno">  339</span>    <span class="keywordflow">return</span> *std::launder(<span class="keyword">reinterpret_cast&lt;</span><span class="keyword">const </span><a class="code hl_struct" href="../../d7/dae/structwstux_1_1gut_1_1stagequeue_1_1private__data.html">private_data</a>*<span class="keyword">&gt;</span>(<a class="code hl_variable" href="#a9eff098447ac4d44faac1a316a20c8a5">m_private_data</a>));</div>
+<div class="line"><span class="lineno">  340</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -831,10 +861,10 @@ template&lt;typename... TArgs&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../db/de0/stagequeue_8cpp_source.html#l00285">285</a> of file <a class="el" href="../../db/de0/stagequeue_8cpp_source.html">stagequeue.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  286</span>{</div>
-<div class="line"><span class="lineno">  287</span>    <span class="keywordflow">return</span> *std::launder(<span class="keyword">reinterpret_cast&lt;</span><a class="code hl_struct" href="../../d7/dae/structwstux_1_1gut_1_1stagequeue_1_1private__data.html">private_data</a>*<span class="keyword">&gt;</span>(<a class="code hl_variable" href="#a9eff098447ac4d44faac1a316a20c8a5">m_private_data</a>));</div>
-<div class="line"><span class="lineno">  288</span>}</div>
+<p class="definition">Definition at line <a class="el" href="../../db/de0/stagequeue_8cpp_source.html#l00332">332</a> of file <a class="el" href="../../db/de0/stagequeue_8cpp_source.html">stagequeue.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  333</span>{</div>
+<div class="line"><span class="lineno">  334</span>    <span class="keywordflow">return</span> *std::launder(<span class="keyword">reinterpret_cast&lt;</span><a class="code hl_struct" href="../../d7/dae/structwstux_1_1gut_1_1stagequeue_1_1private__data.html">private_data</a>*<span class="keyword">&gt;</span>(<a class="code hl_variable" href="#a9eff098447ac4d44faac1a316a20c8a5">m_private_data</a>));</div>
+<div class="line"><span class="lineno">  335</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -861,27 +891,27 @@ template&lt;typename... TArgs&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../db/de0/stagequeue_8cpp_source.html#l00295">295</a> of file <a class="el" href="../../db/de0/stagequeue_8cpp_source.html">stagequeue.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  296</span>{</div>
-<div class="line"><span class="lineno">  297</span>    <span class="keywordflow">if</span> (! <a class="code hl_function" href="#aac92b8a743d318f0c5f35a0225aca1b7">impl</a>().input.open()) {</div>
-<div class="line"><span class="lineno">  298</span>        <a class="code hl_define" href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a>(<a class="code hl_variable" href="#a1eb7ac5bf965bcc06fd63b8d8c6dd7cc">m_p_logger</a>, <span class="stringliteral">&quot;Failed to open input directory&quot;</span>);</div>
-<div class="line"><span class="lineno">  299</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  300</span>    }</div>
-<div class="line"><span class="lineno">  301</span>    <span class="keywordflow">if</span> (! <a class="code hl_function" href="#aac92b8a743d318f0c5f35a0225aca1b7">impl</a>().proc.open()) {</div>
-<div class="line"><span class="lineno">  302</span>        <a class="code hl_define" href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a>(<a class="code hl_variable" href="#a1eb7ac5bf965bcc06fd63b8d8c6dd7cc">m_p_logger</a>, <span class="stringliteral">&quot;Failed to open processing directory&quot;</span>);</div>
-<div class="line"><span class="lineno">  303</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  304</span>    }</div>
-<div class="line"><span class="lineno">  305</span>    <span class="keywordflow">if</span> (! <a class="code hl_function" href="#aac92b8a743d318f0c5f35a0225aca1b7">impl</a>().output.open()) {</div>
-<div class="line"><span class="lineno">  306</span>        <a class="code hl_define" href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a>(<a class="code hl_variable" href="#a1eb7ac5bf965bcc06fd63b8d8c6dd7cc">m_p_logger</a>, <span class="stringliteral">&quot;Failed to open output directory&quot;</span>);</div>
-<div class="line"><span class="lineno">  307</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  308</span>    }</div>
-<div class="line"><span class="lineno">  309</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno">  310</span>}</div>
+<p class="definition">Definition at line <a class="el" href="../../db/de0/stagequeue_8cpp_source.html#l00342">342</a> of file <a class="el" href="../../db/de0/stagequeue_8cpp_source.html">stagequeue.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  343</span>{</div>
+<div class="line"><span class="lineno">  344</span>    <span class="keywordflow">if</span> (! <a class="code hl_function" href="#aac92b8a743d318f0c5f35a0225aca1b7">impl</a>().input.open()) {</div>
+<div class="line"><span class="lineno">  345</span>        <a class="code hl_define" href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a>(<a class="code hl_variable" href="#a1eb7ac5bf965bcc06fd63b8d8c6dd7cc">m_p_logger</a>, <span class="stringliteral">&quot;Failed to open input directory&quot;</span>);</div>
+<div class="line"><span class="lineno">  346</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  347</span>    }</div>
+<div class="line"><span class="lineno">  348</span>    <span class="keywordflow">if</span> (! <a class="code hl_function" href="#aac92b8a743d318f0c5f35a0225aca1b7">impl</a>().proc.open()) {</div>
+<div class="line"><span class="lineno">  349</span>        <a class="code hl_define" href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a>(<a class="code hl_variable" href="#a1eb7ac5bf965bcc06fd63b8d8c6dd7cc">m_p_logger</a>, <span class="stringliteral">&quot;Failed to open processing directory&quot;</span>);</div>
+<div class="line"><span class="lineno">  350</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  351</span>    }</div>
+<div class="line"><span class="lineno">  352</span>    <span class="keywordflow">if</span> (! <a class="code hl_function" href="#aac92b8a743d318f0c5f35a0225aca1b7">impl</a>().output.open()) {</div>
+<div class="line"><span class="lineno">  353</span>        <a class="code hl_define" href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a>(<a class="code hl_variable" href="#a1eb7ac5bf965bcc06fd63b8d8c6dd7cc">m_p_logger</a>, <span class="stringliteral">&quot;Failed to open output directory&quot;</span>);</div>
+<div class="line"><span class="lineno">  354</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  355</span>    }</div>
+<div class="line"><span class="lineno">  356</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  357</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a35e34f15cdb2477812f5f1cf749684e2" name="a35e34f15cdb2477812f5f1cf749684e2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a35e34f15cdb2477812f5f1cf749684e2">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+<a id="acf8683b407ab904729423396262b8c71" name="acf8683b407ab904729423396262b8c71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf8683b407ab904729423396262b8c71">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -890,9 +920,9 @@ template&lt;typename... TArgs&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#a816c685efa8d53e5a4ff3df1e7bb3abf">stagequeue</a> &amp; wstux::gut::stagequeue::operator= </td>
+          <td class="memname"><a class="el" href="#a11e6d0805cfa433b39fda559e36359ab">stagequeue</a> &amp; wstux::gut::stagequeue::operator= </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="#a816c685efa8d53e5a4ff3df1e7bb3abf">stagequeue</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="#a11e6d0805cfa433b39fda559e36359ab">stagequeue</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -905,8 +935,8 @@ template&lt;typename... TArgs&gt; </div>
 
 </div>
 </div>
-<a id="ae6d972fa87940eb1124c26bce0983cbc" name="ae6d972fa87940eb1124c26bce0983cbc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae6d972fa87940eb1124c26bce0983cbc">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+<a id="ae475772a8976399773a6489320af16e5" name="ae475772a8976399773a6489320af16e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae475772a8976399773a6489320af16e5">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -915,9 +945,9 @@ template&lt;typename... TArgs&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#a816c685efa8d53e5a4ff3df1e7bb3abf">stagequeue</a> &amp; wstux::gut::stagequeue::operator= </td>
+          <td class="memname"><a class="el" href="#a11e6d0805cfa433b39fda559e36359ab">stagequeue</a> &amp; wstux::gut::stagequeue::operator= </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#a816c685efa8d53e5a4ff3df1e7bb3abf">stagequeue</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="#a11e6d0805cfa433b39fda559e36359ab">stagequeue</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -930,8 +960,8 @@ template&lt;typename... TArgs&gt; </div>
 
 </div>
 </div>
-<a id="ada481118ce5a8e95938806f4559220af" name="ada481118ce5a8e95938806f4559220af"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ada481118ce5a8e95938806f4559220af">&#9670;&#160;</a></span>path()</h2>
+<a id="a57616486f55c41f36508e66d864e7622" name="a57616486f55c41f36508e66d864e7622"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a57616486f55c41f36508e66d864e7622">&#9670;&#160;</a></span>path()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -948,16 +978,16 @@ template&lt;typename... TArgs&gt; </div>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Returns the root path of the current queue on the file system. </p>
-<dl class="section return"><dt>Returns</dt><dd>Thre current queue root path. </dd></dl>
+<p>Returns the root path of the current queue on the filesystem. </p>
+<dl class="section return"><dt>Returns</dt><dd>The current queue root path. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../df/d13/stagequeue_8h_source.html#l00139">139</a> of file <a class="el" href="../../df/d13/stagequeue_8h_source.html">stagequeue.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  139</span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="#a0a00bf3d7f54993285ce56593108d236">m_path</a>; }</div>
+<p class="definition">Definition at line <a class="el" href="../../df/d13/stagequeue_8h_source.html#l00140">140</a> of file <a class="el" href="../../df/d13/stagequeue_8h_source.html">stagequeue.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  140</span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="#a0a00bf3d7f54993285ce56593108d236">m_path</a>; }</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -966,6 +996,9 @@ template&lt;typename... TArgs&gt; </div>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#a5c79ee106c82975b988207ef7284a633">stagequeue::item::ptr</a> wstux::gut::stagequeue::pop </td>
@@ -974,31 +1007,36 @@ template&lt;typename... TArgs&gt; </div>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
-<p>Retrieves the oldest available item from the input stage. </p>
+<p>Retrieves the oldest available item from the input stage and moves it into proc. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">wait_ms</td><td>- the time to wait for a new element to appear, in milliseconds. Pass '0' for a non-blocking check. </td></tr>
+    <tr><td class="paramname">wait_ms</td><td>- maximum time to wait for a new element to appear, in milliseconds (0 for non-blocking poll). </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>A pointer to the retrieved element, or nullptr if the queue is empty upon expiration of the timeout or if a stop signal is received.</dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Handle to the retrieved item, or nullopt on timeout, stop signal, or error.</dd></dl>
 <p>Atomically moves a file from input directory to the working directory and acquires an exclusive lock on the file. If the incoming queue is empty, the current thread blocks until a new file appears or a timeout expires.</p>
-<dl class="section warning"><dt>Warning</dt><dd>The caller <b>must</b> explicitly call <a class="el" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#ab2b257faacefcc02ff522189001f20b9" title="Commits the item and moves it to the target output stage.">item::commit()</a> or <a class="el" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#a2c6b854d01934b7c83adba2da9627c91" title="Rollbacks the processing of an element.">item::rollback()</a> when done. If an item instance is destroyed without an explicit call to the <a class="el" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#ab2b257faacefcc02ff522189001f20b9" title="Commits the item and moves it to the target output stage.">item::commit()</a> or <a class="el" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#a2c6b854d01934b7c83adba2da9627c91" title="Rollbacks the processing of an element.">item::rollback()</a>, it will remain in the 'proc' directory. </dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>The caller <b>must</b> explicitly call <a class="el" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#a5abfc6cf5b1407f51da40111e8e3395a" title="Atomically commits the item to the target output stage and closes handle.">item::commit()</a> or <a class="el" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#aaf5f83530d35365a169d565ce4da9c3e" title="Atomically rolls back the item to the incoming stage so it can be re-consumed.">item::rollback()</a> when done. If an item instance is destroyed without an explicit call to the <a class="el" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#a5abfc6cf5b1407f51da40111e8e3395a" title="Atomically commits the item to the target output stage and closes handle.">item::commit()</a> or <a class="el" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#aaf5f83530d35365a169d565ce4da9c3e" title="Atomically rolls back the item to the incoming stage so it can be re-consumed.">item::rollback()</a>, it will remain in the 'proc' directory. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../db/de0/stagequeue_8cpp_source.html#l00321">321</a> of file <a class="el" href="../../db/de0/stagequeue_8cpp_source.html">stagequeue.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  322</span>{</div>
-<div class="line"><span class="lineno">  323</span>    <a class="code hl_typedef" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#a5c79ee106c82975b988207ef7284a633">item::ptr</a> p_item(<a class="code hl_typedef" href="#ac6dc2708a739a561b59ce4ef4b97188e">item</a>(<a class="code hl_function" href="#aac92b8a743d318f0c5f35a0225aca1b7">impl</a>().output, <a class="code hl_function" href="#aac92b8a743d318f0c5f35a0225aca1b7">impl</a>().input, std::as_const(<a class="code hl_variable" href="#a1eb7ac5bf965bcc06fd63b8d8c6dd7cc">m_p_logger</a>)));</div>
-<div class="line"><span class="lineno">  324</span> </div>
-<div class="line"><span class="lineno">  325</span>    <span class="keywordflow">if</span> (! <a class="code hl_function" href="#aac92b8a743d318f0c5f35a0225aca1b7">impl</a>().input.pop_item(p_item-&gt;entry(), <a class="code hl_function" href="#aac92b8a743d318f0c5f35a0225aca1b7">impl</a>().proc, wait_ms)) {</div>
-<div class="line"><span class="lineno">  326</span>        assert(! p_item-&gt;entry().is_alive());</div>
-<div class="line"><span class="lineno">  327</span>        p_item.reset();</div>
-<div class="line"><span class="lineno">  328</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  329</span>        assert(p_item-&gt;entry().is_alive());</div>
-<div class="line"><span class="lineno">  330</span>    }</div>
-<div class="line"><span class="lineno">  331</span>    <span class="keywordflow">return</span> p_item;</div>
-<div class="line"><span class="lineno">  332</span>}</div>
+<p class="definition">Definition at line <a class="el" href="../../db/de0/stagequeue_8cpp_source.html#l00368">368</a> of file <a class="el" href="../../db/de0/stagequeue_8cpp_source.html">stagequeue.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  369</span>{</div>
+<div class="line"><span class="lineno">  370</span>    <a class="code hl_typedef" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#a5c79ee106c82975b988207ef7284a633">item::ptr</a> p_item(<a class="code hl_typedef" href="#ac6dc2708a739a561b59ce4ef4b97188e">item</a>(<a class="code hl_function" href="#aac92b8a743d318f0c5f35a0225aca1b7">impl</a>().output, <a class="code hl_function" href="#aac92b8a743d318f0c5f35a0225aca1b7">impl</a>().input, std::as_const(<a class="code hl_variable" href="#a1eb7ac5bf965bcc06fd63b8d8c6dd7cc">m_p_logger</a>)));</div>
+<div class="line"><span class="lineno">  371</span> </div>
+<div class="line"><span class="lineno">  372</span>    <span class="keywordflow">if</span> (! <a class="code hl_function" href="#aac92b8a743d318f0c5f35a0225aca1b7">impl</a>().input.pop_item(p_item-&gt;entry(), <a class="code hl_function" href="#aac92b8a743d318f0c5f35a0225aca1b7">impl</a>().proc, wait_ms)) {</div>
+<div class="line"><span class="lineno">  373</span>        assert(! p_item-&gt;entry().is_alive());</div>
+<div class="line"><span class="lineno">  374</span>        p_item.reset();</div>
+<div class="line"><span class="lineno">  375</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  376</span>        assert(p_item-&gt;entry().is_alive());</div>
+<div class="line"><span class="lineno">  377</span>    }</div>
+<div class="line"><span class="lineno">  378</span>    <span class="keywordflow">return</span> p_item;</div>
+<div class="line"><span class="lineno">  379</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1044,73 +1082,73 @@ template&lt;typename... TArgs&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Restores dangling items from the proc directory back to input. </p>
+<p>Recovers abandoned unlocked items from 'proc' back to 'input' (or quarantines them in 'dead'). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">path</td><td>- the root path of the queue. </td></tr>
-    <tr><td class="paramname">rollback_fn</td><td>- predicate for processing the element before rolling back. </td></tr>
-    <tr><td class="paramname">p_logger</td><td>- a pointer to a logging handler. </td></tr>
-    <tr><td class="paramname">is_stop_fn</td><td>- a functor for interrupting operations when an application shuts down. </td></tr>
+    <tr><td class="paramname">path</td><td>- root path of the queue. </td></tr>
+    <tr><td class="paramname">rollback_fn</td><td>- predicate invoked on each recovered item ('true' -&gt; rollback to 'input', 'false' -&gt; move to 'dead'). </td></tr>
+    <tr><td class="paramname">p_logger</td><td>- optional logging handler pointer. </td></tr>
+    <tr><td class="paramname">is_stop_fn</td><td>- functor for interrupting operations when an application shuts down. </td></tr>
     <tr><td class="paramname">p_mem_res</td><td>- upstream memory resource for internal pools. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true if all found elements were successfully rolled back, otherwise, false.</dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true if all found elements were rolled back to 'input'; 'false' if any were quarantined or on error.</dd></dl>
 <p>Scans the proc directory for unlocked items left over after a crash or improper shutdown. Each found item is passed to rollback_fn. If the predicate returns true, the item is moved back to the input directory. Otherwise, it is moved to the dead directory (created on demand) for further inspection and analysis. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../db/de0/stagequeue_8cpp_source.html#l00341">341</a> of file <a class="el" href="../../db/de0/stagequeue_8cpp_source.html">stagequeue.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  344</span>{</div>
-<div class="line"><span class="lineno">  345</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="#ada481118ce5a8e95938806f4559220af">path</a>.empty()) {</div>
-<div class="line"><span class="lineno">  346</span>        <a class="code hl_define" href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a>(p_logger, <span class="stringliteral">&quot;Stage queue directory path is empty&quot;</span>);</div>
-<div class="line"><span class="lineno">  347</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  348</span>    }</div>
-<div class="line"><span class="lineno">  349</span> </div>
-<div class="line"><span class="lineno">  350</span>    <span class="keywordflow">if</span> (! p_mem_res) {</div>
-<div class="line"><span class="lineno">  351</span>        p_mem_res = std::pmr::get_default_resource();</div>
-<div class="line"><span class="lineno">  352</span>    }</div>
-<div class="line"><span class="lineno">  353</span>    std::pmr::synchronized_pool_resource dir_pool{</div>
-<div class="line"><span class="lineno">  354</span>        std::pmr::pool_options{<span class="comment">/*max_blocks_per_chunk=*/</span>256, <span class="comment">/*largest_required_pool_block=*/</span><span class="keyword">sizeof</span>(details::tmp_dir)}, p_mem_res</div>
-<div class="line"><span class="lineno">  355</span>    };</div>
-<div class="line"><span class="lineno">  356</span> </div>
-<div class="line"><span class="lineno">  357</span>    details::fq::cleaner cleaner(dir_pool, p_mem_res, is_stop_fn);</div>
-<div class="line"><span class="lineno">  358</span> </div>
-<div class="line"><span class="lineno">  359</span>    details::fq::queue input(<a class="code hl_function" href="../../dd/d73/namespacewstux_1_1gut_1_1anonymous__namespace_02stagequeue_8cpp_03.html#aab4ada452ff6e352ea4de24b74a9aed5">make_queue_path</a>(<a class="code hl_function" href="#ada481118ce5a8e95938806f4559220af">path</a>, <span class="stringliteral">&quot;input&quot;</span>), cleaner, dir_pool, p_mem_res, p_logger, is_stop_fn);</div>
-<div class="line"><span class="lineno">  360</span>    details::fq::sink_queue dead(<a class="code hl_function" href="../../dd/d73/namespacewstux_1_1gut_1_1anonymous__namespace_02stagequeue_8cpp_03.html#aab4ada452ff6e352ea4de24b74a9aed5">make_queue_path</a>(<a class="code hl_function" href="#ada481118ce5a8e95938806f4559220af">path</a>, <span class="stringliteral">&quot;dead&quot;</span>), dir_pool, p_logger, is_stop_fn);</div>
-<div class="line"><span class="lineno">  361</span>    details::fq::queue proc(<a class="code hl_function" href="../../dd/d73/namespacewstux_1_1gut_1_1anonymous__namespace_02stagequeue_8cpp_03.html#aab4ada452ff6e352ea4de24b74a9aed5">make_queue_path</a>(<a class="code hl_function" href="#ada481118ce5a8e95938806f4559220af">path</a>, <span class="stringliteral">&quot;proc&quot;</span>), cleaner, dir_pool, p_mem_res, p_logger, is_stop_fn);</div>
-<div class="line"><span class="lineno">  362</span> </div>
-<div class="line"><span class="lineno">  363</span>    <span class="keywordflow">if</span> (! input.open() || ! proc.open() || ! dead.open()) {</div>
-<div class="line"><span class="lineno">  364</span>        <a class="code hl_define" href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a>(p_logger, <span class="stringliteral">&quot;Failed to open input, proc or dead directory&quot;</span>);</div>
-<div class="line"><span class="lineno">  365</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  366</span>    }</div>
-<div class="line"><span class="lineno">  367</span> </div>
-<div class="line"><span class="lineno">  368</span>    <span class="keywordtype">bool</span> all_rolled_back = <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno">  369</span>    <span class="keywordflow">while</span> (! is_stop_fn()) {</div>
-<div class="line"><span class="lineno">  370</span>        <a class="code hl_typedef" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#a5c79ee106c82975b988207ef7284a633">item::ptr</a> p_item(<a class="code hl_typedef" href="#ac6dc2708a739a561b59ce4ef4b97188e">item</a>(dead, input, p_logger));</div>
-<div class="line"><span class="lineno">  371</span> </div>
-<div class="line"><span class="lineno">  372</span>        <span class="keywordflow">if</span> (! proc.pop_item(p_item-&gt;entry(), proc, 0)) {</div>
-<div class="line"><span class="lineno">  373</span>            <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  374</span>        }</div>
-<div class="line"><span class="lineno">  375</span> </div>
-<div class="line"><span class="lineno">  376</span>        <span class="keywordflow">if</span> (rollback_fn(p_item)) {</div>
-<div class="line"><span class="lineno">  377</span>            <span class="keywordflow">if</span> (! p_item-&gt;rollback()) {</div>
-<div class="line"><span class="lineno">  378</span>                <a class="code hl_define" href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a>(p_logger, <span class="stringliteral">&quot;Failed to move item %s to input directory&quot;</span>, p_item-&gt;entry().name().data());</div>
-<div class="line"><span class="lineno">  379</span>                all_rolled_back = <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  380</span>            }</div>
-<div class="line"><span class="lineno">  381</span>        } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  382</span>            <span class="keywordflow">if</span> (! p_item-&gt;commit()) {</div>
-<div class="line"><span class="lineno">  383</span>                <a class="code hl_define" href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a>(p_logger, <span class="stringliteral">&quot;Failed to move item %s to dead directory&quot;</span>, p_item-&gt;entry().name().data());</div>
-<div class="line"><span class="lineno">  384</span>            }</div>
-<div class="line"><span class="lineno">  385</span>            all_rolled_back = <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  386</span>        }</div>
-<div class="line"><span class="lineno">  387</span>    }</div>
-<div class="line"><span class="lineno">  388</span> </div>
-<div class="line"><span class="lineno">  389</span>    <span class="keywordflow">if</span> (is_stop_fn()) {</div>
-<div class="line"><span class="lineno">  390</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  391</span>    }</div>
-<div class="line"><span class="lineno">  392</span> </div>
-<div class="line"><span class="lineno">  393</span>    cleaner.cleanup(0, 0);</div>
-<div class="line"><span class="lineno">  394</span>    <span class="keywordflow">return</span> all_rolled_back;</div>
-<div class="line"><span class="lineno">  395</span>}</div>
+<p class="definition">Definition at line <a class="el" href="../../db/de0/stagequeue_8cpp_source.html#l00388">388</a> of file <a class="el" href="../../db/de0/stagequeue_8cpp_source.html">stagequeue.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  391</span>{</div>
+<div class="line"><span class="lineno">  392</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="#a57616486f55c41f36508e66d864e7622">path</a>.empty() || ! rollback_fn || ! is_stop_fn) {</div>
+<div class="line"><span class="lineno">  393</span>        <a class="code hl_define" href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a>(p_logger, <span class="stringliteral">&quot;Stage queue rollback parameters are invalid&quot;</span>);</div>
+<div class="line"><span class="lineno">  394</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  395</span>    }</div>
+<div class="line"><span class="lineno">  396</span> </div>
+<div class="line"><span class="lineno">  397</span>    <span class="keywordflow">if</span> (! p_mem_res) {</div>
+<div class="line"><span class="lineno">  398</span>        p_mem_res = std::pmr::get_default_resource();</div>
+<div class="line"><span class="lineno">  399</span>    }</div>
+<div class="line"><span class="lineno">  400</span>    std::pmr::synchronized_pool_resource dir_pool{</div>
+<div class="line"><span class="lineno">  401</span>        std::pmr::pool_options{<span class="comment">/*max_blocks_per_chunk=*/</span>256, <span class="comment">/*largest_required_pool_block=*/</span><span class="keyword">sizeof</span>(details::tmp_dir)}, p_mem_res</div>
+<div class="line"><span class="lineno">  402</span>    };</div>
+<div class="line"><span class="lineno">  403</span> </div>
+<div class="line"><span class="lineno">  404</span>    details::fq::cleaner cleaner(dir_pool, p_mem_res, is_stop_fn);</div>
+<div class="line"><span class="lineno">  405</span> </div>
+<div class="line"><span class="lineno">  406</span>    details::fq::queue input(<a class="code hl_function" href="../../dd/d73/namespacewstux_1_1gut_1_1anonymous__namespace_02stagequeue_8cpp_03.html#a7612ce8aae73747fc8a29b750cb63357">make_queue_path</a>(<a class="code hl_function" href="#a57616486f55c41f36508e66d864e7622">path</a>, <span class="stringliteral">&quot;input&quot;</span>, p_mem_res), cleaner, dir_pool, p_mem_res, p_logger, is_stop_fn);</div>
+<div class="line"><span class="lineno">  407</span>    details::fq::sink_queue dead(<a class="code hl_function" href="../../dd/d73/namespacewstux_1_1gut_1_1anonymous__namespace_02stagequeue_8cpp_03.html#a7612ce8aae73747fc8a29b750cb63357">make_queue_path</a>(<a class="code hl_function" href="#a57616486f55c41f36508e66d864e7622">path</a>, <span class="stringliteral">&quot;dead&quot;</span>, p_mem_res), dir_pool, p_mem_res, p_logger, is_stop_fn);</div>
+<div class="line"><span class="lineno">  408</span>    details::fq::queue proc(<a class="code hl_function" href="../../dd/d73/namespacewstux_1_1gut_1_1anonymous__namespace_02stagequeue_8cpp_03.html#a7612ce8aae73747fc8a29b750cb63357">make_queue_path</a>(<a class="code hl_function" href="#a57616486f55c41f36508e66d864e7622">path</a>, <span class="stringliteral">&quot;proc&quot;</span>, p_mem_res), cleaner, dir_pool, p_mem_res, p_logger, is_stop_fn);</div>
+<div class="line"><span class="lineno">  409</span> </div>
+<div class="line"><span class="lineno">  410</span>    <span class="keywordflow">if</span> (! input.open() || ! proc.open() || ! dead.open()) {</div>
+<div class="line"><span class="lineno">  411</span>        <a class="code hl_define" href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a>(p_logger, <span class="stringliteral">&quot;Failed to open input, proc or dead directory&quot;</span>);</div>
+<div class="line"><span class="lineno">  412</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  413</span>    }</div>
+<div class="line"><span class="lineno">  414</span> </div>
+<div class="line"><span class="lineno">  415</span>    <span class="keywordtype">bool</span> all_rolled_back = <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  416</span>    <span class="keywordflow">while</span> (! is_stop_fn()) {</div>
+<div class="line"><span class="lineno">  417</span>        <a class="code hl_typedef" href="../../d5/da2/classwstux_1_1gut_1_1stageitem.html#a5c79ee106c82975b988207ef7284a633">item::ptr</a> p_item(<a class="code hl_typedef" href="#ac6dc2708a739a561b59ce4ef4b97188e">item</a>(dead, input, p_logger));</div>
+<div class="line"><span class="lineno">  418</span> </div>
+<div class="line"><span class="lineno">  419</span>        <span class="keywordflow">if</span> (! proc.pop_item(p_item-&gt;entry(), proc, 0)) {</div>
+<div class="line"><span class="lineno">  420</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  421</span>        }</div>
+<div class="line"><span class="lineno">  422</span> </div>
+<div class="line"><span class="lineno">  423</span>        <span class="keywordflow">if</span> (rollback_fn(p_item)) {</div>
+<div class="line"><span class="lineno">  424</span>            <span class="keywordflow">if</span> (! p_item-&gt;rollback()) {</div>
+<div class="line"><span class="lineno">  425</span>                <a class="code hl_define" href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a>(p_logger, <span class="stringliteral">&quot;Failed to move item %s to input directory&quot;</span>, p_item-&gt;entry().name().data());</div>
+<div class="line"><span class="lineno">  426</span>                all_rolled_back = <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  427</span>            }</div>
+<div class="line"><span class="lineno">  428</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  429</span>            <span class="keywordflow">if</span> (! p_item-&gt;commit()) {</div>
+<div class="line"><span class="lineno">  430</span>                <a class="code hl_define" href="../../d5/d77/logging_8h.html#ab0fdaff6e9b67df107f8749c356876ae">GUT_LOG_ERROR</a>(p_logger, <span class="stringliteral">&quot;Failed to move item %s to dead directory&quot;</span>, p_item-&gt;entry().name().data());</div>
+<div class="line"><span class="lineno">  431</span>            }</div>
+<div class="line"><span class="lineno">  432</span>            all_rolled_back = <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  433</span>        }</div>
+<div class="line"><span class="lineno">  434</span>    }</div>
+<div class="line"><span class="lineno">  435</span> </div>
+<div class="line"><span class="lineno">  436</span>    <span class="keywordflow">if</span> (is_stop_fn()) {</div>
+<div class="line"><span class="lineno">  437</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  438</span>    }</div>
+<div class="line"><span class="lineno">  439</span> </div>
+<div class="line"><span class="lineno">  440</span>    cleaner.cleanup(0, 0);</div>
+<div class="line"><span class="lineno">  441</span>    <span class="keywordflow">return</span> all_rolled_back;</div>
+<div class="line"><span class="lineno">  442</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1125,7 +1163,7 @@ template&lt;typename... TArgs&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::size_t wstux::gut::stagequeue::k_private_data_size = 2976</td>
+          <td class="memname">std::size_t wstux::gut::stagequeue::k_private_data_size = 3000</td>
         </tr>
       </table>
   </td>
@@ -1135,7 +1173,7 @@ template&lt;typename... TArgs&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../df/d13/stagequeue_8h_source.html#l00196">196</a> of file <a class="el" href="../../df/d13/stagequeue_8h_source.html">stagequeue.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../df/d13/stagequeue_8h_source.html#l00199">199</a> of file <a class="el" href="../../df/d13/stagequeue_8h_source.html">stagequeue.h</a>.</p>
 
 </div>
 </div>
@@ -1159,7 +1197,7 @@ template&lt;typename... TArgs&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../df/d13/stagequeue_8h_source.html#l00218">218</a> of file <a class="el" href="../../df/d13/stagequeue_8h_source.html">stagequeue.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../df/d13/stagequeue_8h_source.html#l00221">221</a> of file <a class="el" href="../../df/d13/stagequeue_8h_source.html">stagequeue.h</a>.</p>
 
 </div>
 </div>
@@ -1183,7 +1221,7 @@ template&lt;typename... TArgs&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../df/d13/stagequeue_8h_source.html#l00220">220</a> of file <a class="el" href="../../df/d13/stagequeue_8h_source.html">stagequeue.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../df/d13/stagequeue_8h_source.html#l00223">223</a> of file <a class="el" href="../../df/d13/stagequeue_8h_source.html">stagequeue.h</a>.</p>
 
 </div>
 </div>
@@ -1207,7 +1245,7 @@ template&lt;typename... TArgs&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../df/d13/stagequeue_8h_source.html#l00217">217</a> of file <a class="el" href="../../df/d13/stagequeue_8h_source.html">stagequeue.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../df/d13/stagequeue_8h_source.html#l00220">220</a> of file <a class="el" href="../../df/d13/stagequeue_8h_source.html">stagequeue.h</a>.</p>
 
 </div>
 </div>
@@ -1231,7 +1269,7 @@ template&lt;typename... TArgs&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../df/d13/stagequeue_8h_source.html#l00222">222</a> of file <a class="el" href="../../df/d13/stagequeue_8h_source.html">stagequeue.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../df/d13/stagequeue_8h_source.html#l00225">225</a> of file <a class="el" href="../../df/d13/stagequeue_8h_source.html">stagequeue.h</a>.</p>
 
 </div>
 </div>

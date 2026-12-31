@@ -95,7 +95,7 @@ $(function(){initNavTree('db/d3f/structwstux_1_1gut_1_1stagequeue_1_1deleter.htm
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a1a6ea9fc5186239886fc78d3c324a21b" id="r_a1a6ea9fc5186239886fc78d3c324a21b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a6ea9fc5186239886fc78d3c324a21b">operator()</a> (<a class="el" href="../../d4/d34/classwstux_1_1gut_1_1stagequeue.html#a816c685efa8d53e5a4ff3df1e7bb3abf">stagequeue</a> *p_queue) const noexcept</td></tr>
+<tr class="memitem:a1a6ea9fc5186239886fc78d3c324a21b" id="r_a1a6ea9fc5186239886fc78d3c324a21b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a6ea9fc5186239886fc78d3c324a21b">operator()</a> (<a class="el" href="../../d4/d34/classwstux_1_1gut_1_1stagequeue.html#a11e6d0805cfa433b39fda559e36359ab">stagequeue</a> *p_queue) const noexcept</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -103,7 +103,7 @@ Public Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock">
-<p class="definition">Definition at line <a class="el" href="../../df/d13/stagequeue_8h_source.html#l00113">113</a> of file <a class="el" href="../../df/d13/stagequeue_8h_source.html">stagequeue.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../df/d13/stagequeue_8h_source.html#l00115">115</a> of file <a class="el" href="../../df/d13/stagequeue_8h_source.html">stagequeue.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a1a6ea9fc5186239886fc78d3c324a21b" name="a1a6ea9fc5186239886fc78d3c324a21b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1a6ea9fc5186239886fc78d3c324a21b">&#9670;&#160;</a></span>operator()()</h2>
@@ -117,7 +117,7 @@ Public Attributes</h2></td></tr>
         <tr>
           <td class="memname">void wstux::gut::stagequeue::deleter::operator() </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d4/d34/classwstux_1_1gut_1_1stagequeue.html#a816c685efa8d53e5a4ff3df1e7bb3abf">stagequeue</a> *</td>          <td class="paramname"><span class="paramname"><em>p_queue</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="../../d4/d34/classwstux_1_1gut_1_1stagequeue.html#a11e6d0805cfa433b39fda559e36359ab">stagequeue</a> *</td>          <td class="paramname"><span class="paramname"><em>p_queue</em></span></td><td>)</td>
           <td> const</td>
         </tr>
       </table>
@@ -128,16 +128,16 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../db/de0/stagequeue_8cpp_source.html#l00104">104</a> of file <a class="el" href="../../db/de0/stagequeue_8cpp_source.html">stagequeue.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  105</span>{</div>
-<div class="line"><span class="lineno">  106</span>    <span class="keywordflow">if</span> (p_queue) {</div>
-<div class="line"><span class="lineno">  107</span>        assert(<a class="code hl_variable" href="#a046659f48e8e268e66aa7f72f85ccd75">p_mem_res</a> != <span class="keyword">nullptr</span>);</div>
-<div class="line"><span class="lineno">  108</span>        p_queue-&gt;~stagequeue();</div>
-<div class="line"><span class="lineno">  109</span>        <a class="code hl_variable" href="#a046659f48e8e268e66aa7f72f85ccd75">p_mem_res</a>-&gt;deallocate(p_queue, <span class="keyword">sizeof</span>(<a class="code hl_function" href="../../d4/d34/classwstux_1_1gut_1_1stagequeue.html#a816c685efa8d53e5a4ff3df1e7bb3abf">stagequeue</a>), <span class="keyword">alignof</span>(<a class="code hl_function" href="../../d4/d34/classwstux_1_1gut_1_1stagequeue.html#a816c685efa8d53e5a4ff3df1e7bb3abf">stagequeue</a>));</div>
-<div class="line"><span class="lineno">  110</span>    }</div>
-<div class="line"><span class="lineno">  111</span>}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1stagequeue_html_a816c685efa8d53e5a4ff3df1e7bb3abf"><div class="ttname"><a href="../../d4/d34/classwstux_1_1gut_1_1stagequeue.html#a816c685efa8d53e5a4ff3df1e7bb3abf">wstux::gut::stagequeue::stagequeue</a></div><div class="ttdeci">stagequeue(const stagequeue &amp;other)=delete</div></div>
-<div class="ttc" id="astructwstux_1_1gut_1_1stagequeue_1_1deleter_html_a046659f48e8e268e66aa7f72f85ccd75"><div class="ttname"><a href="#a046659f48e8e268e66aa7f72f85ccd75">wstux::gut::stagequeue::deleter::p_mem_res</a></div><div class="ttdeci">std::pmr::memory_resource * p_mem_res</div><div class="ttdef"><b>Definition</b> <a href="../../df/d13/stagequeue_8h_source.html#l00115">stagequeue.h:115</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../db/de0/stagequeue_8cpp_source.html#l00143">143</a> of file <a class="el" href="../../db/de0/stagequeue_8cpp_source.html">stagequeue.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  144</span>{</div>
+<div class="line"><span class="lineno">  145</span>    <span class="keywordflow">if</span> (p_queue) {</div>
+<div class="line"><span class="lineno">  146</span>        assert(<a class="code hl_variable" href="#a046659f48e8e268e66aa7f72f85ccd75">p_mem_res</a> != <span class="keyword">nullptr</span>);</div>
+<div class="line"><span class="lineno">  147</span>        p_queue-&gt;~stagequeue();</div>
+<div class="line"><span class="lineno">  148</span>        <a class="code hl_variable" href="#a046659f48e8e268e66aa7f72f85ccd75">p_mem_res</a>-&gt;deallocate(p_queue, <span class="keyword">sizeof</span>(<a class="code hl_function" href="../../d4/d34/classwstux_1_1gut_1_1stagequeue.html#a11e6d0805cfa433b39fda559e36359ab">stagequeue</a>), <span class="keyword">alignof</span>(<a class="code hl_function" href="../../d4/d34/classwstux_1_1gut_1_1stagequeue.html#a11e6d0805cfa433b39fda559e36359ab">stagequeue</a>));</div>
+<div class="line"><span class="lineno">  149</span>    }</div>
+<div class="line"><span class="lineno">  150</span>}</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1stagequeue_html_a11e6d0805cfa433b39fda559e36359ab"><div class="ttname"><a href="../../d4/d34/classwstux_1_1gut_1_1stagequeue.html#a11e6d0805cfa433b39fda559e36359ab">wstux::gut::stagequeue::stagequeue</a></div><div class="ttdeci">stagequeue(const stagequeue &amp;)=delete</div></div>
+<div class="ttc" id="astructwstux_1_1gut_1_1stagequeue_1_1deleter_html_a046659f48e8e268e66aa7f72f85ccd75"><div class="ttname"><a href="#a046659f48e8e268e66aa7f72f85ccd75">wstux::gut::stagequeue::deleter::p_mem_res</a></div><div class="ttdeci">std::pmr::memory_resource * p_mem_res</div><div class="ttdef"><b>Definition</b> <a href="../../df/d13/stagequeue_8h_source.html#l00117">stagequeue.h:117</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -154,7 +154,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../df/d13/stagequeue_8h_source.html#l00115">115</a> of file <a class="el" href="../../df/d13/stagequeue_8h_source.html">stagequeue.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../df/d13/stagequeue_8h_source.html#l00117">117</a> of file <a class="el" href="../../df/d13/stagequeue_8h_source.html">stagequeue.h</a>.</p>
 
 </div>
 </div>

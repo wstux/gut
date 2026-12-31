@@ -298,7 +298,7 @@ $(function(){initNavTree('dd/d13/perf__gut__queue_8cpp_source.html','../../','')
 <div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>                <span class="keywordflow">if</span> (! item) {</div>
 <div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>                    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; k_batch_size; ++i) {</div>
 <div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>                        <span class="keywordflow">if</span> (gut::stageitem::ptr new_item = iq-&gt;create()) {</div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>                            new_item-&gt;commit();</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>                            [[maybe_unused]] <span class="keyword">const</span> <span class="keywordtype">bool</span> rc = new_item-&gt;commit();</div>
 <div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>                        }</div>
 <div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>                    }</div>
 <div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>                    item = pq-&gt;pop(0);</div>

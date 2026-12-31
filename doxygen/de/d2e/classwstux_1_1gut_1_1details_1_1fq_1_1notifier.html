@@ -119,22 +119,24 @@ Public Types</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a20fb5664f8980de36644e82d6cc1cfc6" id="r_a20fb5664f8980de36644e82d6cc1cfc6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a20fb5664f8980de36644e82d6cc1cfc6">notifier</a> ()</td></tr>
-<tr class="memdesc:a20fb5664f8980de36644e82d6cc1cfc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes a new non-blocking, close-on-exec ::inotify instance.  <br /></td></tr>
-<tr class="memitem:a8fb001179d495f9c263aeefccb887e1f" id="r_a8fb001179d495f9c263aeefccb887e1f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8fb001179d495f9c263aeefccb887e1f">~notifier</a> ()</td></tr>
-<tr class="memdesc:a8fb001179d495f9c263aeefccb887e1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closes the underlying ::inotify file descriptor and removes all watches.  <br /></td></tr>
+<tr class="memitem:ae2416ca2d95a56465d6f2502ccfbf5d7" id="r_ae2416ca2d95a56465d6f2502ccfbf5d7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae2416ca2d95a56465d6f2502ccfbf5d7">notifier</a> () noexcept</td></tr>
+<tr class="memdesc:ae2416ca2d95a56465d6f2502ccfbf5d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes a new non-blocking, close-on-exec ::inotify instance.  <br /></td></tr>
+<tr class="memitem:a0d2f223d2552a1ae1898f80810769ae6" id="r_a0d2f223d2552a1ae1898f80810769ae6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0d2f223d2552a1ae1898f80810769ae6">~notifier</a> () noexcept</td></tr>
+<tr class="memdesc:a0d2f223d2552a1ae1898f80810769ae6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closes the underlying ::inotify file descriptor and removes all watches.  <br /></td></tr>
 <tr class="memitem:a17ec120f2037685c4313e91eef45aece" id="r_a17ec120f2037685c4313e91eef45aece"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a17ec120f2037685c4313e91eef45aece">notifier</a> (const notifier &amp;)=delete</td></tr>
-<tr class="memitem:ae82fb7e56a439746665555f90a50d477" id="r_ae82fb7e56a439746665555f90a50d477"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a20fb5664f8980de36644e82d6cc1cfc6">notifier</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae82fb7e56a439746665555f90a50d477">operator=</a> (const <a class="el" href="#a20fb5664f8980de36644e82d6cc1cfc6">notifier</a> &amp;)=delete</td></tr>
-<tr class="memitem:a78c34efb43f7d8272258c8e38ba84578" id="r_a78c34efb43f7d8272258c8e38ba84578"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a78c34efb43f7d8272258c8e38ba84578">add_watch</a> (const std::string_view &amp;path, uint32_t mask, void *p_this, <a class="el" href="#a4b24ccc956ab401a607c291ed100be10">callback_fn_t</a> cb)</td></tr>
-<tr class="memdesc:a78c34efb43f7d8272258c8e38ba84578"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers a filesystem watch on path for events specified in mask.  <br /></td></tr>
-<tr class="memitem:ab890599069fdb55b2cf8584854d234d3" id="r_ab890599069fdb55b2cf8584854d234d3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab890599069fdb55b2cf8584854d234d3">fetch</a> ()</td></tr>
-<tr class="memdesc:ab890599069fdb55b2cf8584854d234d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads and dispatches all currently pending ::inotify events without blocking.  <br /></td></tr>
-<tr class="memitem:a58112962f85a359aeab8fbec29b97917" id="r_a58112962f85a359aeab8fbec29b97917"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a58112962f85a359aeab8fbec29b97917">fetch</a> (const size_t wait_ms)</td></tr>
-<tr class="memdesc:a58112962f85a359aeab8fbec29b97917"><td class="mdescLeft">&#160;</td><td class="mdescRight">Waits up to wait_ms milliseconds for events, then reads and dispatches them.  <br /></td></tr>
-<tr class="memitem:a1829cb95c6f3124973733f5de66e1701" id="r_a1829cb95c6f3124973733f5de66e1701"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1829cb95c6f3124973733f5de66e1701">remove_watch</a> (int wd)</td></tr>
-<tr class="memdesc:a1829cb95c6f3124973733f5de66e1701"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unregisters an active watch descriptor and removes its associated callback.  <br /></td></tr>
-<tr class="memitem:a7379dd896c35ff00acf2b19a6d2ddd35" id="r_a7379dd896c35ff00acf2b19a6d2ddd35"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7379dd896c35ff00acf2b19a6d2ddd35">wait</a> (const size_t wait_ms)</td></tr>
-<tr class="memdesc:a7379dd896c35ff00acf2b19a6d2ddd35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Blocks in ::poll() until the ::inotify descriptor becomes readable or wait_ms elapses.  <br /></td></tr>
+<tr class="memitem:ae82fb7e56a439746665555f90a50d477" id="r_ae82fb7e56a439746665555f90a50d477"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#ae2416ca2d95a56465d6f2502ccfbf5d7">notifier</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae82fb7e56a439746665555f90a50d477">operator=</a> (const <a class="el" href="#ae2416ca2d95a56465d6f2502ccfbf5d7">notifier</a> &amp;)=delete</td></tr>
+<tr class="memitem:a0eab3323f811193f11491a1ab05e6611" id="r_a0eab3323f811193f11491a1ab05e6611"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0eab3323f811193f11491a1ab05e6611">notifier</a> (notifier &amp;&amp;)=delete</td></tr>
+<tr class="memitem:a410e06d175741f5fb4d5bcb2ab6b7320" id="r_a410e06d175741f5fb4d5bcb2ab6b7320"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#ae2416ca2d95a56465d6f2502ccfbf5d7">notifier</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a410e06d175741f5fb4d5bcb2ab6b7320">operator=</a> (<a class="el" href="#ae2416ca2d95a56465d6f2502ccfbf5d7">notifier</a> &amp;&amp;)=delete</td></tr>
+<tr class="memitem:a75f5b2dc124b76bc4cf519f2e6f047bb" id="r_a75f5b2dc124b76bc4cf519f2e6f047bb"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a75f5b2dc124b76bc4cf519f2e6f047bb">add_watch</a> (const std::string_view &amp;path, uint32_t mask, void *p_this, <a class="el" href="#a4b24ccc956ab401a607c291ed100be10">callback_fn_t</a> cb) noexcept</td></tr>
+<tr class="memdesc:a75f5b2dc124b76bc4cf519f2e6f047bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers a filesystem watch on path for events specified in mask.  <br /></td></tr>
+<tr class="memitem:ad8f3a0021cc79586c9a2360a1639fc6b" id="r_ad8f3a0021cc79586c9a2360a1639fc6b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad8f3a0021cc79586c9a2360a1639fc6b">fetch</a> () noexcept</td></tr>
+<tr class="memdesc:ad8f3a0021cc79586c9a2360a1639fc6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads and dispatches all currently pending ::inotify events without blocking.  <br /></td></tr>
+<tr class="memitem:ad941fc793e9afe66b6d0fc09bf37903f" id="r_ad941fc793e9afe66b6d0fc09bf37903f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad941fc793e9afe66b6d0fc09bf37903f">fetch</a> (const size_t wait_ms) noexcept</td></tr>
+<tr class="memdesc:ad941fc793e9afe66b6d0fc09bf37903f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Waits up to wait_ms milliseconds for events, then reads and dispatches them.  <br /></td></tr>
+<tr class="memitem:a396cf3a914b1c758b302887b3d637a5f" id="r_a396cf3a914b1c758b302887b3d637a5f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a396cf3a914b1c758b302887b3d637a5f">remove_watch</a> (int wd) noexcept</td></tr>
+<tr class="memdesc:a396cf3a914b1c758b302887b3d637a5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unregisters an active watch descriptor and removes its associated callback.  <br /></td></tr>
+<tr class="memitem:ac9793c8cc60cadf566a1ba0acdfb1fc1" id="r_ac9793c8cc60cadf566a1ba0acdfb1fc1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac9793c8cc60cadf566a1ba0acdfb1fc1">wait</a> (const size_t wait_ms) noexcept</td></tr>
+<tr class="memdesc:ac9793c8cc60cadf566a1ba0acdfb1fc1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Blocks in ::poll() until the ::inotify descriptor becomes readable or wait_ms elapses.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
@@ -146,9 +148,10 @@ Private Types</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
-<tr class="memitem:a9eab43d076809431bbe5494cd0a2cb58" id="r_a9eab43d076809431bbe5494cd0a2cb58"><td class="memItemLeft" align="right" valign="top">handlers_list::iterator&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9eab43d076809431bbe5494cd0a2cb58">find_wd</a> (int wd)</td></tr>
-<tr class="memitem:ad0c8d7ab49b6cec7382f6f5099111e32" id="r_ad0c8d7ab49b6cec7382f6f5099111e32"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad0c8d7ab49b6cec7382f6f5099111e32">skip_all</a> ()</td></tr>
-<tr class="memdesc:ad0c8d7ab49b6cec7382f6f5099111e32"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drains and discards all unread events from the ::inotify buffer.  <br /></td></tr>
+<tr class="memitem:a70a7d19fe8ebc508eb11ef9ab6252b2c" id="r_a70a7d19fe8ebc508eb11ef9ab6252b2c"><td class="memItemLeft" align="right" valign="top">handlers_list::iterator&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a70a7d19fe8ebc508eb11ef9ab6252b2c">find_wd</a> (int wd) noexcept</td></tr>
+<tr class="memdesc:a70a7d19fe8ebc508eb11ef9ab6252b2c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Locates the slot matching wd (wd &gt;= 0), or returns end iterator.  <br /></td></tr>
+<tr class="memitem:a2e0b535bf0563c284114dcb2d1def668" id="r_a2e0b535bf0563c284114dcb2d1def668"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2e0b535bf0563c284114dcb2d1def668">skip_all</a> () noexcept</td></tr>
+<tr class="memdesc:a2e0b535bf0563c284114dcb2d1def668"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drains and discards all unread events from the ::inotify buffer.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -158,9 +161,15 @@ Private Attributes</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>RAII wrapper around Linux ::inotify for monitoring filesystem directory events. </p>
 <p>Tracks directory modifications (e.g., IN_MOVED_TO, IN_CREATE) across multiple watched directories using a single non-blocking ::inotify file descriptor and dispatches events to registered per-watch callbacks.</p>
+<p>Watch capacity budget:</p><ul>
+<li>1 root stage directory (nook_dir)</li>
+<li>4 cached primary tier directories</li>
+<li>4 * 16 = 64 cached active tier directories</li>
+<li>Total: k_max_watches = 69 concurrent watch descriptors.</li>
+</ul>
 <dl class="section warning"><dt>Warning</dt><dd>::notifier instances are <b>not thread-safe</b> and must be synchronized externally if accessed from multiple threads. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../de/dbc/notifier_8h_source.html#l00048">48</a> of file <a class="el" href="../../de/dbc/notifier_8h_source.html">notifier.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../de/dbc/notifier_8h_source.html#l00054">54</a> of file <a class="el" href="../../de/dbc/notifier_8h_source.html">notifier.h</a>.</p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="a4b24ccc956ab401a607c291ed100be10" name="a4b24ccc956ab401a607c291ed100be10"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4b24ccc956ab401a607c291ed100be10">&#9670;&#160;</a></span>callback_fn_t</h2>
@@ -177,13 +186,14 @@ Private Attributes</h2></td></tr>
 <p>Callback signature invoked for each received ::inotify event. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
+    <tr><td class="paramname">p_this</td><td>- opaque user context pointer passed to <a class="el" href="#a75f5b2dc124b76bc4cf519f2e6f047bb" title="Registers a filesystem watch on path for events specified in mask.">add_watch()</a>. </td></tr>
     <tr><td class="paramname">mask</td><td>- bitmask of ::inotify event flags (e.g., IN_MOVED_TO, IN_CREATE). </td></tr>
     <tr><td class="paramname">name</td><td>- relative filename associated with the event (may be empty for directory-level events). </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../de/dbc/notifier_8h_source.html#l00054">54</a> of file <a class="el" href="../../de/dbc/notifier_8h_source.html">notifier.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../de/dbc/notifier_8h_source.html#l00061">61</a> of file <a class="el" href="../../de/dbc/notifier_8h_source.html">notifier.h</a>.</p>
 
 </div>
 </div>
@@ -207,16 +217,19 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../de/dbc/notifier_8h_source.html#l00113">113</a> of file <a class="el" href="../../de/dbc/notifier_8h_source.html">notifier.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../de/dbc/notifier_8h_source.html#l00114">114</a> of file <a class="el" href="../../de/dbc/notifier_8h_source.html">notifier.h</a>.</p>
 
 </div>
 </div>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a20fb5664f8980de36644e82d6cc1cfc6" name="a20fb5664f8980de36644e82d6cc1cfc6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a20fb5664f8980de36644e82d6cc1cfc6">&#9670;&#160;</a></span>notifier() <span class="overload">[1/2]</span></h2>
+<a id="ae2416ca2d95a56465d6f2502ccfbf5d7" name="ae2416ca2d95a56465d6f2502ccfbf5d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2416ca2d95a56465d6f2502ccfbf5d7">&#9670;&#160;</a></span>notifier() <span class="overload">[1/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">wstux::gut::details::fq::notifier::notifier </td>
@@ -225,6 +238,11 @@ Private Attributes</h2></td></tr>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Initializes a new non-blocking, close-on-exec ::inotify instance. </p>
@@ -236,17 +254,20 @@ Private Attributes</h2></td></tr>
 <div class="line"><span class="lineno">   46</span>    <a class="code hl_variable" href="#a31835b40f9eafcc4710b94779ccd3b00">m_inotify_fd</a> = <a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#af421eb438346b6acf9386af6861c8a7e">RETRY_EINTR</a>(::inotify_init1(IN_CLOEXEC | IN_NONBLOCK));</div>
 <div class="line"><span class="lineno">   47</span>    assert(<a class="code hl_variable" href="#a31835b40f9eafcc4710b94779ccd3b00">m_inotify_fd</a> &gt;= 0);</div>
 <div class="line"><span class="lineno">   48</span>}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1notifier_html_a31835b40f9eafcc4710b94779ccd3b00"><div class="ttname"><a href="#a31835b40f9eafcc4710b94779ccd3b00">wstux::gut::details::fq::notifier::m_inotify_fd</a></div><div class="ttdeci">int m_inotify_fd</div><div class="ttdef"><b>Definition</b> <a href="../../de/dbc/notifier_8h_source.html#l00122">notifier.h:122</a></div></div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1notifier_html_afe368b12a3d80d135639d3613e853e88"><div class="ttname"><a href="#afe368b12a3d80d135639d3613e853e88">wstux::gut::details::fq::notifier::m_handlers</a></div><div class="ttdeci">handlers_list m_handlers</div><div class="ttdef"><b>Definition</b> <a href="../../de/dbc/notifier_8h_source.html#l00123">notifier.h:123</a></div></div>
-<div class="ttc" id="aretry__eintr_8h_html_af421eb438346b6acf9386af6861c8a7e"><div class="ttname"><a href="../../df/d31/retry__eintr_8h.html#af421eb438346b6acf9386af6861c8a7e">RETRY_EINTR</a></div><div class="ttdeci">#define RETRY_EINTR(expr)</div><div class="ttdef"><b>Definition</b> <a href="../../df/d31/retry__eintr_8h_source.html#l00030">retry_eintr.h:30</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1notifier_html_a31835b40f9eafcc4710b94779ccd3b00"><div class="ttname"><a href="#a31835b40f9eafcc4710b94779ccd3b00">wstux::gut::details::fq::notifier::m_inotify_fd</a></div><div class="ttdeci">int m_inotify_fd</div><div class="ttdef"><b>Definition</b> <a href="../../de/dbc/notifier_8h_source.html#l00124">notifier.h:124</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1notifier_html_afe368b12a3d80d135639d3613e853e88"><div class="ttname"><a href="#afe368b12a3d80d135639d3613e853e88">wstux::gut::details::fq::notifier::m_handlers</a></div><div class="ttdeci">handlers_list m_handlers</div><div class="ttdef"><b>Definition</b> <a href="../../de/dbc/notifier_8h_source.html#l00125">notifier.h:125</a></div></div>
+<div class="ttc" id="aretry__eintr_8h_html_af421eb438346b6acf9386af6861c8a7e"><div class="ttname"><a href="../../df/d31/retry__eintr_8h.html#af421eb438346b6acf9386af6861c8a7e">RETRY_EINTR</a></div><div class="ttdeci">#define RETRY_EINTR(expr)</div><div class="ttdoc">R-executes a POSIX system call expression while it fails with EINTR.</div><div class="ttdef"><b>Definition</b> <a href="../../df/d31/retry__eintr_8h_source.html#l00040">retry_eintr.h:40</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a8fb001179d495f9c263aeefccb887e1f" name="a8fb001179d495f9c263aeefccb887e1f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8fb001179d495f9c263aeefccb887e1f">&#9670;&#160;</a></span>~notifier()</h2>
+<a id="a0d2f223d2552a1ae1898f80810769ae6" name="a0d2f223d2552a1ae1898f80810769ae6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d2f223d2552a1ae1898f80810769ae6">&#9670;&#160;</a></span>~notifier()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">wstux::gut::details::fq::notifier::~notifier </td>
@@ -255,22 +276,25 @@ Private Attributes</h2></td></tr>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Closes the underlying ::inotify file descriptor and removes all watches. </p>
 
 <p class="definition">Definition at line <a class="el" href="../../db/da7/notifier_8cpp_source.html#l00050">50</a> of file <a class="el" href="../../db/da7/notifier_8cpp_source.html">notifier.cpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">   51</span>{</div>
-<div class="line"><span class="lineno">   52</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a31835b40f9eafcc4710b94779ccd3b00">m_inotify_fd</a> &gt;= 0) {</div>
-<div class="line"><span class="lineno">   53</span>        ::close(<a class="code hl_variable" href="#a31835b40f9eafcc4710b94779ccd3b00">m_inotify_fd</a>);</div>
-<div class="line"><span class="lineno">   54</span>        <a class="code hl_variable" href="#a31835b40f9eafcc4710b94779ccd3b00">m_inotify_fd</a> = -1;</div>
-<div class="line"><span class="lineno">   55</span>    }</div>
-<div class="line"><span class="lineno">   56</span>}</div>
+<div class="line"><span class="lineno">   52</span>    <a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#a896dcbae5b65b91704afb8e08c66c879">__GUT_CLOSE_FD</a>(<a class="code hl_variable" href="#a31835b40f9eafcc4710b94779ccd3b00">m_inotify_fd</a>);</div>
+<div class="line"><span class="lineno">   53</span>}</div>
+<div class="ttc" id="aretry__eintr_8h_html_a896dcbae5b65b91704afb8e08c66c879"><div class="ttname"><a href="../../df/d31/retry__eintr_8h.html#a896dcbae5b65b91704afb8e08c66c879">__GUT_CLOSE_FD</a></div><div class="ttdeci">#define __GUT_CLOSE_FD(fd)</div><div class="ttdoc">Closes an open file descriptor and resets it to -1.</div><div class="ttdef"><b>Definition</b> <a href="../../df/d31/retry__eintr_8h_source.html#l00063">retry_eintr.h:63</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
 <a id="a17ec120f2037685c4313e91eef45aece" name="a17ec120f2037685c4313e91eef45aece"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a17ec120f2037685c4313e91eef45aece">&#9670;&#160;</a></span>notifier() <span class="overload">[2/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a17ec120f2037685c4313e91eef45aece">&#9670;&#160;</a></span>notifier() <span class="overload">[2/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -294,12 +318,40 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a78c34efb43f7d8272258c8e38ba84578" name="a78c34efb43f7d8272258c8e38ba84578"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a78c34efb43f7d8272258c8e38ba84578">&#9670;&#160;</a></span>add_watch()</h2>
+<a id="a0eab3323f811193f11491a1ab05e6611" name="a0eab3323f811193f11491a1ab05e6611"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0eab3323f811193f11491a1ab05e6611">&#9670;&#160;</a></span>notifier() <span class="overload">[3/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">wstux::gut::details::fq::notifier::notifier </td>
+          <td>(</td>
+          <td class="paramtype">notifier &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a75f5b2dc124b76bc4cf519f2e6f047bb" name="a75f5b2dc124b76bc4cf519f2e6f047bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75f5b2dc124b76bc4cf519f2e6f047bb">&#9670;&#160;</a></span>add_watch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">int wstux::gut::details::fq::notifier::add_watch </td>
@@ -322,6 +374,11 @@ Private Attributes</h2></td></tr>
           <td class="paramtype"><a class="el" href="#a4b24ccc956ab401a607c291ed100be10">callback_fn_t</a></td>          <td class="paramname"><span class="paramname"><em>cb</em></span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Registers a filesystem watch on path for events specified in mask. </p>
@@ -336,38 +393,41 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>A non-negative watch descriptor on success, or -1 on error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../db/da7/notifier_8cpp_source.html#l00058">58</a> of file <a class="el" href="../../db/da7/notifier_8cpp_source.html">notifier.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   59</span>{</div>
-<div class="line"><span class="lineno">   60</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a31835b40f9eafcc4710b94779ccd3b00">m_inotify_fd</a> &lt; 0 || path.empty()) {</div>
-<div class="line"><span class="lineno">   61</span>        <span class="keywordflow">return</span> -1;</div>
-<div class="line"><span class="lineno">   62</span>    }</div>
-<div class="line"><span class="lineno">   63</span>    <span class="keywordflow">if</span> (cb == <span class="keyword">nullptr</span>) {</div>
+<p class="definition">Definition at line <a class="el" href="../../db/da7/notifier_8cpp_source.html#l00055">55</a> of file <a class="el" href="../../db/da7/notifier_8cpp_source.html">notifier.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   56</span>{</div>
+<div class="line"><span class="lineno">   57</span>    <span class="keywordflow">if</span> (! <a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#a25cba94a71146669a91d38f0356e68a0">__GUT_IS_OPEN_FD</a>(<a class="code hl_variable" href="#a31835b40f9eafcc4710b94779ccd3b00">m_inotify_fd</a>) || path.empty() || (cb == <span class="keyword">nullptr</span>)) {</div>
+<div class="line"><span class="lineno">   58</span>        <span class="keywordflow">return</span> -1;</div>
+<div class="line"><span class="lineno">   59</span>    }</div>
+<div class="line"><span class="lineno">   60</span> </div>
+<div class="line"><span class="lineno">   61</span>    handlers_list::iterator free_slot = std::find_if(<a class="code hl_variable" href="#afe368b12a3d80d135639d3613e853e88">m_handlers</a>.begin(), <a class="code hl_variable" href="#afe368b12a3d80d135639d3613e853e88">m_handlers</a>.end(),</div>
+<div class="line"><span class="lineno">   62</span>        [](<span class="keyword">const</span> <a class="code hl_struct" href="../../d4/dab/structwstux_1_1gut_1_1details_1_1fq_1_1notifier_1_1watch__callback.html">watch_callback</a>&amp; w) <span class="keyword">noexcept</span> { return w.wd &lt; 0; });</div>
+<div class="line"><span class="lineno">   63</span>    <span class="keywordflow">if</span> (free_slot == <a class="code hl_variable" href="#afe368b12a3d80d135639d3613e853e88">m_handlers</a>.end()) {</div>
 <div class="line"><span class="lineno">   64</span>        <span class="keywordflow">return</span> -1;</div>
 <div class="line"><span class="lineno">   65</span>    }</div>
 <div class="line"><span class="lineno">   66</span> </div>
-<div class="line"><span class="lineno">   67</span>    handlers_list::iterator free_slot = std::find_if(<a class="code hl_variable" href="#afe368b12a3d80d135639d3613e853e88">m_handlers</a>.begin(), <a class="code hl_variable" href="#afe368b12a3d80d135639d3613e853e88">m_handlers</a>.end(),</div>
-<div class="line"><span class="lineno">   68</span>        [](<span class="keyword">const</span> <a class="code hl_struct" href="../../d4/dab/structwstux_1_1gut_1_1details_1_1fq_1_1notifier_1_1watch__callback.html">watch_callback</a>&amp; w) <span class="keyword">noexcept</span> { return w.wd &lt; 0; });</div>
-<div class="line"><span class="lineno">   69</span>    <span class="keywordflow">if</span> (free_slot == <a class="code hl_variable" href="#afe368b12a3d80d135639d3613e853e88">m_handlers</a>.end()) {</div>
-<div class="line"><span class="lineno">   70</span>        <span class="keywordflow">return</span> -1;</div>
-<div class="line"><span class="lineno">   71</span>    }</div>
-<div class="line"><span class="lineno">   72</span> </div>
-<div class="line"><span class="lineno">   73</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> wd = <a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#af421eb438346b6acf9386af6861c8a7e">RETRY_EINTR</a>(::inotify_add_watch(<a class="code hl_variable" href="#a31835b40f9eafcc4710b94779ccd3b00">m_inotify_fd</a>, path.data(), mask));</div>
-<div class="line"><span class="lineno">   74</span>    <span class="keywordflow">if</span> (wd &gt;= 0) {</div>
-<div class="line"><span class="lineno">   75</span>        free_slot-&gt;wd = wd;</div>
-<div class="line"><span class="lineno">   76</span>        free_slot-&gt;p_this = p_this;</div>
-<div class="line"><span class="lineno">   77</span>        free_slot-&gt;p_cb_fn = cb;</div>
-<div class="line"><span class="lineno">   78</span>    }</div>
-<div class="line"><span class="lineno">   79</span>    <span class="keywordflow">return</span> wd;</div>
-<div class="line"><span class="lineno">   80</span>}</div>
-<div class="ttc" id="astructwstux_1_1gut_1_1details_1_1fq_1_1notifier_1_1watch__callback_html"><div class="ttname"><a href="../../d4/dab/structwstux_1_1gut_1_1details_1_1fq_1_1notifier_1_1watch__callback.html">wstux::gut::details::fq::notifier::watch_callback</a></div><div class="ttdef"><b>Definition</b> <a href="../../de/dbc/notifier_8h_source.html#l00096">notifier.h:97</a></div></div>
+<div class="line"><span class="lineno">   67</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> wd = <a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#af421eb438346b6acf9386af6861c8a7e">RETRY_EINTR</a>(::inotify_add_watch(<a class="code hl_variable" href="#a31835b40f9eafcc4710b94779ccd3b00">m_inotify_fd</a>, path.data(), mask));</div>
+<div class="line"><span class="lineno">   68</span>    <span class="keywordflow">if</span> (wd &gt;= 0) {</div>
+<div class="line"><span class="lineno">   69</span>        assert(<a class="code hl_variable" href="#afe368b12a3d80d135639d3613e853e88">m_handlers</a>.end() == std::find_if(<a class="code hl_variable" href="#afe368b12a3d80d135639d3613e853e88">m_handlers</a>.begin(), <a class="code hl_variable" href="#afe368b12a3d80d135639d3613e853e88">m_handlers</a>.end(),</div>
+<div class="line"><span class="lineno">   70</span>            [wd](<span class="keyword">const</span> <a class="code hl_struct" href="../../d4/dab/structwstux_1_1gut_1_1details_1_1fq_1_1notifier_1_1watch__callback.html">watch_callback</a>&amp; w) <span class="keyword">noexcept</span> { return w.wd == wd; }));</div>
+<div class="line"><span class="lineno">   71</span>        free_slot-&gt;wd = wd;</div>
+<div class="line"><span class="lineno">   72</span>        free_slot-&gt;p_this = p_this;</div>
+<div class="line"><span class="lineno">   73</span>        free_slot-&gt;p_cb_fn = cb;</div>
+<div class="line"><span class="lineno">   74</span>    }</div>
+<div class="line"><span class="lineno">   75</span>    <span class="keywordflow">return</span> wd;</div>
+<div class="line"><span class="lineno">   76</span>}</div>
+<div class="ttc" id="aretry__eintr_8h_html_a25cba94a71146669a91d38f0356e68a0"><div class="ttname"><a href="../../df/d31/retry__eintr_8h.html#a25cba94a71146669a91d38f0356e68a0">__GUT_IS_OPEN_FD</a></div><div class="ttdeci">#define __GUT_IS_OPEN_FD(fd)</div><div class="ttdoc">Evaluates to true if fd represents a valid non-negative file descriptor.</div><div class="ttdef"><b>Definition</b> <a href="../../df/d31/retry__eintr_8h_source.html#l00052">retry_eintr.h:52</a></div></div>
+<div class="ttc" id="astructwstux_1_1gut_1_1details_1_1fq_1_1notifier_1_1watch__callback_html"><div class="ttname"><a href="../../d4/dab/structwstux_1_1gut_1_1details_1_1fq_1_1notifier_1_1watch__callback.html">wstux::gut::details::fq::notifier::watch_callback</a></div><div class="ttdef"><b>Definition</b> <a href="../../de/dbc/notifier_8h_source.html#l00105">notifier.h:106</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="ab890599069fdb55b2cf8584854d234d3" name="ab890599069fdb55b2cf8584854d234d3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab890599069fdb55b2cf8584854d234d3">&#9670;&#160;</a></span>fetch() <span class="overload">[1/2]</span></h2>
+<a id="ad8f3a0021cc79586c9a2360a1639fc6b" name="ad8f3a0021cc79586c9a2360a1639fc6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad8f3a0021cc79586c9a2360a1639fc6b">&#9670;&#160;</a></span>fetch() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">bool wstux::gut::details::fq::notifier::fetch </td>
@@ -376,63 +436,72 @@ Private Attributes</h2></td></tr>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Reads and dispatches all currently pending ::inotify events without blocking. </p>
-<dl class="section return"><dt>Returns</dt><dd>true if at least one event was processed; false if no events were available or on error. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true if at least one event was processed; false if no events were available or on error.</dd></dl>
+<p>Reads variable-length struct inotify_event records into a 64 KiB aligned stack buffer until EAGAIN/EWOULDBLOCK is reached. Dispatches valid filename events to the matching watch callback and triggers <a class="el" href="#a2e0b535bf0563c284114dcb2d1def668" title="Drains and discards all unread events from the inotify buffer.">skip_all()</a> on IN_Q_OVERFLOW or read errors. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../db/da7/notifier_8cpp_source.html#l00082">82</a> of file <a class="el" href="../../db/da7/notifier_8cpp_source.html">notifier.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   83</span>{</div>
-<div class="line"><span class="lineno">   84</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a31835b40f9eafcc4710b94779ccd3b00">m_inotify_fd</a> &lt; 0) {</div>
-<div class="line"><span class="lineno">   85</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">   86</span>    }</div>
-<div class="line"><span class="lineno">   87</span> </div>
-<div class="line"><span class="lineno">   88</span>    <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> k_events_buffer_size = 64 * 1024;</div>
-<div class="line"><span class="lineno">   89</span>    <span class="keyword">alignas</span>(struct ::inotify_event) std::array&lt;char, k_events_buffer_size&gt; events_buffer;</div>
-<div class="line"><span class="lineno">   90</span>    <span class="keywordflow">while</span> (<span class="keyword">true</span>) {</div>
-<div class="line"><span class="lineno">   91</span>        <span class="keyword">const</span> ssize_t length = ::read(<a class="code hl_variable" href="#a31835b40f9eafcc4710b94779ccd3b00">m_inotify_fd</a>, events_buffer.data(), events_buffer.size());</div>
-<div class="line"><span class="lineno">   92</span>        <span class="keywordflow">if</span> (length &lt; 0) {</div>
-<div class="line"><span class="lineno">   93</span>            <span class="keywordflow">if</span> (errno == EAGAIN || errno == EWOULDBLOCK) {</div>
-<div class="line"><span class="lineno">   94</span>                <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">   95</span>            }</div>
-<div class="line"><span class="lineno">   96</span>            <span class="keywordflow">if</span> (errno == EINTR) {</div>
-<div class="line"><span class="lineno">   97</span>                <span class="keywordflow">continue</span>;</div>
-<div class="line"><span class="lineno">   98</span>            }</div>
-<div class="line"><span class="lineno">   99</span>            <a class="code hl_function" href="#ad0c8d7ab49b6cec7382f6f5099111e32">skip_all</a>();</div>
-<div class="line"><span class="lineno">  100</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  101</span>        }</div>
-<div class="line"><span class="lineno">  102</span> </div>
-<div class="line"><span class="lineno">  103</span>        <span class="keywordflow">if</span> (length == 0) {</div>
-<div class="line"><span class="lineno">  104</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  105</span>        }</div>
-<div class="line"><span class="lineno">  106</span> </div>
-<div class="line"><span class="lineno">  107</span>        <span class="keywordflow">for</span> (<span class="keywordtype">char</span>* i = events_buffer.data(); i &lt; events_buffer.data() + length; ) {</div>
-<div class="line"><span class="lineno">  108</span>            struct ::inotify_event* p_event = <span class="keyword">reinterpret_cast&lt;</span>struct inotify_event*<span class="keyword">&gt;</span>(i);</div>
-<div class="line"><span class="lineno">  109</span>            <span class="keywordflow">if</span> (p_event-&gt;mask &amp; IN_Q_OVERFLOW) {</div>
-<div class="line"><span class="lineno">  110</span>                <a class="code hl_function" href="#ad0c8d7ab49b6cec7382f6f5099111e32">skip_all</a>();</div>
-<div class="line"><span class="lineno">  111</span>            } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (p_event-&gt;wd &gt;= 0) {</div>
-<div class="line"><span class="lineno">  112</span>                handlers_list::iterator it = <a class="code hl_function" href="#a9eab43d076809431bbe5494cd0a2cb58">find_wd</a>(p_event-&gt;wd);</div>
-<div class="line"><span class="lineno">  113</span>                <span class="keywordflow">if</span> (it != <a class="code hl_variable" href="#afe368b12a3d80d135639d3613e853e88">m_handlers</a>.end() &amp;&amp; p_event-&gt;len &gt; 0) {</div>
-<div class="line"><span class="lineno">  114</span>                    it-&gt;p_cb_fn(it-&gt;p_this, p_event-&gt;mask, std::string_view(p_event-&gt;name));</div>
-<div class="line"><span class="lineno">  115</span>                }</div>
-<div class="line"><span class="lineno">  116</span>            } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  117</span>                <a class="code hl_function" href="#ad0c8d7ab49b6cec7382f6f5099111e32">skip_all</a>();</div>
-<div class="line"><span class="lineno">  118</span>            }</div>
-<div class="line"><span class="lineno">  119</span>            i += __builtin_offsetof(<span class="keyword">struct</span> inotify_event, name) + p_event-&gt;len;</div>
-<div class="line"><span class="lineno">  120</span>        }</div>
-<div class="line"><span class="lineno">  121</span>    }</div>
-<div class="line"><span class="lineno">  122</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno">  123</span>}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1notifier_html_a9eab43d076809431bbe5494cd0a2cb58"><div class="ttname"><a href="#a9eab43d076809431bbe5494cd0a2cb58">wstux::gut::details::fq::notifier::find_wd</a></div><div class="ttdeci">handlers_list::iterator find_wd(int wd)</div><div class="ttdef"><b>Definition</b> <a href="../../db/da7/notifier_8cpp_source.html#l00133">notifier.cpp:133</a></div></div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1notifier_html_ad0c8d7ab49b6cec7382f6f5099111e32"><div class="ttname"><a href="#ad0c8d7ab49b6cec7382f6f5099111e32">wstux::gut::details::fq::notifier::skip_all</a></div><div class="ttdeci">void skip_all()</div><div class="ttdoc">Drains and discards all unread events from the inotify buffer.</div><div class="ttdef"><b>Definition</b> <a href="../../db/da7/notifier_8cpp_source.html#l00162">notifier.cpp:162</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../db/da7/notifier_8cpp_source.html#l00084">84</a> of file <a class="el" href="../../db/da7/notifier_8cpp_source.html">notifier.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   85</span>{</div>
+<div class="line"><span class="lineno">   86</span>    <span class="keywordflow">if</span> (! <a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#a25cba94a71146669a91d38f0356e68a0">__GUT_IS_OPEN_FD</a>(<a class="code hl_variable" href="#a31835b40f9eafcc4710b94779ccd3b00">m_inotify_fd</a>)) {</div>
+<div class="line"><span class="lineno">   87</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">   88</span>    }</div>
+<div class="line"><span class="lineno">   89</span> </div>
+<div class="line"><span class="lineno">   90</span>    <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> k_events_buffer_size = 64 * 1024;</div>
+<div class="line"><span class="lineno">   91</span>    <span class="keyword">alignas</span>(struct ::inotify_event) std::array&lt;char, k_events_buffer_size&gt; events_buffer;</div>
+<div class="line"><span class="lineno">   92</span>    <span class="keywordflow">while</span> (<span class="keyword">true</span>) {</div>
+<div class="line"><span class="lineno">   93</span>        <span class="keyword">const</span> ssize_t length = ::read(<a class="code hl_variable" href="#a31835b40f9eafcc4710b94779ccd3b00">m_inotify_fd</a>, events_buffer.data(), events_buffer.size());</div>
+<div class="line"><span class="lineno">   94</span>        <span class="keywordflow">if</span> (length &lt; 0) {</div>
+<div class="line"><span class="lineno">   95</span>            <span class="keywordflow">if</span> (errno == EAGAIN || errno == EWOULDBLOCK) {</div>
+<div class="line"><span class="lineno">   96</span>                <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">   97</span>            }</div>
+<div class="line"><span class="lineno">   98</span>            <span class="keywordflow">if</span> (errno == EINTR) {</div>
+<div class="line"><span class="lineno">   99</span>                <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  100</span>            }</div>
+<div class="line"><span class="lineno">  101</span>            <a class="code hl_function" href="#a2e0b535bf0563c284114dcb2d1def668">skip_all</a>();</div>
+<div class="line"><span class="lineno">  102</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  103</span>        }</div>
+<div class="line"><span class="lineno">  104</span> </div>
+<div class="line"><span class="lineno">  105</span>        <span class="keywordflow">if</span> (length == 0) {</div>
+<div class="line"><span class="lineno">  106</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  107</span>        }</div>
+<div class="line"><span class="lineno">  108</span> </div>
+<div class="line"><span class="lineno">  109</span>        <span class="keywordflow">for</span> (<span class="keywordtype">char</span>* i = events_buffer.data(); i &lt; events_buffer.data() + length; ) {</div>
+<div class="line"><span class="lineno">  110</span>            struct ::inotify_event* p_event = <span class="keyword">reinterpret_cast&lt;</span>struct inotify_event*<span class="keyword">&gt;</span>(i);</div>
+<div class="line"><span class="lineno">  111</span>            <span class="keywordflow">if</span> (p_event-&gt;mask &amp; IN_Q_OVERFLOW) {</div>
+<div class="line"><span class="lineno">  112</span>                <a class="code hl_function" href="#a2e0b535bf0563c284114dcb2d1def668">skip_all</a>();</div>
+<div class="line"><span class="lineno">  113</span>            } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (p_event-&gt;wd &gt;= 0) {</div>
+<div class="line"><span class="lineno">  114</span>                handlers_list::iterator it = <a class="code hl_function" href="#a70a7d19fe8ebc508eb11ef9ab6252b2c">find_wd</a>(p_event-&gt;wd);</div>
+<div class="line"><span class="lineno">  115</span>                <span class="keywordflow">if</span> (it != <a class="code hl_variable" href="#afe368b12a3d80d135639d3613e853e88">m_handlers</a>.end() &amp;&amp; p_event-&gt;len &gt; 0) {</div>
+<div class="line"><span class="lineno">  116</span>                    it-&gt;p_cb_fn(it-&gt;p_this, p_event-&gt;mask, std::string_view(p_event-&gt;name));</div>
+<div class="line"><span class="lineno">  117</span>                }</div>
+<div class="line"><span class="lineno">  118</span>            } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  119</span>                <a class="code hl_function" href="#a2e0b535bf0563c284114dcb2d1def668">skip_all</a>();</div>
+<div class="line"><span class="lineno">  120</span>            }</div>
+<div class="line"><span class="lineno">  121</span>            i += __builtin_offsetof(<span class="keyword">struct</span> inotify_event, name) + p_event-&gt;len;</div>
+<div class="line"><span class="lineno">  122</span>        }</div>
+<div class="line"><span class="lineno">  123</span>    }</div>
+<div class="line"><span class="lineno">  124</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  125</span>}</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1notifier_html_a2e0b535bf0563c284114dcb2d1def668"><div class="ttname"><a href="#a2e0b535bf0563c284114dcb2d1def668">wstux::gut::details::fq::notifier::skip_all</a></div><div class="ttdeci">void skip_all() noexcept</div><div class="ttdoc">Drains and discards all unread events from the inotify buffer.</div><div class="ttdef"><b>Definition</b> <a href="../../db/da7/notifier_8cpp_source.html#l00164">notifier.cpp:164</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1notifier_html_a70a7d19fe8ebc508eb11ef9ab6252b2c"><div class="ttname"><a href="#a70a7d19fe8ebc508eb11ef9ab6252b2c">wstux::gut::details::fq::notifier::find_wd</a></div><div class="ttdeci">handlers_list::iterator find_wd(int wd) noexcept</div><div class="ttdoc">Locates the slot matching wd (wd &gt;= 0), or returns end iterator.</div><div class="ttdef"><b>Definition</b> <a href="../../db/da7/notifier_8cpp_source.html#l00135">notifier.cpp:135</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a58112962f85a359aeab8fbec29b97917" name="a58112962f85a359aeab8fbec29b97917"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a58112962f85a359aeab8fbec29b97917">&#9670;&#160;</a></span>fetch() <span class="overload">[2/2]</span></h2>
+<a id="ad941fc793e9afe66b6d0fc09bf37903f" name="ad941fc793e9afe66b6d0fc09bf37903f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad941fc793e9afe66b6d0fc09bf37903f">&#9670;&#160;</a></span>fetch() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">bool wstux::gut::details::fq::notifier::fetch </td>
@@ -441,6 +510,11 @@ Private Attributes</h2></td></tr>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Waits up to wait_ms milliseconds for events, then reads and dispatches them. </p>
@@ -452,20 +526,20 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if events were received and dispatched; false on timeout or error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../db/da7/notifier_8cpp_source.html#l00125">125</a> of file <a class="el" href="../../db/da7/notifier_8cpp_source.html">notifier.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  126</span>{</div>
-<div class="line"><span class="lineno">  127</span>    <span class="keywordflow">if</span> (! <a class="code hl_function" href="#a7379dd896c35ff00acf2b19a6d2ddd35">wait</a>(wait_ms)) {</div>
-<div class="line"><span class="lineno">  128</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  129</span>    }</div>
-<div class="line"><span class="lineno">  130</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#ab890599069fdb55b2cf8584854d234d3">fetch</a>();</div>
-<div class="line"><span class="lineno">  131</span>}</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1notifier_html_a7379dd896c35ff00acf2b19a6d2ddd35"><div class="ttname"><a href="#a7379dd896c35ff00acf2b19a6d2ddd35">wstux::gut::details::fq::notifier::wait</a></div><div class="ttdeci">bool wait(const size_t wait_ms)</div><div class="ttdoc">Blocks in poll() until the inotify descriptor becomes readable or wait_ms elapses.</div><div class="ttdef"><b>Definition</b> <a href="../../db/da7/notifier_8cpp_source.html#l00171">notifier.cpp:171</a></div></div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1notifier_html_ab890599069fdb55b2cf8584854d234d3"><div class="ttname"><a href="#ab890599069fdb55b2cf8584854d234d3">wstux::gut::details::fq::notifier::fetch</a></div><div class="ttdeci">bool fetch()</div><div class="ttdoc">Reads and dispatches all currently pending inotify events without blocking.</div><div class="ttdef"><b>Definition</b> <a href="../../db/da7/notifier_8cpp_source.html#l00082">notifier.cpp:82</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../db/da7/notifier_8cpp_source.html#l00127">127</a> of file <a class="el" href="../../db/da7/notifier_8cpp_source.html">notifier.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  128</span>{</div>
+<div class="line"><span class="lineno">  129</span>    <span class="keywordflow">if</span> (! <a class="code hl_function" href="#ac9793c8cc60cadf566a1ba0acdfb1fc1">wait</a>(wait_ms)) {</div>
+<div class="line"><span class="lineno">  130</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  131</span>    }</div>
+<div class="line"><span class="lineno">  132</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#ad8f3a0021cc79586c9a2360a1639fc6b">fetch</a>();</div>
+<div class="line"><span class="lineno">  133</span>}</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1notifier_html_ac9793c8cc60cadf566a1ba0acdfb1fc1"><div class="ttname"><a href="#ac9793c8cc60cadf566a1ba0acdfb1fc1">wstux::gut::details::fq::notifier::wait</a></div><div class="ttdeci">bool wait(const size_t wait_ms) noexcept</div><div class="ttdoc">Blocks in poll() until the inotify descriptor becomes readable or wait_ms elapses.</div><div class="ttdef"><b>Definition</b> <a href="../../db/da7/notifier_8cpp_source.html#l00179">notifier.cpp:179</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1fq_1_1notifier_html_ad8f3a0021cc79586c9a2360a1639fc6b"><div class="ttname"><a href="#ad8f3a0021cc79586c9a2360a1639fc6b">wstux::gut::details::fq::notifier::fetch</a></div><div class="ttdeci">bool fetch() noexcept</div><div class="ttdoc">Reads and dispatches all currently pending inotify events without blocking.</div><div class="ttdef"><b>Definition</b> <a href="../../db/da7/notifier_8cpp_source.html#l00084">notifier.cpp:84</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a9eab43d076809431bbe5494cd0a2cb58" name="a9eab43d076809431bbe5494cd0a2cb58"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9eab43d076809431bbe5494cd0a2cb58">&#9670;&#160;</a></span>find_wd()</h2>
+<a id="a70a7d19fe8ebc508eb11ef9ab6252b2c" name="a70a7d19fe8ebc508eb11ef9ab6252b2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70a7d19fe8ebc508eb11ef9ab6252b2c">&#9670;&#160;</a></span>find_wd()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -482,28 +556,30 @@ Private Attributes</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel private">private</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../db/da7/notifier_8cpp_source.html#l00133">133</a> of file <a class="el" href="../../db/da7/notifier_8cpp_source.html">notifier.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  134</span>{</div>
-<div class="line"><span class="lineno">  135</span>    <span class="keywordflow">if</span> (wd &lt; 0) {</div>
-<div class="line"><span class="lineno">  136</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="#afe368b12a3d80d135639d3613e853e88">m_handlers</a>.end();</div>
-<div class="line"><span class="lineno">  137</span>    }</div>
-<div class="line"><span class="lineno">  138</span>    <span class="keywordflow">for</span> (handlers_list::iterator it = <a class="code hl_variable" href="#afe368b12a3d80d135639d3613e853e88">m_handlers</a>.begin(); it != <a class="code hl_variable" href="#afe368b12a3d80d135639d3613e853e88">m_handlers</a>.end(); ++it) {</div>
-<div class="line"><span class="lineno">  139</span>        <span class="keywordflow">if</span> (it-&gt;wd == wd) {</div>
-<div class="line"><span class="lineno">  140</span>            <span class="keywordflow">return</span> it;</div>
-<div class="line"><span class="lineno">  141</span>        }</div>
-<div class="line"><span class="lineno">  142</span>    }</div>
-<div class="line"><span class="lineno">  143</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="#afe368b12a3d80d135639d3613e853e88">m_handlers</a>.end();</div>
-<div class="line"><span class="lineno">  144</span>}</div>
+<p>Locates the slot matching wd (wd &gt;= 0), or returns end iterator. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../db/da7/notifier_8cpp_source.html#l00135">135</a> of file <a class="el" href="../../db/da7/notifier_8cpp_source.html">notifier.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  136</span>{</div>
+<div class="line"><span class="lineno">  137</span>    <span class="keywordflow">if</span> (wd &lt; 0) {</div>
+<div class="line"><span class="lineno">  138</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="#afe368b12a3d80d135639d3613e853e88">m_handlers</a>.end();</div>
+<div class="line"><span class="lineno">  139</span>    }</div>
+<div class="line"><span class="lineno">  140</span>    <span class="keywordflow">for</span> (handlers_list::iterator it = <a class="code hl_variable" href="#afe368b12a3d80d135639d3613e853e88">m_handlers</a>.begin(); it != <a class="code hl_variable" href="#afe368b12a3d80d135639d3613e853e88">m_handlers</a>.end(); ++it) {</div>
+<div class="line"><span class="lineno">  141</span>        <span class="keywordflow">if</span> (it-&gt;wd == wd) {</div>
+<div class="line"><span class="lineno">  142</span>            <span class="keywordflow">return</span> it;</div>
+<div class="line"><span class="lineno">  143</span>        }</div>
+<div class="line"><span class="lineno">  144</span>    }</div>
+<div class="line"><span class="lineno">  145</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="#afe368b12a3d80d135639d3613e853e88">m_handlers</a>.end();</div>
+<div class="line"><span class="lineno">  146</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
 <a id="ae82fb7e56a439746665555f90a50d477" name="ae82fb7e56a439746665555f90a50d477"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae82fb7e56a439746665555f90a50d477">&#9670;&#160;</a></span>operator=()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ae82fb7e56a439746665555f90a50d477">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -512,9 +588,9 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#a20fb5664f8980de36644e82d6cc1cfc6">notifier</a> &amp; wstux::gut::details::fq::notifier::operator= </td>
+          <td class="memname"><a class="el" href="#ae2416ca2d95a56465d6f2502ccfbf5d7">notifier</a> &amp; wstux::gut::details::fq::notifier::operator= </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="#a20fb5664f8980de36644e82d6cc1cfc6">notifier</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="#ae2416ca2d95a56465d6f2502ccfbf5d7">notifier</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -527,11 +603,39 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a1829cb95c6f3124973733f5de66e1701" name="a1829cb95c6f3124973733f5de66e1701"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1829cb95c6f3124973733f5de66e1701">&#9670;&#160;</a></span>remove_watch()</h2>
+<a id="a410e06d175741f5fb4d5bcb2ab6b7320" name="a410e06d175741f5fb4d5bcb2ab6b7320"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a410e06d175741f5fb4d5bcb2ab6b7320">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ae2416ca2d95a56465d6f2502ccfbf5d7">notifier</a> &amp; wstux::gut::details::fq::notifier::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ae2416ca2d95a56465d6f2502ccfbf5d7">notifier</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a396cf3a914b1c758b302887b3d637a5f" name="a396cf3a914b1c758b302887b3d637a5f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a396cf3a914b1c758b302887b3d637a5f">&#9670;&#160;</a></span>remove_watch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">void wstux::gut::details::fq::notifier::remove_watch </td>
@@ -540,36 +644,41 @@ Private Attributes</h2></td></tr>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Unregisters an active watch descriptor and removes its associated callback. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">wd</td><td>- watch descriptor previously returned by <a class="el" href="#a78c34efb43f7d8272258c8e38ba84578" title="Registers a filesystem watch on path for events specified in mask.">add_watch()</a>. </td></tr>
+    <tr><td class="paramname">wd</td><td>- watch descriptor previously returned by <a class="el" href="#a75f5b2dc124b76bc4cf519f2e6f047bb" title="Registers a filesystem watch on path for events specified in mask.">add_watch()</a>. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../db/da7/notifier_8cpp_source.html#l00146">146</a> of file <a class="el" href="../../db/da7/notifier_8cpp_source.html">notifier.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  147</span>{</div>
-<div class="line"><span class="lineno">  148</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a31835b40f9eafcc4710b94779ccd3b00">m_inotify_fd</a> &lt; 0 || wd &lt; 0) {</div>
-<div class="line"><span class="lineno">  149</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">  150</span>    }</div>
-<div class="line"><span class="lineno">  151</span> </div>
-<div class="line"><span class="lineno">  152</span>    handlers_list::iterator it = <a class="code hl_function" href="#a9eab43d076809431bbe5494cd0a2cb58">find_wd</a>(wd);</div>
-<div class="line"><span class="lineno">  153</span>    <span class="keywordflow">if</span> (it != <a class="code hl_variable" href="#afe368b12a3d80d135639d3613e853e88">m_handlers</a>.end()) {</div>
-<div class="line"><span class="lineno">  154</span>        it-&gt;wd = -1;</div>
-<div class="line"><span class="lineno">  155</span>        it-&gt;p_this = <span class="keyword">nullptr</span>;</div>
-<div class="line"><span class="lineno">  156</span>        it-&gt;p_cb_fn = <span class="keyword">nullptr</span>;</div>
-<div class="line"><span class="lineno">  157</span>    }</div>
-<div class="line"><span class="lineno">  158</span> </div>
-<div class="line"><span class="lineno">  159</span>    <a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#af421eb438346b6acf9386af6861c8a7e">RETRY_EINTR</a>(::inotify_rm_watch(<a class="code hl_variable" href="#a31835b40f9eafcc4710b94779ccd3b00">m_inotify_fd</a>, wd));</div>
-<div class="line"><span class="lineno">  160</span>}</div>
+<p class="definition">Definition at line <a class="el" href="../../db/da7/notifier_8cpp_source.html#l00148">148</a> of file <a class="el" href="../../db/da7/notifier_8cpp_source.html">notifier.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  149</span>{</div>
+<div class="line"><span class="lineno">  150</span>    <span class="keywordflow">if</span> (! <a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#a25cba94a71146669a91d38f0356e68a0">__GUT_IS_OPEN_FD</a>(<a class="code hl_variable" href="#a31835b40f9eafcc4710b94779ccd3b00">m_inotify_fd</a>) || wd &lt; 0) {</div>
+<div class="line"><span class="lineno">  151</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">  152</span>    }</div>
+<div class="line"><span class="lineno">  153</span> </div>
+<div class="line"><span class="lineno">  154</span>    handlers_list::iterator it = <a class="code hl_function" href="#a70a7d19fe8ebc508eb11ef9ab6252b2c">find_wd</a>(wd);</div>
+<div class="line"><span class="lineno">  155</span>    <span class="keywordflow">if</span> (it != <a class="code hl_variable" href="#afe368b12a3d80d135639d3613e853e88">m_handlers</a>.end()) {</div>
+<div class="line"><span class="lineno">  156</span>        it-&gt;wd = -1;</div>
+<div class="line"><span class="lineno">  157</span>        it-&gt;p_this = <span class="keyword">nullptr</span>;</div>
+<div class="line"><span class="lineno">  158</span>        it-&gt;p_cb_fn = <span class="keyword">nullptr</span>;</div>
+<div class="line"><span class="lineno">  159</span>    }</div>
+<div class="line"><span class="lineno">  160</span> </div>
+<div class="line"><span class="lineno">  161</span>    <a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#af421eb438346b6acf9386af6861c8a7e">RETRY_EINTR</a>(::inotify_rm_watch(<a class="code hl_variable" href="#a31835b40f9eafcc4710b94779ccd3b00">m_inotify_fd</a>, wd));</div>
+<div class="line"><span class="lineno">  162</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="ad0c8d7ab49b6cec7382f6f5099111e32" name="ad0c8d7ab49b6cec7382f6f5099111e32"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad0c8d7ab49b6cec7382f6f5099111e32">&#9670;&#160;</a></span>skip_all()</h2>
+<a id="a2e0b535bf0563c284114dcb2d1def668" name="a2e0b535bf0563c284114dcb2d1def668"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e0b535bf0563c284114dcb2d1def668">&#9670;&#160;</a></span>skip_all()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -586,29 +695,32 @@ Private Attributes</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+<span class="mlabels"><span class="mlabel private">private</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
 <p>Drains and discards all unread events from the ::inotify buffer. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../db/da7/notifier_8cpp_source.html#l00162">162</a> of file <a class="el" href="../../db/da7/notifier_8cpp_source.html">notifier.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  163</span>{</div>
-<div class="line"><span class="lineno">  164</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <a class="code hl_struct" href="../../d4/dab/structwstux_1_1gut_1_1details_1_1fq_1_1notifier_1_1watch__callback.html">watch_callback</a>&amp; w : <a class="code hl_variable" href="#afe368b12a3d80d135639d3613e853e88">m_handlers</a>) {</div>
-<div class="line"><span class="lineno">  165</span>        <span class="keywordflow">if</span> (w.wd &gt;= 0) {</div>
-<div class="line"><span class="lineno">  166</span>            w.p_cb_fn(w.p_this, 0, std::string_view());</div>
-<div class="line"><span class="lineno">  167</span>        }</div>
-<div class="line"><span class="lineno">  168</span>    }</div>
-<div class="line"><span class="lineno">  169</span>}</div>
+<p class="definition">Definition at line <a class="el" href="../../db/da7/notifier_8cpp_source.html#l00164">164</a> of file <a class="el" href="../../db/da7/notifier_8cpp_source.html">notifier.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  165</span>{</div>
+<div class="line"><span class="lineno">  166</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <a class="code hl_struct" href="../../d4/dab/structwstux_1_1gut_1_1details_1_1fq_1_1notifier_1_1watch__callback.html">watch_callback</a>&amp; w : <a class="code hl_variable" href="#afe368b12a3d80d135639d3613e853e88">m_handlers</a>) {</div>
+<div class="line"><span class="lineno">  167</span>        <span class="keywordflow">if</span> (w.wd &gt;= 0) {</div>
+<div class="line"><span class="lineno">  168</span>            w.p_cb_fn(w.p_this, 0, std::string_view());</div>
+<div class="line"><span class="lineno">  169</span>        }</div>
+<div class="line"><span class="lineno">  170</span>    }</div>
+<div class="line"><span class="lineno">  171</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a7379dd896c35ff00acf2b19a6d2ddd35" name="a7379dd896c35ff00acf2b19a6d2ddd35"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7379dd896c35ff00acf2b19a6d2ddd35">&#9670;&#160;</a></span>wait()</h2>
+<a id="ac9793c8cc60cadf566a1ba0acdfb1fc1" name="ac9793c8cc60cadf566a1ba0acdfb1fc1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac9793c8cc60cadf566a1ba0acdfb1fc1">&#9670;&#160;</a></span>wait()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">bool wstux::gut::details::fq::notifier::wait </td>
@@ -617,6 +729,11 @@ Private Attributes</h2></td></tr>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Blocks in ::poll() until the ::inotify descriptor becomes readable or wait_ms elapses. </p>
@@ -626,38 +743,37 @@ Private Attributes</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true if events are ready to be read via <a class="el" href="#ab890599069fdb55b2cf8584854d234d3" title="Reads and dispatches all currently pending inotify events without blocking.">fetch()</a>; false on timeout or signal interruption. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true if events are ready to be read via <a class="el" href="#ad8f3a0021cc79586c9a2360a1639fc6b" title="Reads and dispatches all currently pending inotify events without blocking.">fetch()</a>; false on timeout or signal interruption.</dd></dl>
+<p>First queries unread byte count via ::ioctl(..., FIONREAD) to avoid a blocking ::poll() syscall when events are already queued in the kernel buffer. If the buffer is empty and wait_ms &gt; 0, blocks in ::poll() for up to wait_ms. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../db/da7/notifier_8cpp_source.html#l00171">171</a> of file <a class="el" href="../../db/da7/notifier_8cpp_source.html">notifier.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  172</span>{</div>
-<div class="line"><span class="lineno">  173</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a31835b40f9eafcc4710b94779ccd3b00">m_inotify_fd</a> &lt; 0) {</div>
-<div class="line"><span class="lineno">  174</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  175</span>    }</div>
-<div class="line"><span class="lineno">  176</span> </div>
-<div class="line"><span class="lineno">  177</span>    <span class="keywordflow">do</span> {</div>
-<div class="line"><span class="lineno">  178</span>        <span class="keywordtype">int</span> events_count = -1;</div>
-<div class="line"><span class="lineno">  179</span>        <span class="keywordflow">if</span> (<a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#af421eb438346b6acf9386af6861c8a7e">RETRY_EINTR</a>(::ioctl(<a class="code hl_variable" href="#a31835b40f9eafcc4710b94779ccd3b00">m_inotify_fd</a>, FIONREAD, &amp;events_count)) != 0) {</div>
-<div class="line"><span class="lineno">  180</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  181</span>        }</div>
-<div class="line"><span class="lineno">  182</span> </div>
-<div class="line"><span class="lineno">  183</span>        <span class="keywordflow">if</span> (events_count &gt;= (<span class="keywordtype">int</span>)<span class="keyword">sizeof</span>(struct ::inotify_event)) {</div>
-<div class="line"><span class="lineno">  184</span>            <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">  185</span>        }</div>
-<div class="line"><span class="lineno">  186</span> </div>
-<div class="line"><span class="lineno">  187</span>        assert(events_count == 0);</div>
-<div class="line"><span class="lineno">  188</span>        <span class="keywordflow">if</span> (wait_ms == 0) {</div>
-<div class="line"><span class="lineno">  189</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  190</span>        }</div>
-<div class="line"><span class="lineno">  191</span> </div>
-<div class="line"><span class="lineno">  192</span>        struct ::pollfd wt;</div>
-<div class="line"><span class="lineno">  193</span>        wt.fd = <a class="code hl_variable" href="#a31835b40f9eafcc4710b94779ccd3b00">m_inotify_fd</a>;</div>
-<div class="line"><span class="lineno">  194</span>        wt.events = POLLIN | POLLPRI;</div>
-<div class="line"><span class="lineno">  195</span>        <span class="keywordflow">if</span> (::poll(&amp;wt, 1, wait_ms) &lt; 1) {</div>
-<div class="line"><span class="lineno">  196</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">  197</span>        }</div>
-<div class="line"><span class="lineno">  198</span>    } <span class="keywordflow">while</span> (<span class="keyword">false</span>);</div>
-<div class="line"><span class="lineno">  199</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno">  200</span>}</div>
+<p class="definition">Definition at line <a class="el" href="../../db/da7/notifier_8cpp_source.html#l00179">179</a> of file <a class="el" href="../../db/da7/notifier_8cpp_source.html">notifier.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  180</span>{</div>
+<div class="line"><span class="lineno">  181</span>    <span class="keywordflow">if</span> (! <a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#a25cba94a71146669a91d38f0356e68a0">__GUT_IS_OPEN_FD</a>(<a class="code hl_variable" href="#a31835b40f9eafcc4710b94779ccd3b00">m_inotify_fd</a>)) {</div>
+<div class="line"><span class="lineno">  182</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  183</span>    }</div>
+<div class="line"><span class="lineno">  184</span> </div>
+<div class="line"><span class="lineno">  185</span>    <span class="keywordflow">do</span> {</div>
+<div class="line"><span class="lineno">  186</span>        <span class="keywordtype">int</span> events_count = -1;</div>
+<div class="line"><span class="lineno">  187</span>        <span class="keywordflow">if</span> (<a class="code hl_define" href="../../df/d31/retry__eintr_8h.html#af421eb438346b6acf9386af6861c8a7e">RETRY_EINTR</a>(::ioctl(<a class="code hl_variable" href="#a31835b40f9eafcc4710b94779ccd3b00">m_inotify_fd</a>, FIONREAD, &amp;events_count)) != 0) {</div>
+<div class="line"><span class="lineno">  188</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  189</span>        }</div>
+<div class="line"><span class="lineno">  190</span> </div>
+<div class="line"><span class="lineno">  191</span>        <span class="keywordflow">if</span> (events_count &gt;= <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(<span class="keyword">sizeof</span>(struct ::inotify_event))) {</div>
+<div class="line"><span class="lineno">  192</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  193</span>        }</div>
+<div class="line"><span class="lineno">  194</span> </div>
+<div class="line"><span class="lineno">  195</span>        assert(events_count == 0);</div>
+<div class="line"><span class="lineno">  196</span>        <span class="keywordflow">if</span> (wait_ms == 0) {</div>
+<div class="line"><span class="lineno">  197</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  198</span>        }</div>
+<div class="line"><span class="lineno">  199</span> </div>
+<div class="line"><span class="lineno">  200</span>        struct ::pollfd wt;</div>
+<div class="line"><span class="lineno">  201</span>        wt.fd = <a class="code hl_variable" href="#a31835b40f9eafcc4710b94779ccd3b00">m_inotify_fd</a>;</div>
+<div class="line"><span class="lineno">  202</span>        wt.events = POLLIN | POLLPRI;</div>
+<div class="line"><span class="lineno">  203</span>        <span class="keywordflow">return</span> (::poll(&amp;wt, 1, wait_ms) &gt;= 1);</div>
+<div class="line"><span class="lineno">  204</span>    } <span class="keywordflow">while</span> (<span class="keyword">false</span>);</div>
+<div class="line"><span class="lineno">  205</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  206</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -682,7 +798,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../de/dbc/notifier_8h_source.html#l00057">57</a> of file <a class="el" href="../../de/dbc/notifier_8h_source.html">notifier.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../de/dbc/notifier_8h_source.html#l00064">64</a> of file <a class="el" href="../../de/dbc/notifier_8h_source.html">notifier.h</a>.</p>
 
 </div>
 </div>
@@ -706,7 +822,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../de/dbc/notifier_8h_source.html#l00123">123</a> of file <a class="el" href="../../de/dbc/notifier_8h_source.html">notifier.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../de/dbc/notifier_8h_source.html#l00125">125</a> of file <a class="el" href="../../de/dbc/notifier_8h_source.html">notifier.h</a>.</p>
 
 </div>
 </div>
@@ -730,7 +846,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../de/dbc/notifier_8h_source.html#l00122">122</a> of file <a class="el" href="../../de/dbc/notifier_8h_source.html">notifier.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../de/dbc/notifier_8h_source.html#l00124">124</a> of file <a class="el" href="../../de/dbc/notifier_8h_source.html">notifier.h</a>.</p>
 
 </div>
 </div>

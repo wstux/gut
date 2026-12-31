@@ -1,19 +1,5 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,321,106,349"/>
-<area shape="rect" id="Node000001" href="$d9/dae/classanonymous__namespace_02ut__gut__cleaner_8cpp_03_1_1cleaner__fixture.html" title=" " alt="" coords="176,5,356,67"/>
-<area shape="poly" id="edge8_Node000000_Node000001" title=" " alt="" coords="58,305,66,256,83,196,111,133,130,103,152,77,177,60,174,64,156,81,134,106,116,135,88,197,72,257,63,306"/>
-<area shape="rect" id="Node000002" href="$d6/d7d/classanonymous__namespace_02ut__gut__directory_8cpp_03_1_1directory__fixture.html" title=" " alt="" coords="176,91,356,152"/>
-<area shape="poly" id="edge9_Node000000_Node000002" title=" " alt="" coords="63,306,96,235,121,196,152,162,177,147,174,151,155,166,125,199,100,237,69,308"/>
-<area shape="rect" id="Node000003" href="$d2/de4/classanonymous__namespace_02ut__gut__filequeue_8cpp_03_1_1filequeue__fixture.html" title=" " alt="" coords="176,176,356,238"/>
-<area shape="poly" id="edge10_Node000000_Node000003" title=" " alt="" coords="78,308,112,277,152,247,178,236,174,240,155,252,115,281,83,311"/>
-<area shape="rect" id="Node000004" href="$db/dc0/classanonymous__namespace_02ut__gut__filequeue__notifier_8cpp_03_1_1notifier__fixture.html" title=" " alt="" coords="154,261,378,323"/>
-<area shape="poly" id="edge11_Node000000_Node000004" title=" " alt="" coords="119,320,155,313,151,317,122,324"/>
-<area shape="rect" id="Node000005" href="$dc/d36/classanonymous__namespace_02ut__gut__filequeue__tail_8cpp_03_1_1fq__tail__fixture.html" title=" " alt="" coords="166,347,366,408"/>
-<area shape="poly" id="edge12_Node000000_Node000005" title=" " alt="" coords="120,345,167,356,163,359,122,350"/>
-<area shape="rect" id="Node000006" href="$d2/db2/classanonymous__namespace_02ut__gut__intrusive__ptr_8cpp_03_1_1intrusive__ptr__fixture.html" title=" " alt="" coords="169,432,362,494"/>
-<area shape="poly" id="edge13_Node000000_Node000006" title=" " alt="" coords="80,357,115,389,155,418,177,431,172,432,152,422,112,393,81,363"/>
-<area shape="rect" id="Node000007" href="$dd/dea/classanonymous__namespace_02ut__gut__queue_8cpp_03_1_1queue__fixture.html" title=" " alt="" coords="176,517,356,579"/>
-<area shape="poly" id="edge14_Node000000_Node000007" title=" " alt="" coords="66,360,100,432,125,470,155,503,179,520,173,521,152,508,121,474,96,435,66,366"/>
-<area shape="rect" id="Node000008" href="$dc/df5/classanonymous__namespace_02ut__gut__stageitem_8cpp_03_1_1stageitem__fixture.html" title=" " alt="" coords="176,603,356,664"/>
-<area shape="poly" id="edge15_Node000000_Node000008" title=" " alt="" coords="60,362,72,412,88,472,116,535,134,563,156,589,178,607,173,607,152,593,130,566,111,537,83,474,66,413,60,367"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,14,81,42"/>
+<area shape="rect" id="Node000001" href="$df/df7/classwstux_1_1gut_1_1details_1_1flat__set.html" title="Cache&#45;friendly, deduplicated sorted set backed by a std::pmr::vector with amortized O(1) front erasur..." alt="" coords="129,5,318,50"/>
+<area shape="poly" id="edge5_Node000000_Node000001" title=" " alt="" coords="96,25,131,27,125,28,96,30"/>
 </map>

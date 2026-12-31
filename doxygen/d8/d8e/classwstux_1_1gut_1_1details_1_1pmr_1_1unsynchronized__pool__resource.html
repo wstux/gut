@@ -120,33 +120,33 @@ Collaboration diagram for wstux::gut::details::pmr::unsynchronized_pool_resource
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a4745e8dfb0b06ba168c054d3b59970a6" id="r_a4745e8dfb0b06ba168c054d3b59970a6"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="../../dc/d1d/namespacewstux_1_1gut_1_1details_1_1pmr.html#aeefca13984467a9f186c9414d81bb901">pool_storage_policy</a> P = Policy, std::enable_if_t&lt; P==<a class="el" href="../../dc/d1d/namespacewstux_1_1gut_1_1details_1_1pmr.html#aeefca13984467a9f186c9414d81bb901af1f713c9e000f5d3f280adbd124df4f5">pool_storage_policy::array</a>, int &gt; = 0&gt; </td></tr>
-<tr class="memitem:a4745e8dfb0b06ba168c054d3b59970a6 template"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4745e8dfb0b06ba168c054d3b59970a6">unsynchronized_pool_resource</a> ()</td></tr>
-<tr class="memdesc:a4745e8dfb0b06ba168c054d3b59970a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs the pool and initializes the intrusive free list of N slots.  <br /></td></tr>
+<tr class="memitem:a29c3c38f237524538e3211c200b3f768" id="r_a29c3c38f237524538e3211c200b3f768"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="../../dc/d1d/namespacewstux_1_1gut_1_1details_1_1pmr.html#aeefca13984467a9f186c9414d81bb901">pool_storage_policy</a> P = Policy, std::enable_if_t&lt; P==<a class="el" href="../../dc/d1d/namespacewstux_1_1gut_1_1details_1_1pmr.html#aeefca13984467a9f186c9414d81bb901af1f713c9e000f5d3f280adbd124df4f5">pool_storage_policy::array</a>, int &gt; = 0&gt; </td></tr>
+<tr class="memitem:a29c3c38f237524538e3211c200b3f768 template"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a29c3c38f237524538e3211c200b3f768">unsynchronized_pool_resource</a> () noexcept</td></tr>
+<tr class="memdesc:a29c3c38f237524538e3211c200b3f768"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs the pool and initializes the intrusive free list of N slots.  <br /></td></tr>
 <tr class="memitem:a6c2e8b2c89b9597e4c32a7e88757488c" id="r_a6c2e8b2c89b9597e4c32a7e88757488c"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="../../dc/d1d/namespacewstux_1_1gut_1_1details_1_1pmr.html#aeefca13984467a9f186c9414d81bb901">pool_storage_policy</a> P = Policy, std::enable_if_t&lt; P==<a class="el" href="../../dc/d1d/namespacewstux_1_1gut_1_1details_1_1pmr.html#aeefca13984467a9f186c9414d81bb901a6ba8844da718b4a65f60dbfd0d92d6ef">pool_storage_policy::vector</a>, int &gt; = 0&gt; </td></tr>
 <tr class="memitem:a6c2e8b2c89b9597e4c32a7e88757488c template"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6c2e8b2c89b9597e4c32a7e88757488c">unsynchronized_pool_resource</a> (std::pmr::memory_resource *p_upstream)</td></tr>
 <tr class="memdesc:a6c2e8b2c89b9597e4c32a7e88757488c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs the pool and initializes the intrusive free list of N slots.  <br /></td></tr>
-<tr class="memitem:a16a319e10f3bea1203ff3d4cb9f2d448" id="r_a16a319e10f3bea1203ff3d4cb9f2d448"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a16a319e10f3bea1203ff3d4cb9f2d448">~unsynchronized_pool_resource</a> () override</td></tr>
-<tr class="memdesc:a16a319e10f3bea1203ff3d4cb9f2d448"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys the memory resource.  <br /></td></tr>
+<tr class="memitem:abd4bc9e6351f90865cf812937522157d" id="r_abd4bc9e6351f90865cf812937522157d"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abd4bc9e6351f90865cf812937522157d">~unsynchronized_pool_resource</a> () noexcept override final</td></tr>
+<tr class="memdesc:abd4bc9e6351f90865cf812937522157d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys the memory resource.  <br /></td></tr>
 <tr class="memitem:a56634bad70c23550f453a07b21969dd8" id="r_a56634bad70c23550f453a07b21969dd8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a56634bad70c23550f453a07b21969dd8">unsynchronized_pool_resource</a> (const unsynchronized_pool_resource &amp;)=delete</td></tr>
-<tr class="memitem:ac0f84b5ae561b4ed990327676526de7d" id="r_ac0f84b5ae561b4ed990327676526de7d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a4745e8dfb0b06ba168c054d3b59970a6">unsynchronized_pool_resource</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac0f84b5ae561b4ed990327676526de7d">operator=</a> (const <a class="el" href="#a4745e8dfb0b06ba168c054d3b59970a6">unsynchronized_pool_resource</a> &amp;)=delete</td></tr>
+<tr class="memitem:ac0f84b5ae561b4ed990327676526de7d" id="r_ac0f84b5ae561b4ed990327676526de7d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a29c3c38f237524538e3211c200b3f768">unsynchronized_pool_resource</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac0f84b5ae561b4ed990327676526de7d">operator=</a> (const <a class="el" href="#a29c3c38f237524538e3211c200b3f768">unsynchronized_pool_resource</a> &amp;)=delete</td></tr>
 <tr class="memitem:a6e791e480953e014ff35486556077583" id="r_a6e791e480953e014ff35486556077583"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6e791e480953e014ff35486556077583">unsynchronized_pool_resource</a> (unsynchronized_pool_resource &amp;&amp;)=delete</td></tr>
-<tr class="memitem:a360847b314c5a0fd277a9e9d52bff7a5" id="r_a360847b314c5a0fd277a9e9d52bff7a5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a4745e8dfb0b06ba168c054d3b59970a6">unsynchronized_pool_resource</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a360847b314c5a0fd277a9e9d52bff7a5">operator=</a> (<a class="el" href="#a4745e8dfb0b06ba168c054d3b59970a6">unsynchronized_pool_resource</a> &amp;&amp;)=delete</td></tr>
+<tr class="memitem:a360847b314c5a0fd277a9e9d52bff7a5" id="r_a360847b314c5a0fd277a9e9d52bff7a5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a29c3c38f237524538e3211c200b3f768">unsynchronized_pool_resource</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a360847b314c5a0fd277a9e9d52bff7a5">operator=</a> (<a class="el" href="#a29c3c38f237524538e3211c200b3f768">unsynchronized_pool_resource</a> &amp;&amp;)=delete</td></tr>
 <tr class="memitem:a1c702707a12e7f2adbaeee0fe1a82a82" id="r_a1c702707a12e7f2adbaeee0fe1a82a82"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1c702707a12e7f2adbaeee0fe1a82a82">active_count</a> () const noexcept</td></tr>
 <tr class="memdesc:a1c702707a12e7f2adbaeee0fe1a82a82"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of currently allocated slots.  <br /></td></tr>
-<tr class="memitem:a6fc25f1051f7fd6a75f7a75062933dda" id="r_a6fc25f1051f7fd6a75f7a75062933dda"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6fc25f1051f7fd6a75f7a75062933dda">block_size</a> () const noexcept</td></tr>
-<tr class="memdesc:a6fc25f1051f7fd6a75f7a75062933dda"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the aligned size of a single slot in bytes.  <br /></td></tr>
-<tr class="memitem:a3d695fdad585aff684681641179e5d96" id="r_a3d695fdad585aff684681641179e5d96"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3d695fdad585aff684681641179e5d96">capacity</a> () const noexcept</td></tr>
-<tr class="memdesc:a3d695fdad585aff684681641179e5d96"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the maximum number of slots in the pool.  <br /></td></tr>
+<tr class="memitem:a309880a43c75a7833ad9eca015fd579e" id="r_a309880a43c75a7833ad9eca015fd579e"><td class="memItemLeft" align="right" valign="top">constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a309880a43c75a7833ad9eca015fd579e">block_size</a> () const noexcept</td></tr>
+<tr class="memdesc:a309880a43c75a7833ad9eca015fd579e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the aligned size of a single slot in bytes.  <br /></td></tr>
+<tr class="memitem:a1a3201dca5f1df4fd4b84e4390e85b4c" id="r_a1a3201dca5f1df4fd4b84e4390e85b4c"><td class="memItemLeft" align="right" valign="top">constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a3201dca5f1df4fd4b84e4390e85b4c">capacity</a> () const noexcept</td></tr>
+<tr class="memdesc:a1a3201dca5f1df4fd4b84e4390e85b4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the maximum number of slots in the pool.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
-<tr class="memitem:a27e6ebccbb00dea03fb90577eca653c6" id="r_a27e6ebccbb00dea03fb90577eca653c6"><td class="memItemLeft" align="right" valign="top">virtual void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a27e6ebccbb00dea03fb90577eca653c6">do_allocate</a> (size_t bytes, size_t alignment) override</td></tr>
-<tr class="memdesc:a27e6ebccbb00dea03fb90577eca653c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates a block of memory of a specified size and alignment.  <br /></td></tr>
-<tr class="memitem:ab6e79adc9e722db3f7fb287906e9b2ec" id="r_ab6e79adc9e722db3f7fb287906e9b2ec"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab6e79adc9e722db3f7fb287906e9b2ec">do_deallocate</a> (void *p, size_t bytes, size_t alignment) override</td></tr>
-<tr class="memdesc:ab6e79adc9e722db3f7fb287906e9b2ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a previously allocated slot back to the free list in O(1) time.  <br /></td></tr>
-<tr class="memitem:a7e2fd6774d0973e8a9249485f66f0a9b" id="r_a7e2fd6774d0973e8a9249485f66f0a9b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e2fd6774d0973e8a9249485f66f0a9b">do_is_equal</a> (const std::pmr::memory_resource &amp;other) const noexcept override</td></tr>
-<tr class="memdesc:a7e2fd6774d0973e8a9249485f66f0a9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compares two memory resources for equivalence.  <br /></td></tr>
+<tr class="memitem:a9dbc02e2e8f638f906178aa92eadee47" id="r_a9dbc02e2e8f638f906178aa92eadee47"><td class="memItemLeft" align="right" valign="top">virtual void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9dbc02e2e8f638f906178aa92eadee47">do_allocate</a> (size_t bytes, size_t alignment) override final</td></tr>
+<tr class="memdesc:a9dbc02e2e8f638f906178aa92eadee47"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates a block of memory of a specified size and alignment.  <br /></td></tr>
+<tr class="memitem:afa35ae305d380af8696eeb935798cd0d" id="r_afa35ae305d380af8696eeb935798cd0d"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afa35ae305d380af8696eeb935798cd0d">do_deallocate</a> (void *p, size_t bytes, size_t alignment) noexcept override final</td></tr>
+<tr class="memdesc:afa35ae305d380af8696eeb935798cd0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a previously allocated slot back to the free list in O(1) time.  <br /></td></tr>
+<tr class="memitem:a3c711c479dcf2b549a60542dafba02ff" id="r_a3c711c479dcf2b549a60542dafba02ff"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3c711c479dcf2b549a60542dafba02ff">do_is_equal</a> (const std::pmr::memory_resource &amp;other) const noexcept override final</td></tr>
+<tr class="memdesc:a3c711c479dcf2b549a60542dafba02ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compares two memory resources for equivalence.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-types" class="groupheader"><a id="pri-types" name="pri-types"></a>
 Private Types</h2></td></tr>
@@ -155,11 +155,7 @@ Private Types</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
 <tr class="memitem:a454add1cf7448fdac9cae7689782013a" id="r_a454add1cf7448fdac9cae7689782013a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a454add1cf7448fdac9cae7689782013a">contains</a> (const void *ptr) const noexcept</td></tr>
-<tr class="memitem:a0d2851f2187b7c578661c4241636ba4f" id="r_a0d2851f2187b7c578661c4241636ba4f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0d2851f2187b7c578661c4241636ba4f">init</a> ()</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pri-static-methods" class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
-Static Private Member Functions</h2></td></tr>
-<tr class="memitem:a2c5e5c97408d926bed08f7fe079fcb06" id="r_a2c5e5c97408d926bed08f7fe079fcb06"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="#a44b2b1c9efe133db536a66e4a0b5367b">storage_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2c5e5c97408d926bed08f7fe079fcb06">create_storage</a> (std::pmr::memory_resource *p_upstream)</td></tr>
+<tr class="memitem:a6c913233a15a822c712c9bdee4478daf" id="r_a6c913233a15a822c712c9bdee4478daf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6c913233a15a822c712c9bdee4478daf">init</a> () noexcept</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -188,21 +184,23 @@ class wstux::gut::details::pmr::unsynchronized_pool_resource&lt; T, N, Policy &g
 </dl>
 <dl class="section warning"><dt>Warning</dt><dd>Not thread-safe. External synchronization is required if accessed concurrently.</dd></dl>
 <p>Manages a contiguous buffer of N pre-aligned slots sized for type T, maintaining an intrusive free list for O(1) allocation and deallocation. Does not fall back to an upstream resource; throws std::bad_alloc if the pool is exhausted or if requested parameters exceed the slot constraints.</p>
-<p>Supports two storage strategies via <a class="el" href="../../dc/d1d/namespacewstux_1_1gut_1_1details_1_1pmr.html#aeefca13984467a9f186c9414d81bb901">pool_storage_policy</a>:</p><ul>
-<li><a class="el" href="../../dc/d1d/namespacewstux_1_1gut_1_1details_1_1pmr.html#aeefca13984467a9f186c9414d81bb901af1f713c9e000f5d3f280adbd124df4f5">pool_storage_policy::array</a>: embeds the storage buffer directly inside the object.</li>
-<li><a class="el" href="../../dc/d1d/namespacewstux_1_1gut_1_1details_1_1pmr.html#aeefca13984467a9f186c9414d81bb901a6ba8844da718b4a65f60dbfd0d92d6ef">pool_storage_policy::vector</a>: allocates the backing buffer once on the heap.</li>
+<p>Intrusive free-list layout: </p><div class="fragment"><div class="line">available_list --&gt; [ next* | ... ] --&gt; [ next* | ... ] --&gt; [ <span class="keyword">nullptr</span> | ... ]</div>
+<div class="line">                   slot 0              slot 1              slot N-1</div>
+</div><!-- fragment --><p>Supports two storage strategies via <a class="el" href="../../dc/d1d/namespacewstux_1_1gut_1_1details_1_1pmr.html#aeefca13984467a9f186c9414d81bb901" title="Backing buffer allocation strategy for unsynchronized_pool_resource.">pool_storage_policy</a>:</p><ul>
+<li><a class="el" href="../../dc/d1d/namespacewstux_1_1gut_1_1details_1_1pmr.html#aeefca13984467a9f186c9414d81bb901af1f713c9e000f5d3f280adbd124df4f5" title="Embeds the buffer inline inside the resource object (zero dynamic allocations).">pool_storage_policy::array</a>: embeds the storage buffer directly inside the object.</li>
+<li><a class="el" href="../../dc/d1d/namespacewstux_1_1gut_1_1details_1_1pmr.html#aeefca13984467a9f186c9414d81bb901a6ba8844da718b4a65f60dbfd0d92d6ef" title="Allocates the buffer once from an upstream std::pmr::memory_resource.">pool_storage_policy::vector</a>: allocates the backing buffer once on the heap.</li>
 </ul>
 <p>Memory allocation and deallocation strategy:</p><ul>
 <li>O(1) Allocation: pops a pre-aligned slot from an intrusive free list stored directly within unused blocks.</li>
 <li>Strict Bounds (No Upstream Fallback): unlike general-purpose pools, this resource does not forward requests to an upstream allocator. If all N slots are exhausted or the requested size/alignment exceeds slot bounds, an assertion triggers in debug builds and 'std::bad_alloc' is thrown in release builds.</li>
 <li>Safe Deallocation: validates that the returned pointer falls within the pool's aligned buffer on a valid slot boundary before pushing it back onto the free list.</li>
 </ul>
-<p>Storage policies ('<a class="el" href="../../dc/d1d/namespacewstux_1_1gut_1_1details_1_1pmr.html#aeefca13984467a9f186c9414d81bb901">pool_storage_policy</a>'):</p><ul>
-<li>'<a class="el" href="../../dc/d1d/namespacewstux_1_1gut_1_1details_1_1pmr.html#aeefca13984467a9f186c9414d81bb901af1f713c9e000f5d3f280adbd124df4f5">pool_storage_policy::array</a>': embeds the storage buffer directly inside the object (zero heap allocations, suitable for small capacities).</li>
-<li>'<a class="el" href="../../dc/d1d/namespacewstux_1_1gut_1_1details_1_1pmr.html#aeefca13984467a9f186c9414d81bb901a6ba8844da718b4a65f60dbfd0d92d6ef">pool_storage_policy::vector</a>': allocates the backing buffer once on the heap during construction (keeps the resource object footprint small for large types/capacities). </li>
+<p>Storage policies ('<a class="el" href="../../dc/d1d/namespacewstux_1_1gut_1_1details_1_1pmr.html#aeefca13984467a9f186c9414d81bb901" title="Backing buffer allocation strategy for unsynchronized_pool_resource.">pool_storage_policy</a>'):</p><ul>
+<li>'<a class="el" href="../../dc/d1d/namespacewstux_1_1gut_1_1details_1_1pmr.html#aeefca13984467a9f186c9414d81bb901af1f713c9e000f5d3f280adbd124df4f5" title="Embeds the buffer inline inside the resource object (zero dynamic allocations).">pool_storage_policy::array</a>': embeds the storage buffer directly inside the object (zero heap allocations, suitable for small capacities).</li>
+<li>'<a class="el" href="../../dc/d1d/namespacewstux_1_1gut_1_1details_1_1pmr.html#aeefca13984467a9f186c9414d81bb901a6ba8844da718b4a65f60dbfd0d92d6ef" title="Allocates the buffer once from an upstream std::pmr::memory_resource.">pool_storage_policy::vector</a>': allocates the backing buffer once on the heap during construction (keeps the resource object footprint small for large types/capacities). </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00079">79</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00088">88</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="a44b2b1c9efe133db536a66e4a0b5367b" name="a44b2b1c9efe133db536a66e4a0b5367b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a44b2b1c9efe133db536a66e4a0b5367b">&#9670;&#160;</a></span>storage_type</h2>
@@ -227,15 +225,15 @@ template&lt;typename T, std::size_t N, <a class="el" href="../../dc/d1d/namespac
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line"> std::conditional_t&lt;Policy == <a class="code hl_enumvalue" href="../../dc/d1d/namespacewstux_1_1gut_1_1details_1_1pmr.html#aeefca13984467a9f186c9414d81bb901a6ba8844da718b4a65f60dbfd0d92d6ef">pool_storage_policy::vector</a>,</div>
 <div class="line">        std::pmr::vector&lt;std::byte&gt;, std::array&lt;std::byte, k_required_bytes&gt;&gt;</div>
-<div class="ttc" id="anamespacewstux_1_1gut_1_1details_1_1pmr_html_aeefca13984467a9f186c9414d81bb901a6ba8844da718b4a65f60dbfd0d92d6ef"><div class="ttname"><a href="../../dc/d1d/namespacewstux_1_1gut_1_1details_1_1pmr.html#aeefca13984467a9f186c9414d81bb901a6ba8844da718b4a65f60dbfd0d92d6ef">wstux::gut::details::pmr::pool_storage_policy::vector</a></div><div class="ttdeci">@ vector</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00042">memory.h:42</a></div></div>
+<div class="ttc" id="anamespacewstux_1_1gut_1_1details_1_1pmr_html_aeefca13984467a9f186c9414d81bb901a6ba8844da718b4a65f60dbfd0d92d6ef"><div class="ttname"><a href="../../dc/d1d/namespacewstux_1_1gut_1_1details_1_1pmr.html#aeefca13984467a9f186c9414d81bb901a6ba8844da718b4a65f60dbfd0d92d6ef">wstux::gut::details::pmr::pool_storage_policy::vector</a></div><div class="ttdeci">@ vector</div><div class="ttdoc">Allocates the buffer once from an upstream std::pmr::memory_resource.</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00045">memory.h:45</a></div></div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00089">89</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00098">98</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
 
 </div>
 </div>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a4745e8dfb0b06ba168c054d3b59970a6" name="a4745e8dfb0b06ba168c054d3b59970a6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4745e8dfb0b06ba168c054d3b59970a6">&#9670;&#160;</a></span>unsynchronized_pool_resource() <span class="overload">[1/4]</span></h2>
+<a id="a29c3c38f237524538e3211c200b3f768" name="a29c3c38f237524538e3211c200b3f768"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a29c3c38f237524538e3211c200b3f768">&#9670;&#160;</a></span>unsynchronized_pool_resource() <span class="overload">[1/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -256,18 +254,16 @@ template&lt;<a class="el" href="../../dc/d1d/namespacewstux_1_1gut_1_1details_1_
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
 <p>Constructs the pool and initializes the intrusive free list of N slots. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00095">95</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   96</span>    {</div>
-<div class="line"><span class="lineno">   97</span>        <a class="code hl_function" href="#a0d2851f2187b7c578661c4241636ba4f">init</a>();</div>
-<div class="line"><span class="lineno">   98</span>    }</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource_html_a0d2851f2187b7c578661c4241636ba4f"><div class="ttname"><a href="#a0d2851f2187b7c578661c4241636ba4f">wstux::gut::details::pmr::unsynchronized_pool_resource::init</a></div><div class="ttdeci">void init()</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00190">memory.h:190</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00104">104</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  104</span>{ <a class="code hl_function" href="#a6c913233a15a822c712c9bdee4478daf">init</a>(); }</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource_html_a6c913233a15a822c712c9bdee4478daf"><div class="ttname"><a href="#a6c913233a15a822c712c9bdee4478daf">wstux::gut::details::pmr::unsynchronized_pool_resource::init</a></div><div class="ttdeci">void init() noexcept</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00196">memory.h:196</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -306,20 +302,20 @@ template&lt;<a class="el" href="../../dc/d1d/namespacewstux_1_1gut_1_1details_1_
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00103">103</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  104</span>        : <a class="code hl_variable" href="#a5d9ce412b86916cc94677d6c086b777e">m_pool</a>(<a class="code hl_variable" href="#ac8ebf56311e1df3cef7cdd944d19264d">k_required_bytes</a>, <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">p_upstream</a>)</div>
-<div class="line"><span class="lineno">  105</span>    {</div>
-<div class="line"><span class="lineno">  106</span>        <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">assert</a>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">p_upstream</a> != <span class="keyword">nullptr</span>);</div>
-<div class="line"><span class="lineno">  107</span>        <a class="code hl_function" href="#a0d2851f2187b7c578661c4241636ba4f">init</a>();</div>
-<div class="line"><span class="lineno">  108</span>    }</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource_html"><div class="ttname"><a href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">wstux::gut::details::pmr::unsynchronized_pool_resource</a></div><div class="ttdoc">A fixed-capacity, non-thread-safe polymorphic memory resource.</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00079">memory.h:80</a></div></div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource_html_a5d9ce412b86916cc94677d6c086b777e"><div class="ttname"><a href="#a5d9ce412b86916cc94677d6c086b777e">wstux::gut::details::pmr::unsynchronized_pool_resource::m_pool</a></div><div class="ttdeci">storage_type m_pool</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00223">memory.h:223</a></div></div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource_html_ac8ebf56311e1df3cef7cdd944d19264d"><div class="ttname"><a href="#ac8ebf56311e1df3cef7cdd944d19264d">wstux::gut::details::pmr::unsynchronized_pool_resource::k_required_bytes</a></div><div class="ttdeci">static constexpr std::size_t k_required_bytes</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00087">memory.h:87</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00109">109</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  110</span>        : <a class="code hl_variable" href="#a5d9ce412b86916cc94677d6c086b777e">m_pool</a>(<a class="code hl_variable" href="#ac8ebf56311e1df3cef7cdd944d19264d">k_required_bytes</a>, <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">p_upstream</a>)</div>
+<div class="line"><span class="lineno">  111</span>    {</div>
+<div class="line"><span class="lineno">  112</span>        <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">assert</a>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">p_upstream</a> != <span class="keyword">nullptr</span>);</div>
+<div class="line"><span class="lineno">  113</span>        <a class="code hl_function" href="#a6c913233a15a822c712c9bdee4478daf">init</a>();</div>
+<div class="line"><span class="lineno">  114</span>    }</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource_html"><div class="ttname"><a href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">wstux::gut::details::pmr::unsynchronized_pool_resource</a></div><div class="ttdoc">A fixed-capacity, non-thread-safe polymorphic memory resource.</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00088">memory.h:89</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource_html_a5d9ce412b86916cc94677d6c086b777e"><div class="ttname"><a href="#a5d9ce412b86916cc94677d6c086b777e">wstux::gut::details::pmr::unsynchronized_pool_resource::m_pool</a></div><div class="ttdeci">storage_type m_pool</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00219">memory.h:219</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource_html_ac8ebf56311e1df3cef7cdd944d19264d"><div class="ttname"><a href="#ac8ebf56311e1df3cef7cdd944d19264d">wstux::gut::details::pmr::unsynchronized_pool_resource::k_required_bytes</a></div><div class="ttdeci">static constexpr std::size_t k_required_bytes</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00096">memory.h:96</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a16a319e10f3bea1203ff3d4cb9f2d448" name="a16a319e10f3bea1203ff3d4cb9f2d448"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a16a319e10f3bea1203ff3d4cb9f2d448">&#9670;&#160;</a></span>~unsynchronized_pool_resource()</h2>
+<a id="abd4bc9e6351f90865cf812937522157d" name="abd4bc9e6351f90865cf812937522157d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd4bc9e6351f90865cf812937522157d">&#9670;&#160;</a></span>~unsynchronized_pool_resource()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -330,7 +326,7 @@ template&lt;typename T, std::size_t N, <a class="el" href="../../dc/d1d/namespac
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">wstux::gut::details::pmr::unsynchronized_pool_resource</a>&lt; T, N, Policy &gt;::~<a class="el" href="#a4745e8dfb0b06ba168c054d3b59970a6">unsynchronized_pool_resource</a> </td>
+          <td class="memname">virtual <a class="el" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">wstux::gut::details::pmr::unsynchronized_pool_resource</a>&lt; T, N, Policy &gt;::~<a class="el" href="#a29c3c38f237524538e3211c200b3f768">unsynchronized_pool_resource</a> </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -338,7 +334,7 @@ template&lt;typename T, std::size_t N, <a class="el" href="../../dc/d1d/namespac
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel final">final</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -346,11 +342,11 @@ template&lt;typename T, std::size_t N, <a class="el" href="../../dc/d1d/namespac
 <p>Destroys the memory resource. </p>
 <dl class="section warning"><dt>Warning</dt><dd>All objects allocated from this resource must be destroyed before the resource destructor runs. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00112">112</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  113</span>    {</div>
-<div class="line"><span class="lineno">  114</span>        <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">assert</a>(<a class="code hl_variable" href="#ad995e0aec38a504e257228c604abff65">m_active_count</a> == 0 &amp;&amp; <span class="stringliteral">&quot;unsynchronized_pool_resource destroyed while blocks are still allocated&quot;</span>);</div>
-<div class="line"><span class="lineno">  115</span>    }</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource_html_ad995e0aec38a504e257228c604abff65"><div class="ttname"><a href="#ad995e0aec38a504e257228c604abff65">wstux::gut::details::pmr::unsynchronized_pool_resource::m_active_count</a></div><div class="ttdeci">std::size_t m_active_count</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00226">memory.h:226</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00118">118</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  119</span>    {</div>
+<div class="line"><span class="lineno">  120</span>        <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">assert</a>(<a class="code hl_variable" href="#ad995e0aec38a504e257228c604abff65">m_active_count</a> == 0 &amp;&amp; <span class="stringliteral">&quot;unsynchronized_pool_resource destroyed while blocks are still allocated&quot;</span>);</div>
+<div class="line"><span class="lineno">  121</span>    }</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource_html_ad995e0aec38a504e257228c604abff65"><div class="ttname"><a href="#ad995e0aec38a504e257228c604abff65">wstux::gut::details::pmr::unsynchronized_pool_resource::m_active_count</a></div><div class="ttdeci">std::size_t m_active_count</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00222">memory.h:222</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -436,13 +432,13 @@ template&lt;typename T, std::size_t N, <a class="el" href="../../dc/d1d/namespac
 
 <p>Returns the number of currently allocated slots. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00123">123</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  123</span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="#ad995e0aec38a504e257228c604abff65">m_active_count</a>; }</div>
+<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00129">129</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  129</span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="#ad995e0aec38a504e257228c604abff65">m_active_count</a>; }</div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a6fc25f1051f7fd6a75f7a75062933dda" name="a6fc25f1051f7fd6a75f7a75062933dda"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6fc25f1051f7fd6a75f7a75062933dda">&#9670;&#160;</a></span>block_size()</h2>
+<a id="a309880a43c75a7833ad9eca015fd579e" name="a309880a43c75a7833ad9eca015fd579e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a309880a43c75a7833ad9eca015fd579e">&#9670;&#160;</a></span>block_size()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -461,21 +457,21 @@ template&lt;typename T, std::size_t N, <a class="el" href="../../dc/d1d/namespac
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
 <p>Returns the aligned size of a single slot in bytes. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00126">126</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  126</span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="#a6ba6a01d2b3df8e4ac561a00a20be367">k_block_size</a>; }</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource_html_a6ba6a01d2b3df8e4ac561a00a20be367"><div class="ttname"><a href="#a6ba6a01d2b3df8e4ac561a00a20be367">wstux::gut::details::pmr::unsynchronized_pool_resource::k_block_size</a></div><div class="ttdeci">static constexpr std::size_t k_block_size</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00085">memory.h:85</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00132">132</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  132</span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="#a6ba6a01d2b3df8e4ac561a00a20be367">k_block_size</a>; }</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource_html_a6ba6a01d2b3df8e4ac561a00a20be367"><div class="ttname"><a href="#a6ba6a01d2b3df8e4ac561a00a20be367">wstux::gut::details::pmr::unsynchronized_pool_resource::k_block_size</a></div><div class="ttdeci">static constexpr std::size_t k_block_size</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00094">memory.h:94</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a3d695fdad585aff684681641179e5d96" name="a3d695fdad585aff684681641179e5d96"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3d695fdad585aff684681641179e5d96">&#9670;&#160;</a></span>capacity()</h2>
+<a id="a1a3201dca5f1df4fd4b84e4390e85b4c" name="a1a3201dca5f1df4fd4b84e4390e85b4c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a3201dca5f1df4fd4b84e4390e85b4c">&#9670;&#160;</a></span>capacity()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -494,15 +490,15 @@ template&lt;typename T, std::size_t N, <a class="el" href="../../dc/d1d/namespac
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
 <p>Returns the maximum number of slots in the pool. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00129">129</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  129</span>{ <span class="keywordflow">return</span> <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">N</a>; }</div>
+<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00135">135</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  135</span>{ <span class="keywordflow">return</span> <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">N</a>; }</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -531,58 +527,20 @@ template&lt;typename T, std::size_t N, <a class="el" href="../../dc/d1d/namespac
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00182">182</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  183</span>    {</div>
-<div class="line"><span class="lineno">  184</span>        <span class="keyword">const</span> <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::uintptr_t</a> <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">addr</a> = <span class="keyword">reinterpret_cast&lt;</span><a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::uintptr_t</a><span class="keyword">&gt;</span>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">ptr</a>);</div>
-<div class="line"><span class="lineno">  185</span>        <span class="keyword">const</span> <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::uintptr_t</a> <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">begin</a> = <span class="keyword">reinterpret_cast&lt;</span><a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::uintptr_t</a><span class="keyword">&gt;</span>(<a class="code hl_variable" href="#a7d7efd8d982b2bc86253812299f9a940">m_buffer</a>);</div>
-<div class="line"><span class="lineno">  186</span>        <span class="keyword">const</span> <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::uintptr_t</a> <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">end</a> = <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">begin</a> + <a class="code hl_variable" href="#a71b75db1d3fcf5162fc9e40ea0d1b98b">k_payload_bytes</a>;</div>
-<div class="line"><span class="lineno">  187</span>        <span class="keywordflow">return</span> <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">addr</a> &gt;= <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">begin</a> &amp;&amp; <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">addr</a> &lt; <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">end</a>;</div>
-<div class="line"><span class="lineno">  188</span>    }</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource_html_a71b75db1d3fcf5162fc9e40ea0d1b98b"><div class="ttname"><a href="#a71b75db1d3fcf5162fc9e40ea0d1b98b">wstux::gut::details::pmr::unsynchronized_pool_resource::k_payload_bytes</a></div><div class="ttdeci">static constexpr std::size_t k_payload_bytes</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00086">memory.h:86</a></div></div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource_html_a7d7efd8d982b2bc86253812299f9a940"><div class="ttname"><a href="#a7d7efd8d982b2bc86253812299f9a940">wstux::gut::details::pmr::unsynchronized_pool_resource::m_buffer</a></div><div class="ttdeci">std::byte * m_buffer</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00224">memory.h:224</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00188">188</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  189</span>    {</div>
+<div class="line"><span class="lineno">  190</span>        <span class="keyword">const</span> <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::uintptr_t</a> <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">addr</a> = <span class="keyword">reinterpret_cast&lt;</span><a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::uintptr_t</a><span class="keyword">&gt;</span>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">ptr</a>);</div>
+<div class="line"><span class="lineno">  191</span>        <span class="keyword">const</span> <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::uintptr_t</a> <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">begin</a> = <span class="keyword">reinterpret_cast&lt;</span><a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::uintptr_t</a><span class="keyword">&gt;</span>(<a class="code hl_variable" href="#a7d7efd8d982b2bc86253812299f9a940">m_buffer</a>);</div>
+<div class="line"><span class="lineno">  192</span>        <span class="keyword">const</span> <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::uintptr_t</a> <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">end</a> = <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">begin</a> + <a class="code hl_variable" href="#a71b75db1d3fcf5162fc9e40ea0d1b98b">k_payload_bytes</a>;</div>
+<div class="line"><span class="lineno">  193</span>        <span class="keywordflow">return</span> <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">addr</a> &gt;= <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">begin</a> &amp;&amp; <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">addr</a> &lt; <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">end</a>;</div>
+<div class="line"><span class="lineno">  194</span>    }</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource_html_a71b75db1d3fcf5162fc9e40ea0d1b98b"><div class="ttname"><a href="#a71b75db1d3fcf5162fc9e40ea0d1b98b">wstux::gut::details::pmr::unsynchronized_pool_resource::k_payload_bytes</a></div><div class="ttdeci">static constexpr std::size_t k_payload_bytes</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00095">memory.h:95</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource_html_a7d7efd8d982b2bc86253812299f9a940"><div class="ttname"><a href="#a7d7efd8d982b2bc86253812299f9a940">wstux::gut::details::pmr::unsynchronized_pool_resource::m_buffer</a></div><div class="ttdeci">std::byte * m_buffer</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00220">memory.h:220</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a2c5e5c97408d926bed08f7fe079fcb06" name="a2c5e5c97408d926bed08f7fe079fcb06"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2c5e5c97408d926bed08f7fe079fcb06">&#9670;&#160;</a></span>create_storage()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T, std::size_t N, <a class="el" href="../../dc/d1d/namespacewstux_1_1gut_1_1details_1_1pmr.html#aeefca13984467a9f186c9414d81bb901">pool_storage_policy</a> Policy&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="#a44b2b1c9efe133db536a66e4a0b5367b">storage_type</a> <a class="el" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">wstux::gut::details::pmr::unsynchronized_pool_resource</a>&lt; T, N, Policy &gt;::create_storage </td>
-          <td>(</td>
-          <td class="paramtype">std::pmr::memory_resource *</td>          <td class="paramname"><span class="paramname"><em>p_upstream</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00212">212</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  213</span>    {</div>
-<div class="line"><span class="lineno">  214</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">Policy</a> == <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">pool_storage_policy::vector</a>) {</div>
-<div class="line"><span class="lineno">  215</span>            <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">assert</a>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">p_upstream</a> != <span class="keyword">nullptr</span> &amp;&amp; <span class="stringliteral">&quot;Upstream memory_resource must not be null&quot;</span>);</div>
-<div class="line"><span class="lineno">  216</span>            <span class="keywordflow">return</span> <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::pmr::vector&lt;std::byte&gt;</a>(<a class="code hl_variable" href="#ac8ebf56311e1df3cef7cdd944d19264d">k_required_bytes</a>, <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">p_upstream</a>);</div>
-<div class="line"><span class="lineno">  217</span>        } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  218</span>            <span class="keywordflow">return</span> <a class="code hl_typedef" href="#a44b2b1c9efe133db536a66e4a0b5367b">storage_type</a>{};</div>
-<div class="line"><span class="lineno">  219</span>        }</div>
-<div class="line"><span class="lineno">  220</span>    }</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource_html_a44b2b1c9efe133db536a66e4a0b5367b"><div class="ttname"><a href="#a44b2b1c9efe133db536a66e4a0b5367b">wstux::gut::details::pmr::unsynchronized_pool_resource::storage_type</a></div><div class="ttdeci">std::conditional_t&lt; Policy==pool_storage_policy::vector, std::pmr::vector&lt; std::byte &gt;, std::array&lt; std::byte, k_required_bytes &gt; &gt; storage_type</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00089">memory.h:89</a></div></div>
-</div><!-- fragment -->
-</div>
-</div>
-<a id="a27e6ebccbb00dea03fb90577eca653c6" name="a27e6ebccbb00dea03fb90577eca653c6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a27e6ebccbb00dea03fb90577eca653c6">&#9670;&#160;</a></span>do_allocate()</h2>
+<a id="a9dbc02e2e8f638f906178aa92eadee47" name="a9dbc02e2e8f638f906178aa92eadee47"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9dbc02e2e8f638f906178aa92eadee47">&#9670;&#160;</a></span>do_allocate()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -605,7 +563,7 @@ template&lt;typename T, std::size_t N, <a class="el" href="../../dc/d1d/namespac
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel protected">protected</span><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel final">final</span><span class="mlabel override">override</span><span class="mlabel protected">protected</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -626,28 +584,28 @@ template&lt;typename T, std::size_t N, <a class="el" href="../../dc/d1d/namespac
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00137">137</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  138</span>    {</div>
-<div class="line"><span class="lineno">  139</span>        <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">assert</a>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">bytes</a> == <span class="keyword">sizeof</span>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">T</a>));</div>
-<div class="line"><span class="lineno">  140</span>        <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">assert</a>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">bytes</a> &lt;= <a class="code hl_variable" href="#a6ba6a01d2b3df8e4ac561a00a20be367">k_block_size</a> &amp;&amp; <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">alignment</a> &lt;= <a class="code hl_variable" href="#add6304667724f667fbb2ba13547c52bd">k_alignment</a> &amp;&amp; <span class="stringliteral">&quot;Requested allocation exceeds pool block parameters&quot;</span>);</div>
-<div class="line"><span class="lineno">  141</span>        <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">assert</a>(<a class="code hl_variable" href="#a610fb907e1d1b0402ec9acb3004f8aba">m_available_list</a> != <span class="keyword">nullptr</span> &amp;&amp; <span class="stringliteral">&quot;unsynchronized_pool_resource exhausted&quot;</span>);</div>
-<div class="line"><span class="lineno">  142</span> </div>
-<div class="line"><span class="lineno">  143</span>        <span class="keywordflow">if</span> (<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">bytes</a> &gt; <a class="code hl_variable" href="#a6ba6a01d2b3df8e4ac561a00a20be367">k_block_size</a> || <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">alignment</a> &gt; <a class="code hl_variable" href="#add6304667724f667fbb2ba13547c52bd">k_alignment</a> || ! <a class="code hl_variable" href="#a610fb907e1d1b0402ec9acb3004f8aba">m_available_list</a>) {</div>
-<div class="line"><span class="lineno">  144</span>            <span class="keywordflow">throw</span> <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::bad_alloc</a>();</div>
-<div class="line"><span class="lineno">  145</span>        }</div>
-<div class="line"><span class="lineno">  146</span> </div>
-<div class="line"><span class="lineno">  147</span>        <span class="keywordtype">void</span>* <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">block</a> = <a class="code hl_variable" href="#a610fb907e1d1b0402ec9acb3004f8aba">m_available_list</a>;</div>
-<div class="line"><span class="lineno">  148</span>        <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::memcpy</a>(&amp;<a class="code hl_variable" href="#a610fb907e1d1b0402ec9acb3004f8aba">m_available_list</a>, <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">block</a>, <span class="keyword">sizeof</span>(<span class="keywordtype">void</span>*));</div>
-<div class="line"><span class="lineno">  149</span>        ++<a class="code hl_variable" href="#ad995e0aec38a504e257228c604abff65">m_active_count</a>;</div>
-<div class="line"><span class="lineno">  150</span>        <span class="keywordflow">return</span> <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">block</a>;</div>
-<div class="line"><span class="lineno">  151</span>    }</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource_html_a610fb907e1d1b0402ec9acb3004f8aba"><div class="ttname"><a href="#a610fb907e1d1b0402ec9acb3004f8aba">wstux::gut::details::pmr::unsynchronized_pool_resource::m_available_list</a></div><div class="ttdeci">void * m_available_list</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00225">memory.h:225</a></div></div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource_html_add6304667724f667fbb2ba13547c52bd"><div class="ttname"><a href="#add6304667724f667fbb2ba13547c52bd">wstux::gut::details::pmr::unsynchronized_pool_resource::k_alignment</a></div><div class="ttdeci">static constexpr std::size_t k_alignment</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00084">memory.h:84</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00143">143</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  144</span>    {</div>
+<div class="line"><span class="lineno">  145</span>        <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">assert</a>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">bytes</a> == <span class="keyword">sizeof</span>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">T</a>));</div>
+<div class="line"><span class="lineno">  146</span>        <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">assert</a>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">bytes</a> &lt;= <a class="code hl_variable" href="#a6ba6a01d2b3df8e4ac561a00a20be367">k_block_size</a> &amp;&amp; <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">alignment</a> &lt;= <a class="code hl_variable" href="#add6304667724f667fbb2ba13547c52bd">k_alignment</a> &amp;&amp; <span class="stringliteral">&quot;Requested allocation exceeds pool block parameters&quot;</span>);</div>
+<div class="line"><span class="lineno">  147</span>        <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">assert</a>(<a class="code hl_variable" href="#a610fb907e1d1b0402ec9acb3004f8aba">m_available_list</a> != <span class="keyword">nullptr</span> &amp;&amp; <span class="stringliteral">&quot;unsynchronized_pool_resource exhausted&quot;</span>);</div>
+<div class="line"><span class="lineno">  148</span> </div>
+<div class="line"><span class="lineno">  149</span>        <span class="keywordflow">if</span> (<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">bytes</a> &gt; <a class="code hl_variable" href="#a6ba6a01d2b3df8e4ac561a00a20be367">k_block_size</a> || <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">alignment</a> &gt; <a class="code hl_variable" href="#add6304667724f667fbb2ba13547c52bd">k_alignment</a> || ! <a class="code hl_variable" href="#a610fb907e1d1b0402ec9acb3004f8aba">m_available_list</a>) {</div>
+<div class="line"><span class="lineno">  150</span>            <span class="keywordflow">throw</span> <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::bad_alloc</a>();</div>
+<div class="line"><span class="lineno">  151</span>        }</div>
+<div class="line"><span class="lineno">  152</span> </div>
+<div class="line"><span class="lineno">  153</span>        <span class="keywordtype">void</span>* <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">block</a> = <a class="code hl_variable" href="#a610fb907e1d1b0402ec9acb3004f8aba">m_available_list</a>;</div>
+<div class="line"><span class="lineno">  154</span>        <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::memcpy</a>(&amp;<a class="code hl_variable" href="#a610fb907e1d1b0402ec9acb3004f8aba">m_available_list</a>, <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">block</a>, <span class="keyword">sizeof</span>(<a class="code hl_variable" href="#a610fb907e1d1b0402ec9acb3004f8aba">m_available_list</a>));</div>
+<div class="line"><span class="lineno">  155</span>        ++<a class="code hl_variable" href="#ad995e0aec38a504e257228c604abff65">m_active_count</a>;</div>
+<div class="line"><span class="lineno">  156</span>        <span class="keywordflow">return</span> <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">block</a>;</div>
+<div class="line"><span class="lineno">  157</span>    }</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource_html_a610fb907e1d1b0402ec9acb3004f8aba"><div class="ttname"><a href="#a610fb907e1d1b0402ec9acb3004f8aba">wstux::gut::details::pmr::unsynchronized_pool_resource::m_available_list</a></div><div class="ttdeci">void * m_available_list</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00221">memory.h:221</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource_html_add6304667724f667fbb2ba13547c52bd"><div class="ttname"><a href="#add6304667724f667fbb2ba13547c52bd">wstux::gut::details::pmr::unsynchronized_pool_resource::k_alignment</a></div><div class="ttdeci">static constexpr std::size_t k_alignment</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00093">memory.h:93</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="ab6e79adc9e722db3f7fb287906e9b2ec" name="ab6e79adc9e722db3f7fb287906e9b2ec"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab6e79adc9e722db3f7fb287906e9b2ec">&#9670;&#160;</a></span>do_deallocate()</h2>
+<a id="afa35ae305d380af8696eeb935798cd0d" name="afa35ae305d380af8696eeb935798cd0d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa35ae305d380af8696eeb935798cd0d">&#9670;&#160;</a></span>do_deallocate()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -675,7 +633,7 @@ template&lt;typename T, std::size_t N, <a class="el" href="../../dc/d1d/namespac
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel protected">protected</span><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel final">final</span><span class="mlabel override">override</span><span class="mlabel protected">protected</span><span class="mlabel virtual">virtual</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -690,27 +648,27 @@ template&lt;typename T, std::size_t N, <a class="el" href="../../dc/d1d/namespac
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00157">157</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  158</span>    {</div>
-<div class="line"><span class="lineno">  159</span>        <span class="keywordflow">if</span> (! <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">p</a>) {</div>
-<div class="line"><span class="lineno">  160</span>            <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">  161</span>        }</div>
-<div class="line"><span class="lineno">  162</span>        <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">assert</a>(<a class="code hl_function" href="#a454add1cf7448fdac9cae7689782013a">contains</a>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">p</a>) &amp;&amp; <span class="stringliteral">&quot;Pointer does not belong to this unsynchronized_pool_resource&quot;</span>);</div>
-<div class="line"><span class="lineno">  163</span>        <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">assert</a>((<span class="keyword">reinterpret_cast&lt;</span><a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::uintptr_t</a><span class="keyword">&gt;</span>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">p</a>) - <span class="keyword">reinterpret_cast&lt;</span><a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::uintptr_t</a><span class="keyword">&gt;</span>(<a class="code hl_variable" href="#a7d7efd8d982b2bc86253812299f9a940">m_buffer</a>)) % <a class="code hl_variable" href="#a6ba6a01d2b3df8e4ac561a00a20be367">k_block_size</a> == 0</div>
-<div class="line"><span class="lineno">  164</span>               &amp;&amp; <span class="stringliteral">&quot;Pointer is not aligned to a block boundary&quot;</span>);</div>
-<div class="line"><span class="lineno">  165</span>        <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">assert</a>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">bytes</a> == <span class="keyword">sizeof</span>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">T</a>));</div>
-<div class="line"><span class="lineno">  166</span>        <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">assert</a>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">alignment</a> &lt;= <a class="code hl_variable" href="#add6304667724f667fbb2ba13547c52bd">k_alignment</a>);</div>
-<div class="line"><span class="lineno">  167</span> </div>
-<div class="line"><span class="lineno">  168</span>        <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::memcpy</a>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">p</a>, &amp;<a class="code hl_variable" href="#a610fb907e1d1b0402ec9acb3004f8aba">m_available_list</a>, <span class="keyword">sizeof</span>(<span class="keywordtype">void</span>*));</div>
-<div class="line"><span class="lineno">  169</span>        <a class="code hl_variable" href="#a610fb907e1d1b0402ec9acb3004f8aba">m_available_list</a> = <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">p</a>;</div>
-<div class="line"><span class="lineno">  170</span>        --<a class="code hl_variable" href="#ad995e0aec38a504e257228c604abff65">m_active_count</a>;</div>
-<div class="line"><span class="lineno">  171</span>    }</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource_html_a454add1cf7448fdac9cae7689782013a"><div class="ttname"><a href="#a454add1cf7448fdac9cae7689782013a">wstux::gut::details::pmr::unsynchronized_pool_resource::contains</a></div><div class="ttdeci">bool contains(const void *ptr) const noexcept</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00182">memory.h:182</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00163">163</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  164</span>    {</div>
+<div class="line"><span class="lineno">  165</span>        <span class="keywordflow">if</span> (! <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">p</a>) {</div>
+<div class="line"><span class="lineno">  166</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">  167</span>        }</div>
+<div class="line"><span class="lineno">  168</span>        <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">assert</a>(<a class="code hl_function" href="#a454add1cf7448fdac9cae7689782013a">contains</a>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">p</a>) &amp;&amp; <span class="stringliteral">&quot;Pointer does not belong to this unsynchronized_pool_resource&quot;</span>);</div>
+<div class="line"><span class="lineno">  169</span>        <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">assert</a>((<span class="keyword">reinterpret_cast&lt;</span><a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::uintptr_t</a><span class="keyword">&gt;</span>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">p</a>) - <span class="keyword">reinterpret_cast&lt;</span><a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::uintptr_t</a><span class="keyword">&gt;</span>(<a class="code hl_variable" href="#a7d7efd8d982b2bc86253812299f9a940">m_buffer</a>)) % <a class="code hl_variable" href="#a6ba6a01d2b3df8e4ac561a00a20be367">k_block_size</a> == 0</div>
+<div class="line"><span class="lineno">  170</span>               &amp;&amp; <span class="stringliteral">&quot;Pointer is not aligned to a block boundary&quot;</span>);</div>
+<div class="line"><span class="lineno">  171</span>        <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">assert</a>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">bytes</a> == <span class="keyword">sizeof</span>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">T</a>));</div>
+<div class="line"><span class="lineno">  172</span>        <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">assert</a>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">alignment</a> &lt;= <a class="code hl_variable" href="#add6304667724f667fbb2ba13547c52bd">k_alignment</a>);</div>
+<div class="line"><span class="lineno">  173</span> </div>
+<div class="line"><span class="lineno">  174</span>        <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::memcpy</a>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">p</a>, &amp;<a class="code hl_variable" href="#a610fb907e1d1b0402ec9acb3004f8aba">m_available_list</a>, <span class="keyword">sizeof</span>(<a class="code hl_variable" href="#a610fb907e1d1b0402ec9acb3004f8aba">m_available_list</a>));</div>
+<div class="line"><span class="lineno">  175</span>        <a class="code hl_variable" href="#a610fb907e1d1b0402ec9acb3004f8aba">m_available_list</a> = <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">p</a>;</div>
+<div class="line"><span class="lineno">  176</span>        --<a class="code hl_variable" href="#ad995e0aec38a504e257228c604abff65">m_active_count</a>;</div>
+<div class="line"><span class="lineno">  177</span>    }</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource_html_a454add1cf7448fdac9cae7689782013a"><div class="ttname"><a href="#a454add1cf7448fdac9cae7689782013a">wstux::gut::details::pmr::unsynchronized_pool_resource::contains</a></div><div class="ttdeci">bool contains(const void *ptr) const noexcept</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d18/memory_8h_source.html#l00188">memory.h:188</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a7e2fd6774d0973e8a9249485f66f0a9b" name="a7e2fd6774d0973e8a9249485f66f0a9b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7e2fd6774d0973e8a9249485f66f0a9b">&#9670;&#160;</a></span>do_is_equal()</h2>
+<a id="a3c711c479dcf2b549a60542dafba02ff" name="a3c711c479dcf2b549a60542dafba02ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c711c479dcf2b549a60542dafba02ff">&#9670;&#160;</a></span>do_is_equal()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -729,7 +687,7 @@ template&lt;typename T, std::size_t N, <a class="el" href="../../dc/d1d/namespac
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel protected">protected</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel final">final</span><span class="mlabel override">override</span><span class="mlabel protected">protected</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -744,13 +702,13 @@ template&lt;typename T, std::size_t N, <a class="el" href="../../dc/d1d/namespac
 <dl class="section return"><dt>Returns</dt><dd>true if this == other; otherwise, false.</dd></dl>
 <p>Two 'pool_memory_resource' instances are considered equal only if they are the same object (identity comparison), since each pool owns its own isolated memory buffer. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00179">179</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  179</span>{ <span class="keywordflow">return</span> <span class="keyword">this</span> == &amp;<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">other</a>; }</div>
+<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00185">185</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  185</span>{ <span class="keywordflow">return</span> <span class="keyword">this</span> == &amp;<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">other</a>; }</div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a0d2851f2187b7c578661c4241636ba4f" name="a0d2851f2187b7c578661c4241636ba4f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0d2851f2187b7c578661c4241636ba4f">&#9670;&#160;</a></span>init()</h2>
+<a id="a6c913233a15a822c712c9bdee4478daf" name="a6c913233a15a822c712c9bdee4478daf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c913233a15a822c712c9bdee4478daf">&#9670;&#160;</a></span>init()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -769,32 +727,32 @@ template&lt;typename T, std::size_t N, <a class="el" href="../../dc/d1d/namespac
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00190">190</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  191</span>    {</div>
-<div class="line"><span class="lineno">  192</span>        <span class="keyword">static_assert</span>(<span class="keyword">sizeof</span>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::uintptr_t</a>) == <span class="keyword">sizeof</span>(<span class="keywordtype">void</span>*));</div>
-<div class="line"><span class="lineno">  193</span> </div>
-<div class="line"><span class="lineno">  194</span>        <span class="keywordtype">void</span>* <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">aligned_ptr</a> = <a class="code hl_variable" href="#a5d9ce412b86916cc94677d6c086b777e">m_pool</a>.data();</div>
-<div class="line"><span class="lineno">  195</span>        <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::size_t</a> <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">space</a> = <a class="code hl_variable" href="#a5d9ce412b86916cc94677d6c086b777e">m_pool</a>.size();</div>
-<div class="line"><span class="lineno">  196</span>        [[<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">maybe_unused</a>]] <span class="keywordtype">void</span>* <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">res</a> = <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::align</a>(<a class="code hl_variable" href="#add6304667724f667fbb2ba13547c52bd">k_alignment</a>, <a class="code hl_variable" href="#a71b75db1d3fcf5162fc9e40ea0d1b98b">k_payload_bytes</a>, <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">aligned_ptr</a>, <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">space</a>);</div>
-<div class="line"><span class="lineno">  197</span>        <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">assert</a>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">res</a> != <span class="keyword">nullptr</span> &amp;&amp; <span class="stringliteral">&quot;Failed to align pool buffer&quot;</span>);</div>
-<div class="line"><span class="lineno">  198</span> </div>
-<div class="line"><span class="lineno">  199</span>        <a class="code hl_variable" href="#a7d7efd8d982b2bc86253812299f9a940">m_buffer</a> = <span class="keyword">static_cast&lt;</span><a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::byte</a>*<span class="keyword">&gt;</span>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">aligned_ptr</a>);</div>
-<div class="line"><span class="lineno">  200</span> </div>
-<div class="line"><span class="lineno">  201</span>        <span class="keywordflow">for</span> (<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::size_t</a> <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">i</a> = 0; <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">i</a> &lt; <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">N</a> - 1; ++<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">i</a>) {</div>
-<div class="line"><span class="lineno">  202</span>            <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::byte</a>* <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">current</a> = <a class="code hl_variable" href="#a7d7efd8d982b2bc86253812299f9a940">m_buffer</a> + <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">i</a> * <a class="code hl_variable" href="#a6ba6a01d2b3df8e4ac561a00a20be367">k_block_size</a>;</div>
-<div class="line"><span class="lineno">  203</span>            <span class="keywordtype">void</span>* <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">next</a> = <a class="code hl_variable" href="#a7d7efd8d982b2bc86253812299f9a940">m_buffer</a> + (<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">i</a> + 1) * <a class="code hl_variable" href="#a6ba6a01d2b3df8e4ac561a00a20be367">k_block_size</a>;</div>
-<div class="line"><span class="lineno">  204</span>            <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::memcpy</a>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">current</a>, &amp;<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">next</a>, <span class="keyword">sizeof</span>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">next</a>));</div>
-<div class="line"><span class="lineno">  205</span>        }</div>
-<div class="line"><span class="lineno">  206</span>        <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::byte</a>* <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">last</a> = <a class="code hl_variable" href="#a7d7efd8d982b2bc86253812299f9a940">m_buffer</a> + (<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">N</a> - 1) * <a class="code hl_variable" href="#a6ba6a01d2b3df8e4ac561a00a20be367">k_block_size</a>;</div>
-<div class="line"><span class="lineno">  207</span>        <span class="keywordtype">void</span>* <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">null_next</a> = <span class="keyword">nullptr</span>;</div>
-<div class="line"><span class="lineno">  208</span>        <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::memcpy</a>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">last</a>, &amp;<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">null_next</a>, <span class="keyword">sizeof</span>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">null_next</a>));</div>
-<div class="line"><span class="lineno">  209</span>        <a class="code hl_variable" href="#a610fb907e1d1b0402ec9acb3004f8aba">m_available_list</a> = <a class="code hl_variable" href="#a7d7efd8d982b2bc86253812299f9a940">m_buffer</a>;</div>
-<div class="line"><span class="lineno">  210</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00196">196</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  197</span>    {</div>
+<div class="line"><span class="lineno">  198</span>        <span class="keyword">static_assert</span>(<span class="keyword">sizeof</span>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::uintptr_t</a>) == <span class="keyword">sizeof</span>(<span class="keywordtype">void</span>*));</div>
+<div class="line"><span class="lineno">  199</span> </div>
+<div class="line"><span class="lineno">  200</span>        <span class="keywordtype">void</span>* <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">aligned_ptr</a> = <a class="code hl_variable" href="#a5d9ce412b86916cc94677d6c086b777e">m_pool</a>.data();</div>
+<div class="line"><span class="lineno">  201</span>        <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::size_t</a> <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">space</a> = <a class="code hl_variable" href="#a5d9ce412b86916cc94677d6c086b777e">m_pool</a>.size();</div>
+<div class="line"><span class="lineno">  202</span>        [[<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">maybe_unused</a>]] <span class="keywordtype">void</span>* <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">res</a> = <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::align</a>(<a class="code hl_variable" href="#add6304667724f667fbb2ba13547c52bd">k_alignment</a>, <a class="code hl_variable" href="#a71b75db1d3fcf5162fc9e40ea0d1b98b">k_payload_bytes</a>, <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">aligned_ptr</a>, <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">space</a>);</div>
+<div class="line"><span class="lineno">  203</span>        <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">assert</a>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">res</a> != <span class="keyword">nullptr</span> &amp;&amp; <span class="stringliteral">&quot;Failed to align pool buffer&quot;</span>);</div>
+<div class="line"><span class="lineno">  204</span> </div>
+<div class="line"><span class="lineno">  205</span>        <a class="code hl_variable" href="#a7d7efd8d982b2bc86253812299f9a940">m_buffer</a> = <span class="keyword">static_cast&lt;</span><a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::byte</a>*<span class="keyword">&gt;</span>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">aligned_ptr</a>);</div>
+<div class="line"><span class="lineno">  206</span> </div>
+<div class="line"><span class="lineno">  207</span>        <span class="keywordflow">for</span> (<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::size_t</a> <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">i</a> = 0; <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">i</a> &lt; <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">N</a> - 1; ++<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">i</a>) {</div>
+<div class="line"><span class="lineno">  208</span>            <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::byte</a>* <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">current</a> = <a class="code hl_variable" href="#a7d7efd8d982b2bc86253812299f9a940">m_buffer</a> + <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">i</a> * <a class="code hl_variable" href="#a6ba6a01d2b3df8e4ac561a00a20be367">k_block_size</a>;</div>
+<div class="line"><span class="lineno">  209</span>            <span class="keywordtype">void</span>* <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">next</a> = <a class="code hl_variable" href="#a7d7efd8d982b2bc86253812299f9a940">m_buffer</a> + (<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">i</a> + 1) * <a class="code hl_variable" href="#a6ba6a01d2b3df8e4ac561a00a20be367">k_block_size</a>;</div>
+<div class="line"><span class="lineno">  210</span>            <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::memcpy</a>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">current</a>, &amp;<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">next</a>, <span class="keyword">sizeof</span>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">next</a>));</div>
+<div class="line"><span class="lineno">  211</span>        }</div>
+<div class="line"><span class="lineno">  212</span>        <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::byte</a>* <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">last</a> = <a class="code hl_variable" href="#a7d7efd8d982b2bc86253812299f9a940">m_buffer</a> + (<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">N</a> - 1) * <a class="code hl_variable" href="#a6ba6a01d2b3df8e4ac561a00a20be367">k_block_size</a>;</div>
+<div class="line"><span class="lineno">  213</span>        <span class="keywordtype">void</span>* <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">null_next</a> = <span class="keyword">nullptr</span>;</div>
+<div class="line"><span class="lineno">  214</span>        <a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">std::memcpy</a>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">last</a>, &amp;<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">null_next</a>, <span class="keyword">sizeof</span>(<a class="code hl_class" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">null_next</a>));</div>
+<div class="line"><span class="lineno">  215</span>        <a class="code hl_variable" href="#a610fb907e1d1b0402ec9acb3004f8aba">m_available_list</a> = <a class="code hl_variable" href="#a7d7efd8d982b2bc86253812299f9a940">m_buffer</a>;</div>
+<div class="line"><span class="lineno">  216</span>    }</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -810,9 +768,9 @@ template&lt;typename T, std::size_t N, <a class="el" href="../../dc/d1d/namespac
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#a4745e8dfb0b06ba168c054d3b59970a6">unsynchronized_pool_resource</a> &amp; <a class="el" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">wstux::gut::details::pmr::unsynchronized_pool_resource</a>&lt; T, N, Policy &gt;::operator= </td>
+          <td class="memname"><a class="el" href="#a29c3c38f237524538e3211c200b3f768">unsynchronized_pool_resource</a> &amp; <a class="el" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">wstux::gut::details::pmr::unsynchronized_pool_resource</a>&lt; T, N, Policy &gt;::operator= </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="#a4745e8dfb0b06ba168c054d3b59970a6">unsynchronized_pool_resource</a>&lt; T, N, Policy &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="#a29c3c38f237524538e3211c200b3f768">unsynchronized_pool_resource</a>&lt; T, N, Policy &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -837,9 +795,9 @@ template&lt;typename T, std::size_t N, <a class="el" href="../../dc/d1d/namespac
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#a4745e8dfb0b06ba168c054d3b59970a6">unsynchronized_pool_resource</a> &amp; <a class="el" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">wstux::gut::details::pmr::unsynchronized_pool_resource</a>&lt; T, N, Policy &gt;::operator= </td>
+          <td class="memname"><a class="el" href="#a29c3c38f237524538e3211c200b3f768">unsynchronized_pool_resource</a> &amp; <a class="el" href="../../d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html">wstux::gut::details::pmr::unsynchronized_pool_resource</a>&lt; T, N, Policy &gt;::operator= </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#a4745e8dfb0b06ba168c054d3b59970a6">unsynchronized_pool_resource</a>&lt; T, N, Policy &gt; &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="#a29c3c38f237524538e3211c200b3f768">unsynchronized_pool_resource</a>&lt; T, N, Policy &gt; &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -875,7 +833,7 @@ template&lt;typename T, std::size_t N, <a class="el" href="../../dc/d1d/namespac
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00084">84</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00093">93</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
 
 </div>
 </div>
@@ -901,7 +859,7 @@ template&lt;typename T, std::size_t N, <a class="el" href="../../dc/d1d/namespac
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00085">85</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00094">94</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
 
 </div>
 </div>
@@ -927,7 +885,7 @@ template&lt;typename T, std::size_t N, <a class="el" href="../../dc/d1d/namespac
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00086">86</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00095">95</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
 
 </div>
 </div>
@@ -953,7 +911,7 @@ template&lt;typename T, std::size_t N, <a class="el" href="../../dc/d1d/namespac
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00087">87</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00096">96</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
 
 </div>
 </div>
@@ -979,7 +937,7 @@ template&lt;typename T, std::size_t N, <a class="el" href="../../dc/d1d/namespac
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00226">226</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00222">222</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
 
 </div>
 </div>
@@ -1005,7 +963,7 @@ template&lt;typename T, std::size_t N, <a class="el" href="../../dc/d1d/namespac
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00225">225</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00221">221</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
 
 </div>
 </div>
@@ -1031,7 +989,7 @@ template&lt;typename T, std::size_t N, <a class="el" href="../../dc/d1d/namespac
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00224">224</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00220">220</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
 
 </div>
 </div>
@@ -1057,7 +1015,7 @@ template&lt;typename T, std::size_t N, <a class="el" href="../../dc/d1d/namespac
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00223">223</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dc/d18/memory_8h_source.html#l00219">219</a> of file <a class="el" href="../../dc/d18/memory_8h_source.html">memory.h</a>.</p>
 
 </div>
 </div>

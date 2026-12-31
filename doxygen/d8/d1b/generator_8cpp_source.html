@@ -134,73 +134,81 @@ $(function(){initNavTree('d8/d1b/generator_8cpp_source.html','../../',''); });
 <div class="foldopen" id="foldopen00055" data-start="{" data-end="}">
 <div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="../../d3/dc2/namespacewstux_1_1gut_1_1details_1_1anonymous__namespace_02generator_8cpp_03.html#a15f3677deb81f4af4f37ed3259b36a58">   55</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="../../d3/dc2/namespacewstux_1_1gut_1_1details_1_1anonymous__namespace_02generator_8cpp_03.html#a15f3677deb81f4af4f37ed3259b36a58">encode_base64</a>(uint64_t value, <span class="keywordtype">char</span>* p_buffer, <span class="keywordtype">size_t</span> length)</div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>{</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> std::string_view k_alphabet = <span class="stringliteral">&quot;-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz&quot;</span>;</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keywordtype">char</span>* s = p_buffer + length;</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    *s = <span class="charliteral">&#39;\0&#39;</span>;</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keywordflow">while</span> (s &gt; p_buffer) {</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        --s;</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        *s = k_alphabet[value % k_alphabet.size()];</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        value /= k_alphabet.size();</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    }</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>}</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> std::string_view k_alphabet =</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        <span class="stringliteral">&quot;-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz&quot;</span>;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keyword">static_assert</span>(k_alphabet.size() == 64, <span class="stringliteral">&quot;Base64 alphabet must contain exactly 64 characters&quot;</span>);</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="keywordtype">char</span>* s = p_buffer + length;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    *s = <span class="charliteral">&#39;\0&#39;</span>;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keywordflow">while</span> (s &gt; p_buffer) {</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        --s;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        *s = k_alphabet[value % k_alphabet.size()];</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        value /= k_alphabet.size();</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    }</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>}</div>
 </div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span></div>
-<div class="foldopen" id="foldopen00087" data-start="{" data-end="}">
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="../../d3/dc2/namespacewstux_1_1gut_1_1details_1_1anonymous__namespace_02generator_8cpp_03.html#a94d127e0d63084501481afd09b0b5cf5">   87</a></span>uint64_t <a class="code hl_function" href="../../d3/dc2/namespacewstux_1_1gut_1_1details_1_1anonymous__namespace_02generator_8cpp_03.html#a94d127e0d63084501481afd09b0b5cf5">time_token</a>()</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>{</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <span class="comment">// Custom time epoch start: 2026-01-01 00:00:00 UTC in microseconds.</span></div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <span class="keyword">constexpr</span> uint64_t k_epoch_mcs = 1767225600000000ull;</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span> </div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    struct ::timespec ts;</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    ::clock_gettime(CLOCK_REALTIME, &amp;ts);</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    <span class="comment">// Convert seconds and nanoseconds to total microseconds</span></div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    uint64_t now_micros = (<span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(ts.tv_sec) * 1000000ull) + (ts.tv_nsec / 1000L);</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span> </div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <span class="comment">// Guard against system time back-shifts (e.g., via NTP synchronization)</span></div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    uint64_t diff_micros = (now_micros &gt; k_epoch_mcs) ? (now_micros - k_epoch_mcs) : 0;</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span> </div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <span class="comment">// Atomic sequence counter to prevent collisions within the same microsecond.</span></div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <span class="comment">// The 0x0FFF mask allocates exactly 12 bits (range 0 - 4095) for the sequence.</span></div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <span class="keyword">static</span> std::atomic&lt;uint16_t&gt; sequence{0};</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    uint16_t seq_val = sequence.fetch_add(1, std::memory_order_relaxed) &amp; 0x0FFF;</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span> </div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    <span class="comment">// Shift microseconds left by 12 bits and merge the sequence counter into the lower bits.</span></div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    <span class="keywordflow">return</span> (diff_micros &lt;&lt; 12) | seq_val;</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>}</div>
-</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span> </div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>} <span class="comment">// &lt;anonymous&gt; namespace</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span></div>
+<div class="foldopen" id="foldopen00089" data-start="{" data-end="}">
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="../../d3/dc2/namespacewstux_1_1gut_1_1details_1_1anonymous__namespace_02generator_8cpp_03.html#a94d127e0d63084501481afd09b0b5cf5">   89</a></span>uint64_t <a class="code hl_function" href="../../d3/dc2/namespacewstux_1_1gut_1_1details_1_1anonymous__namespace_02generator_8cpp_03.html#a94d127e0d63084501481afd09b0b5cf5">time_token</a>()</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>{</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="comment">// Custom time epoch start: 2026-01-01 00:00:00 UTC in microseconds.</span></div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="keyword">constexpr</span> uint64_t k_epoch_mcs = 1767225600000000ull;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span> </div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    struct ::timespec ts;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    ::clock_gettime(CLOCK_REALTIME, &amp;ts);</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="comment">// Convert seconds and nanoseconds to total microseconds</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    uint64_t now_micros = (<span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(ts.tv_sec) * 1000000ull) + (ts.tv_nsec / 1000L);</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <span class="comment">// Guard against system time back-shifts (e.g., via NTP synchronization)</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    uint64_t diff_micros = (now_micros &gt; k_epoch_mcs) ? (now_micros - k_epoch_mcs) : 0;</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span> </div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span> </div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <span class="comment">// Atomic sequence counter to prevent collisions within the same microsecond.</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    <span class="comment">// The 0x0FFF mask allocates exactly 12 bits (range 0 - 4095) for the sequence.</span></div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    <span class="keyword">static</span> std::atomic&lt;uint16_t&gt; sequence{0};</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    uint16_t seq_val = sequence.fetch_add(1, std::memory_order_relaxed) &amp; 0x0FFF;</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    <span class="comment">// Shift microseconds left by 12 bits and merge the sequence counter into the lower bits.</span></div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <span class="keywordflow">return</span> (diff_micros &lt;&lt; 12) | seq_val;</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>}</div>
 </div>
 <div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
-<div class="foldopen" id="foldopen00113" data-start="{" data-end="}">
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno"><a class="line" href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#abd01e32d3142878f96453f86afc8dea9">  113</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#abd01e32d3142878f96453f86afc8dea9">generate_name</a>(<span class="keywordtype">char</span>* p_buffer, <span class="keywordtype">size_t</span> size)</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>{</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    <span class="keywordflow">if</span> (size &lt; <a class="code hl_variable" href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#a0959fda8cc0081f5e6013221a74466e3">gk_name_length</a>) {</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        <span class="keywordflow">if</span> (size &gt; 0) {</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>            *p_buffer = <span class="charliteral">&#39;\0&#39;</span>;</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        }</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>} <span class="comment">// &lt;anonymous&gt; namespace</span></div>
+</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> </div>
+<div class="foldopen" id="foldopen00115" data-start="{" data-end="}">
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno"><a class="line" href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#abd01e32d3142878f96453f86afc8dea9">  115</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#abd01e32d3142878f96453f86afc8dea9">generate_name</a>(<span class="keywordtype">char</span>* p_buffer, <span class="keywordtype">size_t</span> size)</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>{</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    assert(p_buffer != <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    <span class="keywordflow">if</span> (! p_buffer) {</div>
 <div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        <span class="keywordflow">return</span>;</div>
 <div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    }</div>
 <div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    <span class="keyword">const</span> uint64_t token = time_token();</div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    encode_base64(token, p_buffer, <a class="code hl_variable" href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#a0959fda8cc0081f5e6013221a74466e3">gk_name_length</a>);</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>}</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    <span class="keywordflow">if</span> (size &lt; <a class="code hl_variable" href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#ae343fffe48fd3101f3e33776004755c6">gk_name_buffer_size</a>) {</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        <span class="keywordflow">if</span> (size &gt; 0) {</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>            *p_buffer = <span class="charliteral">&#39;\0&#39;</span>;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        }</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    }</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span> </div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <span class="keyword">const</span> uint64_t token = time_token();</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    encode_base64(token, p_buffer, <a class="code hl_variable" href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#a0959fda8cc0081f5e6013221a74466e3">gk_name_length</a>);</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>}</div>
 </div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span> </div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>} <span class="comment">// namespace details</span></div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>} <span class="comment">// namespace gut</span></div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>} <span class="comment">// namespace wstux</span></div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span> </div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>} <span class="comment">// namespace details</span></div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>} <span class="comment">// namespace gut</span></div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>} <span class="comment">// namespace wstux</span></div>
 <div class="ttc" id="aconstants_8h_html"><div class="ttname"><a href="../../d2/d6f/constants_8h.html">constants.h</a></div></div>
 <div class="ttc" id="agenerator_8h_html"><div class="ttname"><a href="../../d8/df4/generator_8h.html">generator.h</a></div></div>
 <div class="ttc" id="anamespacewstux_1_1gut_1_1details_1_1anonymous__namespace_02generator_8cpp_03_html_a15f3677deb81f4af4f37ed3259b36a58"><div class="ttname"><a href="../../d3/dc2/namespacewstux_1_1gut_1_1details_1_1anonymous__namespace_02generator_8cpp_03.html#a15f3677deb81f4af4f37ed3259b36a58">wstux::gut::details::anonymous_namespace{generator.cpp}::encode_base64</a></div><div class="ttdeci">void encode_base64(uint64_t value, char *p_buffer, size_t length)</div><div class="ttdoc">Encodes an integer value into a fixed-length ASCII-sorted Base64 string.</div><div class="ttdef"><b>Definition</b> <a href="#l00055">generator.cpp:55</a></div></div>
-<div class="ttc" id="anamespacewstux_1_1gut_1_1details_1_1anonymous__namespace_02generator_8cpp_03_html_a94d127e0d63084501481afd09b0b5cf5"><div class="ttname"><a href="../../d3/dc2/namespacewstux_1_1gut_1_1details_1_1anonymous__namespace_02generator_8cpp_03.html#a94d127e0d63084501481afd09b0b5cf5">wstux::gut::details::anonymous_namespace{generator.cpp}::time_token</a></div><div class="ttdeci">uint64_t time_token()</div><div class="ttdoc">Generates a unique 64-bit token based on time and an atomic counter.</div><div class="ttdef"><b>Definition</b> <a href="#l00087">generator.cpp:87</a></div></div>
+<div class="ttc" id="anamespacewstux_1_1gut_1_1details_1_1anonymous__namespace_02generator_8cpp_03_html_a94d127e0d63084501481afd09b0b5cf5"><div class="ttname"><a href="../../d3/dc2/namespacewstux_1_1gut_1_1details_1_1anonymous__namespace_02generator_8cpp_03.html#a94d127e0d63084501481afd09b0b5cf5">wstux::gut::details::anonymous_namespace{generator.cpp}::time_token</a></div><div class="ttdeci">uint64_t time_token()</div><div class="ttdoc">Generates a unique 64-bit token based on time and an atomic counter.</div><div class="ttdef"><b>Definition</b> <a href="#l00089">generator.cpp:89</a></div></div>
 <div class="ttc" id="anamespacewstux_1_1gut_1_1details_html"><div class="ttname"><a href="../../dc/d58/namespacewstux_1_1gut_1_1details.html">wstux::gut::details</a></div><div class="ttdef"><b>Definition</b> <a href="../../d2/d6f/constants_8h_source.html#l00032">constants.h:32</a></div></div>
-<div class="ttc" id="anamespacewstux_1_1gut_1_1details_html_a0959fda8cc0081f5e6013221a74466e3"><div class="ttname"><a href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#a0959fda8cc0081f5e6013221a74466e3">wstux::gut::details::gk_name_length</a></div><div class="ttdeci">constexpr size_t gk_name_length</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d6f/constants_8h_source.html#l00034">constants.h:34</a></div></div>
-<div class="ttc" id="anamespacewstux_1_1gut_1_1details_html_abd01e32d3142878f96453f86afc8dea9"><div class="ttname"><a href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#abd01e32d3142878f96453f86afc8dea9">wstux::gut::details::generate_name</a></div><div class="ttdeci">void generate_name(char *p_buffer, size_t size)</div><div class="ttdoc">Generates a unique, chronologically sortable Base64 name.</div><div class="ttdef"><b>Definition</b> <a href="#l00113">generator.cpp:113</a></div></div>
+<div class="ttc" id="anamespacewstux_1_1gut_1_1details_html_a0959fda8cc0081f5e6013221a74466e3"><div class="ttname"><a href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#a0959fda8cc0081f5e6013221a74466e3">wstux::gut::details::gk_name_length</a></div><div class="ttdeci">constexpr size_t gk_name_length</div><div class="ttdoc">Character length of a Base64-encoded directory or base item name.</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d6f/constants_8h_source.html#l00035">constants.h:35</a></div></div>
+<div class="ttc" id="anamespacewstux_1_1gut_1_1details_html_abd01e32d3142878f96453f86afc8dea9"><div class="ttname"><a href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#abd01e32d3142878f96453f86afc8dea9">wstux::gut::details::generate_name</a></div><div class="ttdeci">void generate_name(char *p_buffer, size_t size)</div><div class="ttdoc">Generates a unique, chronologically sortable Base64 name.</div><div class="ttdef"><b>Definition</b> <a href="#l00115">generator.cpp:115</a></div></div>
+<div class="ttc" id="anamespacewstux_1_1gut_1_1details_html_ae343fffe48fd3101f3e33776004755c6"><div class="ttname"><a href="../../dc/d58/namespacewstux_1_1gut_1_1details.html#ae343fffe48fd3101f3e33776004755c6">wstux::gut::details::gk_name_buffer_size</a></div><div class="ttdeci">constexpr size_t gk_name_buffer_size</div><div class="ttdoc">Minimum buffer size in bytes required to hold a null-terminated base name.</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d6f/constants_8h_source.html#l00038">constants.h:38</a></div></div>
 <div class="ttc" id="anamespacewstux_1_1gut_html"><div class="ttname"><a href="../../d6/dcf/namespacewstux_1_1gut.html">wstux::gut</a></div><div class="ttdef"><b>Definition</b> <a href="../../d2/d6f/constants_8h_source.html#l00031">constants.h:31</a></div></div>
 <div class="ttc" id="anamespacewstux_html"><div class="ttname"><a href="../../de/d15/namespacewstux.html">wstux</a></div><div class="ttdef"><b>Definition</b> <a href="../../d2/d6f/constants_8h_source.html#l00030">constants.h:30</a></div></div>
 </div><!-- fragment --></div><!-- contents -->

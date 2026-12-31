@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-29 22:46:01</td>
+            <td class="headerValue">2026-12-31 17:54:17</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryLo">0.0&nbsp;%</td>
@@ -57,7 +57,7 @@
             <td></td>
             <td class="headerItem">Branches:</td>
             <td class="headerCovTableEntryLo">0.0&nbsp;%</td>
-            <td class="headerCovTableEntry">384</td>
+            <td class="headerCovTableEntry">382</td>
             <td class="headerCovTableEntry">0</td>
           </tr>
                   <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
@@ -231,8 +231,8 @@
 <span id="L153"><span class="lineNum">     153</span>                 :<span class="tlaUNC">           0 :     tail_ctx::ptr make_tail(const std::filesystem::path&amp; nook_dir)</span></span>
 <span id="L154"><span class="lineNum">     154</span>                 :             :     {</span>
 <span id="L155"><span class="lineNum">     155</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :         tail_ctx::ptr p_ctx = std::make_shared&lt;tail_ctx&gt;();</span></span>
-<span id="L156"><span class="lineNum">     156</span>   [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span><span class="tlaUNC" title="Branch 2 was not executed"> # </span><span class="tlaUNC" title="Branch 3 was not executed"> # </span>]:<span class="tlaUNC">           0 :         p_ctx-&gt;p_nook_dir = std::make_shared&lt;details::directory&gt;(nook_dir.string());</span></span>
-<span id="L157"><span class="lineNum">     157</span>   [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span><span class="tlaUNC" title="Branch 2 was not executed"> # </span><span class="tlaUNC" title="Branch 3 was not executed"> # </span>]:<span class="tlaUNC">           0 :         if (! p_ctx-&gt;p_nook_dir-&gt;open()) {</span></span>
+<span id="L156"><span class="lineNum">     156</span>   [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span><span class="tlaUNC" title="Branch 2 was not executed"> # </span><span class="tlaUNC" title="Branch 3 was not executed"> # </span>]:<span class="tlaUNC">           0 :         p_ctx-&gt;p_nook_dir = std::make_shared&lt;details::directory&gt;(nook_dir.string(), std::pmr::get_default_resource());</span></span>
+<span id="L157"><span class="lineNum">     157</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :         if (! p_ctx-&gt;p_nook_dir-&gt;open()) {</span></span>
 <span id="L158"><span class="lineNum">     158</span>                 :<span class="tlaUNC">           0 :             return nullptr;</span></span>
 <span id="L159"><span class="lineNum">     159</span>                 :             :         }</span>
 <span id="L160"><span class="lineNum">     160</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :         p_ctx-&gt;p_cleaner = std::make_shared&lt;fq::cleaner&gt;(m_dir_pool, std::pmr::get_default_resource(), []() -&gt; bool { return false; });</span></span>

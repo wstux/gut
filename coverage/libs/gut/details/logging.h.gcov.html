@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-29 22:46:01</td>
+            <td class="headerValue">2026-12-31 17:54:17</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryLo">50.0&nbsp;%</td>
@@ -56,8 +56,8 @@
 </td>
             <td></td>
             <td class="headerItem">Branches:</td>
-            <td class="headerCovTableEntryLo">16.7&nbsp;%</td>
-            <td class="headerCovTableEntry">6</td>
+            <td class="headerCovTableEntryLo">25.0&nbsp;%</td>
+            <td class="headerCovTableEntry">4</td>
             <td class="headerCovTableEntry">1</td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
@@ -118,9 +118,9 @@
 <span id="L40"><span class="lineNum">      40</span>                 :             :  *  \param  lvl - severity level to query.</span>
 <span id="L41"><span class="lineNum">      41</span>                 :             :  *  \return true if handler is valid and can_log_fn returns true; false otherwise.</span>
 <span id="L42"><span class="lineNum">      42</span>                 :             :  */</span>
-<span id="L43"><span class="lineNum">      43</span>                 :<span class="tlaGNC">         493 : inline bool can_log(const logging_handler::ptr&amp; p_hdlr, logging_handler::severity_level lvl)</span></span>
+<span id="L43"><span class="lineNum">      43</span>                 :<span class="tlaGNC">         498 : [[nodiscard]] inline bool can_log(const logging_handler::ptr&amp; p_hdlr, logging_handler::severity_level lvl) noexcept</span></span>
 <span id="L44"><span class="lineNum">      44</span>                 :             : {</span>
-<span id="L45"><span class="lineNum">      45</span>   [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 493 times"> + </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">         493 :     return p_hdlr &amp;&amp; p_hdlr-&gt;can_log_fn(p_hdlr-&gt;p_this, lvl);</span></span>
+<span id="L45"><span class="lineNum">      45</span>   [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 498 times"> + </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">         498 :     return p_hdlr &amp;&amp; p_hdlr-&gt;can_log_fn(p_hdlr-&gt;p_this, lvl);</span></span>
 <span id="L46"><span class="lineNum">      46</span>                 :             : }</span>
 <span id="L47"><span class="lineNum">      47</span>                 :             : </span>
 <span id="L48"><span class="lineNum">      48</span>                 :             : /**</span>
@@ -136,16 +136,16 @@
 <span id="L58"><span class="lineNum">      58</span>                 :             : #if defined(__GNUC__) || defined(__clang__)</span>
 <span id="L59"><span class="lineNum">      59</span>                 :             : __attribute__((format(printf, 3, 4)))</span>
 <span id="L60"><span class="lineNum">      60</span>                 :             : #endif</span>
-<span id="L61"><span class="lineNum">      61</span>                 :<span class="tlaUNC">           0 : inline void log(const logging_handler::ptr&amp; p_hdlr, logging_handler::severity_level lvl, const char* p_fmt, ...)</span></span>
+<span id="L61"><span class="lineNum">      61</span>                 :<span class="tlaUNC">           0 : inline void log(const logging_handler::ptr&amp; p_hdlr, logging_handler::severity_level lvl, const char* __restrict__ p_fmt, ...) noexcept</span></span>
 <span id="L62"><span class="lineNum">      62</span>                 :             : {</span>
-<span id="L63"><span class="lineNum">      63</span>                 :             :     char buffer[256];</span>
+<span id="L63"><span class="lineNum">      63</span>                 :             :     char buffer[512];</span>
 <span id="L64"><span class="lineNum">      64</span>                 :             : </span>
 <span id="L65"><span class="lineNum">      65</span>                 :             :     va_list args;</span>
 <span id="L66"><span class="lineNum">      66</span>                 :<span class="tlaUNC">           0 :     va_start(args, p_fmt);</span></span>
 <span id="L67"><span class="lineNum">      67</span>                 :<span class="tlaUNC">           0 :     std::vsnprintf(buffer, sizeof(buffer), p_fmt, args);</span></span>
 <span id="L68"><span class="lineNum">      68</span>                 :<span class="tlaUNC">           0 :     va_end(args);</span></span>
 <span id="L69"><span class="lineNum">      69</span>                 :             : </span>
-<span id="L70"><span class="lineNum">      70</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :     p_hdlr-&gt;log_fn(p_hdlr-&gt;p_this, lvl, buffer);</span></span>
+<span id="L70"><span class="lineNum">      70</span>                 :<span class="tlaUNC">           0 :     p_hdlr-&gt;log_fn(p_hdlr-&gt;p_this, lvl, buffer);</span></span>
 <span id="L71"><span class="lineNum">      71</span>                 :<span class="tlaUNC">           0 : }</span></span>
 <span id="L72"><span class="lineNum">      72</span>                 :             : </span>
 <span id="L73"><span class="lineNum">      73</span>                 :             : } // namespace details</span>

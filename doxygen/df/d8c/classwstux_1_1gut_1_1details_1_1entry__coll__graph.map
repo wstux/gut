@@ -1,5 +1,5 @@
 <map id="wstux::gut::details::entry" name="wstux::gut::details::entry">
-<area shape="rect" id="Node000001" title=" " alt="" coords="131,123,272,168"/>
+<area shape="rect" id="Node000001" title="Low&#45;level RAII handle representing a single locked file entry inside a queue directory." alt="" coords="131,123,272,168"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,5,187,50"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="127,59,184,122,179,123,125,64"/>
 <area shape="rect" id="Node000003" href="$dc/d87/classwstux_1_1gut_1_1details_1_1intrusive__ptr.html" title=" " alt="" coords="211,5,402,50"/>

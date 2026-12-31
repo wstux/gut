@@ -1,7 +1,12 @@
 var classwstux_1_1gut_1_1details_1_1fq_1_1head =
 [
     [ "head", "d9/dea/classwstux_1_1gut_1_1details_1_1fq_1_1head.html#a1715ccd3cd318c3a02fe3eaa85a3c143", null ],
+    [ "~head", "d9/dea/classwstux_1_1gut_1_1details_1_1fq_1_1head.html#a5e1a0f57eb6074ee39f1d0f7e16a1756", null ],
+    [ "head", "d9/dea/classwstux_1_1gut_1_1details_1_1fq_1_1head.html#a8a10ce7ede3f2e091f1e2e45286f565c", null ],
+    [ "head", "d9/dea/classwstux_1_1gut_1_1details_1_1fq_1_1head.html#ac06c25445a0043318a375b40b8b3247a", null ],
     [ "get_active_dir", "d9/dea/classwstux_1_1gut_1_1details_1_1fq_1_1head.html#a6eaf0cb90fd586449557f632b80fd735", null ],
+    [ "operator=", "d9/dea/classwstux_1_1gut_1_1details_1_1fq_1_1head.html#a1cc465a7ed680a1474d862d065f4caf4", null ],
+    [ "operator=", "d9/dea/classwstux_1_1gut_1_1details_1_1fq_1_1head.html#a76543bea7a6049ebf51140981f8db881", null ],
     [ "rotate", "d9/dea/classwstux_1_1gut_1_1details_1_1fq_1_1head.html#adde3af991303c549fe578a33fd5e87cb", null ],
     [ "m_dir_mutex", "d9/dea/classwstux_1_1gut_1_1details_1_1fq_1_1head.html#a174e7038abd3bcdf3c9b147de634a4d5", null ],
     [ "m_dir_pool", "d9/dea/classwstux_1_1gut_1_1details_1_1fq_1_1head.html#a25cf3407c916abb6e86f5af4f360ea31", null ],

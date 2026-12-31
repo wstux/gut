@@ -1,0 +1,5 @@
+<map id="wstux::gut::details::flat_set&lt; T, TCompare &gt;" name="wstux::gut::details::flat_set&lt; T, TCompare &gt;">
+<area shape="rect" id="Node000001" title="Cache&#45;friendly, deduplicated sorted set backed by a std::pmr::vector with amortized O(1) front erasur..." alt="" coords="5,81,195,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="47,5,153,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,47,102,81,98,79,98,51"/>
+</map>

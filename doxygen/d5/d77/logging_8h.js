@@ -10,6 +10,6 @@ var logging_8h =
     [ "GUT_LOG_NOTICE", "d5/d77/logging_8h.html#a3103feb83a24a1c18468d5b9d747f3ce", null ],
     [ "GUT_LOG_TRACE", "d5/d77/logging_8h.html#ae8c9be94170d3ad97f2cdc14511ff2e4", null ],
     [ "GUT_LOG_WARN", "d5/d77/logging_8h.html#ad14eb49e20dd84bea7d2f8c0a60b91bf", null ],
-    [ "wstux::gut::details::can_log", "dc/d58/namespacewstux_1_1gut_1_1details.html#a4bf46d0dc9d7a626eb38a0535d84b7cf", null ],
-    [ "wstux::gut::details::log", "dc/d58/namespacewstux_1_1gut_1_1details.html#aa7d57e157b1ab24aac8c191805485e93", null ]
+    [ "wstux::gut::details::can_log", "dc/d58/namespacewstux_1_1gut_1_1details.html#a942cb407cbe2ce530f46d092a8ea646a", null ],
+    [ "wstux::gut::details::log", "dc/d58/namespacewstux_1_1gut_1_1details.html#a0f0bff797286f1d0a35d23b43d82f59c", null ]
 ];

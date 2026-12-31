@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-29 22:46:01</td>
+            <td class="headerValue">2026-12-31 17:54:17</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -56,9 +56,9 @@
 </td>
             <td></td>
             <td class="headerItem">Branches:</td>
-            <td class="headerCovTableEntryLo">22.0&nbsp;%</td>
-            <td class="headerCovTableEntry">532</td>
-            <td class="headerCovTableEntry">117</td>
+            <td class="headerCovTableEntryLo">21.5&nbsp;%</td>
+            <td class="headerCovTableEntry">522</td>
+            <td class="headerCovTableEntry">112</td>
           </tr>
                   <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
                 </table>
@@ -180,7 +180,7 @@
 <span id="L102"><span class="lineNum">     102</span>                 :<span class="tlaGNC">           4 : TEST(unsynchronized_pool_resource, array_policy)</span></span>
 <span id="L103"><span class="lineNum">     103</span>                 :             : {</span>
 <span id="L104"><span class="lineNum">     104</span>                 :<span class="tlaGNC">           1 :     object::alive_count = 0;</span></span>
-<span id="L105"><span class="lineNum">     105</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           1 :     pmr::unsynchronized_pool_resource&lt;object, 3, pmr::pool_storage_policy::array&gt; pool;</span></span>
+<span id="L105"><span class="lineNum">     105</span>                 :<span class="tlaGNC">           1 :     pmr::unsynchronized_pool_resource&lt;object, 3, pmr::pool_storage_policy::array&gt; pool;</span></span>
 <span id="L106"><span class="lineNum">     106</span>                 :             : </span>
 <span id="L107"><span class="lineNum">     107</span>   [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 1 time"> + </span> :<span class="tlaGNC">           1 :     EXPECT_EQ(pool.capacity(), 3u);</span></span>
 <span class="lineNum">        </span> <span class="tlaUNC" title="Branch 4 was not taken"> - </span><span class="tlaUNC" title="Branch 5 was not taken"> - </span><span class="tlaUNC" title="Branch 6 was not taken"> - </span><span class="tlaUNC" title="Branch 7 was not taken"> - </span><span class="tlaUNC" title="Branch 8 was not taken"> - </span> 
@@ -298,7 +298,7 @@
 <span id="L177"><span class="lineNum">     177</span>                 :             : </span>
 <span id="L178"><span class="lineNum">     178</span>                 :<span class="tlaGNC">           4 : TEST(unsynchronized_pool_resource_death, asserts_when_exhausted)</span></span>
 <span id="L179"><span class="lineNum">     179</span>                 :             : {</span>
-<span id="L180"><span class="lineNum">     180</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           1 :     pmr::unsynchronized_pool_resource&lt;object, 2, pmr::pool_storage_policy::array&gt; pool;</span></span>
+<span id="L180"><span class="lineNum">     180</span>                 :<span class="tlaGNC">           1 :     pmr::unsynchronized_pool_resource&lt;object, 2, pmr::pool_storage_policy::array&gt; pool;</span></span>
 <span id="L181"><span class="lineNum">     181</span>                 :             : </span>
 <span id="L182"><span class="lineNum">     182</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           1 :     pmr::unique_ptr&lt;object&gt; p1 = pmr::allocate_unique&lt;object&gt;(&amp;pool, 1);</span></span>
 <span id="L183"><span class="lineNum">     183</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           1 :     pmr::unique_ptr&lt;object&gt; p2 = pmr::allocate_unique&lt;object&gt;(&amp;pool, 2);</span></span>
@@ -322,7 +322,7 @@
 <span id="L190"><span class="lineNum">     190</span>                 :<span class="tlaGNC">           4 : TEST(pmr_unique_ptr, allocate)</span></span>
 <span id="L191"><span class="lineNum">     191</span>                 :             : {</span>
 <span id="L192"><span class="lineNum">     192</span>                 :<span class="tlaGNC">           1 :     object::alive_count = 0;</span></span>
-<span id="L193"><span class="lineNum">     193</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           1 :     pmr::unsynchronized_pool_resource&lt;object, 4, pmr::pool_storage_policy::array&gt; pool;</span></span>
+<span id="L193"><span class="lineNum">     193</span>                 :<span class="tlaGNC">           1 :     pmr::unsynchronized_pool_resource&lt;object, 4, pmr::pool_storage_policy::array&gt; pool;</span></span>
 <span id="L194"><span class="lineNum">     194</span>                 :             : </span>
 <span id="L195"><span class="lineNum">     195</span>                 :             :     {</span>
 <span id="L196"><span class="lineNum">     196</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           1 :         pmr::unique_ptr&lt;object&gt; derived = pmr::allocate_unique&lt;object&gt;(&amp;pool, 77);</span></span>
@@ -351,7 +351,7 @@
 <span id="L207"><span class="lineNum">     207</span>                 :<span class="tlaGNC">           4 : TEST(pmr_unique_ptr, exception_safety)</span></span>
 <span id="L208"><span class="lineNum">     208</span>                 :             : {</span>
 <span id="L209"><span class="lineNum">     209</span>                 :<span class="tlaGNC">           1 :     object::alive_count = 0;</span></span>
-<span id="L210"><span class="lineNum">     210</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           1 :     pmr::unsynchronized_pool_resource&lt;object, 2, pmr::pool_storage_policy::array&gt; pool;</span></span>
+<span id="L210"><span class="lineNum">     210</span>                 :<span class="tlaGNC">           1 :     pmr::unsynchronized_pool_resource&lt;object, 2, pmr::pool_storage_policy::array&gt; pool;</span></span>
 <span id="L211"><span class="lineNum">     211</span>                 :             : </span>
 <span id="L212"><span class="lineNum">     212</span>   [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span> :<span class="tlaGNC">           2 :     EXPECT_THROW(pmr::unique_ptr&lt;object&gt; ptr = pmr::allocate_unique&lt;object&gt;(&amp;pool, 10, true), std::runtime_error);</span></span>
 <span class="lineNum">        </span> <span class="tlaGBC" title="Branch 4 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 5 was not taken"> - </span><span class="tlaUNC" title="Branch 6 was not taken"> - </span><span class="tlaGBC" title="Branch 7 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 8 was not taken"> - </span> 
@@ -372,7 +372,7 @@
 <span id="L217"><span class="lineNum">     217</span>                 :             : </span>
 <span id="L218"><span class="lineNum">     218</span>                 :<span class="tlaGNC">           4 : TEST(pmr_unique_ptr, existing_intrusive)</span></span>
 <span id="L219"><span class="lineNum">     219</span>                 :             : {</span>
-<span id="L220"><span class="lineNum">     220</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           1 :     pmr::unsynchronized_pool_resource&lt;pmr_intrusive_obj, 4, pmr::pool_storage_policy::array&gt; pool;</span></span>
+<span id="L220"><span class="lineNum">     220</span>                 :<span class="tlaGNC">           1 :     pmr::unsynchronized_pool_resource&lt;pmr_intrusive_obj, 4, pmr::pool_storage_policy::array&gt; pool;</span></span>
 <span id="L221"><span class="lineNum">     221</span>                 :<span class="tlaGNC">           1 :     std::pmr::polymorphic_allocator&lt;pmr_intrusive_obj&gt; alloc(&amp;pool);</span></span>
 <span id="L222"><span class="lineNum">     222</span>                 :             : </span>
 <span id="L223"><span class="lineNum">     223</span>                 :             :     {</span>

@@ -31,18 +31,18 @@
             <td class="headerValue">gut</td>
             <td></td>
             <td class="headerItem">Lines:</td>
-            <td class="headerCovTableEntryLo">0.0&nbsp;%</td>
-            <td class="headerCovTableEntry">151</td>
-            <td class="headerCovTableEntry">0</td>
+            <td class="headerCovTableEntryLo">71.5&nbsp;%</td>
+            <td class="headerCovTableEntry">186</td>
+            <td class="headerCovTableEntry">133</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-29 22:46:01</td>
+            <td class="headerValue">2026-12-31 17:54:17</td>
             <td></td>
             <td class="headerItem">Functions:</td>
-            <td class="headerCovTableEntryLo">0.0&nbsp;%</td>
-            <td class="headerCovTableEntry">24</td>
-            <td class="headerCovTableEntry">0</td>
+            <td class="headerCovTableEntryMed">88.5&nbsp;%</td>
+            <td class="headerCovTableEntry">26</td>
+            <td class="headerCovTableEntry">23</td>
           </tr>
           <tr>
             <td class="headerItem">Legend:</td>
@@ -56,9 +56,9 @@
 </td>
             <td></td>
             <td class="headerItem">Branches:</td>
-            <td class="headerCovTableEntryLo">0.0&nbsp;%</td>
-            <td class="headerCovTableEntry">214</td>
-            <td class="headerCovTableEntry">0</td>
+            <td class="headerCovTableEntryLo">44.7&nbsp;%</td>
+            <td class="headerCovTableEntry">206</td>
+            <td class="headerCovTableEntry">92</td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
                 </table>
@@ -80,7 +80,7 @@
               
             </tr>
             <tr>
-              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L214">std::unique_ptr&lt;wstux::gut::filequeue, wstux::gut::filequeue::deleter&gt; wstux::gut::filequeue::allocate_queue&lt;std::basic_string_view&lt;char, std::char_traits&lt;char&gt; &gt; const&amp;, std::function&lt;bool ()&gt; const&amp;, std::unique_ptr&lt;wstux::gut::logging_handler, std::default_delete&lt;wstux::gut::logging_handler&gt; &gt;, std::pmr::memory_resource*&amp;&gt;(std::pmr::memory_resource*, std::basic_string_view&lt;char, std::char_traits&lt;char&gt; &gt; const&amp;, std::function&lt;bool ()&gt; const&amp;, std::unique_ptr&lt;wstux::gut::logging_handler, std::default_delete&lt;wstux::gut::logging_handler&gt; &gt;&amp;&amp;, std::pmr::memory_resource*&amp;)</a></td>
+              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L345">wstux::gut::filequeue::impl() const</a></td>
               
               <td class="coverFnLo">0</td>
               
@@ -88,7 +88,7 @@
               
             </tr>
             <tr>
-              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L93">std::unique_ptr&lt;wstux::gut::sink_filequeue, wstux::gut::sink_filequeue::deleter&gt; wstux::gut::sink_filequeue::allocate_queue&lt;std::basic_string_view&lt;char, std::char_traits&lt;char&gt; &gt; const&amp;, std::function&lt;bool ()&gt; const&amp;, std::unique_ptr&lt;wstux::gut::logging_handler, std::default_delete&lt;wstux::gut::logging_handler&gt; &gt;, std::pmr::memory_resource*&amp;&gt;(std::pmr::memory_resource*, std::basic_string_view&lt;char, std::char_traits&lt;char&gt; &gt; const&amp;, std::function&lt;bool ()&gt; const&amp;, std::unique_ptr&lt;wstux::gut::logging_handler, std::default_delete&lt;wstux::gut::logging_handler&gt; &gt;&amp;&amp;, std::pmr::memory_resource*&amp;)</a></td>
+              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L215">wstux::gut::sink_filequeue::impl() const</a></td>
               
               <td class="coverFnLo">0</td>
               
@@ -96,7 +96,7 @@
               
             </tr>
             <tr>
-              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L36">wstux::gut::(anonymous namespace)::create_queue_dir(std::filesystem::__cxx11::path const&amp;, std::unique_ptr&lt;wstux::gut::logging_handler, std::default_delete&lt;wstux::gut::logging_handler&gt; &gt; const&amp;)</a></td>
+              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L196">wstux::gut::sink_filequeue::push(std::optional&lt;wstux::gut::fileitem&gt;&amp;)</a></td>
               
               <td class="coverFnLo">0</td>
               
@@ -104,169 +104,185 @@
               
             </tr>
             <tr>
-              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L229">wstux::gut::filequeue::cleanup_garbage(int, std::basic_string_view&lt;char, std::char_traits&lt;char&gt; &gt; const&amp;, std::function&lt;bool ()&gt; const&amp;, bool, std::pmr::memory_resource*)</a></td>
+              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L286">wstux::gut::filequeue::cleanup_garbage(int, std::basic_string_view&lt;char, std::char_traits&lt;char&gt; &gt; const&amp;, std::function&lt;bool ()&gt; const&amp;, bool, std::pmr::memory_resource*)</a></td>
               
-              <td class="coverFnLo">0</td>
-              
-              
-              
-            </tr>
-            <tr>
-              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L235">wstux::gut::filequeue::create()</a></td>
-              
-              <td class="coverFnLo">0</td>
+              <td class="coverFnHi">2</td>
               
               
               
             </tr>
             <tr>
-              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L248">wstux::gut::filequeue::create_queue(std::basic_string_view&lt;char, std::char_traits&lt;char&gt; &gt; const&amp;, std::function&lt;bool ()&gt; const&amp;, std::unique_ptr&lt;wstux::gut::logging_handler, std::default_delete&lt;wstux::gut::logging_handler&gt; &gt;, std::pmr::memory_resource*)</a></td>
+              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L359">wstux::gut::filequeue::pop(wstux::gut::filequeue&amp;, unsigned long)</a></td>
               
-              <td class="coverFnLo">0</td>
-              
-              
-              
-            </tr>
-            <tr>
-              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L196">wstux::gut::filequeue::filequeue(std::basic_string_view&lt;char, std::char_traits&lt;char&gt; &gt; const&amp;, std::function&lt;bool ()&gt; const&amp;, std::unique_ptr&lt;wstux::gut::logging_handler, std::default_delete&lt;wstux::gut::logging_handler&gt; &gt;&amp;&amp;, std::pmr::memory_resource*)</a></td>
-              
-              <td class="coverFnLo">0</td>
+              <td class="coverFnHi">2</td>
               
               
               
             </tr>
             <tr>
-              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L272">wstux::gut::filequeue::impl()</a></td>
+              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L271">std::unique_ptr&lt;wstux::gut::filequeue, wstux::gut::filequeue::deleter&gt; wstux::gut::filequeue::allocate_queue&lt;std::basic_string_view&lt;char, std::char_traits&lt;char&gt; &gt; const&amp;, std::function&lt;bool ()&gt; const&amp;, std::unique_ptr&lt;wstux::gut::logging_handler, std::default_delete&lt;wstux::gut::logging_handler&gt; &gt;, std::pmr::memory_resource*&amp;&gt;(std::pmr::memory_resource*, std::basic_string_view&lt;char, std::char_traits&lt;char&gt; &gt; const&amp;, std::function&lt;bool ()&gt; const&amp;, std::unique_ptr&lt;wstux::gut::logging_handler, std::default_delete&lt;wstux::gut::logging_handler&gt; &gt;&amp;&amp;, std::pmr::memory_resource*&amp;)</a></td>
               
-              <td class="coverFnLo">0</td>
-              
-              
-              
-            </tr>
-            <tr>
-              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L277">wstux::gut::filequeue::impl() const</a></td>
-              
-              <td class="coverFnLo">0</td>
+              <td class="coverFnHi">21</td>
               
               
               
             </tr>
             <tr>
-              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L282">wstux::gut::filequeue::open()</a></td>
+              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L130">std::unique_ptr&lt;wstux::gut::sink_filequeue, wstux::gut::sink_filequeue::deleter&gt; wstux::gut::sink_filequeue::allocate_queue&lt;std::basic_string_view&lt;char, std::char_traits&lt;char&gt; &gt; const&amp;, std::function&lt;bool ()&gt; const&amp;, std::unique_ptr&lt;wstux::gut::logging_handler, std::default_delete&lt;wstux::gut::logging_handler&gt; &gt;, std::pmr::memory_resource*&amp;&gt;(std::pmr::memory_resource*, std::basic_string_view&lt;char, std::char_traits&lt;char&gt; &gt; const&amp;, std::function&lt;bool ()&gt; const&amp;, std::unique_ptr&lt;wstux::gut::logging_handler, std::default_delete&lt;wstux::gut::logging_handler&gt; &gt;&amp;&amp;, std::pmr::memory_resource*&amp;)</a></td>
               
-              <td class="coverFnLo">0</td>
-              
-              
-              
-            </tr>
-            <tr>
-              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L291">wstux::gut::filequeue::pop(wstux::gut::filequeue&amp;, unsigned long)</a></td>
-              
-              <td class="coverFnLo">0</td>
+              <td class="coverFnHi">21</td>
               
               
               
             </tr>
             <tr>
-              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L304">wstux::gut::filequeue::pop(wstux::gut::sink_filequeue&amp;, unsigned long)</a></td>
+              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L223">wstux::gut::filequeue::deleter::operator()(wstux::gut::filequeue*) const</a></td>
               
-              <td class="coverFnLo">0</td>
-              
-              
-              
-            </tr>
-            <tr>
-              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L180">wstux::gut::filequeue::private_data::private_data(std::basic_string_view&lt;char, std::char_traits&lt;char&gt; &gt; const&amp;, std::function&lt;bool ()&gt; const&amp;, std::unique_ptr&lt;wstux::gut::logging_handler, std::default_delete&lt;wstux::gut::logging_handler&gt; &gt; const&amp;, std::pmr::memory_resource*)</a></td>
-              
-              <td class="coverFnLo">0</td>
+              <td class="coverFnHi">21</td>
               
               
               
             </tr>
             <tr>
-              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L317">wstux::gut::filequeue::push(std::optional&lt;wstux::gut::fileitem&gt;&amp;)</a></td>
+              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L253">wstux::gut::filequeue::filequeue(std::basic_string_view&lt;char, std::char_traits&lt;char&gt; &gt; const&amp;, std::function&lt;bool ()&gt; const&amp;, std::unique_ptr&lt;wstux::gut::logging_handler, std::default_delete&lt;wstux::gut::logging_handler&gt; &gt;&amp;&amp;, std::pmr::memory_resource*)</a></td>
               
-              <td class="coverFnLo">0</td>
-              
-              
-              
-            </tr>
-            <tr>
-              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L208">wstux::gut::filequeue::~filequeue()</a></td>
-              
-              <td class="coverFnLo">0</td>
+              <td class="coverFnHi">21</td>
               
               
               
             </tr>
             <tr>
-              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L108">wstux::gut::sink_filequeue::create()</a></td>
+              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L350">wstux::gut::filequeue::open()</a></td>
               
-              <td class="coverFnLo">0</td>
-              
-              
-              
-            </tr>
-            <tr>
-              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L121">wstux::gut::sink_filequeue::create_queue(std::basic_string_view&lt;char, std::char_traits&lt;char&gt; &gt; const&amp;, std::function&lt;bool ()&gt; const&amp;, std::unique_ptr&lt;wstux::gut::logging_handler, std::default_delete&lt;wstux::gut::logging_handler&gt; &gt;, std::pmr::memory_resource*)</a></td>
-              
-              <td class="coverFnLo">0</td>
+              <td class="coverFnHi">21</td>
               
               
               
             </tr>
             <tr>
-              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L165">wstux::gut::sink_filequeue::impl()</a></td>
+              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L237">wstux::gut::filequeue::private_data::private_data(std::basic_string_view&lt;char, std::char_traits&lt;char&gt; &gt; const&amp;, std::function&lt;bool ()&gt; const&amp;, std::unique_ptr&lt;wstux::gut::logging_handler, std::default_delete&lt;wstux::gut::logging_handler&gt; &gt; const&amp;, std::pmr::memory_resource*)</a></td>
               
-              <td class="coverFnLo">0</td>
-              
-              
-              
-            </tr>
-            <tr>
-              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L170">wstux::gut::sink_filequeue::impl() const</a></td>
-              
-              <td class="coverFnLo">0</td>
+              <td class="coverFnHi">21</td>
               
               
               
             </tr>
             <tr>
-              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L145">wstux::gut::sink_filequeue::open()</a></td>
+              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L265">wstux::gut::filequeue::~filequeue()</a></td>
               
-              <td class="coverFnLo">0</td>
-              
-              
-              
-            </tr>
-            <tr>
-              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L62">wstux::gut::sink_filequeue::private_data::private_data(std::basic_string_view&lt;char, std::char_traits&lt;char&gt; &gt; const&amp;, std::function&lt;bool ()&gt; const&amp;, std::unique_ptr&lt;wstux::gut::logging_handler, std::default_delete&lt;wstux::gut::logging_handler&gt; &gt; const&amp;, std::pmr::memory_resource*)</a></td>
-              
-              <td class="coverFnLo">0</td>
+              <td class="coverFnHi">21</td>
               
               
               
             </tr>
             <tr>
-              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L154">wstux::gut::sink_filequeue::push(std::optional&lt;wstux::gut::fileitem&gt;&amp;)</a></td>
+              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L86">wstux::gut::sink_filequeue::deleter::operator()(wstux::gut::sink_filequeue*) const</a></td>
               
-              <td class="coverFnLo">0</td>
-              
-              
-              
-            </tr>
-            <tr>
-              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L75">wstux::gut::sink_filequeue::sink_filequeue(std::basic_string_view&lt;char, std::char_traits&lt;char&gt; &gt; const&amp;, std::function&lt;bool ()&gt; const&amp;, std::unique_ptr&lt;wstux::gut::logging_handler, std::default_delete&lt;wstux::gut::logging_handler&gt; &gt;&amp;&amp;, std::pmr::memory_resource*)</a></td>
-              
-              <td class="coverFnLo">0</td>
+              <td class="coverFnHi">21</td>
               
               
               
             </tr>
             <tr>
-              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L87">wstux::gut::sink_filequeue::~sink_filequeue()</a></td>
+              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L187">wstux::gut::sink_filequeue::open()</a></td>
               
-              <td class="coverFnLo">0</td>
+              <td class="coverFnHi">21</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L99">wstux::gut::sink_filequeue::private_data::private_data(std::basic_string_view&lt;char, std::char_traits&lt;char&gt; &gt; const&amp;, std::function&lt;bool ()&gt; const&amp;, std::unique_ptr&lt;wstux::gut::logging_handler, std::default_delete&lt;wstux::gut::logging_handler&gt; &gt; const&amp;, std::pmr::memory_resource*)</a></td>
+              
+              <td class="coverFnHi">21</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L112">wstux::gut::sink_filequeue::sink_filequeue(std::basic_string_view&lt;char, std::char_traits&lt;char&gt; &gt; const&amp;, std::function&lt;bool ()&gt; const&amp;, std::unique_ptr&lt;wstux::gut::logging_handler, std::default_delete&lt;wstux::gut::logging_handler&gt; &gt;&amp;&amp;, std::pmr::memory_resource*)</a></td>
+              
+              <td class="coverFnHi">21</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L124">wstux::gut::sink_filequeue::~sink_filequeue()</a></td>
+              
+              <td class="coverFnHi">21</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L311">wstux::gut::filequeue::create_queue(std::basic_string_view&lt;char, std::char_traits&lt;char&gt; &gt; const&amp;, std::function&lt;bool ()&gt; const&amp;, std::unique_ptr&lt;wstux::gut::logging_handler, std::default_delete&lt;wstux::gut::logging_handler&gt; &gt;, std::pmr::memory_resource*)</a></td>
+              
+              <td class="coverFnHi">22</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L158">wstux::gut::sink_filequeue::create_queue(std::basic_string_view&lt;char, std::char_traits&lt;char&gt; &gt; const&amp;, std::function&lt;bool ()&gt; const&amp;, std::unique_ptr&lt;wstux::gut::logging_handler, std::default_delete&lt;wstux::gut::logging_handler&gt; &gt;, std::pmr::memory_resource*)</a></td>
+              
+              <td class="coverFnHi">22</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L41">wstux::gut::(anonymous namespace)::create_queue_dir(std::basic_string_view&lt;char, std::char_traits&lt;char&gt; &gt;, unsigned int, std::unique_ptr&lt;wstux::gut::logging_handler, std::default_delete&lt;wstux::gut::logging_handler&gt; &gt; const&amp;)</a></td>
+              
+              <td class="coverFnHi">42</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L145">wstux::gut::sink_filequeue::create()</a></td>
+              
+              <td class="coverFnHi">621</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L298">wstux::gut::filequeue::create()</a></td>
+              
+              <td class="coverFnHi">1552</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L385">wstux::gut::filequeue::push(std::optional&lt;wstux::gut::fileitem&gt;&amp;)</a></td>
+              
+              <td class="coverFnHi">2173</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L372">wstux::gut::filequeue::pop(wstux::gut::sink_filequeue&amp;, unsigned long)</a></td>
+              
+              <td class="coverFnHi">2181</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L210">wstux::gut::sink_filequeue::impl()</a></td>
+              
+              <td class="coverFnHi">2844</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="filequeue.cpp.gcov.html#L340">wstux::gut::filequeue::impl()</a></td>
+              
+              <td class="coverFnHi">5952</td>
               
               
               

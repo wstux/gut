@@ -1,5 +1,5 @@
 <map id="wstux::gut::sink_filequeue" name="wstux::gut::sink_filequeue">
-<area shape="rect" id="Node000001" title=" " alt="" coords="58,217,249,245"/>
+<area shape="rect" id="Node000001" title="Write&#45;only, thread&#45;safe and inter&#45;process persistent file queue." alt="" coords="58,217,249,245"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="31,108,118,136"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,146,146,216,141,217,92,150"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="5,5,144,50"/>

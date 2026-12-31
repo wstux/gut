@@ -31,13 +31,13 @@
             <td class="headerValue">gut</td>
             <td></td>
             <td class="headerItem">Lines:</td>
-            <td class="headerCovTableEntryLo">68.0&nbsp;%</td>
-            <td class="headerCovTableEntry">178</td>
-            <td class="headerCovTableEntry">121</td>
+            <td class="headerCovTableEntryLo">67.5&nbsp;%</td>
+            <td class="headerCovTableEntry">200</td>
+            <td class="headerCovTableEntry">135</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-29 22:46:01</td>
+            <td class="headerValue">2026-12-31 17:54:17</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryMed">89.5&nbsp;%</td>
@@ -56,9 +56,9 @@
 </td>
             <td></td>
             <td class="headerItem">Branches:</td>
-            <td class="headerCovTableEntryLo">34.8&nbsp;%</td>
-            <td class="headerCovTableEntry">356</td>
-            <td class="headerCovTableEntry">124</td>
+            <td class="headerCovTableEntryLo">40.2&nbsp;%</td>
+            <td class="headerCovTableEntry">316</td>
+            <td class="headerCovTableEntry">127</td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
                 </table>
@@ -100,406 +100,441 @@
 <span id="L22"><span class="lineNum">      22</span>                 :             :  * THE SOFTWARE.</span>
 <span id="L23"><span class="lineNum">      23</span>                 :             :  */</span>
 <span id="L24"><span class="lineNum">      24</span>                 :             : </span>
-<span id="L25"><span class="lineNum">      25</span>                 :             : #include &lt;cassert&gt;</span>
-<span id="L26"><span class="lineNum">      26</span>                 :             : #include &lt;filesystem&gt;</span>
-<span id="L27"><span class="lineNum">      27</span>                 :             : #include &lt;utility&gt;</span>
-<span id="L28"><span class="lineNum">      28</span>                 :             : </span>
-<span id="L29"><span class="lineNum">      29</span>                 :             : #include &quot;gut/stagequeue.h&quot;</span>
-<span id="L30"><span class="lineNum">      30</span>                 :             : #include &quot;gut/details/logging.h&quot;</span>
-<span id="L31"><span class="lineNum">      31</span>                 :             : #include &quot;gut/details/filequeue/cleaner.h&quot;</span>
-<span id="L32"><span class="lineNum">      32</span>                 :             : #include &quot;gut/details/filequeue/queue.h&quot;</span>
-<span id="L33"><span class="lineNum">      33</span>                 :             : </span>
-<span id="L34"><span class="lineNum">      34</span>                 :             : namespace wstux {</span>
-<span id="L35"><span class="lineNum">      35</span>                 :             : namespace gut {</span>
-<span id="L36"><span class="lineNum">      36</span>                 :             : namespace {</span>
-<span id="L37"><span class="lineNum">      37</span>                 :             : </span>
-<span id="L38"><span class="lineNum">      38</span>                 :<span class="tlaGNC">          27 : bool create_queue_dir(const std::filesystem::path&amp; path, const logging_handler::ptr&amp; p_logger)</span></span>
-<span id="L39"><span class="lineNum">      39</span>                 :             : {</span>
-<span id="L40"><span class="lineNum">      40</span>                 :             :     namespace fs = std::filesystem;</span>
-<span id="L41"><span class="lineNum">      41</span>                 :             : </span>
-<span id="L42"><span class="lineNum">      42</span>                 :<span class="tlaGNC">          27 :     std::error_code error;</span></span>
-<span id="L43"><span class="lineNum">      43</span>         [<span class="tlaGBC" title="Branch 0 was taken 27 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">          27 :     fs::create_directories(path, error);</span></span>
-<span id="L44"><span class="lineNum">      44</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 27 times"> + </span>]:<span class="tlaGNC">          27 :     if (error) {</span></span>
-<span id="L45"><span class="lineNum">      45</span>   [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span><span class="tlaUNC" title="Branch 2 was not executed"> # </span><span class="tlaUNC" title="Branch 3 was not executed"> # </span> :<span class="tlaUNC">           0 :         GUT_LOG_ERROR(p_logger, &quot;Failed to create stage queue directory %s&quot;, path.c_str());</span></span>
-<span class="lineNum">        </span>          <span class="tlaUNC" title="Branch 4 was not executed"> # </span><span class="tlaUNC" title="Branch 5 was not executed"> # </span>]
-<span id="L46"><span class="lineNum">      46</span>                 :<span class="tlaUNC">           0 :         return false;</span></span>
-<span id="L47"><span class="lineNum">      47</span>                 :             :     }</span>
-<span id="L48"><span class="lineNum">      48</span>                 :<span class="tlaGNC">          27 :     fs::perms perms = fs::perms::owner_all | fs::perms::group_all | fs::perms::others_read;</span></span>
-<span id="L49"><span class="lineNum">      49</span>                 :<span class="tlaGNC">          27 :     fs::permissions(path, perms, error);</span></span>
-<span id="L50"><span class="lineNum">      50</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 27 times"> + </span>]:<span class="tlaGNC">          27 :     if (error) {</span></span>
-<span id="L51"><span class="lineNum">      51</span>   [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span><span class="tlaUNC" title="Branch 2 was not executed"> # </span><span class="tlaUNC" title="Branch 3 was not executed"> # </span> :<span class="tlaUNC">           0 :         GUT_LOG_ERROR(p_logger, &quot;Failed to set permissions for stage queue directory %s&quot;, path.c_str());</span></span>
-<span class="lineNum">        </span>          <span class="tlaUNC" title="Branch 4 was not executed"> # </span><span class="tlaUNC" title="Branch 5 was not executed"> # </span>]
-<span id="L52"><span class="lineNum">      52</span>                 :<span class="tlaUNC">           0 :         return false;</span></span>
-<span id="L53"><span class="lineNum">      53</span>                 :             :     }</span>
-<span id="L54"><span class="lineNum">      54</span>                 :<span class="tlaGNC">          27 :     return true;</span></span>
-<span id="L55"><span class="lineNum">      55</span>                 :             : }</span>
-<span id="L56"><span class="lineNum">      56</span>                 :             : </span>
-<span id="L57"><span class="lineNum">      57</span>                 :<span class="tlaGNC">          72 : std::string make_queue_path(const std::string_view&amp; root_path, const std::string_view&amp; queue_name)</span></span>
-<span id="L58"><span class="lineNum">      58</span>                 :             : {</span>
-<span id="L59"><span class="lineNum">      59</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 72 times"> + </span>]:<span class="tlaGNC">          72 :     assert(root_path.size() &gt; 0);</span></span>
-<span id="L60"><span class="lineNum">      60</span>                 :             : </span>
-<span id="L61"><span class="lineNum">      61</span>         [<span class="tlaGBC" title="Branch 0 was taken 72 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">          72 :     std::filesystem::path path = root_path;</span></span>
-<span id="L62"><span class="lineNum">      62</span>   [<span class="tlaGBC" title="Branch 0 was taken 72 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 72 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">          72 :     path = path / queue_name;</span></span>
-<span id="L63"><span class="lineNum">      63</span>         [<span class="tlaGBC" title="Branch 0 was taken 72 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">         144 :     return path.string();</span></span>
-<span id="L64"><span class="lineNum">      64</span>                 :<span class="tlaGNC">          72 : }</span></span>
-<span id="L65"><span class="lineNum">      65</span>                 :             : </span>
-<span id="L66"><span class="lineNum">      66</span>                 :             : } // &lt;anonymous&gt; namespace</span>
-<span id="L67"><span class="lineNum">      67</span>                 :             : </span>
-<span id="L68"><span class="lineNum">      68</span>                 :             : ////////////////////////////////////////////////////////////////////////////////</span>
-<span id="L69"><span class="lineNum">      69</span>                 :             : // struct stagequeue::private_data</span>
+<span id="L25"><span class="lineNum">      25</span>                 :             : #include &lt;sys/stat.h&gt;</span>
+<span id="L26"><span class="lineNum">      26</span>                 :             : </span>
+<span id="L27"><span class="lineNum">      27</span>                 :             : #include &lt;cassert&gt;</span>
+<span id="L28"><span class="lineNum">      28</span>                 :             : #include &lt;utility&gt;</span>
+<span id="L29"><span class="lineNum">      29</span>                 :             : </span>
+<span id="L30"><span class="lineNum">      30</span>                 :             : #include &quot;gut/stagequeue.h&quot;</span>
+<span id="L31"><span class="lineNum">      31</span>                 :             : #include &quot;gut/details/logging.h&quot;</span>
+<span id="L32"><span class="lineNum">      32</span>                 :             : #include &quot;gut/details/filequeue/cleaner.h&quot;</span>
+<span id="L33"><span class="lineNum">      33</span>                 :             : #include &quot;gut/details/filequeue/queue.h&quot;</span>
+<span id="L34"><span class="lineNum">      34</span>                 :             : </span>
+<span id="L35"><span class="lineNum">      35</span>                 :             : namespace wstux {</span>
+<span id="L36"><span class="lineNum">      36</span>                 :             : namespace gut {</span>
+<span id="L37"><span class="lineNum">      37</span>                 :             : namespace {</span>
+<span id="L38"><span class="lineNum">      38</span>                 :             : </span>
+<span id="L39"><span class="lineNum">      39</span>                 :             : /**</span>
+<span id="L40"><span class="lineNum">      40</span>                 :             :  *  \brief  Recursively creates path and applies mode permissions via POSIX syscalls</span>
+<span id="L41"><span class="lineNum">      41</span>                 :             :  *      without dynamic memory allocations.</span>
+<span id="L42"><span class="lineNum">      42</span>                 :             :  */</span>
+<span id="L43"><span class="lineNum">      43</span>                 :<span class="tlaGNC">          27 : bool create_queue_dir(std::string_view path, mode_t mode, const logging_handler::ptr&amp; p_logger) noexcept</span></span>
+<span id="L44"><span class="lineNum">      44</span>                 :             : {</span>
+<span id="L45"><span class="lineNum">      45</span>   [<span class="tlaGBC" title="Branch 0 was taken 27 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 27 times"> + </span> :<span class="tlaGNC">          27 :     if (path.empty() || path.size() &gt;= PATH_MAX) {</span></span>
+<span class="lineNum">        </span>          <span class="tlaUNC" title="Branch 4 was not taken"> - </span><span class="tlaGBC" title="Branch 5 was taken 27 times"> + </span>]
+<span id="L46"><span class="lineNum">      46</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :         GUT_LOG_ERROR(p_logger, &quot;Invalid stage queue directory path length&quot;);</span></span>
+<span id="L47"><span class="lineNum">      47</span>                 :<span class="tlaUNC">           0 :         return false;</span></span>
+<span id="L48"><span class="lineNum">      48</span>                 :             :     }</span>
+<span id="L49"><span class="lineNum">      49</span>                 :             : </span>
+<span id="L50"><span class="lineNum">      50</span>                 :             :     char buf[PATH_MAX];</span>
+<span id="L51"><span class="lineNum">      51</span>                 :<span class="tlaGNC">          27 :     std::memcpy(buf, path.data(), path.size());</span></span>
+<span id="L52"><span class="lineNum">      52</span>                 :<span class="tlaGNC">          27 :     buf[path.size()] = '\0';</span></span>
+<span id="L53"><span class="lineNum">      53</span>                 :             : </span>
+<span id="L54"><span class="lineNum">      54</span>                 :             :     // Strip trailing slashes (except root &quot;/&quot;)</span>
+<span id="L55"><span class="lineNum">      55</span>                 :<span class="tlaGNC">          27 :     size_t len = path.size();</span></span>
+<span id="L56"><span class="lineNum">      56</span>   [<span class="tlaGBC" title="Branch 0 was taken 27 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 27 times"> + </span>]:<span class="tlaGNC">          27 :     while (len &gt; 1 &amp;&amp; buf[len - 1] == '/') {</span></span>
+<span id="L57"><span class="lineNum">      57</span>                 :<span class="tlaUNC">           0 :         buf[--len] = '\0';</span></span>
+<span id="L58"><span class="lineNum">      58</span>                 :             :     }</span>
+<span id="L59"><span class="lineNum">      59</span>                 :             : </span>
+<span id="L60"><span class="lineNum">      60</span>         [<span class="tlaGBC" title="Branch 0 was taken 1206 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 27 times"> + </span>]:<span class="tlaGNC">        1233 :     for (size_t i = 1; i &lt; len; ++i) {</span></span>
+<span id="L61"><span class="lineNum">      61</span>         [<span class="tlaGBC" title="Branch 0 was taken 61 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1145 times"> + </span>]:<span class="tlaGNC">        1206 :         if (buf[i] == '/') {</span></span>
+<span id="L62"><span class="lineNum">      62</span>                 :<span class="tlaGNC">          61 :             buf[i] = '\0';</span></span>
+<span id="L63"><span class="lineNum">      63</span>   [<span class="tlaGBC" title="Branch 0 was taken 61 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 61 times"> + </span> :<span class="tlaGNC">          61 :             if (::mkdir(buf, mode) != 0 &amp;&amp; errno != EEXIST) {</span></span>
+<span class="lineNum">        </span>          <span class="tlaUNC" title="Branch 4 was not taken"> - </span><span class="tlaGBC" title="Branch 5 was taken 61 times"> + </span>]
+<span id="L64"><span class="lineNum">      64</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :                 GUT_LOG_ERROR(p_logger, &quot;Failed to create intermediate directory %s (errno=%d)&quot;, buf, errno);</span></span>
+<span id="L65"><span class="lineNum">      65</span>                 :<span class="tlaUNC">           0 :                 return false;</span></span>
+<span id="L66"><span class="lineNum">      66</span>                 :             :             }</span>
+<span id="L67"><span class="lineNum">      67</span>                 :<span class="tlaGNC">          61 :             buf[i] = '/';</span></span>
+<span id="L68"><span class="lineNum">      68</span>                 :             :         }</span>
+<span id="L69"><span class="lineNum">      69</span>                 :             :     }</span>
 <span id="L70"><span class="lineNum">      70</span>                 :             : </span>
-<span id="L71"><span class="lineNum">      71</span>                 :             : struct stagequeue::private_data final</span>
-<span id="L72"><span class="lineNum">      72</span>                 :             : {</span>
-<span id="L73"><span class="lineNum">      73</span>                 :<span class="tlaGNC">          13 :     private_data(const std::string_view&amp; path, const std::function&lt;bool()&gt;&amp; is_stop_fn,</span></span>
-<span id="L74"><span class="lineNum">      74</span>                 :             :                  const logging_handler::ptr&amp; p_logger, std::pmr::memory_resource* p_mem_res)</span>
-<span id="L75"><span class="lineNum">      75</span>         [<span class="tlaGBC" title="Branch 0 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">          13 :         : dir_pool(std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}, p_mem_res)</span></span>
-<span id="L76"><span class="lineNum">      76</span>   [<span class="tlaGBC" title="Branch 0 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">          13 :         , cleaner(dir_pool, p_mem_res, is_stop_fn)</span></span>
-<span id="L77"><span class="lineNum">      77</span>   [<span class="tlaGBC" title="Branch 0 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">          13 :         , input(make_queue_path(path, &quot;input&quot;), cleaner, dir_pool, p_mem_res, p_logger, is_stop_fn)</span></span>
-<span id="L78"><span class="lineNum">      78</span>   [<span class="tlaGBC" title="Branch 0 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">          13 :         , proc(make_queue_path(path, &quot;proc&quot;), dir_pool, p_logger, is_stop_fn)</span></span>
-<span id="L79"><span class="lineNum">      79</span>   [<span class="tlaGBC" title="Branch 0 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">          13 :         , output(make_queue_path(path, &quot;output&quot;), dir_pool, p_logger, is_stop_fn)</span></span>
-<span id="L80"><span class="lineNum">      80</span>                 :<span class="tlaGNC">          13 :     {}</span></span>
-<span id="L81"><span class="lineNum">      81</span>                 :             : </span>
-<span id="L82"><span class="lineNum">      82</span>                 :<span class="tlaGNC">           7 :     private_data(const std::string_view&amp; path, const std::string_view&amp; out_path,</span></span>
-<span id="L83"><span class="lineNum">      83</span>                 :             :                  const std::function&lt;bool()&gt;&amp; is_stop_fn, const logging_handler::ptr&amp; p_logger,</span>
-<span id="L84"><span class="lineNum">      84</span>                 :             :                  std::pmr::memory_resource* p_mem_res)</span>
-<span id="L85"><span class="lineNum">      85</span>         [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           7 :         : dir_pool(std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}, p_mem_res)</span></span>
-<span id="L86"><span class="lineNum">      86</span>   [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           7 :         , cleaner(dir_pool, p_mem_res, is_stop_fn)</span></span>
-<span id="L87"><span class="lineNum">      87</span>   [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           7 :         , input(make_queue_path(path, &quot;input&quot;), cleaner, dir_pool, p_mem_res, p_logger, is_stop_fn)</span></span>
-<span id="L88"><span class="lineNum">      88</span>   [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           7 :         , proc(make_queue_path(path, &quot;proc&quot;), dir_pool, p_logger, is_stop_fn)</span></span>
-<span id="L89"><span class="lineNum">      89</span>   [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           7 :         , output(make_queue_path(out_path, &quot;input&quot;), dir_pool, p_logger, is_stop_fn)</span></span>
-<span id="L90"><span class="lineNum">      90</span>                 :<span class="tlaGNC">           7 :     {}</span></span>
-<span id="L91"><span class="lineNum">      91</span>                 :             : </span>
-<span id="L92"><span class="lineNum">      92</span>                 :             :     std::pmr::synchronized_pool_resource dir_pool;</span>
-<span id="L93"><span class="lineNum">      93</span>                 :             : </span>
-<span id="L94"><span class="lineNum">      94</span>                 :             :     details::fq::cleaner cleaner;</span>
-<span id="L95"><span class="lineNum">      95</span>                 :             : </span>
-<span id="L96"><span class="lineNum">      96</span>                 :             :     details::fq::queue input;</span>
-<span id="L97"><span class="lineNum">      97</span>                 :             :     details::fq::sink_queue proc;</span>
-<span id="L98"><span class="lineNum">      98</span>                 :             :     details::fq::sink_queue output;</span>
-<span id="L99"><span class="lineNum">      99</span>                 :             : };</span>
+<span id="L71"><span class="lineNum">      71</span>   [<span class="tlaGBC" title="Branch 0 was taken 10 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 17 times"> + </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 10 times"> + </span> :<span class="tlaGNC">          27 :     if (::mkdir(buf, mode) != 0 &amp;&amp; errno != EEXIST) {</span></span>
+<span class="lineNum">        </span>          <span class="tlaUNC" title="Branch 4 was not taken"> - </span><span class="tlaGBC" title="Branch 5 was taken 27 times"> + </span>]
+<span id="L72"><span class="lineNum">      72</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :         GUT_LOG_ERROR(p_logger, &quot;Failed to create stage queue directory %s (errno=%d)&quot;, buf, errno);</span></span>
+<span id="L73"><span class="lineNum">      73</span>                 :<span class="tlaUNC">           0 :         return false;</span></span>
+<span id="L74"><span class="lineNum">      74</span>                 :             :     }</span>
+<span id="L75"><span class="lineNum">      75</span>                 :             : </span>
+<span id="L76"><span class="lineNum">      76</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 27 times"> + </span>]:<span class="tlaGNC">          27 :     if (::chmod(buf, mode) != 0) {</span></span>
+<span id="L77"><span class="lineNum">      77</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :         GUT_LOG_ERROR(p_logger, &quot;Failed to set permissions for stage queue directory %s (errno=%d)&quot;, buf, errno);</span></span>
+<span id="L78"><span class="lineNum">      78</span>                 :<span class="tlaUNC">           0 :         return false;</span></span>
+<span id="L79"><span class="lineNum">      79</span>                 :             :     }</span>
+<span id="L80"><span class="lineNum">      80</span>                 :<span class="tlaGNC">          27 :     return true;</span></span>
+<span id="L81"><span class="lineNum">      81</span>                 :             : }</span>
+<span id="L82"><span class="lineNum">      82</span>                 :             : </span>
+<span id="L83"><span class="lineNum">      83</span>                 :             : /**</span>
+<span id="L84"><span class="lineNum">      84</span>                 :             :  *  \brief  Joins root_path and queue_name into a 'std::pmr::string' allocated</span>
+<span id="L85"><span class="lineNum">      85</span>                 :             :  *      from memory resource.</span>
+<span id="L86"><span class="lineNum">      86</span>                 :             :  */</span>
+<span id="L87"><span class="lineNum">      87</span>                 :<span class="tlaGNC">          79 : [[nodiscard]] std::pmr::string make_queue_path(std::string_view root_path, std::string_view queue_name, std::pmr::memory_resource* p_mem_res)</span></span>
+<span id="L88"><span class="lineNum">      88</span>                 :             : {</span>
+<span id="L89"><span class="lineNum">      89</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 79 times"> + </span>]:<span class="tlaGNC">          79 :     assert(! root_path.empty());</span></span>
+<span id="L90"><span class="lineNum">      90</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 79 times"> + </span>]:<span class="tlaGNC">          79 :     assert(! queue_name.empty());</span></span>
+<span id="L91"><span class="lineNum">      91</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 79 times"> + </span>]:<span class="tlaGNC">          79 :     assert(p_mem_res != nullptr);</span></span>
+<span id="L92"><span class="lineNum">      92</span>                 :             : </span>
+<span id="L93"><span class="lineNum">      93</span>                 :<span class="tlaGNC">          79 :     std::pmr::string result(p_mem_res);</span></span>
+<span id="L94"><span class="lineNum">      94</span>         [<span class="tlaGBC" title="Branch 0 was taken 79 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">          79 :     result.reserve(root_path.size() + 1 + queue_name.size());</span></span>
+<span id="L95"><span class="lineNum">      95</span>         [<span class="tlaGBC" title="Branch 0 was taken 79 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">          79 :     result.append(root_path);</span></span>
+<span id="L96"><span class="lineNum">      96</span>                 :             : </span>
+<span id="L97"><span class="lineNum">      97</span>         [<span class="tlaGBC" title="Branch 0 was taken 79 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">          79 :     if (result.back() != '/') {</span></span>
+<span id="L98"><span class="lineNum">      98</span>         [<span class="tlaGBC" title="Branch 0 was taken 79 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">          79 :         result.push_back('/');</span></span>
+<span id="L99"><span class="lineNum">      99</span>                 :             :     }</span>
 <span id="L100"><span class="lineNum">     100</span>                 :             : </span>
-<span id="L101"><span class="lineNum">     101</span>                 :             : ////////////////////////////////////////////////////////////////////////////////</span>
-<span id="L102"><span class="lineNum">     102</span>                 :             : // struct stagequeue::deleter</span>
-<span id="L103"><span class="lineNum">     103</span>                 :             : </span>
-<span id="L104"><span class="lineNum">     104</span>                 :<span class="tlaGNC">          20 : void stagequeue::deleter::operator()(stagequeue* p_queue) const noexcept</span></span>
-<span id="L105"><span class="lineNum">     105</span>                 :             : {</span>
-<span id="L106"><span class="lineNum">     106</span>         [<span class="tlaGBC" title="Branch 0 was taken 20 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">          20 :     if (p_queue) {</span></span>
-<span id="L107"><span class="lineNum">     107</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 20 times"> + </span>]:<span class="tlaGNC">          20 :         assert(p_mem_res != nullptr);</span></span>
-<span id="L108"><span class="lineNum">     108</span>                 :<span class="tlaGNC">          20 :         p_queue-&gt;~stagequeue();</span></span>
-<span id="L109"><span class="lineNum">     109</span>                 :<span class="tlaGNC">          20 :         p_mem_res-&gt;deallocate(p_queue, sizeof(stagequeue), alignof(stagequeue));</span></span>
-<span id="L110"><span class="lineNum">     110</span>                 :             :     }</span>
-<span id="L111"><span class="lineNum">     111</span>                 :<span class="tlaGNC">          20 : }</span></span>
-<span id="L112"><span class="lineNum">     112</span>                 :             : </span>
-<span id="L113"><span class="lineNum">     113</span>                 :             : ////////////////////////////////////////////////////////////////////////////////</span>
-<span id="L114"><span class="lineNum">     114</span>                 :             : // class stagequeue</span>
-<span id="L115"><span class="lineNum">     115</span>                 :             : </span>
-<span id="L116"><span class="lineNum">     116</span>                 :<span class="tlaGNC">          13 : stagequeue::stagequeue(const std::string_view&amp; path, const std::function&lt;bool()&gt;&amp; is_stop_fn,</span></span>
-<span id="L117"><span class="lineNum">     117</span>                 :<span class="tlaGNC">          13 :                        logging_handler::ptr&amp;&amp; p_logger, std::pmr::memory_resource* p_mem_res)</span></span>
-<span id="L118"><span class="lineNum">     118</span>         [<span class="tlaGBC" title="Branch 0 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">          26 :     : m_path(path)</span></span>
-<span id="L119"><span class="lineNum">     119</span>         [<span class="tlaGBC" title="Branch 0 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">          13 :     , m_is_stop_fn(is_stop_fn)</span></span>
-<span id="L120"><span class="lineNum">     120</span>                 :<span class="tlaGNC">          26 :     , m_p_logger(std::move(p_logger))</span></span>
-<span id="L121"><span class="lineNum">     121</span>                 :             : {</span>
-<span id="L122"><span class="lineNum">     122</span>                 :             :     static_assert(sizeof(private_data) == k_private_data_size, &quot;Size mismatch&quot;);</span>
-<span id="L123"><span class="lineNum">     123</span>                 :             :     static_assert(alignof(private_data) &lt;= alignof(std::max_align_t), &quot;Over-aligned type!&quot;);</span>
-<span id="L124"><span class="lineNum">     124</span>                 :             : </span>
-<span id="L125"><span class="lineNum">     125</span>   [<span class="tlaGBC" title="Branch 0 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 13 times"> + </span> :<span class="tlaGNC">          13 :     ::new (m_private_data) private_data(path, m_is_stop_fn, m_p_logger, p_mem_res);</span></span>
+<span id="L101"><span class="lineNum">     101</span>         [<span class="tlaGBC" title="Branch 0 was taken 79 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">          79 :     result.append(queue_name);</span></span>
+<span id="L102"><span class="lineNum">     102</span>                 :<span class="tlaGNC">          79 :     return result;</span></span>
+<span id="L103"><span class="lineNum">     103</span>                 :<span class="tlaUNC">           0 : }</span></span>
+<span id="L104"><span class="lineNum">     104</span>                 :             : </span>
+<span id="L105"><span class="lineNum">     105</span>                 :             : } // &lt;anonymous&gt; namespace</span>
+<span id="L106"><span class="lineNum">     106</span>                 :             : </span>
+<span id="L107"><span class="lineNum">     107</span>                 :             : ////////////////////////////////////////////////////////////////////////////////</span>
+<span id="L108"><span class="lineNum">     108</span>                 :             : // struct stagequeue::private_data</span>
+<span id="L109"><span class="lineNum">     109</span>                 :             : </span>
+<span id="L110"><span class="lineNum">     110</span>                 :             : struct stagequeue::private_data final</span>
+<span id="L111"><span class="lineNum">     111</span>                 :             : {</span>
+<span id="L112"><span class="lineNum">     112</span>                 :<span class="tlaGNC">          13 :     private_data(const std::string_view&amp; path, const std::function&lt;bool()&gt;&amp; is_stop_fn,</span></span>
+<span id="L113"><span class="lineNum">     113</span>                 :             :                  const logging_handler::ptr&amp; p_logger, std::pmr::memory_resource* p_mem_res)</span>
+<span id="L114"><span class="lineNum">     114</span>         [<span class="tlaGBC" title="Branch 0 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">          13 :         : dir_pool(std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}, p_mem_res)</span></span>
+<span id="L115"><span class="lineNum">     115</span>   [<span class="tlaGBC" title="Branch 0 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">          13 :         , cleaner(dir_pool, p_mem_res, is_stop_fn)</span></span>
+<span id="L116"><span class="lineNum">     116</span>   [<span class="tlaGBC" title="Branch 0 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">          13 :         , input(make_queue_path(path, &quot;input&quot;, p_mem_res), cleaner, dir_pool, p_mem_res, p_logger, is_stop_fn)</span></span>
+<span id="L117"><span class="lineNum">     117</span>   [<span class="tlaGBC" title="Branch 0 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">          13 :         , proc(make_queue_path(path, &quot;proc&quot;, p_mem_res), dir_pool, p_mem_res, p_logger, is_stop_fn)</span></span>
+<span id="L118"><span class="lineNum">     118</span>   [<span class="tlaGBC" title="Branch 0 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">          13 :         , output(make_queue_path(path, &quot;output&quot;, p_mem_res), dir_pool, p_mem_res, p_logger, is_stop_fn)</span></span>
+<span id="L119"><span class="lineNum">     119</span>                 :<span class="tlaGNC">          13 :     {}</span></span>
+<span id="L120"><span class="lineNum">     120</span>                 :             : </span>
+<span id="L121"><span class="lineNum">     121</span>                 :<span class="tlaGNC">           7 :     private_data(const std::string_view&amp; path, const std::string_view&amp; out_path,</span></span>
+<span id="L122"><span class="lineNum">     122</span>                 :             :                  const std::function&lt;bool()&gt;&amp; is_stop_fn, const logging_handler::ptr&amp; p_logger,</span>
+<span id="L123"><span class="lineNum">     123</span>                 :             :                  std::pmr::memory_resource* p_mem_res)</span>
+<span id="L124"><span class="lineNum">     124</span>         [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           7 :         : dir_pool(std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}, p_mem_res)</span></span>
+<span id="L125"><span class="lineNum">     125</span>   [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           7 :         , cleaner(dir_pool, p_mem_res, is_stop_fn)</span></span>
+<span id="L126"><span class="lineNum">     126</span>   [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           7 :         , input(make_queue_path(path, &quot;input&quot;, p_mem_res), cleaner, dir_pool, p_mem_res, p_logger, is_stop_fn)</span></span>
+<span id="L127"><span class="lineNum">     127</span>   [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           7 :         , proc(make_queue_path(path, &quot;proc&quot;, p_mem_res), dir_pool, p_mem_res, p_logger, is_stop_fn)</span></span>
+<span id="L128"><span class="lineNum">     128</span>   [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           7 :         , output(make_queue_path(out_path, &quot;input&quot;, p_mem_res), dir_pool, p_mem_res, p_logger, is_stop_fn)</span></span>
+<span id="L129"><span class="lineNum">     129</span>                 :<span class="tlaGNC">           7 :     {}</span></span>
+<span id="L130"><span class="lineNum">     130</span>                 :             : </span>
+<span id="L131"><span class="lineNum">     131</span>                 :             :     std::pmr::synchronized_pool_resource dir_pool;</span>
+<span id="L132"><span class="lineNum">     132</span>                 :             : </span>
+<span id="L133"><span class="lineNum">     133</span>                 :             :     details::fq::cleaner cleaner;</span>
+<span id="L134"><span class="lineNum">     134</span>                 :             : </span>
+<span id="L135"><span class="lineNum">     135</span>                 :             :     details::fq::queue input;</span>
+<span id="L136"><span class="lineNum">     136</span>                 :             :     details::fq::sink_queue proc;</span>
+<span id="L137"><span class="lineNum">     137</span>                 :             :     details::fq::sink_queue output;</span>
+<span id="L138"><span class="lineNum">     138</span>                 :             : };</span>
+<span id="L139"><span class="lineNum">     139</span>                 :             : </span>
+<span id="L140"><span class="lineNum">     140</span>                 :             : ////////////////////////////////////////////////////////////////////////////////</span>
+<span id="L141"><span class="lineNum">     141</span>                 :             : // struct stagequeue::deleter</span>
+<span id="L142"><span class="lineNum">     142</span>                 :             : </span>
+<span id="L143"><span class="lineNum">     143</span>                 :<span class="tlaGNC">          20 : void stagequeue::deleter::operator()(stagequeue* p_queue) const noexcept</span></span>
+<span id="L144"><span class="lineNum">     144</span>                 :             : {</span>
+<span id="L145"><span class="lineNum">     145</span>         [<span class="tlaGBC" title="Branch 0 was taken 20 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">          20 :     if (p_queue) {</span></span>
+<span id="L146"><span class="lineNum">     146</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 20 times"> + </span>]:<span class="tlaGNC">          20 :         assert(p_mem_res != nullptr);</span></span>
+<span id="L147"><span class="lineNum">     147</span>                 :<span class="tlaGNC">          20 :         p_queue-&gt;~stagequeue();</span></span>
+<span id="L148"><span class="lineNum">     148</span>                 :<span class="tlaGNC">          20 :         p_mem_res-&gt;deallocate(p_queue, sizeof(stagequeue), alignof(stagequeue));</span></span>
+<span id="L149"><span class="lineNum">     149</span>                 :             :     }</span>
+<span id="L150"><span class="lineNum">     150</span>                 :<span class="tlaGNC">          20 : }</span></span>
+<span id="L151"><span class="lineNum">     151</span>                 :             : </span>
+<span id="L152"><span class="lineNum">     152</span>                 :             : ////////////////////////////////////////////////////////////////////////////////</span>
+<span id="L153"><span class="lineNum">     153</span>                 :             : // class stagequeue</span>
+<span id="L154"><span class="lineNum">     154</span>                 :             : </span>
+<span id="L155"><span class="lineNum">     155</span>                 :<span class="tlaGNC">          13 : stagequeue::stagequeue(const std::string_view&amp; path, const std::function&lt;bool()&gt;&amp; is_stop_fn,</span></span>
+<span id="L156"><span class="lineNum">     156</span>                 :<span class="tlaGNC">          13 :                        logging_handler::ptr&amp;&amp; p_logger, std::pmr::memory_resource* p_mem_res)</span></span>
+<span id="L157"><span class="lineNum">     157</span>         [<span class="tlaGBC" title="Branch 0 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">          26 :     : m_path(path)</span></span>
+<span id="L158"><span class="lineNum">     158</span>         [<span class="tlaGBC" title="Branch 0 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">          13 :     , m_is_stop_fn(is_stop_fn)</span></span>
+<span id="L159"><span class="lineNum">     159</span>                 :<span class="tlaGNC">          26 :     , m_p_logger(std::move(p_logger))</span></span>
+<span id="L160"><span class="lineNum">     160</span>                 :             : {</span>
+<span id="L161"><span class="lineNum">     161</span>                 :             :     static_assert(sizeof(private_data) == k_private_data_size, &quot;Size mismatch&quot;);</span>
+<span id="L162"><span class="lineNum">     162</span>                 :             :     static_assert(alignof(private_data) &lt;= alignof(std::max_align_t), &quot;Over-aligned type!&quot;);</span>
+<span id="L163"><span class="lineNum">     163</span>                 :             : </span>
+<span id="L164"><span class="lineNum">     164</span>   [<span class="tlaGBC" title="Branch 0 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 13 times"> + </span> :<span class="tlaGNC">          13 :     ::new (m_private_data) private_data(path, m_is_stop_fn, m_p_logger, p_mem_res);</span></span>
 <span class="lineNum">        </span>          <span class="tlaUNC" title="Branch 4 was not taken"> - </span><span class="tlaUNC" title="Branch 5 was not taken"> - </span>]
-<span id="L126"><span class="lineNum">     126</span>                 :<span class="tlaGNC">          13 : }</span></span>
-<span id="L127"><span class="lineNum">     127</span>                 :             : </span>
-<span id="L128"><span class="lineNum">     128</span>                 :<span class="tlaGNC">           7 : stagequeue::stagequeue(const std::string_view&amp; path, const std::string_view&amp; out_path,</span></span>
-<span id="L129"><span class="lineNum">     129</span>                 :             :                        const std::function&lt;bool()&gt;&amp; is_stop_fn, logging_handler::ptr&amp;&amp; p_logger,</span>
-<span id="L130"><span class="lineNum">     130</span>                 :<span class="tlaGNC">           7 :                        std::pmr::memory_resource* p_mem_res)</span></span>
-<span id="L131"><span class="lineNum">     131</span>         [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">          14 :     : m_path(path)</span></span>
-<span id="L132"><span class="lineNum">     132</span>         [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           7 :     , m_is_stop_fn(is_stop_fn)</span></span>
-<span id="L133"><span class="lineNum">     133</span>                 :<span class="tlaGNC">          14 :     , m_p_logger(std::move(p_logger))</span></span>
-<span id="L134"><span class="lineNum">     134</span>                 :             : {</span>
-<span id="L135"><span class="lineNum">     135</span>                 :             :     static_assert(sizeof(private_data) == k_private_data_size, &quot;Size mismatch&quot;);</span>
-<span id="L136"><span class="lineNum">     136</span>                 :             :     static_assert(alignof(private_data) &lt;= alignof(std::max_align_t), &quot;Over-aligned type!&quot;);</span>
-<span id="L137"><span class="lineNum">     137</span>                 :             : </span>
-<span id="L138"><span class="lineNum">     138</span>   [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 7 times"> + </span> :<span class="tlaGNC">           7 :     ::new (m_private_data) private_data(path, out_path, m_is_stop_fn, m_p_logger, p_mem_res);</span></span>
+<span id="L165"><span class="lineNum">     165</span>                 :<span class="tlaGNC">          13 : }</span></span>
+<span id="L166"><span class="lineNum">     166</span>                 :             : </span>
+<span id="L167"><span class="lineNum">     167</span>                 :<span class="tlaGNC">           7 : stagequeue::stagequeue(const std::string_view&amp; path, const std::string_view&amp; out_path,</span></span>
+<span id="L168"><span class="lineNum">     168</span>                 :             :                        const std::function&lt;bool()&gt;&amp; is_stop_fn, logging_handler::ptr&amp;&amp; p_logger,</span>
+<span id="L169"><span class="lineNum">     169</span>                 :<span class="tlaGNC">           7 :                        std::pmr::memory_resource* p_mem_res)</span></span>
+<span id="L170"><span class="lineNum">     170</span>         [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">          14 :     : m_path(path)</span></span>
+<span id="L171"><span class="lineNum">     171</span>         [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           7 :     , m_is_stop_fn(is_stop_fn)</span></span>
+<span id="L172"><span class="lineNum">     172</span>                 :<span class="tlaGNC">          14 :     , m_p_logger(std::move(p_logger))</span></span>
+<span id="L173"><span class="lineNum">     173</span>                 :             : {</span>
+<span id="L174"><span class="lineNum">     174</span>                 :             :     static_assert(sizeof(private_data) == k_private_data_size, &quot;Size mismatch&quot;);</span>
+<span id="L175"><span class="lineNum">     175</span>                 :             :     static_assert(alignof(private_data) &lt;= alignof(std::max_align_t), &quot;Over-aligned type!&quot;);</span>
+<span id="L176"><span class="lineNum">     176</span>                 :             : </span>
+<span id="L177"><span class="lineNum">     177</span>   [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 7 times"> + </span> :<span class="tlaGNC">           7 :     ::new (m_private_data) private_data(path, out_path, m_is_stop_fn, m_p_logger, p_mem_res);</span></span>
 <span class="lineNum">        </span>          <span class="tlaUNC" title="Branch 4 was not taken"> - </span><span class="tlaUNC" title="Branch 5 was not taken"> - </span>]
-<span id="L139"><span class="lineNum">     139</span>                 :<span class="tlaGNC">           7 : }</span></span>
-<span id="L140"><span class="lineNum">     140</span>                 :             : </span>
-<span id="L141"><span class="lineNum">     141</span>                 :<span class="tlaGNC">          60 : stagequeue::~stagequeue()</span></span>
-<span id="L142"><span class="lineNum">     142</span>                 :             : {</span>
-<span id="L143"><span class="lineNum">     143</span>                 :<span class="tlaGNC">          20 :     impl().~private_data();</span></span>
-<span id="L144"><span class="lineNum">     144</span>                 :<span class="tlaGNC">          20 : }</span></span>
-<span id="L145"><span class="lineNum">     145</span>                 :             : </span>
-<span id="L146"><span class="lineNum">     146</span>                 :             : template&lt;typename... TArgs&gt;</span>
-<span id="L147"><span class="lineNum">     147</span>                 :<span class="tlaGNC">          20 : stagequeue::ptr stagequeue::allocate_queue(std::pmr::memory_resource* p_mem_res, TArgs&amp;&amp;... args)</span></span>
-<span id="L148"><span class="lineNum">     148</span>                 :             : {</span>
-<span id="L149"><span class="lineNum">     149</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 20 times"> + </span>]:<span class="tlaGNC">          20 :     if (! p_mem_res) {</span></span>
-<span id="L150"><span class="lineNum">     150</span>                 :<span class="tlaUNC">           0 :         p_mem_res = std::pmr::get_default_resource();</span></span>
-<span id="L151"><span class="lineNum">     151</span>                 :             :     }</span>
-<span id="L152"><span class="lineNum">     152</span>                 :             : </span>
-<span id="L153"><span class="lineNum">     153</span>                 :<span class="tlaGNC">          20 :     void* p_raw = p_mem_res-&gt;allocate(sizeof(stagequeue), alignof(stagequeue));</span></span>
-<span id="L154"><span class="lineNum">     154</span>                 :             :     try {</span>
-<span id="L155"><span class="lineNum">     155</span>   [<span class="tlaGBC" title="Branch 0 was taken 20 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 20 times"> + </span> :<span class="tlaGNC">         107 :         return ptr(::new (p_raw) stagequeue(std::forward&lt;TArgs&gt;(args)...), deleter{p_mem_res});</span></span>
-<span class="lineNum">        </span>          <span class="tlaUNC" title="Branch 4 was not taken"> - </span><span class="tlaUNC" title="Branch 5 was not taken"> - </span>]
-<span id="L156"><span class="lineNum">     156</span>                 :<span class="tlaUNC">           0 :     } catch (...) {</span></span>
-<span id="L157"><span class="lineNum">     157</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaUNC">           0 :         p_mem_res-&gt;deallocate(p_raw, sizeof(stagequeue), alignof(stagequeue));</span></span>
-<span id="L158"><span class="lineNum">     158</span>                 :<span class="tlaUNC">           0 :         throw;</span></span>
-<span id="L159"><span class="lineNum">     159</span>                 :             :     }</span>
-<span id="L160"><span class="lineNum">     160</span>                 :             : }</span>
-<span id="L161"><span class="lineNum">     161</span>                 :             : </span>
-<span id="L162"><span class="lineNum">     162</span>                 :             : /**</span>
-<span id="L163"><span class="lineNum">     163</span>                 :             :  *  \details    Removes abandoned empty rotation directories across 'input', 'output' and</span>
-<span id="L164"><span class="lineNum">     164</span>                 :             :  *      purges unlocked stale files in 'proc', and deletes any malformed entries whose</span>
-<span id="L165"><span class="lineNum">     165</span>                 :             :  *      names do not conform to internal naming rules.</span>
-<span id="L166"><span class="lineNum">     166</span>                 :             :  */</span>
-<span id="L167"><span class="lineNum">     167</span>                 :<span class="tlaUNC">           0 : bool stagequeue::cleanup_garbage(int secs_offset, const std::string_view&amp; path, const std::function&lt;bool()&gt;&amp; is_stop_fn,</span></span>
-<span id="L168"><span class="lineNum">     168</span>                 :             :                                  const std::string_view&amp; out_path, std::pmr::memory_resource* p_mem_res)</span>
-<span id="L169"><span class="lineNum">     169</span>                 :             : {</span>
-<span id="L170"><span class="lineNum">     170</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :     if (! p_mem_res) {</span></span>
-<span id="L171"><span class="lineNum">     171</span>                 :<span class="tlaUNC">           0 :         p_mem_res = std::pmr::get_default_resource();</span></span>
-<span id="L172"><span class="lineNum">     172</span>                 :             :     }</span>
-<span id="L173"><span class="lineNum">     173</span>                 :             : </span>
-<span id="L174"><span class="lineNum">     174</span>                 :<span class="tlaUNC">           0 :     bool is_ok = true;</span></span>
-<span id="L175"><span class="lineNum">     175</span>   [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span><span class="tlaUNC" title="Branch 2 was not executed"> # </span><span class="tlaUNC" title="Branch 3 was not executed"> # </span>]:<span class="tlaUNC">           0 :     is_ok &amp;= details::fq::cleaner::cleanup(make_queue_path(path, &quot;input&quot;), 0, secs_offset, false, p_mem_res, is_stop_fn);</span></span>
-<span id="L176"><span class="lineNum">     176</span>   [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span><span class="tlaUNC" title="Branch 2 was not executed"> # </span><span class="tlaUNC" title="Branch 3 was not executed"> # </span>]:<span class="tlaUNC">           0 :     is_ok &amp;= details::fq::cleaner::cleanup(make_queue_path(path, &quot;proc&quot;), 0, secs_offset, true, p_mem_res, is_stop_fn);</span></span>
-<span id="L177"><span class="lineNum">     177</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :     if (! out_path.empty()) {</span></span>
-<span id="L178"><span class="lineNum">     178</span>   [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span><span class="tlaUNC" title="Branch 2 was not executed"> # </span><span class="tlaUNC" title="Branch 3 was not executed"> # </span>]:<span class="tlaUNC">           0 :         is_ok &amp;= details::fq::cleaner::cleanup(make_queue_path(out_path, &quot;input&quot;), 0, secs_offset, false, p_mem_res, is_stop_fn);</span></span>
-<span id="L179"><span class="lineNum">     179</span>                 :             :     } else {</span>
-<span id="L180"><span class="lineNum">     180</span>   [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span><span class="tlaUNC" title="Branch 2 was not executed"> # </span><span class="tlaUNC" title="Branch 3 was not executed"> # </span>]:<span class="tlaUNC">           0 :         is_ok &amp;= details::fq::cleaner::cleanup(make_queue_path(path, &quot;output&quot;), 0, secs_offset, false, p_mem_res, is_stop_fn);</span></span>
-<span id="L181"><span class="lineNum">     181</span>                 :             :     }</span>
-<span id="L182"><span class="lineNum">     182</span>                 :<span class="tlaUNC">           0 :     return is_ok;</span></span>
-<span id="L183"><span class="lineNum">     183</span>                 :             : }</span>
+<span id="L178"><span class="lineNum">     178</span>                 :<span class="tlaGNC">           7 : }</span></span>
+<span id="L179"><span class="lineNum">     179</span>                 :             : </span>
+<span id="L180"><span class="lineNum">     180</span>                 :<span class="tlaGNC">          60 : stagequeue::~stagequeue() noexcept</span></span>
+<span id="L181"><span class="lineNum">     181</span>                 :             : {</span>
+<span id="L182"><span class="lineNum">     182</span>                 :<span class="tlaGNC">          20 :     impl().~private_data();</span></span>
+<span id="L183"><span class="lineNum">     183</span>                 :<span class="tlaGNC">          20 : }</span></span>
 <span id="L184"><span class="lineNum">     184</span>                 :             : </span>
-<span id="L185"><span class="lineNum">     185</span>                 :             : /**</span>
-<span id="L186"><span class="lineNum">     186</span>                 :             :  *  \details    The newly created file is exclusively locked and invisible to consumers</span>
-<span id="L187"><span class="lineNum">     187</span>                 :             :  *      until item::commit() or item::rollback() is called. If an item instance is</span>
-<span id="L188"><span class="lineNum">     188</span>                 :             :  *      destroyed without an explicit call to the item::commit() or item::rollback(),</span>
-<span id="L189"><span class="lineNum">     189</span>                 :             :  *      it will remain in the 'proc' directory.</span>
-<span id="L190"><span class="lineNum">     190</span>                 :             :  */</span>
-<span id="L191"><span class="lineNum">     191</span>                 :<span class="tlaGNC">        7018 : stagequeue::item::ptr stagequeue::create()</span></span>
-<span id="L192"><span class="lineNum">     192</span>                 :             : {</span>
-<span id="L193"><span class="lineNum">     193</span>         [<span class="tlaGBC" title="Branch 0 was taken 7018 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">        7018 :     item::ptr p_item(item(impl().output, impl().input, std::as_const(m_p_logger)));</span></span>
-<span id="L194"><span class="lineNum">     194</span>                 :             : </span>
-<span id="L195"><span class="lineNum">     195</span>   [<span class="tlaGBC" title="Branch 0 was taken 7018 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 7018 times"> + </span>]:<span class="tlaGNC">        7018 :     if (! impl().proc.create_item(p_item-&gt;entry())) {</span></span>
-<span id="L196"><span class="lineNum">     196</span>   [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span><span class="tlaUNC" title="Branch 2 was not executed"> # </span><span class="tlaUNC" title="Branch 3 was not executed"> # </span>]:<span class="tlaUNC">           0 :         assert(! p_item-&gt;entry().is_alive());</span></span>
-<span id="L197"><span class="lineNum">     197</span>                 :<span class="tlaUNC">           0 :         p_item.reset();</span></span>
-<span id="L198"><span class="lineNum">     198</span>                 :             :     } else {</span>
-<span id="L199"><span class="lineNum">     199</span>   [<span class="tlaGBC" title="Branch 0 was taken 7018 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 7018 times"> + </span>]:<span class="tlaGNC">        7018 :         assert(p_item-&gt;entry().is_alive());</span></span>
-<span id="L200"><span class="lineNum">     200</span>                 :             :     }</span>
-<span id="L201"><span class="lineNum">     201</span>                 :<span class="tlaGNC">        7018 :     return p_item;</span></span>
-<span id="L202"><span class="lineNum">     202</span>                 :<span class="tlaUNC">           0 : }</span></span>
-<span id="L203"><span class="lineNum">     203</span>                 :             : </span>
-<span id="L204"><span class="lineNum">     204</span>                 :             : /**</span>
-<span id="L205"><span class="lineNum">     205</span>                 :             :  *  \details    Creates a directory structure ('input', 'proc' and 'output' subdirectories)</span>
-<span id="L206"><span class="lineNum">     206</span>                 :             :  *      at the specified path, configures access permissions, and opens them.</span>
-<span id="L207"><span class="lineNum">     207</span>                 :             :  */</span>
-<span id="L208"><span class="lineNum">     208</span>                 :<span class="tlaGNC">          13 : stagequeue::ptr stagequeue::create_queue(const std::string_view&amp; path, const std::function&lt;bool()&gt;&amp; is_stop_fn,</span></span>
-<span id="L209"><span class="lineNum">     209</span>                 :             :                                          logging_handler::ptr p_logger, std::pmr::memory_resource* p_mem_res)</span>
-<span id="L210"><span class="lineNum">     210</span>                 :             : {</span>
-<span id="L211"><span class="lineNum">     211</span>   [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span> :<span class="tlaGNC">          13 :     if (p_logger &amp;&amp; (! p_logger-&gt;can_log_fn || ! p_logger-&gt;log_fn)) {</span></span>
-<span class="lineNum">        </span>    <span class="tlaUNC" title="Branch 4 was not taken"> - </span><span class="tlaUNC" title="Branch 5 was not taken"> - </span><span class="tlaUNC" title="Branch 6 was not taken"> - </span><span class="tlaGBC" title="Branch 7 was taken 13 times"> + </span>]
-<span id="L212"><span class="lineNum">     212</span>                 :<span class="tlaUNC">           0 :         p_logger.reset();</span></span>
-<span id="L213"><span class="lineNum">     213</span>                 :             :     }</span>
-<span id="L214"><span class="lineNum">     214</span>                 :             : </span>
-<span id="L215"><span class="lineNum">     215</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 13 times"> + </span>]:<span class="tlaGNC">          13 :     if (path.empty()) {</span></span>
-<span id="L216"><span class="lineNum">     216</span>   [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span><span class="tlaUNC" title="Branch 2 was not executed"> # </span><span class="tlaUNC" title="Branch 3 was not executed"> # </span> :<span class="tlaUNC">           0 :         GUT_LOG_ERROR(p_logger, &quot;Stage queue directory path is empty&quot;);</span></span>
-<span class="lineNum">        </span>          <span class="tlaUNC" title="Branch 4 was not executed"> # </span><span class="tlaUNC" title="Branch 5 was not executed"> # </span>]
-<span id="L217"><span class="lineNum">     217</span>                 :<span class="tlaUNC">           0 :         return nullptr;</span></span>
-<span id="L218"><span class="lineNum">     218</span>                 :             :     }</span>
-<span id="L219"><span class="lineNum">     219</span>                 :             : </span>
-<span id="L220"><span class="lineNum">     220</span>   [<span class="tlaGBC" title="Branch 0 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span> :<span class="tlaGNC">          13 :     if (! create_queue_dir(path, p_logger)) {</span></span>
-<span class="lineNum">        </span>          <span class="tlaUNC" title="Branch 4 was not taken"> - </span><span class="tlaGBC" title="Branch 5 was taken 13 times"> + </span>]
-<span id="L221"><span class="lineNum">     221</span>                 :<span class="tlaUNC">           0 :         return nullptr;</span></span>
-<span id="L222"><span class="lineNum">     222</span>                 :             :     }</span>
-<span id="L223"><span class="lineNum">     223</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 13 times"> + </span>]:<span class="tlaGNC">          13 :     if (! p_mem_res) {</span></span>
-<span id="L224"><span class="lineNum">     224</span>                 :<span class="tlaUNC">           0 :         p_mem_res = std::pmr::get_default_resource();</span></span>
-<span id="L225"><span class="lineNum">     225</span>                 :             :     }</span>
-<span id="L226"><span class="lineNum">     226</span>         [<span class="tlaGBC" title="Branch 0 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">          13 :     ptr p_queue = allocate_queue(p_mem_res, path, is_stop_fn, std::move(p_logger), p_mem_res);</span></span>
-<span id="L227"><span class="lineNum">     227</span>   [<span class="tlaGBC" title="Branch 0 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 13 times"> + </span>]:<span class="tlaGNC">          13 :     if (! p_queue-&gt;open()) {</span></span>
-<span id="L228"><span class="lineNum">     228</span>   [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span><span class="tlaUNC" title="Branch 2 was not executed"> # </span><span class="tlaUNC" title="Branch 3 was not executed"> # </span> :<span class="tlaUNC">           0 :         GUT_LOG_ERROR(p_queue-&gt;m_p_logger, &quot;Failed to open stage queue directory %s&quot;, p_queue-&gt;m_path.c_str());</span></span>
-<span class="lineNum">        </span>          <span class="tlaUNC" title="Branch 4 was not executed"> # </span><span class="tlaUNC" title="Branch 5 was not executed"> # </span>]
-<span id="L229"><span class="lineNum">     229</span>                 :<span class="tlaUNC">           0 :         return nullptr;</span></span>
-<span id="L230"><span class="lineNum">     230</span>                 :             :     }</span>
-<span id="L231"><span class="lineNum">     231</span>   [<span class="tlaGBC" title="Branch 0 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 13 times"> + </span> :<span class="tlaGNC">          13 :     GUT_LOG_DEBUG(p_queue-&gt;m_p_logger, &quot;Inited stage queue in directory %s&quot;, p_queue-&gt;m_path.c_str());</span></span>
+<span id="L185"><span class="lineNum">     185</span>                 :             : template&lt;typename... TArgs&gt;</span>
+<span id="L186"><span class="lineNum">     186</span>                 :<span class="tlaGNC">          20 : stagequeue::ptr stagequeue::allocate_queue(std::pmr::memory_resource* p_mem_res, TArgs&amp;&amp;... args)</span></span>
+<span id="L187"><span class="lineNum">     187</span>                 :             : {</span>
+<span id="L188"><span class="lineNum">     188</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 20 times"> + </span>]:<span class="tlaGNC">          20 :     if (! p_mem_res) {</span></span>
+<span id="L189"><span class="lineNum">     189</span>                 :<span class="tlaUNC">           0 :         p_mem_res = std::pmr::get_default_resource();</span></span>
+<span id="L190"><span class="lineNum">     190</span>                 :             :     }</span>
+<span id="L191"><span class="lineNum">     191</span>                 :             : </span>
+<span id="L192"><span class="lineNum">     192</span>                 :<span class="tlaGNC">          20 :     void* p_raw = p_mem_res-&gt;allocate(sizeof(stagequeue), alignof(stagequeue));</span></span>
+<span id="L193"><span class="lineNum">     193</span>                 :             :     try {</span>
+<span id="L194"><span class="lineNum">     194</span>   [<span class="tlaGBC" title="Branch 0 was taken 20 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 20 times"> + </span> :<span class="tlaGNC">         107 :         return ptr(::new (p_raw) stagequeue(std::forward&lt;TArgs&gt;(args)...), deleter{p_mem_res});</span></span>
 <span class="lineNum">        </span>          <span class="tlaUNC" title="Branch 4 was not taken"> - </span><span class="tlaUNC" title="Branch 5 was not taken"> - </span>]
-<span id="L232"><span class="lineNum">     232</span>                 :<span class="tlaGNC">          13 :     return p_queue;</span></span>
-<span id="L233"><span class="lineNum">     233</span>                 :<span class="tlaGNC">          13 : }</span></span>
-<span id="L234"><span class="lineNum">     234</span>                 :             : </span>
-<span id="L235"><span class="lineNum">     235</span>                 :             : /**</span>
-<span id="L236"><span class="lineNum">     236</span>                 :             :  *  \details    Creates a directory structure ('input', 'proc' and 'output' subdirectories)</span>
-<span id="L237"><span class="lineNum">     237</span>                 :             :  *      at the specified path, configures access permissions, and opens them.</span>
-<span id="L238"><span class="lineNum">     238</span>                 :             :  *</span>
-<span id="L239"><span class="lineNum">     239</span>                 :             :  *      Instead of a local output directory, it uses the input directory of a queue located</span>
-<span id="L240"><span class="lineNum">     240</span>                 :             :  *      at the provided path. Calling item::commit() on items in this queue will deliver</span>
-<span id="L241"><span class="lineNum">     241</span>                 :             :  *      them directly into the input pool of the target queue.</span>
-<span id="L242"><span class="lineNum">     242</span>                 :             :  */</span>
-<span id="L243"><span class="lineNum">     243</span>                 :<span class="tlaGNC">           7 : stagequeue::ptr stagequeue::create_queue(const std::string_view&amp; path, const std::string_view&amp; out_path,</span></span>
-<span id="L244"><span class="lineNum">     244</span>                 :             :                                          const std::function&lt;bool()&gt;&amp; is_stop_fn, logging_handler::ptr p_logger,</span>
-<span id="L245"><span class="lineNum">     245</span>                 :             :                                          std::pmr::memory_resource* p_mem_res)</span>
-<span id="L246"><span class="lineNum">     246</span>                 :             : {</span>
-<span id="L247"><span class="lineNum">     247</span>                 :             :     namespace fs = std::filesystem;</span>
-<span id="L248"><span class="lineNum">     248</span>                 :             : </span>
-<span id="L249"><span class="lineNum">     249</span>   [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span> :<span class="tlaGNC">           7 :     if (p_logger &amp;&amp; (! p_logger-&gt;can_log_fn || ! p_logger-&gt;log_fn)) {</span></span>
-<span class="lineNum">        </span>    <span class="tlaUNC" title="Branch 4 was not taken"> - </span><span class="tlaUNC" title="Branch 5 was not taken"> - </span><span class="tlaUNC" title="Branch 6 was not taken"> - </span><span class="tlaGBC" title="Branch 7 was taken 7 times"> + </span>]
-<span id="L250"><span class="lineNum">     250</span>                 :<span class="tlaUNC">           0 :         p_logger.reset();</span></span>
-<span id="L251"><span class="lineNum">     251</span>                 :             :     }</span>
-<span id="L252"><span class="lineNum">     252</span>                 :             : </span>
-<span id="L253"><span class="lineNum">     253</span>   [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 7 times"> + </span> :<span class="tlaGNC">           7 :     if (path.empty() || out_path.empty()) {</span></span>
-<span class="lineNum">        </span>          <span class="tlaUNC" title="Branch 4 was not taken"> - </span><span class="tlaGBC" title="Branch 5 was taken 7 times"> + </span>]
-<span id="L254"><span class="lineNum">     254</span>   [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span><span class="tlaUNC" title="Branch 2 was not executed"> # </span><span class="tlaUNC" title="Branch 3 was not executed"> # </span> :<span class="tlaUNC">           0 :         GUT_LOG_ERROR(p_logger, &quot;Stage queue directory path or output directory path is empty&quot;);</span></span>
+<span id="L195"><span class="lineNum">     195</span>                 :<span class="tlaUNC">           0 :     } catch (...) {</span></span>
+<span id="L196"><span class="lineNum">     196</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaUNC">           0 :         p_mem_res-&gt;deallocate(p_raw, sizeof(stagequeue), alignof(stagequeue));</span></span>
+<span id="L197"><span class="lineNum">     197</span>                 :<span class="tlaUNC">           0 :         throw;</span></span>
+<span id="L198"><span class="lineNum">     198</span>                 :             :     }</span>
+<span id="L199"><span class="lineNum">     199</span>                 :             : }</span>
+<span id="L200"><span class="lineNum">     200</span>                 :             : </span>
+<span id="L201"><span class="lineNum">     201</span>                 :             : /**</span>
+<span id="L202"><span class="lineNum">     202</span>                 :             :  *  \details    Removes abandoned empty rotation directories across 'input', 'output' and</span>
+<span id="L203"><span class="lineNum">     203</span>                 :             :  *      purges unlocked stale files in 'proc', and deletes any malformed entries whose</span>
+<span id="L204"><span class="lineNum">     204</span>                 :             :  *      names do not conform to internal naming rules.</span>
+<span id="L205"><span class="lineNum">     205</span>                 :             :  */</span>
+<span id="L206"><span class="lineNum">     206</span>                 :<span class="tlaUNC">           0 : bool stagequeue::cleanup_garbage(int secs_offset, const std::string_view&amp; path, const std::function&lt;bool()&gt;&amp; is_stop_fn,</span></span>
+<span id="L207"><span class="lineNum">     207</span>                 :             :                                  const std::string_view&amp; out_path, std::pmr::memory_resource* p_mem_res)</span>
+<span id="L208"><span class="lineNum">     208</span>                 :             : {</span>
+<span id="L209"><span class="lineNum">     209</span>   [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span><span class="tlaUNC" title="Branch 2 was not executed"> # </span><span class="tlaUNC" title="Branch 3 was not executed"> # </span> :<span class="tlaUNC">           0 :     if (path.empty() || ! is_stop_fn) {</span></span>
 <span class="lineNum">        </span>          <span class="tlaUNC" title="Branch 4 was not executed"> # </span><span class="tlaUNC" title="Branch 5 was not executed"> # </span>]
-<span id="L255"><span class="lineNum">     255</span>                 :<span class="tlaUNC">           0 :         return nullptr;</span></span>
+<span id="L210"><span class="lineNum">     210</span>                 :<span class="tlaUNC">           0 :         return false;</span></span>
+<span id="L211"><span class="lineNum">     211</span>                 :             :     }</span>
+<span id="L212"><span class="lineNum">     212</span>                 :             : </span>
+<span id="L213"><span class="lineNum">     213</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :     if (! p_mem_res) {</span></span>
+<span id="L214"><span class="lineNum">     214</span>                 :<span class="tlaUNC">           0 :         p_mem_res = std::pmr::get_default_resource();</span></span>
+<span id="L215"><span class="lineNum">     215</span>                 :             :     }</span>
+<span id="L216"><span class="lineNum">     216</span>                 :             : </span>
+<span id="L217"><span class="lineNum">     217</span>                 :<span class="tlaUNC">           0 :     bool is_ok = true;</span></span>
+<span id="L218"><span class="lineNum">     218</span>   [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span><span class="tlaUNC" title="Branch 2 was not executed"> # </span><span class="tlaUNC" title="Branch 3 was not executed"> # </span>]:<span class="tlaUNC">           0 :     is_ok &amp;= details::fq::cleaner::cleanup(make_queue_path(path, &quot;input&quot;, p_mem_res), 0, secs_offset, false, p_mem_res, is_stop_fn);</span></span>
+<span id="L219"><span class="lineNum">     219</span>   [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span><span class="tlaUNC" title="Branch 2 was not executed"> # </span><span class="tlaUNC" title="Branch 3 was not executed"> # </span>]:<span class="tlaUNC">           0 :     is_ok &amp;= details::fq::cleaner::cleanup(make_queue_path(path, &quot;proc&quot;, p_mem_res), 0, secs_offset, true, p_mem_res, is_stop_fn);</span></span>
+<span id="L220"><span class="lineNum">     220</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :     if (! out_path.empty()) {</span></span>
+<span id="L221"><span class="lineNum">     221</span>   [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span><span class="tlaUNC" title="Branch 2 was not executed"> # </span><span class="tlaUNC" title="Branch 3 was not executed"> # </span>]:<span class="tlaUNC">           0 :         is_ok &amp;= details::fq::cleaner::cleanup(make_queue_path(out_path, &quot;input&quot;, p_mem_res), 0, secs_offset, false, p_mem_res, is_stop_fn);</span></span>
+<span id="L222"><span class="lineNum">     222</span>                 :             :     } else {</span>
+<span id="L223"><span class="lineNum">     223</span>   [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span><span class="tlaUNC" title="Branch 2 was not executed"> # </span><span class="tlaUNC" title="Branch 3 was not executed"> # </span>]:<span class="tlaUNC">           0 :         is_ok &amp;= details::fq::cleaner::cleanup(make_queue_path(path, &quot;output&quot;, p_mem_res), 0, secs_offset, false, p_mem_res, is_stop_fn);</span></span>
+<span id="L224"><span class="lineNum">     224</span>                 :             :     }</span>
+<span id="L225"><span class="lineNum">     225</span>                 :<span class="tlaUNC">           0 :     return is_ok;</span></span>
+<span id="L226"><span class="lineNum">     226</span>                 :             : }</span>
+<span id="L227"><span class="lineNum">     227</span>                 :             : </span>
+<span id="L228"><span class="lineNum">     228</span>                 :             : /**</span>
+<span id="L229"><span class="lineNum">     229</span>                 :             :  *  \details    The newly created file is exclusively locked and invisible to consumers</span>
+<span id="L230"><span class="lineNum">     230</span>                 :             :  *      until item::commit() or item::rollback() is called. If an item instance is</span>
+<span id="L231"><span class="lineNum">     231</span>                 :             :  *      destroyed without an explicit call to the item::commit() or item::rollback(),</span>
+<span id="L232"><span class="lineNum">     232</span>                 :             :  *      it will remain in the 'proc' directory.</span>
+<span id="L233"><span class="lineNum">     233</span>                 :             :  */</span>
+<span id="L234"><span class="lineNum">     234</span>                 :<span class="tlaGNC">        7018 : stagequeue::item::ptr stagequeue::create()</span></span>
+<span id="L235"><span class="lineNum">     235</span>                 :             : {</span>
+<span id="L236"><span class="lineNum">     236</span>                 :<span class="tlaGNC">        7018 :     item::ptr p_item(item(impl().output, impl().input, std::as_const(m_p_logger)));</span></span>
+<span id="L237"><span class="lineNum">     237</span>                 :             : </span>
+<span id="L238"><span class="lineNum">     238</span>   [<span class="tlaGBC" title="Branch 0 was taken 7018 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 7018 times"> + </span>]:<span class="tlaGNC">        7018 :     if (! impl().proc.create_item(p_item-&gt;entry())) {</span></span>
+<span id="L239"><span class="lineNum">     239</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :         assert(! p_item-&gt;entry().is_alive());</span></span>
+<span id="L240"><span class="lineNum">     240</span>                 :<span class="tlaUNC">           0 :         p_item.reset();</span></span>
+<span id="L241"><span class="lineNum">     241</span>                 :             :     } else {</span>
+<span id="L242"><span class="lineNum">     242</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 7018 times"> + </span>]:<span class="tlaGNC">        7018 :         assert(p_item-&gt;entry().is_alive());</span></span>
+<span id="L243"><span class="lineNum">     243</span>                 :             :     }</span>
+<span id="L244"><span class="lineNum">     244</span>                 :<span class="tlaGNC">        7018 :     return p_item;</span></span>
+<span id="L245"><span class="lineNum">     245</span>                 :<span class="tlaUNC">           0 : }</span></span>
+<span id="L246"><span class="lineNum">     246</span>                 :             : </span>
+<span id="L247"><span class="lineNum">     247</span>                 :             : /**</span>
+<span id="L248"><span class="lineNum">     248</span>                 :             :  *  \details    Creates a directory structure ('input', 'proc' and 'output' subdirectories)</span>
+<span id="L249"><span class="lineNum">     249</span>                 :             :  *      at the specified path, configures access permissions, and opens them.</span>
+<span id="L250"><span class="lineNum">     250</span>                 :             :  */</span>
+<span id="L251"><span class="lineNum">     251</span>                 :<span class="tlaGNC">          13 : stagequeue::ptr stagequeue::create_queue(const std::string_view&amp; path, const std::function&lt;bool()&gt;&amp; is_stop_fn,</span></span>
+<span id="L252"><span class="lineNum">     252</span>                 :             :                                          logging_handler::ptr p_logger, std::pmr::memory_resource* p_mem_res)</span>
+<span id="L253"><span class="lineNum">     253</span>                 :             : {</span>
+<span id="L254"><span class="lineNum">     254</span>   [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span> :<span class="tlaGNC">          13 :     if (p_logger &amp;&amp; (! p_logger-&gt;can_log_fn || ! p_logger-&gt;log_fn)) {</span></span>
+<span class="lineNum">        </span>    <span class="tlaUNC" title="Branch 4 was not taken"> - </span><span class="tlaUNC" title="Branch 5 was not taken"> - </span><span class="tlaUNC" title="Branch 6 was not taken"> - </span><span class="tlaGBC" title="Branch 7 was taken 13 times"> + </span>]
+<span id="L255"><span class="lineNum">     255</span>                 :<span class="tlaUNC">           0 :         p_logger.reset();</span></span>
 <span id="L256"><span class="lineNum">     256</span>                 :             :     }</span>
 <span id="L257"><span class="lineNum">     257</span>                 :             : </span>
-<span id="L258"><span class="lineNum">     258</span>   [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span> :<span class="tlaGNC">           7 :     if (! create_queue_dir(path, p_logger)) {</span></span>
-<span class="lineNum">        </span>          <span class="tlaUNC" title="Branch 4 was not taken"> - </span><span class="tlaGBC" title="Branch 5 was taken 7 times"> + </span>]
-<span id="L259"><span class="lineNum">     259</span>                 :<span class="tlaUNC">           0 :         return nullptr;</span></span>
-<span id="L260"><span class="lineNum">     260</span>                 :             :     }</span>
-<span id="L261"><span class="lineNum">     261</span>                 :             : </span>
-<span id="L262"><span class="lineNum">     262</span>                 :             :     // Create output dirs</span>
-<span id="L263"><span class="lineNum">     263</span>                 :<span class="tlaGNC">           7 :     std::error_code error;</span></span>
-<span id="L264"><span class="lineNum">     264</span>         [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           7 :     fs::permissions(out_path, fs::perms::owner_all | fs::perms::group_read | fs::perms::group_exec | fs::perms::others_read, error);</span></span>
-<span id="L265"><span class="lineNum">     265</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 7 times"> + </span>]:<span class="tlaGNC">           7 :     if (error) {</span></span>
-<span id="L266"><span class="lineNum">     266</span>   [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span><span class="tlaUNC" title="Branch 2 was not executed"> # </span><span class="tlaUNC" title="Branch 3 was not executed"> # </span> :<span class="tlaUNC">           0 :         GUT_LOG_ERROR(p_logger, &quot;Failed to set permissions for stage queue output directory %s&quot;, out_path.data());</span></span>
-<span class="lineNum">        </span>          <span class="tlaUNC" title="Branch 4 was not executed"> # </span><span class="tlaUNC" title="Branch 5 was not executed"> # </span>]
-<span id="L267"><span class="lineNum">     267</span>                 :<span class="tlaUNC">           0 :         return nullptr;</span></span>
-<span id="L268"><span class="lineNum">     268</span>                 :             :     }</span>
-<span id="L269"><span class="lineNum">     269</span>   [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span> :<span class="tlaGNC">           7 :     if (! create_queue_dir(fs::path(out_path) / &quot;input&quot;, p_logger)) {</span></span>
-<span class="lineNum">        </span> <span class="tlaGBC" title="Branch 4 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 5 was not taken"> - </span><span class="tlaGBC" title="Branch 6 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 7 was not taken"> - </span><span class="tlaUNC" title="Branch 8 was not taken"> - </span> 
-<span class="lineNum">        </span>             <span class="tlaGBC" title="Branch 9 was taken 7 times"> + </span>]
-<span id="L270"><span class="lineNum">     270</span>                 :<span class="tlaUNC">           0 :         return nullptr;</span></span>
-<span id="L271"><span class="lineNum">     271</span>                 :             :     }</span>
-<span id="L272"><span class="lineNum">     272</span>                 :             : </span>
-<span id="L273"><span class="lineNum">     273</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 7 times"> + </span>]:<span class="tlaGNC">           7 :     if (! p_mem_res) {</span></span>
-<span id="L274"><span class="lineNum">     274</span>                 :<span class="tlaUNC">           0 :         p_mem_res = std::pmr::get_default_resource();</span></span>
-<span id="L275"><span class="lineNum">     275</span>                 :             :     }</span>
-<span id="L276"><span class="lineNum">     276</span>         [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           7 :     ptr p_queue = allocate_queue(p_mem_res, path, out_path, is_stop_fn, std::move(p_logger), p_mem_res);</span></span>
-<span id="L277"><span class="lineNum">     277</span>   [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 7 times"> + </span>]:<span class="tlaGNC">           7 :     if (! p_queue-&gt;open()) {</span></span>
-<span id="L278"><span class="lineNum">     278</span>   [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span><span class="tlaUNC" title="Branch 2 was not executed"> # </span><span class="tlaUNC" title="Branch 3 was not executed"> # </span> :<span class="tlaUNC">           0 :         GUT_LOG_ERROR(p_queue-&gt;m_p_logger, &quot;Failed to open stage queue directory %s&quot;, p_queue-&gt;m_path.c_str());</span></span>
-<span class="lineNum">        </span>          <span class="tlaUNC" title="Branch 4 was not executed"> # </span><span class="tlaUNC" title="Branch 5 was not executed"> # </span>]
-<span id="L279"><span class="lineNum">     279</span>                 :<span class="tlaUNC">           0 :         return nullptr;</span></span>
-<span id="L280"><span class="lineNum">     280</span>                 :             :     }</span>
-<span id="L281"><span class="lineNum">     281</span>   [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 7 times"> + </span> :<span class="tlaGNC">           7 :     GUT_LOG_DEBUG(p_queue-&gt;m_p_logger, &quot;Inited stage queue in directory %s&quot;, p_queue-&gt;m_path.c_str());</span></span>
-<span class="lineNum">        </span>          <span class="tlaUNC" title="Branch 4 was not taken"> - </span><span class="tlaUNC" title="Branch 5 was not taken"> - </span>]
-<span id="L282"><span class="lineNum">     282</span>                 :<span class="tlaGNC">           7 :     return p_queue;</span></span>
-<span id="L283"><span class="lineNum">     283</span>                 :<span class="tlaGNC">           7 : }</span></span>
-<span id="L284"><span class="lineNum">     284</span>                 :             : </span>
-<span id="L285"><span class="lineNum">     285</span>                 :<span class="tlaGNC">       73974 : stagequeue::private_data&amp; stagequeue::impl() noexcept</span></span>
-<span id="L286"><span class="lineNum">     286</span>                 :             : {</span>
-<span id="L287"><span class="lineNum">     287</span>                 :<span class="tlaGNC">       73974 :     return *std::launder(reinterpret_cast&lt;private_data*&gt;(m_private_data));</span></span>
-<span id="L288"><span class="lineNum">     288</span>                 :             : }</span>
-<span id="L289"><span class="lineNum">     289</span>                 :             : </span>
-<span id="L290"><span class="lineNum">     290</span>                 :<span class="tlaUNC">           0 : const stagequeue::private_data&amp; stagequeue::impl() const noexcept</span></span>
-<span id="L291"><span class="lineNum">     291</span>                 :             : {</span>
-<span id="L292"><span class="lineNum">     292</span>                 :<span class="tlaUNC">           0 :     return *std::launder(reinterpret_cast&lt;const private_data*&gt;(m_private_data));</span></span>
-<span id="L293"><span class="lineNum">     293</span>                 :             : }</span>
+<span id="L258"><span class="lineNum">     258</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 13 times"> + </span>]:<span class="tlaGNC">          13 :     if (path.empty()) {</span></span>
+<span id="L259"><span class="lineNum">     259</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :         GUT_LOG_ERROR(p_logger, &quot;Stage queue directory path is empty&quot;);</span></span>
+<span id="L260"><span class="lineNum">     260</span>                 :<span class="tlaUNC">           0 :         return nullptr;</span></span>
+<span id="L261"><span class="lineNum">     261</span>                 :             :     }</span>
+<span id="L262"><span class="lineNum">     262</span>                 :             : </span>
+<span id="L263"><span class="lineNum">     263</span>                 :<span class="tlaGNC">          13 :     constexpr mode_t k_dir_perms = S_IRWXU | S_IRWXG | S_IROTH; // 0774 (owner_all | group_all | others_read)</span></span>
+<span id="L264"><span class="lineNum">     264</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 13 times"> + </span>]:<span class="tlaGNC">          13 :     if (! create_queue_dir(path, k_dir_perms, p_logger)) {</span></span>
+<span id="L265"><span class="lineNum">     265</span>                 :<span class="tlaUNC">           0 :         return nullptr;</span></span>
+<span id="L266"><span class="lineNum">     266</span>                 :             :     }</span>
+<span id="L267"><span class="lineNum">     267</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 13 times"> + </span>]:<span class="tlaGNC">          13 :     if (! p_mem_res) {</span></span>
+<span id="L268"><span class="lineNum">     268</span>                 :<span class="tlaUNC">           0 :         p_mem_res = std::pmr::get_default_resource();</span></span>
+<span id="L269"><span class="lineNum">     269</span>                 :             :     }</span>
+<span id="L270"><span class="lineNum">     270</span>         [<span class="tlaGBC" title="Branch 0 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">          13 :     ptr p_queue = allocate_queue(p_mem_res, path, is_stop_fn, std::move(p_logger), p_mem_res);</span></span>
+<span id="L271"><span class="lineNum">     271</span>   [<span class="tlaGBC" title="Branch 0 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 13 times"> + </span>]:<span class="tlaGNC">          13 :     if (! p_queue-&gt;open()) {</span></span>
+<span id="L272"><span class="lineNum">     272</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :         GUT_LOG_ERROR(p_queue-&gt;m_p_logger, &quot;Failed to open stage queue directory %s&quot;, p_queue-&gt;m_path.c_str());</span></span>
+<span id="L273"><span class="lineNum">     273</span>                 :<span class="tlaUNC">           0 :         return nullptr;</span></span>
+<span id="L274"><span class="lineNum">     274</span>                 :             :     }</span>
+<span id="L275"><span class="lineNum">     275</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 13 times"> + </span>]:<span class="tlaGNC">          13 :     GUT_LOG_DEBUG(p_queue-&gt;m_p_logger, &quot;Inited stage queue in directory %s&quot;, p_queue-&gt;m_path.c_str());</span></span>
+<span id="L276"><span class="lineNum">     276</span>                 :<span class="tlaGNC">          13 :     return p_queue;</span></span>
+<span id="L277"><span class="lineNum">     277</span>                 :<span class="tlaGNC">          13 : }</span></span>
+<span id="L278"><span class="lineNum">     278</span>                 :             : </span>
+<span id="L279"><span class="lineNum">     279</span>                 :             : /**</span>
+<span id="L280"><span class="lineNum">     280</span>                 :             :  *  \details    Creates a directory structure ('input', 'proc' and 'output' subdirectories)</span>
+<span id="L281"><span class="lineNum">     281</span>                 :             :  *      at the specified path, configures access permissions, and opens them.</span>
+<span id="L282"><span class="lineNum">     282</span>                 :             :  *</span>
+<span id="L283"><span class="lineNum">     283</span>                 :             :  *      Instead of a local output directory, it uses the input directory of a queue located</span>
+<span id="L284"><span class="lineNum">     284</span>                 :             :  *      at the provided path. Calling item::commit() on items in this queue will deliver</span>
+<span id="L285"><span class="lineNum">     285</span>                 :             :  *      them directly into the input pool of the target queue.</span>
+<span id="L286"><span class="lineNum">     286</span>                 :             :  */</span>
+<span id="L287"><span class="lineNum">     287</span>                 :<span class="tlaGNC">           7 : stagequeue::ptr stagequeue::create_queue(const std::string_view&amp; path, const std::string_view&amp; out_path,</span></span>
+<span id="L288"><span class="lineNum">     288</span>                 :             :                                          const std::function&lt;bool()&gt;&amp; is_stop_fn, logging_handler::ptr p_logger,</span>
+<span id="L289"><span class="lineNum">     289</span>                 :             :                                          std::pmr::memory_resource* p_mem_res)</span>
+<span id="L290"><span class="lineNum">     290</span>                 :             : {</span>
+<span id="L291"><span class="lineNum">     291</span>   [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span> :<span class="tlaGNC">           7 :     if (p_logger &amp;&amp; (! p_logger-&gt;can_log_fn || ! p_logger-&gt;log_fn)) {</span></span>
+<span class="lineNum">        </span>    <span class="tlaUNC" title="Branch 4 was not taken"> - </span><span class="tlaUNC" title="Branch 5 was not taken"> - </span><span class="tlaUNC" title="Branch 6 was not taken"> - </span><span class="tlaGBC" title="Branch 7 was taken 7 times"> + </span>]
+<span id="L292"><span class="lineNum">     292</span>                 :<span class="tlaUNC">           0 :         p_logger.reset();</span></span>
+<span id="L293"><span class="lineNum">     293</span>                 :             :     }</span>
 <span id="L294"><span class="lineNum">     294</span>                 :             : </span>
-<span id="L295"><span class="lineNum">     295</span>                 :<span class="tlaGNC">          20 : bool stagequeue::open()</span></span>
-<span id="L296"><span class="lineNum">     296</span>                 :             : {</span>
-<span id="L297"><span class="lineNum">     297</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 20 times"> + </span>]:<span class="tlaGNC">          20 :     if (! impl().input.open()) {</span></span>
-<span id="L298"><span class="lineNum">     298</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :         GUT_LOG_ERROR(m_p_logger, &quot;Failed to open input directory&quot;);</span></span>
-<span id="L299"><span class="lineNum">     299</span>                 :<span class="tlaUNC">           0 :         return false;</span></span>
-<span id="L300"><span class="lineNum">     300</span>                 :             :     }</span>
-<span id="L301"><span class="lineNum">     301</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 20 times"> + </span>]:<span class="tlaGNC">          20 :     if (! impl().proc.open()) {</span></span>
-<span id="L302"><span class="lineNum">     302</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :         GUT_LOG_ERROR(m_p_logger, &quot;Failed to open processing directory&quot;);</span></span>
-<span id="L303"><span class="lineNum">     303</span>                 :<span class="tlaUNC">           0 :         return false;</span></span>
-<span id="L304"><span class="lineNum">     304</span>                 :             :     }</span>
-<span id="L305"><span class="lineNum">     305</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 20 times"> + </span>]:<span class="tlaGNC">          20 :     if (! impl().output.open()) {</span></span>
-<span id="L306"><span class="lineNum">     306</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :         GUT_LOG_ERROR(m_p_logger, &quot;Failed to open output directory&quot;);</span></span>
-<span id="L307"><span class="lineNum">     307</span>                 :<span class="tlaUNC">           0 :         return false;</span></span>
-<span id="L308"><span class="lineNum">     308</span>                 :             :     }</span>
-<span id="L309"><span class="lineNum">     309</span>                 :<span class="tlaGNC">          20 :     return true;</span></span>
-<span id="L310"><span class="lineNum">     310</span>                 :             : }</span>
-<span id="L311"><span class="lineNum">     311</span>                 :             : </span>
-<span id="L312"><span class="lineNum">     312</span>                 :             : /**</span>
-<span id="L313"><span class="lineNum">     313</span>                 :             :  *  \details    Atomically moves a file from input directory to the working directory</span>
-<span id="L314"><span class="lineNum">     314</span>                 :             :  *      and acquires an exclusive lock on the file. If the incoming queue is empty, the</span>
-<span id="L315"><span class="lineNum">     315</span>                 :             :  *      current thread blocks until a new file appears or a timeout expires.</span>
-<span id="L316"><span class="lineNum">     316</span>                 :             :  *</span>
-<span id="L317"><span class="lineNum">     317</span>                 :             :  * \warning     The caller **must** explicitly call item::commit() or item::rollback()</span>
-<span id="L318"><span class="lineNum">     318</span>                 :             :  *      when done. If an item instance is destroyed without an explicit call to the</span>
-<span id="L319"><span class="lineNum">     319</span>                 :             :  *      item::commit() or item::rollback(), it will remain in the 'proc' directory.</span>
-<span id="L320"><span class="lineNum">     320</span>                 :             :  */</span>
-<span id="L321"><span class="lineNum">     321</span>                 :<span class="tlaGNC">       13210 : stagequeue::item::ptr stagequeue::pop(size_t wait_ms)</span></span>
-<span id="L322"><span class="lineNum">     322</span>                 :             : {</span>
-<span id="L323"><span class="lineNum">     323</span>         [<span class="tlaGBC" title="Branch 0 was taken 13210 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">       13210 :     item::ptr p_item(item(impl().output, impl().input, std::as_const(m_p_logger)));</span></span>
-<span id="L324"><span class="lineNum">     324</span>                 :             : </span>
-<span id="L325"><span class="lineNum">     325</span>   [<span class="tlaGBC" title="Branch 0 was taken 13210 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 6197 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 7013 times"> + </span>]:<span class="tlaGNC">       13210 :     if (! impl().input.pop_item(p_item-&gt;entry(), impl().proc, wait_ms)) {</span></span>
-<span id="L326"><span class="lineNum">     326</span>   [<span class="tlaGBC" title="Branch 0 was taken 6197 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 6197 times"> + </span>]:<span class="tlaGNC">        6197 :         assert(! p_item-&gt;entry().is_alive());</span></span>
-<span id="L327"><span class="lineNum">     327</span>                 :<span class="tlaGNC">        6197 :         p_item.reset();</span></span>
-<span id="L328"><span class="lineNum">     328</span>                 :             :     } else {</span>
-<span id="L329"><span class="lineNum">     329</span>   [<span class="tlaGBC" title="Branch 0 was taken 7013 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 7013 times"> + </span>]:<span class="tlaGNC">        7013 :         assert(p_item-&gt;entry().is_alive());</span></span>
-<span id="L330"><span class="lineNum">     330</span>                 :             :     }</span>
-<span id="L331"><span class="lineNum">     331</span>                 :<span class="tlaGNC">       13210 :     return p_item;</span></span>
-<span id="L332"><span class="lineNum">     332</span>                 :<span class="tlaUNC">           0 : }</span></span>
-<span id="L333"><span class="lineNum">     333</span>                 :             : </span>
-<span id="L334"><span class="lineNum">     334</span>                 :             : /**</span>
-<span id="L335"><span class="lineNum">     335</span>                 :             :  *  \details    Scans the proc directory for unlocked items left over after a crash or</span>
-<span id="L336"><span class="lineNum">     336</span>                 :             :  *      improper shutdown. Each found item is passed to rollback_fn. If the predicate</span>
-<span id="L337"><span class="lineNum">     337</span>                 :             :  *      returns true, the item is moved back to the input directory. Otherwise, it is</span>
-<span id="L338"><span class="lineNum">     338</span>                 :             :  *      moved to the dead directory (created on demand) for further inspection and</span>
-<span id="L339"><span class="lineNum">     339</span>                 :             :  *      analysis.</span>
-<span id="L340"><span class="lineNum">     340</span>                 :             :  */</span>
-<span id="L341"><span class="lineNum">     341</span>                 :<span class="tlaGNC">           4 : bool stagequeue::rollback(const std::string_view&amp; path, const std::function&lt;bool(item::ptr&amp;)&gt;&amp; rollback_fn,</span></span>
-<span id="L342"><span class="lineNum">     342</span>                 :             :                           const logging_handler::ptr&amp; p_logger, const std::function&lt;bool()&gt;&amp; is_stop_fn,</span>
-<span id="L343"><span class="lineNum">     343</span>                 :             :                           std::pmr::memory_resource* p_mem_res)</span>
-<span id="L344"><span class="lineNum">     344</span>                 :             : {</span>
-<span id="L345"><span class="lineNum">     345</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 4 times"> + </span>]:<span class="tlaGNC">           4 :     if (path.empty()) {</span></span>
-<span id="L346"><span class="lineNum">     346</span>   [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span><span class="tlaUNC" title="Branch 2 was not executed"> # </span><span class="tlaUNC" title="Branch 3 was not executed"> # </span> :<span class="tlaUNC">           0 :         GUT_LOG_ERROR(p_logger, &quot;Stage queue directory path is empty&quot;);</span></span>
-<span class="lineNum">        </span>          <span class="tlaUNC" title="Branch 4 was not executed"> # </span><span class="tlaUNC" title="Branch 5 was not executed"> # </span>]
-<span id="L347"><span class="lineNum">     347</span>                 :<span class="tlaUNC">           0 :         return false;</span></span>
-<span id="L348"><span class="lineNum">     348</span>                 :             :     }</span>
-<span id="L349"><span class="lineNum">     349</span>                 :             : </span>
-<span id="L350"><span class="lineNum">     350</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 4 times"> + </span>]:<span class="tlaGNC">           4 :     if (! p_mem_res) {</span></span>
-<span id="L351"><span class="lineNum">     351</span>                 :<span class="tlaUNC">           0 :         p_mem_res = std::pmr::get_default_resource();</span></span>
-<span id="L352"><span class="lineNum">     352</span>                 :             :     }</span>
-<span id="L353"><span class="lineNum">     353</span>                 :             :     std::pmr::synchronized_pool_resource dir_pool{</span>
-<span id="L354"><span class="lineNum">     354</span>                 :<span class="tlaUNC">           0 :         std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}, p_mem_res</span></span>
-<span id="L355"><span class="lineNum">     355</span>         [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           4 :     };</span></span>
-<span id="L356"><span class="lineNum">     356</span>                 :             : </span>
-<span id="L357"><span class="lineNum">     357</span>   [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           4 :     details::fq::cleaner cleaner(dir_pool, p_mem_res, is_stop_fn);</span></span>
+<span id="L295"><span class="lineNum">     295</span>   [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 7 times"> + </span> :<span class="tlaGNC">           7 :     if (path.empty() || out_path.empty()) {</span></span>
+<span class="lineNum">        </span>          <span class="tlaUNC" title="Branch 4 was not taken"> - </span><span class="tlaGBC" title="Branch 5 was taken 7 times"> + </span>]
+<span id="L296"><span class="lineNum">     296</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :         GUT_LOG_ERROR(p_logger, &quot;Stage queue directory path or output directory path is empty&quot;);</span></span>
+<span id="L297"><span class="lineNum">     297</span>                 :<span class="tlaUNC">           0 :         return nullptr;</span></span>
+<span id="L298"><span class="lineNum">     298</span>                 :             :     }</span>
+<span id="L299"><span class="lineNum">     299</span>                 :             : </span>
+<span id="L300"><span class="lineNum">     300</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 7 times"> + </span>]:<span class="tlaGNC">           7 :     if (! p_mem_res) {</span></span>
+<span id="L301"><span class="lineNum">     301</span>                 :<span class="tlaUNC">           0 :         p_mem_res = std::pmr::get_default_resource();</span></span>
+<span id="L302"><span class="lineNum">     302</span>                 :             :     }</span>
+<span id="L303"><span class="lineNum">     303</span>                 :             : </span>
+<span id="L304"><span class="lineNum">     304</span>                 :<span class="tlaGNC">           7 :     constexpr mode_t k_dir_perms = S_IRWXU | S_IRWXG | S_IROTH; // 0774 (owner_all | group_all | others_read)</span></span>
+<span id="L305"><span class="lineNum">     305</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 7 times"> + </span>]:<span class="tlaGNC">           7 :     if (! create_queue_dir(path, k_dir_perms, p_logger)) {</span></span>
+<span id="L306"><span class="lineNum">     306</span>                 :<span class="tlaUNC">           0 :         return nullptr;</span></span>
+<span id="L307"><span class="lineNum">     307</span>                 :             :     }</span>
+<span id="L308"><span class="lineNum">     308</span>                 :             : </span>
+<span id="L309"><span class="lineNum">     309</span>                 :             :     // Create output dirs</span>
+<span id="L310"><span class="lineNum">     310</span>         [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           7 :     const std::pmr::string out_input_path = make_queue_path(out_path, &quot;input&quot;, p_mem_res);</span></span>
+<span id="L311"><span class="lineNum">     311</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 7 times"> + </span>]:<span class="tlaGNC">           7 :     if (! create_queue_dir(out_input_path, k_dir_perms, p_logger)) {</span></span>
+<span id="L312"><span class="lineNum">     312</span>                 :<span class="tlaUNC">           0 :         return nullptr;</span></span>
+<span id="L313"><span class="lineNum">     313</span>                 :             :     }</span>
+<span id="L314"><span class="lineNum">     314</span>                 :             : </span>
+<span id="L315"><span class="lineNum">     315</span>                 :<span class="tlaGNC">           7 :     constexpr mode_t k_out_root_perms = S_IRWXU | S_IRGRP | S_IXGRP | S_IROTH; // 0754</span></span>
+<span id="L316"><span class="lineNum">     316</span>         [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           7 :     const std::pmr::string out_root_str(out_path, p_mem_res);</span></span>
+<span id="L317"><span class="lineNum">     317</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 7 times"> + </span>]:<span class="tlaGNC">           7 :     if (::chmod(out_root_str.c_str(), k_out_root_perms) != 0) {</span></span>
+<span id="L318"><span class="lineNum">     318</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :         GUT_LOG_ERROR(p_logger, &quot;Failed to set permissions for stage queue output directory %s (errno=%d)&quot;,</span></span>
+<span id="L319"><span class="lineNum">     319</span>                 :             :                       out_root_str.c_str(), errno);</span>
+<span id="L320"><span class="lineNum">     320</span>                 :<span class="tlaUNC">           0 :         return nullptr;</span></span>
+<span id="L321"><span class="lineNum">     321</span>                 :             :     }</span>
+<span id="L322"><span class="lineNum">     322</span>                 :             : </span>
+<span id="L323"><span class="lineNum">     323</span>         [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           7 :     ptr p_queue = allocate_queue(p_mem_res, path, out_path, is_stop_fn, std::move(p_logger), p_mem_res);</span></span>
+<span id="L324"><span class="lineNum">     324</span>   [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 7 times"> + </span>]:<span class="tlaGNC">           7 :     if (! p_queue-&gt;open()) {</span></span>
+<span id="L325"><span class="lineNum">     325</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :         GUT_LOG_ERROR(p_queue-&gt;m_p_logger, &quot;Failed to open stage queue directory %s&quot;, p_queue-&gt;m_path.c_str());</span></span>
+<span id="L326"><span class="lineNum">     326</span>                 :<span class="tlaUNC">           0 :         return nullptr;</span></span>
+<span id="L327"><span class="lineNum">     327</span>                 :             :     }</span>
+<span id="L328"><span class="lineNum">     328</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 7 times"> + </span>]:<span class="tlaGNC">           7 :     GUT_LOG_DEBUG(p_queue-&gt;m_p_logger, &quot;Inited stage queue in directory %s&quot;, p_queue-&gt;m_path.c_str());</span></span>
+<span id="L329"><span class="lineNum">     329</span>                 :<span class="tlaGNC">           7 :     return p_queue;</span></span>
+<span id="L330"><span class="lineNum">     330</span>                 :<span class="tlaGNC">           7 : }</span></span>
+<span id="L331"><span class="lineNum">     331</span>                 :             : </span>
+<span id="L332"><span class="lineNum">     332</span>                 :<span class="tlaGNC">       60098 : stagequeue::private_data&amp; stagequeue::impl() noexcept</span></span>
+<span id="L333"><span class="lineNum">     333</span>                 :             : {</span>
+<span id="L334"><span class="lineNum">     334</span>                 :<span class="tlaGNC">       60098 :     return *std::launder(reinterpret_cast&lt;private_data*&gt;(m_private_data));</span></span>
+<span id="L335"><span class="lineNum">     335</span>                 :             : }</span>
+<span id="L336"><span class="lineNum">     336</span>                 :             : </span>
+<span id="L337"><span class="lineNum">     337</span>                 :<span class="tlaUNC">           0 : const stagequeue::private_data&amp; stagequeue::impl() const noexcept</span></span>
+<span id="L338"><span class="lineNum">     338</span>                 :             : {</span>
+<span id="L339"><span class="lineNum">     339</span>                 :<span class="tlaUNC">           0 :     return *std::launder(reinterpret_cast&lt;const private_data*&gt;(m_private_data));</span></span>
+<span id="L340"><span class="lineNum">     340</span>                 :             : }</span>
+<span id="L341"><span class="lineNum">     341</span>                 :             : </span>
+<span id="L342"><span class="lineNum">     342</span>                 :<span class="tlaGNC">          20 : bool stagequeue::open()</span></span>
+<span id="L343"><span class="lineNum">     343</span>                 :             : {</span>
+<span id="L344"><span class="lineNum">     344</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 20 times"> + </span>]:<span class="tlaGNC">          20 :     if (! impl().input.open()) {</span></span>
+<span id="L345"><span class="lineNum">     345</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :         GUT_LOG_ERROR(m_p_logger, &quot;Failed to open input directory&quot;);</span></span>
+<span id="L346"><span class="lineNum">     346</span>                 :<span class="tlaUNC">           0 :         return false;</span></span>
+<span id="L347"><span class="lineNum">     347</span>                 :             :     }</span>
+<span id="L348"><span class="lineNum">     348</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 20 times"> + </span>]:<span class="tlaGNC">          20 :     if (! impl().proc.open()) {</span></span>
+<span id="L349"><span class="lineNum">     349</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :         GUT_LOG_ERROR(m_p_logger, &quot;Failed to open processing directory&quot;);</span></span>
+<span id="L350"><span class="lineNum">     350</span>                 :<span class="tlaUNC">           0 :         return false;</span></span>
+<span id="L351"><span class="lineNum">     351</span>                 :             :     }</span>
+<span id="L352"><span class="lineNum">     352</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 20 times"> + </span>]:<span class="tlaGNC">          20 :     if (! impl().output.open()) {</span></span>
+<span id="L353"><span class="lineNum">     353</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :         GUT_LOG_ERROR(m_p_logger, &quot;Failed to open output directory&quot;);</span></span>
+<span id="L354"><span class="lineNum">     354</span>                 :<span class="tlaUNC">           0 :         return false;</span></span>
+<span id="L355"><span class="lineNum">     355</span>                 :             :     }</span>
+<span id="L356"><span class="lineNum">     356</span>                 :<span class="tlaGNC">          20 :     return true;</span></span>
+<span id="L357"><span class="lineNum">     357</span>                 :             : }</span>
 <span id="L358"><span class="lineNum">     358</span>                 :             : </span>
-<span id="L359"><span class="lineNum">     359</span>   [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           4 :     details::fq::queue input(make_queue_path(path, &quot;input&quot;), cleaner, dir_pool, p_mem_res, p_logger, is_stop_fn);</span></span>
-<span id="L360"><span class="lineNum">     360</span>   [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           4 :     details::fq::sink_queue dead(make_queue_path(path, &quot;dead&quot;), dir_pool, p_logger, is_stop_fn);</span></span>
-<span id="L361"><span class="lineNum">     361</span>   [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           4 :     details::fq::queue proc(make_queue_path(path, &quot;proc&quot;), cleaner, dir_pool, p_mem_res, p_logger, is_stop_fn);</span></span>
-<span id="L362"><span class="lineNum">     362</span>                 :             : </span>
-<span id="L363"><span class="lineNum">     363</span>   [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span> :<span class="tlaGNC">           4 :     if (! input.open() || ! proc.open() || ! dead.open()) {</span></span>
+<span id="L359"><span class="lineNum">     359</span>                 :             : /**</span>
+<span id="L360"><span class="lineNum">     360</span>                 :             :  *  \details    Atomically moves a file from input directory to the working directory</span>
+<span id="L361"><span class="lineNum">     361</span>                 :             :  *      and acquires an exclusive lock on the file. If the incoming queue is empty, the</span>
+<span id="L362"><span class="lineNum">     362</span>                 :             :  *      current thread blocks until a new file appears or a timeout expires.</span>
+<span id="L363"><span class="lineNum">     363</span>                 :             :  *</span>
+<span id="L364"><span class="lineNum">     364</span>                 :             :  * \warning     The caller **must** explicitly call item::commit() or item::rollback()</span>
+<span id="L365"><span class="lineNum">     365</span>                 :             :  *      when done. If an item instance is destroyed without an explicit call to the</span>
+<span id="L366"><span class="lineNum">     366</span>                 :             :  *      item::commit() or item::rollback(), it will remain in the 'proc' directory.</span>
+<span id="L367"><span class="lineNum">     367</span>                 :             :  */</span>
+<span id="L368"><span class="lineNum">     368</span>                 :<span class="tlaGNC">        9741 : stagequeue::item::ptr stagequeue::pop(size_t wait_ms)</span></span>
+<span id="L369"><span class="lineNum">     369</span>                 :             : {</span>
+<span id="L370"><span class="lineNum">     370</span>                 :<span class="tlaGNC">        9741 :     item::ptr p_item(item(impl().output, impl().input, std::as_const(m_p_logger)));</span></span>
+<span id="L371"><span class="lineNum">     371</span>                 :             : </span>
+<span id="L372"><span class="lineNum">     372</span>   [<span class="tlaGBC" title="Branch 0 was taken 9741 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 2728 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 7013 times"> + </span>]:<span class="tlaGNC">        9741 :     if (! impl().input.pop_item(p_item-&gt;entry(), impl().proc, wait_ms)) {</span></span>
+<span id="L373"><span class="lineNum">     373</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 2728 times"> + </span>]:<span class="tlaGNC">        2728 :         assert(! p_item-&gt;entry().is_alive());</span></span>
+<span id="L374"><span class="lineNum">     374</span>                 :<span class="tlaGNC">        2728 :         p_item.reset();</span></span>
+<span id="L375"><span class="lineNum">     375</span>                 :             :     } else {</span>
+<span id="L376"><span class="lineNum">     376</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 7013 times"> + </span>]:<span class="tlaGNC">        7013 :         assert(p_item-&gt;entry().is_alive());</span></span>
+<span id="L377"><span class="lineNum">     377</span>                 :             :     }</span>
+<span id="L378"><span class="lineNum">     378</span>                 :<span class="tlaGNC">        9741 :     return p_item;</span></span>
+<span id="L379"><span class="lineNum">     379</span>                 :<span class="tlaUNC">           0 : }</span></span>
+<span id="L380"><span class="lineNum">     380</span>                 :             : </span>
+<span id="L381"><span class="lineNum">     381</span>                 :             : /**</span>
+<span id="L382"><span class="lineNum">     382</span>                 :             :  *  \details    Scans the proc directory for unlocked items left over after a crash or</span>
+<span id="L383"><span class="lineNum">     383</span>                 :             :  *      improper shutdown. Each found item is passed to rollback_fn. If the predicate</span>
+<span id="L384"><span class="lineNum">     384</span>                 :             :  *      returns true, the item is moved back to the input directory. Otherwise, it is</span>
+<span id="L385"><span class="lineNum">     385</span>                 :             :  *      moved to the dead directory (created on demand) for further inspection and</span>
+<span id="L386"><span class="lineNum">     386</span>                 :             :  *      analysis.</span>
+<span id="L387"><span class="lineNum">     387</span>                 :             :  */</span>
+<span id="L388"><span class="lineNum">     388</span>                 :<span class="tlaGNC">           4 : bool stagequeue::rollback(const std::string_view&amp; path, const std::function&lt;bool(item::ptr&amp;)&gt;&amp; rollback_fn,</span></span>
+<span id="L389"><span class="lineNum">     389</span>                 :             :                           const logging_handler::ptr&amp; p_logger, const std::function&lt;bool()&gt;&amp; is_stop_fn,</span>
+<span id="L390"><span class="lineNum">     390</span>                 :             :                           std::pmr::memory_resource* p_mem_res)</span>
+<span id="L391"><span class="lineNum">     391</span>                 :             : {</span>
+<span id="L392"><span class="lineNum">     392</span>   [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span> :<span class="tlaGNC">           4 :     if (path.empty() || ! rollback_fn || ! is_stop_fn) {</span></span>
+<span class="lineNum">        </span>    <span class="tlaUNC" title="Branch 4 was not taken"> - </span><span class="tlaGBC" title="Branch 5 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 6 was not taken"> - </span><span class="tlaGBC" title="Branch 7 was taken 4 times"> + </span>]
+<span id="L393"><span class="lineNum">     393</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :         GUT_LOG_ERROR(p_logger, &quot;Stage queue rollback parameters are invalid&quot;);</span></span>
+<span id="L394"><span class="lineNum">     394</span>                 :<span class="tlaUNC">           0 :         return false;</span></span>
+<span id="L395"><span class="lineNum">     395</span>                 :             :     }</span>
+<span id="L396"><span class="lineNum">     396</span>                 :             : </span>
+<span id="L397"><span class="lineNum">     397</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 4 times"> + </span>]:<span class="tlaGNC">           4 :     if (! p_mem_res) {</span></span>
+<span id="L398"><span class="lineNum">     398</span>                 :<span class="tlaUNC">           0 :         p_mem_res = std::pmr::get_default_resource();</span></span>
+<span id="L399"><span class="lineNum">     399</span>                 :             :     }</span>
+<span id="L400"><span class="lineNum">     400</span>                 :             :     std::pmr::synchronized_pool_resource dir_pool{</span>
+<span id="L401"><span class="lineNum">     401</span>                 :<span class="tlaUNC">           0 :         std::pmr::pool_options{/*max_blocks_per_chunk=*/256, /*largest_required_pool_block=*/sizeof(details::tmp_dir)}, p_mem_res</span></span>
+<span id="L402"><span class="lineNum">     402</span>         [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           4 :     };</span></span>
+<span id="L403"><span class="lineNum">     403</span>                 :             : </span>
+<span id="L404"><span class="lineNum">     404</span>   [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           4 :     details::fq::cleaner cleaner(dir_pool, p_mem_res, is_stop_fn);</span></span>
+<span id="L405"><span class="lineNum">     405</span>                 :             : </span>
+<span id="L406"><span class="lineNum">     406</span>   [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           4 :     details::fq::queue input(make_queue_path(path, &quot;input&quot;, p_mem_res), cleaner, dir_pool, p_mem_res, p_logger, is_stop_fn);</span></span>
+<span id="L407"><span class="lineNum">     407</span>   [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           4 :     details::fq::sink_queue dead(make_queue_path(path, &quot;dead&quot;, p_mem_res), dir_pool, p_mem_res, p_logger, is_stop_fn);</span></span>
+<span id="L408"><span class="lineNum">     408</span>   [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           4 :     details::fq::queue proc(make_queue_path(path, &quot;proc&quot;, p_mem_res), cleaner, dir_pool, p_mem_res, p_logger, is_stop_fn);</span></span>
+<span id="L409"><span class="lineNum">     409</span>                 :             : </span>
+<span id="L410"><span class="lineNum">     410</span>   [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span> :<span class="tlaGNC">           4 :     if (! input.open() || ! proc.open() || ! dead.open()) {</span></span>
 <span class="lineNum">        </span> <span class="tlaGBC" title="Branch 4 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 5 was not taken"> - </span><span class="tlaGBC" title="Branch 6 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 7 was not taken"> - </span><span class="tlaGBC" title="Branch 8 was taken 4 times"> + </span> 
 <span class="lineNum">        </span>    <span class="tlaUNC" title="Branch 9 was not taken"> - </span><span class="tlaUNC" title="Branch 10 was not taken"> - </span><span class="tlaGBC" title="Branch 11 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 12 was not taken"> - </span> 
 <span class="lineNum">        </span>             <span class="tlaGBC" title="Branch 13 was taken 4 times"> + </span>]
-<span id="L364"><span class="lineNum">     364</span>   [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span><span class="tlaUNC" title="Branch 2 was not executed"> # </span><span class="tlaUNC" title="Branch 3 was not executed"> # </span> :<span class="tlaUNC">           0 :         GUT_LOG_ERROR(p_logger, &quot;Failed to open input, proc or dead directory&quot;);</span></span>
-<span class="lineNum">        </span>          <span class="tlaUNC" title="Branch 4 was not executed"> # </span><span class="tlaUNC" title="Branch 5 was not executed"> # </span>]
-<span id="L365"><span class="lineNum">     365</span>                 :<span class="tlaUNC">           0 :         return false;</span></span>
-<span id="L366"><span class="lineNum">     366</span>                 :             :     }</span>
-<span id="L367"><span class="lineNum">     367</span>                 :             : </span>
-<span id="L368"><span class="lineNum">     368</span>                 :<span class="tlaGNC">           4 :     bool all_rolled_back = true;</span></span>
-<span id="L369"><span class="lineNum">     369</span>   [<span class="tlaGBC" title="Branch 0 was taken 16 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 16 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">          16 :     while (! is_stop_fn()) {</span></span>
-<span id="L370"><span class="lineNum">     370</span>         [<span class="tlaGBC" title="Branch 0 was taken 16 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">          16 :         item::ptr p_item(item(dead, input, p_logger));</span></span>
-<span id="L371"><span class="lineNum">     371</span>                 :             : </span>
-<span id="L372"><span class="lineNum">     372</span>   [<span class="tlaGBC" title="Branch 0 was taken 16 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 4 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 12 times"> + </span>]:<span class="tlaGNC">          16 :         if (! proc.pop_item(p_item-&gt;entry(), proc, 0)) {</span></span>
-<span id="L373"><span class="lineNum">     373</span>                 :<span class="tlaGNC">           4 :             break;</span></span>
-<span id="L374"><span class="lineNum">     374</span>                 :             :         }</span>
-<span id="L375"><span class="lineNum">     375</span>                 :             : </span>
-<span id="L376"><span class="lineNum">     376</span>   [<span class="tlaGBC" title="Branch 0 was taken 12 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 10 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 2 times"> + </span>]:<span class="tlaGNC">          12 :         if (rollback_fn(p_item)) {</span></span>
-<span id="L377"><span class="lineNum">     377</span>   [<span class="tlaGBC" title="Branch 0 was taken 10 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 10 times"> + </span>]:<span class="tlaGNC">          10 :             if (! p_item-&gt;rollback()) {</span></span>
-<span id="L378"><span class="lineNum">     378</span>   [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span><span class="tlaUNC" title="Branch 2 was not executed"> # </span><span class="tlaUNC" title="Branch 3 was not executed"> # </span> :<span class="tlaUNC">           0 :                 GUT_LOG_ERROR(p_logger, &quot;Failed to move item %s to input directory&quot;, p_item-&gt;entry().name().data());</span></span>
-<span class="lineNum">        </span>          <span class="tlaUNC" title="Branch 4 was not executed"> # </span><span class="tlaUNC" title="Branch 5 was not executed"> # </span>]
-<span id="L379"><span class="lineNum">     379</span>                 :<span class="tlaUNC">           0 :                 all_rolled_back = false;</span></span>
-<span id="L380"><span class="lineNum">     380</span>                 :             :             }</span>
-<span id="L381"><span class="lineNum">     381</span>                 :             :         } else {</span>
-<span id="L382"><span class="lineNum">     382</span>   [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 2 times"> + </span>]:<span class="tlaGNC">           2 :             if (! p_item-&gt;commit()) {</span></span>
-<span id="L383"><span class="lineNum">     383</span>   [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span><span class="tlaUNC" title="Branch 2 was not executed"> # </span><span class="tlaUNC" title="Branch 3 was not executed"> # </span> :<span class="tlaUNC">           0 :                 GUT_LOG_ERROR(p_logger, &quot;Failed to move item %s to dead directory&quot;, p_item-&gt;entry().name().data());</span></span>
-<span class="lineNum">        </span>          <span class="tlaUNC" title="Branch 4 was not executed"> # </span><span class="tlaUNC" title="Branch 5 was not executed"> # </span>]
-<span id="L384"><span class="lineNum">     384</span>                 :             :             }</span>
-<span id="L385"><span class="lineNum">     385</span>                 :<span class="tlaGNC">           2 :             all_rolled_back = false;</span></span>
-<span id="L386"><span class="lineNum">     386</span>                 :             :         }</span>
-<span id="L387"><span class="lineNum">     387</span>         [<span class="tlaGBC" title="Branch 0 was taken 12 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 4 times"> + </span>]:<span class="tlaGNC">          16 :     }</span></span>
-<span id="L388"><span class="lineNum">     388</span>                 :             : </span>
-<span id="L389"><span class="lineNum">     389</span>   [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 4 times"> + </span>]:<span class="tlaGNC">           4 :     if (is_stop_fn()) {</span></span>
-<span id="L390"><span class="lineNum">     390</span>                 :<span class="tlaUNC">           0 :         return false;</span></span>
-<span id="L391"><span class="lineNum">     391</span>                 :             :     }</span>
-<span id="L392"><span class="lineNum">     392</span>                 :             : </span>
-<span id="L393"><span class="lineNum">     393</span>         [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           4 :     cleaner.cleanup(0, 0);</span></span>
-<span id="L394"><span class="lineNum">     394</span>                 :<span class="tlaGNC">           4 :     return all_rolled_back;</span></span>
-<span id="L395"><span class="lineNum">     395</span>                 :<span class="tlaGNC">           4 : }</span></span>
-<span id="L396"><span class="lineNum">     396</span>                 :             : </span>
-<span id="L397"><span class="lineNum">     397</span>                 :             : } // namespace gut</span>
-<span id="L398"><span class="lineNum">     398</span>                 :             : } // namespace wstux</span>
+<span id="L411"><span class="lineNum">     411</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :         GUT_LOG_ERROR(p_logger, &quot;Failed to open input, proc or dead directory&quot;);</span></span>
+<span id="L412"><span class="lineNum">     412</span>                 :<span class="tlaUNC">           0 :         return false;</span></span>
+<span id="L413"><span class="lineNum">     413</span>                 :             :     }</span>
+<span id="L414"><span class="lineNum">     414</span>                 :             : </span>
+<span id="L415"><span class="lineNum">     415</span>                 :<span class="tlaGNC">           4 :     bool all_rolled_back = true;</span></span>
+<span id="L416"><span class="lineNum">     416</span>   [<span class="tlaGBC" title="Branch 0 was taken 16 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 16 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">          16 :     while (! is_stop_fn()) {</span></span>
+<span id="L417"><span class="lineNum">     417</span>                 :<span class="tlaGNC">          16 :         item::ptr p_item(item(dead, input, p_logger));</span></span>
+<span id="L418"><span class="lineNum">     418</span>                 :             : </span>
+<span id="L419"><span class="lineNum">     419</span>   [<span class="tlaGBC" title="Branch 0 was taken 16 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 4 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 12 times"> + </span>]:<span class="tlaGNC">          16 :         if (! proc.pop_item(p_item-&gt;entry(), proc, 0)) {</span></span>
+<span id="L420"><span class="lineNum">     420</span>                 :<span class="tlaGNC">           4 :             break;</span></span>
+<span id="L421"><span class="lineNum">     421</span>                 :             :         }</span>
+<span id="L422"><span class="lineNum">     422</span>                 :             : </span>
+<span id="L423"><span class="lineNum">     423</span>   [<span class="tlaGBC" title="Branch 0 was taken 12 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 10 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 2 times"> + </span>]:<span class="tlaGNC">          12 :         if (rollback_fn(p_item)) {</span></span>
+<span id="L424"><span class="lineNum">     424</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 10 times"> + </span>]:<span class="tlaGNC">          10 :             if (! p_item-&gt;rollback()) {</span></span>
+<span id="L425"><span class="lineNum">     425</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :                 GUT_LOG_ERROR(p_logger, &quot;Failed to move item %s to input directory&quot;, p_item-&gt;entry().name().data());</span></span>
+<span id="L426"><span class="lineNum">     426</span>                 :<span class="tlaUNC">           0 :                 all_rolled_back = false;</span></span>
+<span id="L427"><span class="lineNum">     427</span>                 :             :             }</span>
+<span id="L428"><span class="lineNum">     428</span>                 :             :         } else {</span>
+<span id="L429"><span class="lineNum">     429</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 2 times"> + </span>]:<span class="tlaGNC">           2 :             if (! p_item-&gt;commit()) {</span></span>
+<span id="L430"><span class="lineNum">     430</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :                 GUT_LOG_ERROR(p_logger, &quot;Failed to move item %s to dead directory&quot;, p_item-&gt;entry().name().data());</span></span>
+<span id="L431"><span class="lineNum">     431</span>                 :             :             }</span>
+<span id="L432"><span class="lineNum">     432</span>                 :<span class="tlaGNC">           2 :             all_rolled_back = false;</span></span>
+<span id="L433"><span class="lineNum">     433</span>                 :             :         }</span>
+<span id="L434"><span class="lineNum">     434</span>         [<span class="tlaGBC" title="Branch 0 was taken 12 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 4 times"> + </span>]:<span class="tlaGNC">          16 :     }</span></span>
+<span id="L435"><span class="lineNum">     435</span>                 :             : </span>
+<span id="L436"><span class="lineNum">     436</span>   [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 4 times"> + </span>]:<span class="tlaGNC">           4 :     if (is_stop_fn()) {</span></span>
+<span id="L437"><span class="lineNum">     437</span>                 :<span class="tlaUNC">           0 :         return false;</span></span>
+<span id="L438"><span class="lineNum">     438</span>                 :             :     }</span>
+<span id="L439"><span class="lineNum">     439</span>                 :             : </span>
+<span id="L440"><span class="lineNum">     440</span>         [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           4 :     cleaner.cleanup(0, 0);</span></span>
+<span id="L441"><span class="lineNum">     441</span>                 :<span class="tlaGNC">           4 :     return all_rolled_back;</span></span>
+<span id="L442"><span class="lineNum">     442</span>                 :<span class="tlaGNC">           4 : }</span></span>
+<span id="L443"><span class="lineNum">     443</span>                 :             : </span>
+<span id="L444"><span class="lineNum">     444</span>                 :             : } // namespace gut</span>
+<span id="L445"><span class="lineNum">     445</span>                 :             : } // namespace wstux</span>
         </pre>
               </td>
             </tr>

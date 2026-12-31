@@ -1,46 +1,42 @@
 <map id="wstux::gut::stageitem::private_data" name="wstux::gut::stageitem::private_data">
-<area shape="rect" id="Node000001" title=" " alt="" coords="1526,205,1690,250"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="544,291,726,335"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="740,288,766,284,942,258,1080,241,1218,229,1395,218,1528,221,1523,223,1395,224,1218,234,1080,246,943,263,767,289,742,293"/>
-<area shape="rect" id="Node000003" href="$d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html" title=" " alt="" coords="934,113,1075,158"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="659,277,705,226,734,201,766,180,831,164,936,146,931,149,832,169,768,185,737,205,708,230,663,280"/>
-<area shape="rect" id="Node000005" href="$da/d54/classwstux_1_1gut_1_1details_1_1fq_1_1sink__queue.html" title="Write&#45;only queue stage managing item creation and atomic ingestion." alt="" coords="1230,273,1371,318"/>
-<area shape="poly" id="edge9_Node000005_Node000002" title=" " alt="" coords="741,306,934,300,1232,296,1227,298,934,305,742,311"/>
-<area shape="rect" id="Node000009" href="$d9/dea/classwstux_1_1gut_1_1details_1_1fq_1_1head.html" title="Thread&#45;safe directory writer and rotator for incoming queue items." alt="" coords="934,471,1075,515"/>
-<area shape="poly" id="edge12_Node000009_Node000002" title=" " alt="" coords="672,343,717,378,768,408,806,421,838,424,870,428,911,439,971,470,965,471,909,444,869,433,837,430,805,426,766,413,714,382,672,349"/>
-<area shape="rect" id="Node000011" href="$d2/d43/classwstux_1_1gut_1_1details_1_1fq_1_1queue.html" title="Transactional file queue stage supporting both reading and writing." alt="" coords="1230,485,1371,530"/>
-<area shape="poly" id="edge17_Node000011_Node000002" title=" " alt="" coords="732,337,830,362,934,385,1011,393,1073,393,1134,398,1168,407,1207,423,1250,451,1283,486,1278,485,1247,455,1205,428,1167,412,1133,404,1073,399,1011,399,933,390,829,367,733,343"/>
-<area shape="rect" id="Node000012" href="$d9/d76/classwstux_1_1gut_1_1details_1_1fq_1_1tail.html" title="Thread&#45;safe chronological reader and K&#45;way merger for the queue&#39;s stage." alt="" coords="934,703,1075,747"/>
-<area shape="poly" id="edge21_Node000012_Node000002" title=" " alt="" coords="656,346,703,411,733,443,768,469,788,478,806,480,842,477,877,476,894,482,912,495,926,514,932,533,931,571,926,609,928,630,936,652,954,678,976,703,971,702,950,682,931,654,923,631,921,609,926,570,927,534,921,517,908,499,892,486,876,481,842,482,806,485,786,483,765,474,729,447,698,415,655,352"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1089,132,1177,133,1281,139,1393,153,1503,176,1537,188,1569,205,1564,205,1535,193,1502,181,1392,158,1281,145,1177,138,1091,137"/>
-<area shape="rect" id="Node000004" href="$dc/d87/classwstux_1_1gut_1_1details_1_1intrusive__ptr.html" title=" " alt="" coords="539,36,731,81"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="745,32,786,28,828,28,870,34,911,45,935,58,956,75,990,113,984,113,953,79,932,63,909,50,869,39,828,34,786,33,747,37"/>
-<area shape="poly" id="edge14_Node000009_Node000004" title=" " alt="" coords="715,83,767,98,809,102,845,99,879,102,895,110,912,125,925,151,931,188,930,277,926,369,928,407,936,435,949,453,967,471,962,470,945,457,931,437,923,408,920,369,924,277,926,188,920,153,908,128,892,114,877,107,845,104,809,107,766,103,717,89"/>
-<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="1386,274,1528,245,1523,247,1388,279"/>
-<area shape="rect" id="Node000006" href="$d4/dbf/classwstux_1_1gut_1_1details_1_1directory.html" title="RAII handle for a persistent nook stage directory." alt="" coords="564,545,706,590"/>
-<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="649,530,666,493,692,451,725,411,765,378,807,355,845,342,880,336,914,334,986,336,1027,335,1075,330,1232,307,1227,309,1075,335,1027,341,986,342,914,340,880,341,846,347,809,360,768,382,729,415,696,454,671,496,653,533"/>
-<area shape="poly" id="edge11_Node000009_Node000006" title=" " alt="" coords="720,554,812,539,909,520,936,515,931,517,910,525,813,545,722,559"/>
-<area shape="poly" id="edge16_Node000011_Node000006" title=" " alt="" coords="717,592,767,603,833,608,900,606,967,599,1032,588,1150,558,1244,530,1239,532,1152,563,1033,593,968,604,901,612,833,613,766,608,718,597"/>
-<area shape="poly" id="edge20_Node000012_Node000006" title=" " alt="" coords="706,595,745,623,753,635,756,646,760,656,768,665,803,684,834,689,868,690,910,696,936,705,931,705,909,701,868,695,834,694,801,689,765,670,755,659,751,648,748,638,741,627,706,601"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="251,554,337,582"/>
-<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="352,565,566,566,562,569,354,570"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="5,545,144,590"/>
-<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="158,565,253,566,249,570,160,570"/>
-<area shape="poly" id="edge10_Node000005_Node000009" title=" " alt="" coords="1063,461,1132,422,1204,375,1273,320,1278,317,1208,379,1135,426,1065,466"/>
-<area shape="poly" id="edge18_Node000011_Node000009" title=" " alt="" coords="1090,503,1099,504,1232,509,1227,510,1099,509,1091,508"/>
-<area shape="rect" id="Node000010" title=" " alt="" coords="589,637,681,664"/>
-<area shape="poly" id="edge13_Node000009_Node000010" title=" " alt="" coords="695,641,798,620,855,601,908,577,950,547,982,518,986,514,953,551,911,582,857,606,800,625,697,646"/>
-<area shape="poly" id="edge22_Node000012_Node000010" title=" " alt="" coords="667,671,714,699,767,721,809,729,852,733,936,733,930,734,852,738,809,734,766,726,711,704,667,676"/>
-<area shape="poly" id="edge15_Node000001_Node000011" title=" " alt="" coords="1337,472,1580,252,1584,249,1340,477"/>
-<area shape="poly" id="edge19_Node000011_Node000012" title=" " alt="" coords="1090,713,1149,696,1178,682,1204,665,1235,634,1260,597,1278,560,1290,532,1294,529,1283,563,1264,600,1239,637,1208,670,1181,687,1151,701,1091,718"/>
-<area shape="rect" id="Node000013" href="$de/d2e/classwstux_1_1gut_1_1details_1_1fq_1_1notifier.html" title="RAII wrapper around Linux inotify for monitoring filesystem directory events." alt="" coords="564,836,706,881"/>
-<area shape="poly" id="edge23_Node000012_Node000013" title=" " alt="" coords="721,859,766,856,814,850,863,838,908,820,932,804,954,785,986,749,990,746,957,789,936,809,911,825,864,843,815,855,767,862,722,864"/>
-<area shape="rect" id="Node000014" title=" " alt="" coords="193,836,395,881"/>
-<area shape="poly" id="edge24_Node000013_Node000014" title=" " alt="" coords="410,856,566,858,561,859,411,861"/>
-<area shape="rect" id="Node000015" href="$d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html" title=" " alt="" coords="527,904,743,1034"/>
-<area shape="poly" id="edge25_Node000012_Node000015" title=" " alt="" coords="757,951,836,928,874,910,908,887,939,854,964,816,982,779,994,750,998,746,987,781,969,819,944,858,911,891,876,914,838,932,759,957"/>
-<area shape="rect" id="Node000016" title=" " alt="" coords="194,955,395,983"/>
-<area shape="poly" id="edge26_Node000015_Node000016" title=" " alt="" coords="410,967,530,969,524,969,411,972"/>
-<area shape="rect" id="Node000017" href="$d3/d8e/classwstux_1_1gut_1_1details_1_1flat__map.html" title=" " alt="" coords="548,734,722,812"/>
-<area shape="poly" id="edge27_Node000012_Node000017" title=" " alt="" coords="738,786,822,789,866,785,909,777,942,763,971,749,976,747,945,768,910,782,867,791,823,794,738,792"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="1339,192,1502,237"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="357,291,538,335"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="552,287,579,283,754,256,892,240,1208,217,1341,214,1336,216,1208,222,892,245,755,262,579,288,555,292"/>
+<area shape="rect" id="Node000003" href="$d7/d2e/classwstux_1_1gut_1_1details_1_1entry.html" title="Low&#45;level RAII handle representing a single locked file entry inside a queue directory." alt="" coords="746,113,887,158"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="471,277,517,226,546,201,578,180,643,164,748,146,743,149,644,169,580,185,549,205,521,230,476,280"/>
+<area shape="rect" id="Node000005" href="$da/d54/classwstux_1_1gut_1_1details_1_1fq_1_1sink__queue.html" title="Write&#45;only queue stage managing item creation and atomic ingestion." alt="" coords="1042,293,1184,338"/>
+<area shape="poly" id="edge7_Node000005_Node000002" title=" " alt="" coords="553,305,711,299,887,300,1044,310,1040,312,887,305,711,305,555,310"/>
+<area shape="rect" id="Node000007" href="$d9/dea/classwstux_1_1gut_1_1details_1_1fq_1_1head.html" title="Thread&#45;safe directory writer and rotator for incoming queue items." alt="" coords="746,471,887,515"/>
+<area shape="poly" id="edge10_Node000007_Node000002" title=" " alt="" coords="484,343,529,378,580,408,618,421,650,424,683,428,723,439,783,470,778,471,721,444,682,433,650,430,617,426,578,413,526,382,484,349"/>
+<area shape="rect" id="Node000009" href="$d2/d43/classwstux_1_1gut_1_1details_1_1fq_1_1queue.html" title="Transactional file queue stage supporting both reading and writing." alt="" coords="1042,485,1184,530"/>
+<area shape="poly" id="edge15_Node000009_Node000002" title=" " alt="" coords="544,337,642,362,746,385,824,393,886,393,946,398,981,407,1020,423,1062,451,1096,485,1090,485,1059,455,1017,428,979,412,945,404,885,399,823,399,746,390,641,367,546,343"/>
+<area shape="rect" id="Node000010" href="$d9/d76/classwstux_1_1gut_1_1details_1_1fq_1_1tail.html" title="Thread&#45;safe chronological reader and K&#45;way merger for the queue&#39;s stage." alt="" coords="746,703,887,747"/>
+<area shape="poly" id="edge19_Node000010_Node000002" title=" " alt="" coords="468,346,515,411,545,443,580,469,600,478,619,480,654,477,689,476,706,482,724,495,738,514,745,533,743,571,739,609,741,630,748,652,766,678,789,703,783,702,762,682,744,654,735,631,733,609,738,570,739,534,733,517,720,499,704,486,688,481,655,482,618,485,599,483,578,474,542,447,511,415,468,352"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="902,134,1093,145,1205,157,1315,176,1363,191,1358,192,1314,181,1204,162,1092,150,903,139"/>
+<area shape="rect" id="Node000004" href="$dc/d87/classwstux_1_1gut_1_1details_1_1intrusive__ptr.html" title=" " alt="" coords="352,36,543,81"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="557,32,598,28,640,28,683,34,723,45,747,58,769,75,802,113,797,113,765,79,744,63,721,50,682,39,640,34,599,33,560,36"/>
+<area shape="poly" id="edge12_Node000007_Node000004" title=" " alt="" coords="527,83,579,98,622,102,658,99,691,102,707,110,724,125,738,151,743,188,742,277,738,369,740,407,748,435,762,453,780,470,774,470,758,457,744,437,735,408,733,369,737,277,738,188,732,153,720,128,705,114,689,107,658,104,622,107,579,103,529,88"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="1197,286,1353,236,1348,239,1199,290"/>
+<area shape="rect" id="Node000006" href="$d4/dbf/classwstux_1_1gut_1_1details_1_1directory.html" title="RAII handle for a persistent nook stage directory." alt="" coords="377,531,518,575"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="463,516,481,482,507,443,539,407,578,377,604,369,649,360,774,343,1044,320,1040,322,775,349,649,365,605,374,580,382,543,411,511,447,486,484,467,519"/>
+<area shape="poly" id="edge9_Node000007_Node000006" title=" " alt="" coords="533,545,624,536,721,520,749,515,744,517,723,525,625,541,534,550"/>
+<area shape="poly" id="edge14_Node000009_Node000006" title=" " alt="" coords="507,580,543,593,580,603,646,611,714,610,782,604,848,592,967,561,1061,530,1056,532,968,566,849,598,783,609,714,616,646,616,578,608,542,598,508,585"/>
+<area shape="poly" id="edge18_Node000010_Node000006" title=" " alt="" coords="497,582,557,631,568,650,573,658,581,665,616,683,647,688,681,689,723,696,748,704,743,705,721,701,680,695,647,693,615,688,577,670,568,661,564,653,553,635,496,587"/>
+<area shape="poly" id="edge8_Node000005_Node000007" title=" " alt="" coords="871,460,1017,375,1080,337,1076,340,1020,379,874,465"/>
+<area shape="poly" id="edge16_Node000009_Node000007" title=" " alt="" coords="902,503,911,504,1045,509,1039,510,911,509,904,508"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="402,645,493,672"/>
+<area shape="poly" id="edge11_Node000007_Node000008" title=" " alt="" coords="507,645,610,618,667,597,721,572,760,544,792,518,796,514,764,548,723,576,669,602,612,623,510,650"/>
+<area shape="poly" id="edge20_Node000010_Node000008" title=" " alt="" coords="483,678,528,702,580,721,622,728,665,732,748,732,743,734,665,737,621,734,578,726,526,707,483,683"/>
+<area shape="poly" id="edge13_Node000001_Node000009" title=" " alt="" coords="1147,473,1393,239,1398,236,1150,477"/>
+<area shape="poly" id="edge17_Node000009_Node000010" title=" " alt="" coords="902,713,962,696,990,682,1017,665,1048,634,1072,597,1090,560,1103,532,1106,529,1095,563,1077,600,1052,637,1020,670,993,687,964,701,904,718"/>
+<area shape="rect" id="Node000011" href="$de/d2e/classwstux_1_1gut_1_1details_1_1fq_1_1notifier.html" title="RAII wrapper around Linux inotify for monitoring filesystem directory events." alt="" coords="377,836,518,881"/>
+<area shape="poly" id="edge21_Node000010_Node000011" title=" " alt="" coords="533,859,578,856,627,850,675,838,721,820,745,804,766,785,798,749,803,746,770,789,748,809,723,825,677,843,628,855,579,862,534,864"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="5,836,208,881"/>
+<area shape="poly" id="edge22_Node000011_Node000012" title=" " alt="" coords="222,856,378,857,374,860,223,861"/>
+<area shape="rect" id="Node000013" href="$d8/d8e/classwstux_1_1gut_1_1details_1_1pmr_1_1unsynchronized__pool__resource.html" title=" " alt="" coords="340,904,555,1034"/>
+<area shape="poly" id="edge23_Node000010_Node000013" title=" " alt="" coords="570,951,648,928,686,910,720,887,752,854,776,816,794,779,807,750,810,746,799,781,781,819,756,858,724,891,689,914,650,932,571,957"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="6,955,207,983"/>
+<area shape="poly" id="edge24_Node000013_Node000014" title=" " alt="" coords="223,967,342,968,337,970,223,972"/>
+<area shape="rect" id="Node000015" href="$d3/d8e/classwstux_1_1gut_1_1details_1_1flat__map.html" title=" " alt="" coords="360,734,534,812"/>
+<area shape="poly" id="edge25_Node000010_Node000015" title=" " alt="" coords="550,786,635,789,679,785,721,777,755,763,783,749,788,747,757,768,723,782,679,791,635,794,551,792"/>
 </map>

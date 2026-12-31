@@ -123,8 +123,8 @@ Public Types</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a1fe99d01aaba4fdc49b1366c0ef81fe2" id="r_a1fe99d01aaba4fdc49b1366c0ef81fe2"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1fe99d01aaba4fdc49b1366c0ef81fe2">~logging_handler</a> ()</td></tr>
-<tr class="memdesc:a1fe99d01aaba4fdc49b1366c0ef81fe2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Virtual destructor.  <br /></td></tr>
+<tr class="memitem:af15ce6019305f0e86f5967bb9f83ee74" id="r_af15ce6019305f0e86f5967bb9f83ee74"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af15ce6019305f0e86f5967bb9f83ee74">~logging_handler</a> () noexcept=default</td></tr>
+<tr class="memdesc:af15ce6019305f0e86f5967bb9f83ee74"><td class="mdescLeft">&#160;</td><td class="mdescRight">Virtual destructor.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -137,7 +137,7 @@ Public Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Callback-based adapter interface for routing internal library logs to an external logger. </p>
-<p>Decouples <b>Gut File Queue</b> from any specific logging framework plain function pointers and an opaque user context pointer.</p>
+<p>Decouples <b>Gut File Queue</b> from any specific logging framework via plain function pointers and an opaque user context pointer.</p>
 <p>Example usage </p><div class="fragment"><div class="line"><a class="code hl_typedef" href="#a9e6dc47b8f2e182dc3cc1ae3b2b62806">wstux::gut::logging_handler::ptr</a> p_logger =</div>
 <div class="line">    std::make_unique&lt;wstux::gut::logging_handler&gt;();</div>
 <div class="line">p_logger-&gt;p_this = &amp;my_logger_instance;</div>
@@ -151,9 +151,9 @@ Public Attributes</h2></td></tr>
 <div class="line">    };</div>
 <div class="line"> </div>
 <div class="line"><a class="code hl_typedef" href="../../d4/d34/classwstux_1_1gut_1_1stagequeue.html#afc25cc04be6bc018c65905d8c7617b49">wstux::gut::stagequeue::ptr</a> p_queue =</div>
-<div class="line">    <a class="code hl_function" href="../../d4/d34/classwstux_1_1gut_1_1stagequeue.html#a5398e107ed0bc5c7ae72426a39d777cd">wstux::gut::stagequeue::create_queue</a>(<span class="stringliteral">&quot;/var/spool/app/q&quot;</span>, stop_fn, std::move(logger));</div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1stagequeue_html_a5398e107ed0bc5c7ae72426a39d777cd"><div class="ttname"><a href="../../d4/d34/classwstux_1_1gut_1_1stagequeue.html#a5398e107ed0bc5c7ae72426a39d777cd">wstux::gut::stagequeue::create_queue</a></div><div class="ttdeci">static ptr create_queue(const std::string_view &amp;path, const std::function&lt; bool()&gt; &amp;is_stop_fn, logging_handler::ptr p_logger=logging_handler::ptr(), std::pmr::memory_resource *p_mem_res=std::pmr::get_default_resource())</div><div class="ttdoc">Creates a queue.</div><div class="ttdef"><b>Definition</b> <a href="../../db/de0/stagequeue_8cpp_source.html#l00208">stagequeue.cpp:208</a></div></div>
-<div class="ttc" id="aclasswstux_1_1gut_1_1stagequeue_html_afc25cc04be6bc018c65905d8c7617b49"><div class="ttname"><a href="../../d4/d34/classwstux_1_1gut_1_1stagequeue.html#afc25cc04be6bc018c65905d8c7617b49">wstux::gut::stagequeue::ptr</a></div><div class="ttdeci">std::unique_ptr&lt; stagequeue, deleter &gt; ptr</div><div class="ttdef"><b>Definition</b> <a href="../../df/d13/stagequeue_8h_source.html#l00121">stagequeue.h:121</a></div></div>
+<div class="line">    <a class="code hl_function" href="../../d4/d34/classwstux_1_1gut_1_1stagequeue.html#a5398e107ed0bc5c7ae72426a39d777cd">wstux::gut::stagequeue::create_queue</a>(<span class="stringliteral">&quot;/var/spool/app/q&quot;</span>, stop_fn, std::move(p_logger));</div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1stagequeue_html_a5398e107ed0bc5c7ae72426a39d777cd"><div class="ttname"><a href="../../d4/d34/classwstux_1_1gut_1_1stagequeue.html#a5398e107ed0bc5c7ae72426a39d777cd">wstux::gut::stagequeue::create_queue</a></div><div class="ttdeci">static ptr create_queue(const std::string_view &amp;path, const std::function&lt; bool()&gt; &amp;is_stop_fn, logging_handler::ptr p_logger=logging_handler::ptr(), std::pmr::memory_resource *p_mem_res=std::pmr::get_default_resource())</div><div class="ttdoc">Creates and opens a standalone queue with local &#39;input&#39;, &#39;proc&#39;, and &#39;output&#39; stages.</div><div class="ttdef"><b>Definition</b> <a href="../../db/de0/stagequeue_8cpp_source.html#l00251">stagequeue.cpp:251</a></div></div>
+<div class="ttc" id="aclasswstux_1_1gut_1_1stagequeue_html_afc25cc04be6bc018c65905d8c7617b49"><div class="ttname"><a href="../../d4/d34/classwstux_1_1gut_1_1stagequeue.html#afc25cc04be6bc018c65905d8c7617b49">wstux::gut::stagequeue::ptr</a></div><div class="ttdeci">std::unique_ptr&lt; stagequeue, deleter &gt; ptr</div><div class="ttdef"><b>Definition</b> <a href="../../df/d13/stagequeue_8h_source.html#l00123">stagequeue.h:123</a></div></div>
 <div class="ttc" id="astructwstux_1_1gut_1_1logging__handler_html_a9e6dc47b8f2e182dc3cc1ae3b2b62806"><div class="ttname"><a href="#a9e6dc47b8f2e182dc3cc1ae3b2b62806">wstux::gut::logging_handler::ptr</a></div><div class="ttdeci">std::unique_ptr&lt; logging_handler &gt; ptr</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d65/logging__handler_8h_source.html#l00065">logging_handler.h:65</a></div></div>
 <div class="ttc" id="astructwstux_1_1gut_1_1logging__handler_html_aa193cba457bebf4047b9735d0af2d53c"><div class="ttname"><a href="#aa193cba457bebf4047b9735d0af2d53c">wstux::gut::logging_handler::severity_level</a></div><div class="ttdeci">severity_level</div><div class="ttdoc">Log message severity levels, analogous to syslog.</div><div class="ttdef"><b>Definition</b> <a href="../../dd/d65/logging__handler_8h_source.html#l00068">logging_handler.h:69</a></div></div>
 </div><!-- fragment --><dl class="section warning"><dt>Warning</dt><dd>Both can_log_fn and log_fn callbacks <b>must be thread-safe</b>, as multiple producer and consumer threads may emit log messages concurrently. </dd></dl>
@@ -288,8 +288,8 @@ Public Attributes</h2></td></tr>
 </div>
 </div>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a1fe99d01aaba4fdc49b1366c0ef81fe2" name="a1fe99d01aaba4fdc49b1366c0ef81fe2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1fe99d01aaba4fdc49b1366c0ef81fe2">&#9670;&#160;</a></span>~logging_handler()</h2>
+<a id="af15ce6019305f0e86f5967bb9f83ee74" name="af15ce6019305f0e86f5967bb9f83ee74"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af15ce6019305f0e86f5967bb9f83ee74">&#9670;&#160;</a></span>~logging_handler()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -306,16 +306,13 @@ Public Attributes</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel virtual">virtual</span><span class="mlabel default">default</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
 <p>Virtual destructor. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d65/logging__handler_8h_source.html#l00094">94</a> of file <a class="el" href="../../dd/d65/logging__handler_8h_source.html">logging_handler.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   94</span>{}</div>
-</div><!-- fragment -->
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>

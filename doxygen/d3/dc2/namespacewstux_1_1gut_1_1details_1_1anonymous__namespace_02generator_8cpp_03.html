@@ -140,17 +140,19 @@ Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/d1b/generator_8cpp_source.html#l00055">55</a> of file <a class="el" href="../../d8/d1b/generator_8cpp_source.html">generator.cpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">   56</span>{</div>
-<div class="line"><span class="lineno">   57</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> std::string_view k_alphabet = <span class="stringliteral">&quot;-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz&quot;</span>;</div>
-<div class="line"><span class="lineno">   58</span> </div>
-<div class="line"><span class="lineno">   59</span>    <span class="keywordtype">char</span>* s = p_buffer + length;</div>
-<div class="line"><span class="lineno">   60</span>    *s = <span class="charliteral">&#39;\0&#39;</span>;</div>
-<div class="line"><span class="lineno">   61</span> </div>
-<div class="line"><span class="lineno">   62</span>    <span class="keywordflow">while</span> (s &gt; p_buffer) {</div>
-<div class="line"><span class="lineno">   63</span>        --s;</div>
-<div class="line"><span class="lineno">   64</span>        *s = k_alphabet[value % k_alphabet.size()];</div>
-<div class="line"><span class="lineno">   65</span>        value /= k_alphabet.size();</div>
-<div class="line"><span class="lineno">   66</span>    }</div>
-<div class="line"><span class="lineno">   67</span>}</div>
+<div class="line"><span class="lineno">   57</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> std::string_view k_alphabet =</div>
+<div class="line"><span class="lineno">   58</span>        <span class="stringliteral">&quot;-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz&quot;</span>;</div>
+<div class="line"><span class="lineno">   59</span>    <span class="keyword">static_assert</span>(k_alphabet.size() == 64, <span class="stringliteral">&quot;Base64 alphabet must contain exactly 64 characters&quot;</span>);</div>
+<div class="line"><span class="lineno">   60</span> </div>
+<div class="line"><span class="lineno">   61</span>    <span class="keywordtype">char</span>* s = p_buffer + length;</div>
+<div class="line"><span class="lineno">   62</span>    *s = <span class="charliteral">&#39;\0&#39;</span>;</div>
+<div class="line"><span class="lineno">   63</span> </div>
+<div class="line"><span class="lineno">   64</span>    <span class="keywordflow">while</span> (s &gt; p_buffer) {</div>
+<div class="line"><span class="lineno">   65</span>        --s;</div>
+<div class="line"><span class="lineno">   66</span>        *s = k_alphabet[value % k_alphabet.size()];</div>
+<div class="line"><span class="lineno">   67</span>        value /= k_alphabet.size();</div>
+<div class="line"><span class="lineno">   68</span>    }</div>
+<div class="line"><span class="lineno">   69</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -176,29 +178,29 @@ Functions</h2></td></tr>
 <p>The resulting delta ('diff_nanos') is shifted left by 12 bits ('diff_nanos &lt;&lt; 12').</p>
 <p>A cyclic atomic sequence counter is embedded into the lower 12 bits. This guarantees token uniqueness even if multiple threads invoke the function simultaneously within the exact same nanosecond (supporting up to 4096 generations per nanosecond per process). </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d1b/generator_8cpp_source.html#l00087">87</a> of file <a class="el" href="../../d8/d1b/generator_8cpp_source.html">generator.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   88</span>{</div>
-<div class="line"><span class="lineno">   89</span>    <span class="comment">// Custom time epoch start: 2026-01-01 00:00:00 UTC in microseconds.</span></div>
-<div class="line"><span class="lineno">   90</span>    <span class="keyword">constexpr</span> uint64_t k_epoch_mcs = 1767225600000000ull;</div>
-<div class="line"><span class="lineno">   91</span> </div>
-<div class="line"><span class="lineno">   92</span>    struct ::timespec ts;</div>
-<div class="line"><span class="lineno">   93</span>    ::clock_gettime(CLOCK_REALTIME, &amp;ts);</div>
-<div class="line"><span class="lineno">   94</span> </div>
-<div class="line"><span class="lineno">   95</span>    <span class="comment">// Convert seconds and nanoseconds to total microseconds</span></div>
-<div class="line"><span class="lineno">   96</span>    uint64_t now_micros = (<span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(ts.tv_sec) * 1000000ull) + (ts.tv_nsec / 1000L);</div>
-<div class="line"><span class="lineno">   97</span> </div>
-<div class="line"><span class="lineno">   98</span>    <span class="comment">// Guard against system time back-shifts (e.g., via NTP synchronization)</span></div>
-<div class="line"><span class="lineno">   99</span>    uint64_t diff_micros = (now_micros &gt; k_epoch_mcs) ? (now_micros - k_epoch_mcs) : 0;</div>
-<div class="line"><span class="lineno">  100</span> </div>
-<div class="line"><span class="lineno">  101</span> </div>
-<div class="line"><span class="lineno">  102</span>    <span class="comment">// Atomic sequence counter to prevent collisions within the same microsecond.</span></div>
-<div class="line"><span class="lineno">  103</span>    <span class="comment">// The 0x0FFF mask allocates exactly 12 bits (range 0 - 4095) for the sequence.</span></div>
-<div class="line"><span class="lineno">  104</span>    <span class="keyword">static</span> std::atomic&lt;uint16_t&gt; sequence{0};</div>
-<div class="line"><span class="lineno">  105</span>    uint16_t seq_val = sequence.fetch_add(1, std::memory_order_relaxed) &amp; 0x0FFF;</div>
-<div class="line"><span class="lineno">  106</span> </div>
-<div class="line"><span class="lineno">  107</span>    <span class="comment">// Shift microseconds left by 12 bits and merge the sequence counter into the lower bits.</span></div>
-<div class="line"><span class="lineno">  108</span>    <span class="keywordflow">return</span> (diff_micros &lt;&lt; 12) | seq_val;</div>
-<div class="line"><span class="lineno">  109</span>}</div>
+<p class="definition">Definition at line <a class="el" href="../../d8/d1b/generator_8cpp_source.html#l00089">89</a> of file <a class="el" href="../../d8/d1b/generator_8cpp_source.html">generator.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   90</span>{</div>
+<div class="line"><span class="lineno">   91</span>    <span class="comment">// Custom time epoch start: 2026-01-01 00:00:00 UTC in microseconds.</span></div>
+<div class="line"><span class="lineno">   92</span>    <span class="keyword">constexpr</span> uint64_t k_epoch_mcs = 1767225600000000ull;</div>
+<div class="line"><span class="lineno">   93</span> </div>
+<div class="line"><span class="lineno">   94</span>    struct ::timespec ts;</div>
+<div class="line"><span class="lineno">   95</span>    ::clock_gettime(CLOCK_REALTIME, &amp;ts);</div>
+<div class="line"><span class="lineno">   96</span> </div>
+<div class="line"><span class="lineno">   97</span>    <span class="comment">// Convert seconds and nanoseconds to total microseconds</span></div>
+<div class="line"><span class="lineno">   98</span>    uint64_t now_micros = (<span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(ts.tv_sec) * 1000000ull) + (ts.tv_nsec / 1000L);</div>
+<div class="line"><span class="lineno">   99</span> </div>
+<div class="line"><span class="lineno">  100</span>    <span class="comment">// Guard against system time back-shifts (e.g., via NTP synchronization)</span></div>
+<div class="line"><span class="lineno">  101</span>    uint64_t diff_micros = (now_micros &gt; k_epoch_mcs) ? (now_micros - k_epoch_mcs) : 0;</div>
+<div class="line"><span class="lineno">  102</span> </div>
+<div class="line"><span class="lineno">  103</span> </div>
+<div class="line"><span class="lineno">  104</span>    <span class="comment">// Atomic sequence counter to prevent collisions within the same microsecond.</span></div>
+<div class="line"><span class="lineno">  105</span>    <span class="comment">// The 0x0FFF mask allocates exactly 12 bits (range 0 - 4095) for the sequence.</span></div>
+<div class="line"><span class="lineno">  106</span>    <span class="keyword">static</span> std::atomic&lt;uint16_t&gt; sequence{0};</div>
+<div class="line"><span class="lineno">  107</span>    uint16_t seq_val = sequence.fetch_add(1, std::memory_order_relaxed) &amp; 0x0FFF;</div>
+<div class="line"><span class="lineno">  108</span> </div>
+<div class="line"><span class="lineno">  109</span>    <span class="comment">// Shift microseconds left by 12 bits and merge the sequence counter into the lower bits.</span></div>
+<div class="line"><span class="lineno">  110</span>    <span class="keywordflow">return</span> (diff_micros &lt;&lt; 12) | seq_val;</div>
+<div class="line"><span class="lineno">  111</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
